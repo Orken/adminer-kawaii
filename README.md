@@ -16,6 +16,7 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 🍀 4dminer | `4dminer.css` | Adminer présenté comme un imageboard des années 2000 : fond crème dégradé de pêche, texte bordeaux, tables en boards « /nom/ » dans une boîte à bandeau, pages en board (bannière, titre « /db/ - … »), en-têtes en étiquettes saumon, lignes en messages numérotés « No. », messages de succès en texte vert, contrôles natifs ; 2 variantes (saumon, bleu) ; connexion en formulaire de publication |
 | 👽 Adminit | `adminit.css` | Adminer présenté comme Reddit : en-tête à recherche en pilule, menu de navigation où chaque table devient une communauté « r/ » à icône ronde, pages en communautés (bannière orange, icône ronde, grand titre), onglets en pilules, cases de sélection en flèches de vote orange, messages de succès signés AutoModerator ; 2 variantes (clair, sombre) ; connexion en page « Créer une publication » |
 | 🎓 Adminiz | `adminiz.css` | back-office Material 3 blanc, rouge et bleu nuit ; connexion sur fond corail |
+| 📦 Amazon | `amazon.css` | Adminer présenté comme une boutique en ligne : en-tête bleu nuit avec logo en carton, fil d'Ariane en barre de recherche (loupe sur fond orange), « Hello, root / Account & Lists » et panier qui compte les lignes cochées ; barre des rayons pour les actions du menu, tables en colonne de filtres, onglets en boutons de variante, tableaux en historique de commandes, boutons en pilules jaunes ; connexion en fiche produit, le formulaire dans l'encadré d'achat |
 | ▶ DBHub (par défaut) | `dbhub.css` | noir et orange, plat et dense |
 | 🐙 GitHub | `github.css` | Adminer présenté comme un dépôt : en-tête gris aux onglets soulignés de corail, tables en arborescence de fichiers, boîtes à filet, bouton principal vert ; connexion en fichier YAML dans la vue de code (numéros de ligne, ligne active surlignée) |
 | 🦊 GitLab | `gitlab.css` | inspiré du design system Pajamas |
@@ -40,6 +41,7 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 - Le sélecteur s'affiche en haut à droite, à côté de la déconnexion. Il ouvre un panneau où les thèmes sont rangés en
   colonnes par thématique, comme dans le tableau. Le choix est mémorisé dans le navigateur (`localStorage`).
 - Chaque thème a sa propre icône, dans l'onglet et dans le panneau des thèmes.
+- Adminer s'installe comme une appli, en plein écran, sans barre d'adresse (sur iPhone, Android ou ordinateur).
 - Installez-les tous, ou seulement ceux qui vous plaisent.
 - Tout passe par un seul plugin Adminer : aucun fichier d'Adminer n'est modifié.
 
@@ -55,38 +57,41 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 </tr>
 <tr>
 <td><b>🎓 Adminiz</b><br><a href="docs/screenshots/adminiz-select.webp"><img src="docs/screenshots/adminiz-select.webp" width="380" alt="Thème Adminiz : données d'une table"></a></td>
+<td><b>📦 Amazon</b><br><a href="docs/screenshots/amazon-select.webp"><img src="docs/screenshots/amazon-select.webp" width="380" alt="Thème Amazon : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>▶ DBHub</b><br><a href="docs/screenshots/dbhub-select.webp"><img src="docs/screenshots/dbhub-select.webp" width="380" alt="Thème DBHub : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-select.webp"><img src="docs/screenshots/github-select.webp" width="380" alt="Thème GitHub : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-select.webp"><img src="docs/screenshots/gitlab-select.webp" width="380" alt="Thème GitLab : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-select.webp"><img src="docs/screenshots/gmail-select.webp" width="380" alt="Thème Gmail : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Thème Spotify : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Thème Adminer classic : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="Thème AdminerXP : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="Thème BBS : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Thème Minitel : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Thème Netscape : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Thème Kawaii : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Thème Skeuomorphic : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Thème Verre : données d'une table"></a></td>
-<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
 </tr>
 </table>
@@ -100,23 +105,26 @@ Et les pages de connexion mises en scène :
 <td><b>🎓 Adminiz</b><br><a href="docs/screenshots/adminiz-login.webp"><img src="docs/screenshots/adminiz-login.webp" width="245" alt="Thème Adminiz : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>📦 Amazon</b><br><a href="docs/screenshots/amazon-login.webp"><img src="docs/screenshots/amazon-login.webp" width="245" alt="Thème Amazon : page de connexion"></a></td>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-login.webp"><img src="docs/screenshots/github-login.webp" width="245" alt="Thème GitHub : page de connexion"></a></td>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="Thème GitLab : page de connexion"></a></td>
-<td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Thème Gmail : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Thème Gmail : page de connexion"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Thème Spotify : page de connexion"></a></td>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Thème Adminer classic : page de connexion"></a></td>
-<td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="Thème AdminerXP : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="Thème AdminerXP : page de connexion"></a></td>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-login.webp"><img src="docs/screenshots/bbs-login.webp" width="245" alt="Thème BBS : page de connexion"></a></td>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-login.webp"><img src="docs/screenshots/minitel-login.webp" width="245" alt="Thème Minitel : page de connexion"></a></td>
-<td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Thème Netscape : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Thème Netscape : page de connexion"></a></td>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Thème Blueprint : page de connexion"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Thème Verre : page de connexion"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 </tr>
 </table>
@@ -135,7 +143,7 @@ L'installation se résume à deux éléments à placer à côté d'Adminer :
 ```
 dossier-adminer/
 ├── adminer.php                  (ou index.php)
-├── theme/                       ← CSS et JS des thèmes, servis tels quels par le serveur web
+├── theme/                       ← CSS et JS des thèmes, icônes de l'appli, servis tels quels par le serveur web
 └── <dossier de plugins>/
     └── kawaii-theme.php         ← le plugin qui charge les thèmes et le sélecteur
 ```
@@ -238,11 +246,12 @@ place de `adminer` dans votre Deployment. Comme l'image officielle, elle écoute
 ### N'installer que certains thèmes
 
 Le sélecteur ne propose que les thèmes présents dans `theme/`. Pour n'en garder qu'une partie, copiez seulement
-`base.css`, `switcher.js` et les fichiers des thèmes voulus (voir le tableau plus haut), par exemple pour Kawaii seul :
+`base.css`, `switcher.js`, le dossier `pwa/` (icônes de l'appli) et les fichiers des thèmes voulus (voir le tableau plus
+haut), par exemple pour Kawaii seul :
 
 ```sh
 mkdir -p theme
-for f in base.css switcher.js kawaii.css; do cp "adminer-kawaii-main/theme/$f" theme/; done
+for f in base.css switcher.js pwa kawaii.css; do cp -r "adminer-kawaii-main/theme/$f" theme/; done
 ```
 
 - **Image construite depuis ce dépôt** : `docker build --build-arg THEMES="kawaii netscape" -t adminer-kawaii .`
@@ -262,6 +271,10 @@ for f in base.css switcher.js kawaii.css; do cp "adminer-kawaii-main/theme/$f" t
   aussi la couleur d'accent.
 - Une fois connecté, le panneau de gauche reste à l'écran quand la page défile, et sa liste de tables défile seule.
 - Le choix est propre à chaque navigateur. Le thème par défaut se règle avec `DEFAULT_THEME` dans `theme/switcher.js`.
+- Pour installer Adminer comme une appli : sur iPhone, dans Safari, Partager puis « Sur l'écran d'accueil » ; sur
+  Android ou ordinateur, « Installer l'application » dans le menu de Chrome ou d'Edge. Il faut que la page soit servie
+  en HTTPS. L'appli s'ouvre en plein écran, avec le logo d'Adminer, mais rien n'y fonctionne hors connexion. Sur iPhone,
+  elle ne partage pas la session de Safari : connectez-vous une fois dedans (« Connexion permanente » la garde ouverte).
 
 ### Ajouter son propre thème
 
@@ -342,6 +355,7 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 🍀 4dminer | `4dminer.css` | Adminer dressed as a 2000s imageboard: cream background with a peach gradient, maroon text, tables as “/name/” boards in a box with a title bar, pages as boards (banner, “/db/ - …” title), salmon label headers, rows as numbered “No.” posts, success messages in green quote text, native controls; 2 variants (salmon, blue); login as the posting form |
 | 👽 Adminit | `adminit.css` | Adminer dressed as Reddit: header with a pill-shaped search, a navigation menu where every table becomes an “r/” community with a round icon, pages as communities (orange banner, round icon, big title), pill tabs, row checkboxes as orange upvote arrows, success messages signed by AutoModerator; 2 variants (light, dark); login as a “Create post” page |
 | 🎓 Adminiz | `adminiz.css` | white, red and navy Material 3 back office; login card on a coral background |
+| 📦 Amazon | `amazon.css` | Adminer dressed as an online store: navy header with a cardboard box logo, the breadcrumb as a search bar (magnifier on orange), “Hello, root / Account & Lists” and a cart that counts the checked rows; a department bar for the menu actions, tables as a filter column, tabs as variation buttons, tables as an order history, yellow pill buttons; login as a product page, with the form in the buy box |
 | ▶ DBHub (default) | `dbhub.css` | black and orange, flat and dense |
 | 🐙 GitHub | `github.css` | Adminer dressed as a repository: grey header with coral-underlined tabs, tables as a file tree, bordered boxes, green primary button; login as a YAML file in the code view (line numbers, highlighted active line) |
 | 🦊 GitLab | `gitlab.css` | inspired by the Pajamas design system |
@@ -367,6 +381,7 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
   columns by category, as in the table (group names are in French). The choice is remembered in the browser
   (`localStorage`).
 - Each theme has its own icon, in the browser tab and in the theme panel.
+- Adminer can be installed as an app, full screen, without the address bar (on iPhone, Android or desktop).
 - Install them all, or only the ones you like.
 - Everything goes through a single Adminer plugin: no Adminer file is modified.
 
@@ -382,38 +397,41 @@ A table's data with each theme (click an image to enlarge it):
 </tr>
 <tr>
 <td><b>🎓 Adminiz</b><br><a href="docs/screenshots/adminiz-select.webp"><img src="docs/screenshots/adminiz-select.webp" width="380" alt="Adminiz theme: table data"></a></td>
+<td><b>📦 Amazon</b><br><a href="docs/screenshots/amazon-select.webp"><img src="docs/screenshots/amazon-select.webp" width="380" alt="Amazon theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>▶ DBHub</b><br><a href="docs/screenshots/dbhub-select.webp"><img src="docs/screenshots/dbhub-select.webp" width="380" alt="DBHub theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-select.webp"><img src="docs/screenshots/github-select.webp" width="380" alt="GitHub theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-select.webp"><img src="docs/screenshots/gitlab-select.webp" width="380" alt="GitLab theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-select.webp"><img src="docs/screenshots/gmail-select.webp" width="380" alt="Gmail theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Spotify theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Adminer classic theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="AdminerXP theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="BBS theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Minitel theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Netscape theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Kawaii theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Skeuomorphic theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Verre theme: table data"></a></td>
-<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
 </tr>
 </table>
@@ -427,23 +445,26 @@ And the themes with a staged login page:
 <td><b>🎓 Adminiz</b><br><a href="docs/screenshots/adminiz-login.webp"><img src="docs/screenshots/adminiz-login.webp" width="245" alt="Adminiz theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>📦 Amazon</b><br><a href="docs/screenshots/amazon-login.webp"><img src="docs/screenshots/amazon-login.webp" width="245" alt="Amazon theme: login page"></a></td>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-login.webp"><img src="docs/screenshots/github-login.webp" width="245" alt="GitHub theme: login page"></a></td>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="GitLab theme: login page"></a></td>
-<td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Gmail theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Gmail theme: login page"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Spotify theme: login page"></a></td>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Adminer classic theme: login page"></a></td>
-<td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="AdminerXP theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="AdminerXP theme: login page"></a></td>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-login.webp"><img src="docs/screenshots/bbs-login.webp" width="245" alt="BBS theme: login page"></a></td>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-login.webp"><img src="docs/screenshots/minitel-login.webp" width="245" alt="Minitel theme: login page"></a></td>
-<td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Netscape theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Netscape theme: login page"></a></td>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Blueprint theme: login page"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Verre theme: login page"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 </tr>
 </table>
@@ -462,7 +483,7 @@ Installing comes down to two items placed next to Adminer:
 ```
 adminer-folder/
 ├── adminer.php                  (or index.php)
-├── theme/                       ← theme CSS and JS, served as is by the web server
+├── theme/                       ← theme CSS and JS, app icons, served as is by the web server
 └── <plugins folder>/
     └── kawaii-theme.php         ← the plugin that loads the themes and the switcher
 ```
@@ -564,12 +585,12 @@ Build the image (from this repository or with your own `Dockerfile`), push it to
 
 ### Installing only some themes
 
-The switcher only offers the themes found in `theme/`. To keep only some of them, copy just `base.css`, `switcher.js`
-and the files of the themes you want (see the table above), for example Kawaii alone:
+The switcher only offers the themes found in `theme/`. To keep only some of them, copy just `base.css`, `switcher.js`,
+the `pwa/` folder (app icons) and the files of the themes you want (see the table above), for example Kawaii alone:
 
 ```sh
 mkdir -p theme
-for f in base.css switcher.js kawaii.css; do cp "adminer-kawaii-main/theme/$f" theme/; done
+for f in base.css switcher.js pwa kawaii.css; do cp -r "adminer-kawaii-main/theme/$f" theme/; done
 ```
 
 - **Image built from this repository**: `docker build --build-arg THEMES="kawaii netscape" -t adminer-kawaii .`
@@ -589,6 +610,10 @@ for f in base.css switcher.js kawaii.css; do cp "adminer-kawaii-main/theme/$f" t
   the accent color.
 - Once logged in, the left panel stays on screen as the page scrolls, and its list of tables scrolls on its own.
 - The choice is per browser. The default theme is set with `DEFAULT_THEME` in `theme/switcher.js`.
+- To install Adminer as an app: on iPhone, in Safari, Share then “Add to Home Screen”; on Android or desktop,
+  “Install app” in the Chrome or Edge menu. The page must be served over HTTPS. The app opens full screen, with
+  Adminer's logo, but nothing in it works offline. On iPhone, it doesn't share Safari's session: log in once inside it
+  (“Permanent login” keeps it open).
 
 ### Adding your own theme
 

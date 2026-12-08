@@ -31,9 +31,32 @@ class AdminerKawaiiTheme {
 	function head($dark = null) {
 		$themes = array_map(function ($file) { return basename($file, '.css'); }, array_diff($this->files('css'), ['base.css']));
 		echo "<meta name='kawaii-themes' content='" . htmlspecialchars(implode(' ', $themes), ENT_QUOTES) . "'>\n";
+		// Écran d'accueil d'iOS : notre icône PNG. Adminer déclare ensuite son logo SVG, qu'iOS n'affiche pas
+		// (il prendrait une capture de la page) : on le retire une fois la page lue.
+		echo "<meta name='apple-mobile-web-app-title' content='Adminer'>\n";
+		if ($v = $this->version('pwa/apple-touch-icon.png')) {
+			echo "<link rel='apple-touch-icon' sizes='180x180' href='theme/pwa/apple-touch-icon.png?v=$v'>\n";
+			echo \Adminer\script("document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('link[rel=\"apple-touch-icon\"]:not([sizes])').forEach(l => l.remove()));");
+		}
 		foreach ($this->files('js', '', 'switcher.js') as $file) {
 			echo \Adminer\script_src('theme/' . $file . '?v=' . $this->version($file));
 		}
+	}
+
+	// Appli installable : le manifeste d'Adminer, sans barre de navigateur (« minimal-ui » ouvre Safari sur iOS) et avec
+	// des icônes PNG (iOS et Android n'installent pas son logo SVG), si theme/pwa/ est installé.
+	// Rien hors ligne : le service worker d'Adminer reste le sien.
+	function manifest() {
+		$manifest = (new \Adminer\Adminer)->manifest();
+		$manifest['display'] = 'standalone';
+		if ($this->version('pwa/icon-192.png') && $this->version('pwa/icon-512.png')) {
+			$icon = function ($size, $purpose) {
+				return ['src' => "theme/pwa/icon-$size.png?v=" . $this->version("pwa/icon-$size.png"), 'sizes' => "{$size}x$size", 'type' => 'image/png', 'purpose' => $purpose];
+			};
+			// fond blanc opaque et logo dans la zone sûre : la même image sert d'icône masquable (découpée en rond sur Android)
+			$manifest['icons'] = [$icon(192, 'any'), $icon(512, 'any'), $icon(512, 'maskable')];
+		}
+		return $manifest;
 	}
 }
 return new AdminerKawaiiTheme;

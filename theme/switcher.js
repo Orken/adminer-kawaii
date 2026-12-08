@@ -116,6 +116,15 @@
           '<path d="M5.5 18.5h21v9h-21zM5.5 21.5h21M5.5 24.5h21M12.5 18.5v9M19.5 18.5v9" fill="none" stroke="' + line + '"/>';
       }
     },
+    amazon: {
+      label: '📦 Amazon',
+      group: 'Sites et applis',
+      // carton fermé et scotché sur le bleu nuit de la barre de navigation, comme le logo de l'en-tête
+      icon: '<rect width="32" height="32" rx="6" fill="#131921"/>' +
+        '<path d="M16 4.5 27 9.3 16 14.1 5 9.3z" fill="#f0bd72"/><path d="M5 9.3 16 14.1V27L5 22.2z" fill="#d39243"/>' +
+        '<path d="M27 9.3 16 14.1V27l11-4.8z" fill="#b0702c"/>' +
+        '<path d="M10.5 6.9 21.5 11.7v12.9" fill="none" stroke="#f9e2b6" stroke-width="2.6" stroke-linejoin="round"/>'
+    },
     github: {
       label: '🐙 GitHub',
       group: 'Sites et applis',
@@ -588,13 +597,15 @@
       e.preventDefault();
       if (next === button) closePanel(); else next.focus();
     });
-    // fermé par un clic ailleurs, ou quand le focus sort du panneau (sauf vers son bouton)
+    // fermé par un clic ailleurs, ou quand le focus sort du panneau (sauf vers son bouton, ou vers un bloc qui le
+    // contient : Safari ne donne pas le focus au bouton touché mais à son premier ancêtre focusable, le volet mobile
+    // d'Adminer, #foot, une fois ouvert ; le panneau se fermerait avant le clic)
     document.addEventListener('pointerdown', function (e) {
       if (panelOpen() && !panel.contains(e.target) && !button.contains(e.target)) closePanel();
     });
     panel.addEventListener('focusout', function (e) {
       var to = e.relatedTarget;
-      if (to && !panel.contains(to) && to !== button) closePanel();
+      if (to && !panel.contains(to) && !to.contains(panel) && to !== button) closePanel();
     });
     addEventListener('resize', placePanel);
     addEventListener('scroll', placePanel, { passive: true });
