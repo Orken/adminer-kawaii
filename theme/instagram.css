@@ -187,7 +187,8 @@
 /* le cercle : anneau au dégradé, liseré blanc, disque pastel et pictogramme de table */
 :root[data-theme="instagram"] #tables a.select {
   --disc: #fde8ef;
-  order: 0; display: grid; place-items: center; width: 66px; height: 66px; box-sizing: border-box; margin: 0; padding: 0;
+  order: 0; display: flex; align-items: center; justify-content: center; width: 66px; height: 66px; box-sizing: border-box; margin: 0; padding: 0;
+  line-height: 0;   /* le texte caché « select » reste un élément vide : seul le pictogramme compte pour le centrage */
   border: 2.5px solid transparent; border-radius: 50%; opacity: 1;
   background: linear-gradient(var(--disc), var(--disc)) padding-box, var(--grad) border-box; box-shadow: inset 0 0 0 3px #fff; transition: none;
 }
