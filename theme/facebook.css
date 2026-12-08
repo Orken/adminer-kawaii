@@ -1,0 +1,568 @@
+/* ===== Thème Facebook =====
+   Actif quand <html data-theme="facebook">. Adminer présenté comme un fil d'actualité à la manière de Facebook (clin
+   d'œil non officiel, sans le « f » ni le logo de Facebook) :
+   - en-tête blanc ombré : logo rond bleu marqué d'une pile de base de données, fil d'Ariane en recherche en pilule
+     grise, les actions du menu (SQL command, Import, Export…) en onglets à icône au centre, l'onglet courant souligné de
+     bleu ; à droite, le sélecteur de thème, deux boutons ronds gris (discussion, et la cloche, dont la pastille rouge
+     compte les lignes cochées), la déconnexion et l'avatar à l'initiale ;
+   - à gauche, sur le fond gris, la base puis les tables en raccourcis, chacune avec sa tuile de couleur ;
+   - le titre de la page et les liens de la table en carte blanche à onglets, les tableaux et les filtres en cartes, les
+     boutons gris arrondis (bleus pour l'action principale), les cases bleues ;
+   - les messages de succès en publication d'« Adminer » (« Just now », J'aime / Commenter / Partager), les erreurs en
+     encadré rouge ;
+   - la connexion en fenêtre « Create post » ; elle n'imite pas la page de connexion de Facebook.
+   Pas de police embarquée : Segoe UI, sinon Helvetica ou Arial. */
+
+:root[data-theme="facebook"] {
+  /* palette Facebook */
+  --blue: #0866ff; --blue-hover: #0759e0; --link: #0064d1; --blue-tint: #ebf5ff;
+  --ink: #050505; --ink-2: #65676b; --page: #f0f2f5; --card: #ffffff;
+  --grey: #e4e6eb; --grey-hover: #d8dadf; --hover: #f2f2f2; --hover-on-page: #e4e6e9;
+  --divider: #ced0d4; --line: #dadde1; --field: #7d8085;
+  --red: #c41e3a; --badge: #e41e3f; --red-bg: #fff0f1;
+  --avatar-bg: #7b4ec2;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / .2);
+  --pop-shadow: 0 12px 28px rgb(0 0 0 / .2), 0 2px 4px rgb(0 0 0 / .1);
+
+  --bg: var(--page); --surface: var(--card); --surface-2: var(--page); --text: var(--ink); --muted: var(--ink-2); --border: var(--line);
+  --accent: var(--blue); --on-accent: #ffffff; --accent-text: var(--link);
+  --ok: #31a24c; --err: var(--red); --on-err: #ffffff;
+  --jush-str: #13802b; --jush-num: #8a3ab9; --jush-id: #b84b00;
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 8px; --radius-sm: 6px; --pill: 100px;
+  --fs: 15px; --pad-y: 6px; --pad-x: 12px;
+  --font: "Segoe UI Historic", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--card); --th-text: var(--ink-2);
+  --zebra: var(--card); --row-hover: var(--hover);
+  --lit: var(--hover); --dim: var(--page);
+
+  --hdr: 56px;                                   /* en-tête */
+  --side: 280px;                                 /* colonne de gauche */
+  --tabs: 400px;                                 /* onglets du centre */
+  --account: 410px;                              /* bloc de droite : sélecteur, boutons ronds, déconnexion, avatar */
+
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230866ff'/%3E%3Cpath fill='%23fff' d='M8 9.5C8 7.6 11.6 6 16 6s8 1.6 8 3.5S20.4 13 16 13s-8-1.6-8-3.5zM8 12.4c1.6 1.4 4.6 2.3 8 2.3s6.4-.9 8-2.3V16c0 1.9-3.6 3.5-8 3.5S8 17.9 8 16zM8 18.9c1.6 1.4 4.6 2.3 8 2.3s6.4-.9 8-2.3v3.6C24 24.4 20.4 26 16 26s-8-1.6-8-3.5z'/%3E%3C/svg%3E");
+  --i-sql: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7 3 12l5 5M16 7l5 5-5 5M13.5 5l-3 14'/%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5v10.5M7.5 9.5 12 14l4.5-4.5M4 14.5v4c0 .8.7 1.5 1.5 1.5h13c.8 0 1.5-.7 1.5-1.5v-4'/%3E%3C/svg%3E");
+  --i-export: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 14.5V4M7.5 8.5 12 4l4.5 4.5M4 14.5v4c0 .8.7 1.5 1.5 1.5h13c.8 0 1.5-.7 1.5-1.5v-4'/%3E%3C/svg%3E");
+  --i-create: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='4.5'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E");
+  --i-other: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3C/svg%3E");
+  --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 4.5 4.5'/%3E%3C/svg%3E");
+  --i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h16M4 12h16M4 17.5h16'/%3E%3C/svg%3E");
+  --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01'/%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.3 4.2 19.8 8.7 9 19.5H4.5V15zM13.2 6.3l4.5 4.5'/%3E%3C/svg%3E");
+  --close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7 7 17' stroke='%23606770' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --i-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 5h2v6.5H9zm0 8.5h2v2H9z'/%3E%3C/svg%3E");
+  --chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23050505' d='M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6.1V21l3.4-1.9c.8.2 1.6.3 2.5.3 5 0 9-3.6 9-8.2S17 3 12 3z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='8' cy='11.2' r='1.3'/%3E%3Ccircle cx='12' cy='11.2' r='1.3'/%3E%3Ccircle cx='16' cy='11.2' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  --bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23050505' d='M12 2.5a6.3 6.3 0 0 0-6.3 6.3v4L3.9 16c-.4.7.1 1.5.9 1.5h14.4c.8 0 1.3-.8.9-1.5l-1.8-3.2v-4A6.3 6.3 0 0 0 12 2.5zM9.3 19a2.7 2.7 0 0 0 5.4 0z'/%3E%3C/svg%3E");
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2.5'/%3E%3Cpath d='M4 10h16M4 14.5h16M10 10v9'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5h9L6 6.5z' fill='%23050505'/%3E%3C/svg%3E");
+  --me: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CclipPath id='c'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e4e6eb'/%3E%3Ccircle cx='16' cy='12.5' r='5.5' fill='%23bcc0c4'/%3E%3Cellipse cx='16' cy='29' rx='10.5' ry='8.5' fill='%23bcc0c4'/%3E%3C/g%3E%3C/svg%3E");
+  --add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 164 24'%3E%3Crect x='1' y='2' width='22' height='20' rx='4' fill='%2345bd62'/%3E%3Cpath d='M3.5 19l5.5-7 4 5 3-3.5 4.5 5.5z' fill='%23fff'/%3E%3Ccircle cx='16.5' cy='7.5' r='2' fill='%23fff'/%3E%3Cg transform='translate(36 0)' fill='%231877f2'%3E%3Ccircle cx='12' cy='7.5' r='5'/%3E%3Cpath d='M2.5 22c.7-5 4.5-8 9.5-8s8.8 3 9.5 8z'/%3E%3C/g%3E%3Cg transform='translate(70 0)'%3E%3Ccircle cx='12' cy='12' r='10.5' fill='%23f7b928'/%3E%3Cg fill='%23050505'%3E%3Ccircle cx='8.3' cy='9.5' r='1.5'/%3E%3Ccircle cx='15.7' cy='9.5' r='1.5'/%3E%3C/g%3E%3Cpath d='M7.5 14c1 2 2.6 3 4.5 3s3.5-1 4.5-3' fill='none' stroke='%23050505' stroke-width='1.6' stroke-linecap='round'/%3E%3C/g%3E%3Cpath transform='translate(104 0)' d='M12 1.5c-4.4 0-8 3.4-8 7.8 0 5.4 6.6 11.7 7.2 12.4.4.4 1.2.4 1.6 0 .6-.7 7.2-7 7.2-12.4 0-4.4-3.6-7.8-8-7.8zm0 4.7a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z' fill='%23f5533d' fill-rule='evenodd'/%3E%3Cg transform='translate(138 0)' fill='%2365676b'%3E%3Ccircle cx='5' cy='12' r='2.2'/%3E%3Ccircle cx='12' cy='12' r='2.2'/%3E%3Ccircle cx='19' cy='12' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+
+  background: var(--page);
+}
+/* poignée grise à 3:1 sur le gris et le blanc (voir base.css) */
+:root[data-theme="facebook"], :root[data-theme="facebook"] * { scrollbar-color: var(--field) transparent; }
+/* focus clavier : anneau bleu */
+:root[data-theme="facebook"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Page : fond gris, texte presque noir, liens bleus ---------- */
+:root[data-theme="facebook"] body { background: var(--page); color: var(--ink); font: 400 var(--fs)/20px var(--font); }
+:root[data-theme="facebook"] h2 { margin: 0 0 16px; padding: 0; color: var(--ink); font: 700 24px/30px var(--font-heading); }
+:root[data-theme="facebook"] h3 { margin: 20px 0 8px; font: 700 17px/24px var(--font-heading); }
+:root[data-theme="facebook"] a:is(:link, :visited) { color: var(--link); font-weight: 400; }
+:root[data-theme="facebook"] a:is(:link, :visited):hover { color: var(--link); text-decoration: underline; }
+:root[data-theme="facebook"] code { padding: 1px 5px; border-radius: 4px; background: var(--page); color: var(--ink); font-size: 13px; }
+:root[data-theme="facebook"] pre.jush { padding: 10px 14px; border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow); }
+:root[data-theme="facebook"] hr { border: 0; border-top: 1px solid var(--divider); }
+:root[data-theme="facebook"] mark { background: #fff1b8; color: var(--ink); }
+:root[data-theme="facebook"] .time { color: var(--ink-2); font-size: 13px; }
+
+/* ---------- En-tête : bandeau blanc ombré, peint par body::before ---------- */
+:root[data-theme="facebook"] body::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); pointer-events: none;
+  background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 2px 4px rgb(0 0 0 / .05);
+}
+@media not all and (max-width: 800px) {
+  :root[data-theme="facebook"] #menu { top: var(--hdr); width: var(--side); }
+  :root[data-theme="facebook"] #content { margin: var(--hdr) 0 0 var(--side); padding: 16px 24px 24px 16px; --content-end: 24px; }
+  /* recherche : après le logo, jusqu'aux onglets (switcher.js n'arrête que le texte) */
+  :root[data-theme="facebook"] #breadcrumb { top: 8px; left: 112px; right: calc(50vw + var(--tabs) / 2 + 16px); max-width: 320px; }
+  :root[data-theme="facebook"] .logout {
+    top: 0; right: 0; height: var(--hdr); box-sizing: border-box; margin: 0; padding: 0 16px 0 8px;
+    display: flex; align-items: center; gap: 8px; background: var(--card); box-shadow: none;
+  }
+  /* logo à gauche de l'en-tête, onglets au centre (placés par rapport au menu, collé au bord gauche) */
+  :root[data-theme="facebook"] #menu h1 { position: absolute; top: calc(-1 * var(--hdr)); left: 16px; height: var(--hdr); }
+  :root[data-theme="facebook"] #menu > p.links {
+    position: absolute; top: calc(-1 * var(--hdr)); left: calc(50vw - var(--tabs) / 2); width: var(--tabs); height: var(--hdr);
+  }
+  /* en-tête fixe une fois connecté (voir base.css) : le contenu passe dessous, au-dessus de l'en-tête collant des tableaux */
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: var(--hdr); }
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) body::before { position: fixed; }
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: fixed; z-index: 3; }
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #foot .logout { position: fixed; z-index: 4; }
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #menu { z-index: 3; }
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hdr); }
+}
+
+/* fil d'Ariane : recherche en pilule grise, loupe à gauche */
+:root[data-theme="facebook"] #breadcrumb {
+  height: 40px; box-sizing: border-box; margin: 0; padding: 0 16px 0 40px; border-radius: 20px;
+  background: var(--page); color: var(--ink-2); font: 400 15px/40px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="facebook"] #breadcrumb::before {
+  content: ""; position: absolute; left: 13px; top: 11px; width: 18px; height: 18px; background-color: var(--ink-2); mask: var(--i-search) center / 18px no-repeat;
+}
+:root[data-theme="facebook"] #breadcrumb a:is(:link, :visited) { color: var(--ink); }
+:root[data-theme="facebook"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
+:root[data-theme="facebook"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+
+/* boutons ronds décoratifs : discussion, et cloche dont la pastille compte les lignes cochées (compteur CSS remis à zéro
+   sur body ; .logout vient après le contenu) ; sans pastille quand rien n'est coché */
+:root[data-theme="facebook"] body { counter-reset: notif; }
+:root[data-theme="facebook"] .checkable tbody input[type=checkbox]:checked { counter-increment: notif; }
+:root[data-theme="facebook"] .logout::before {
+  content: ""; order: 2; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--chat) center / 20px no-repeat, var(--grey);
+}
+:root[data-theme="facebook"] .logout::after {
+  content: counter(notif); content: counter(notif) / "";
+  order: 3; flex: none; width: 44px; height: 44px; box-sizing: border-box; margin: -4px -4px 0 0; padding: 0 0 0 26px;
+  background: var(--badge-bg, none), var(--bell) 10px 14px / 20px no-repeat,
+    radial-gradient(circle at 20px 24px, var(--grey) 19.5px, transparent 20px);
+  color: var(--badge-text, transparent); font: 700 12px/18px var(--font); text-align: center; white-space: nowrap;
+}
+:root[data-theme="facebook"]:has(.checkable tbody input[type=checkbox]:checked) .logout::after {
+  --badge-bg: radial-gradient(circle at 35px 9px, var(--badge) 8.5px, transparent 9px); --badge-text: #fff;
+}
+
+/* déconnexion : bouton gris ; avatar rond à l'initiale (le nom reste dans le texte, lu par les lecteurs d'écran) */
+:root[data-theme="facebook"] .logout #logout {
+  order: 4; min-height: 40px; margin: 0; padding: 0 14px; border: 0; border-radius: 20px; background: var(--grey);
+  color: var(--ink); font: 600 15px/40px var(--font); box-shadow: none;
+}
+:root[data-theme="facebook"] .logout #logout:hover { background: var(--grey-hover); transform: none; filter: none; }
+:root[data-theme="facebook"] .logout span[title=Username] {
+  order: 5; display: inline-block; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; white-space: nowrap;
+  background: var(--avatar-bg); color: #fff; font: 600 0/40px var(--font); text-align: center; cursor: default;
+}
+:root[data-theme="facebook"] .logout span[title=Username]::first-letter { font-size: 18px; text-transform: uppercase; }
+
+/* sélecteur de thème : bouton gris en pilule de l'en-tête */
+:root[data-theme="facebook"] #kawaii-switcher { top: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font-size: 15px; }
+:root[data-theme="facebook"] #kawaii-switcher.in-bar { order: 1; top: auto; margin: 0; }
+:root[data-theme="facebook"] #kawaii-switcher button.theme { min-height: 40px; padding-inline: 12px; border: 0; border-radius: 20px; background: var(--grey); color: var(--ink); font-weight: 600; }
+:root[data-theme="facebook"] #kawaii-switcher button.theme:hover,
+:root[data-theme="facebook"] #kawaii-switcher button.theme[aria-expanded="true"] { background: var(--grey-hover); }
+:root[data-theme="facebook"] #kawaii-themes { border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--pop-shadow); }
+
+/* ---------- Colonne de gauche : la base, puis les tables en raccourcis ---------- */
+:root[data-theme="facebook"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 16px 8px 16px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="facebook"] #menu > * { order: 4; }
+:root[data-theme="facebook"] #menu > h1 { order: 0; }
+:root[data-theme="facebook"] #menu > p.links { order: 1; }
+:root[data-theme="facebook"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="facebook"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="facebook"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="facebook"] #menu a:hover { background: none; }
+/* pied de colonne : mentions en gris */
+:root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #menu::after {
+  content: "Privacy · Terms · Advertising · Cookies · More · Adminer © 2026"; order: 10; margin: 12px 8px 0; color: var(--ink-2); font: 400 13px/18px var(--font);
+}
+
+/* logo : disque bleu à la pile de base de données (le texte « Adminer » reste lu), version en gris à côté */
+:root[data-theme="facebook"] #menu h1 { display: flex; align-items: center; gap: 8px; box-sizing: border-box; margin: 0; padding: 0; border: 0; }
+:root[data-theme="facebook"] #h1 {
+  display: inline-block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+  background: var(--logo) center / 40px no-repeat; color: transparent; font: 700 0/1 var(--font); font-style: normal;
+}
+:root[data-theme="facebook"] #h1 img { display: none; }
+:root[data-theme="facebook"] #menu #h1:hover { color: transparent; text-decoration: none; }
+:root[data-theme="facebook"] #menu .version { color: var(--ink-2); font: 400 12px/14px var(--font); }
+:root[data-theme="facebook"] #menu #version { display: block; }
+:root[data-theme="facebook"] #menu .version a:is(:link, :visited) { color: var(--link); }
+
+/* onglets du centre : icône grise et son nom dessous, gris au survol ; l'onglet courant bleu, souligné de bleu */
+:root[data-theme="facebook"] #menu > p.links { display: flex; align-items: stretch; gap: 0; margin: 0; padding: 0; overflow: visible; }
+:root[data-theme="facebook"] #menu > p.links a {
+  position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; margin: 4px 0; padding: 0 4px; border: 0; border-radius: 8px; background: none;
+  color: var(--ink-2); font: 600 12px/14px var(--font); text-align: center; white-space: nowrap;
+}
+:root[data-theme="facebook"] #menu > p.links a::before {
+  content: ""; flex: none; width: 24px; height: 24px; background-color: currentColor; mask: var(--icon, var(--i-other)) center / 24px no-repeat;
+}
+:root[data-theme="facebook"] #menu p.links a[href*="sql="] { --icon: var(--i-sql); }
+:root[data-theme="facebook"] #menu p.links a[href*="import="] { --icon: var(--i-import); }
+:root[data-theme="facebook"] #menu p.links a[href*="dump="] { --icon: var(--i-export); }
+:root[data-theme="facebook"] #menu p.links a[href*="create="] { --icon: var(--i-create); }
+:root[data-theme="facebook"] #menu > p.links a:hover { background: var(--hover); color: var(--ink-2); text-decoration: none; }
+:root[data-theme="facebook"] #menu > p.links a.active { background: none; color: var(--blue); }
+:root[data-theme="facebook"] #menu > p.links a.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: var(--blue);
+}
+:root[data-theme="facebook"] #menu > p.links a:focus-visible { outline-offset: -2px; }
+
+/* base : intertitre gris, liste grise en pilule */
+:root[data-theme="facebook"] #menu :is(#dbs, #lang) { margin: 0 0 8px; padding: 0 8px; }
+:root[data-theme="facebook"] #menu :is(#dbs, #lang) label { display: flex; flex-direction: column; align-items: stretch; gap: 8px; color: var(--ink-2); font: 600 0/0 var(--font); }
+:root[data-theme="facebook"] #menu #dbs label::before { content: "Your database"; font-size: 17px; line-height: 22px; }
+:root[data-theme="facebook"] #menu #lang label::before { content: "Language"; font-size: 13px; line-height: 18px; }
+:root[data-theme="facebook"] #menu :is(#dbs, #lang) select { min-width: 0; font-size: 15px; line-height: 20px; }
+:root[data-theme="facebook"] #menu #lang { position: static; margin: 12px 0 0; padding: 12px 8px 0; border-top: 1px solid var(--divider); }
+
+/* tables : raccourcis, tuile de couleur arrondie, la courante sur fond gris ; bouton « données » rond au survol */
+:root[data-theme="facebook"] #tables { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--divider) !important; }
+:root[data-theme="facebook"] #tables::before { content: "Your shortcuts"; margin: 0 8px 4px; color: var(--ink-2); font: 600 17px/22px var(--font); letter-spacing: 0; text-transform: none; }
+:root[data-theme="facebook"] #tables li { min-height: 52px; margin: 0; padding: 0 8px 0 8px; border-radius: 8px; }
+:root[data-theme="facebook"] #tables li:hover { background: var(--hover-on-page); }
+:root[data-theme="facebook"] #tables li:has(a.active) { background: var(--grey); box-shadow: none; }
+/* (bloc et tuile en absolu, pour que les noms trop longs finissent par des points de suspension) */
+:root[data-theme="facebook"] #tables :is(a.structure, a.view) { position: relative; display: block; padding: 8px 0 8px 48px; color: var(--ink); font: 500 15px/36px var(--font); }
+:root[data-theme="facebook"] #menu #tables :is(a.structure, a.view):hover { background: none; color: var(--ink); }
+:root[data-theme="facebook"] #tables :is(a.structure, a.view)::before {
+  content: ""; position: absolute; left: 0; top: 8px; width: 36px; height: 36px; margin: 0; border-radius: 8px; background: var(--tile) center / 22px no-repeat, var(--shortcut, #0866ff);
+}
+:root[data-theme="facebook"] #tables li:nth-child(6n+2) { --shortcut: #31a24c; }
+:root[data-theme="facebook"] #tables li:nth-child(6n+3) { --shortcut: #e4405f; }
+:root[data-theme="facebook"] #tables li:nth-child(6n+4) { --shortcut: #8a3ab9; }
+:root[data-theme="facebook"] #tables li:nth-child(6n+5) { --shortcut: #e17000; }
+:root[data-theme="facebook"] #tables li:nth-child(6n+6) { --shortcut: #0a7c86; }
+:root[data-theme="facebook"] #tables li:has(a.active) :is(a.structure, a.view) { font-weight: 700; }
+:root[data-theme="facebook"] #tables a.select { width: 32px; height: 32px; margin: 0; line-height: 32px; border-radius: 50%; background-color: var(--card); }
+:root[data-theme="facebook"] #tables a.select::before {
+  content: ""; display: inline-block; width: 18px; height: 18px; vertical-align: middle; background-color: var(--ink); mask: var(--i-list) center / 18px no-repeat;
+}
+:root[data-theme="facebook"] #menu #tables a.select:hover { background-color: var(--grey-hover); }
+:root[data-theme="facebook"] #menu .message { margin: 4px 8px 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink-2); }
+:root[data-theme="facebook"] #menu .message::before, :root[data-theme="facebook"] #menu .message::after { content: none; }
+
+/* listes de liens : boutons gris (sauf les onglets, ci-dessous) */
+:root[data-theme="facebook"] #content p.links { display: flex; flex-wrap: wrap; gap: 8px; }
+:root[data-theme="facebook"] #content p.links a { padding: 0 12px; border: 0; border-radius: 6px; background: var(--grey); color: var(--ink); font: 600 15px/36px var(--font); }
+:root[data-theme="facebook"] #content p.links a:hover { background: var(--grey-hover); color: var(--ink); text-decoration: none; }
+
+/* ---------- Titre et liens de la table : carte blanche, onglets de profil ---------- */
+:root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #content > h2 {
+  margin: 0 0 16px; padding: 16px; border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow);
+}
+:root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #content > h2:is(:has(+ p.links), :has(+ #ajaxstatus + p.links), :has(+ #ajaxstatus + script + p.links)) { margin-bottom: 0; padding-bottom: 12px; border-radius: 8px 8px 0 0; box-shadow: none; }
+:root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links {
+  display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 4px 8px; border-top: 1px solid var(--divider);
+  border-radius: 0 0 8px 8px; background: var(--card); box-shadow: var(--card-shadow);
+}
+:root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links a {
+  position: relative; margin: 0; padding: 0 14px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font: 600 15px/44px var(--font);
+}
+:root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links a:hover { background: var(--hover); color: var(--ink-2); text-decoration: none; }
+:root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links a.active { border-radius: 0; color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); }
+:root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links a.active:hover { background: none; }
+:root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links a:focus-visible { outline-offset: -2px; }
+
+
+/* ---------- Tableaux : cartes blanches, en-têtes gris clair, lignes grisées au survol ---------- */
+:root[data-theme="facebook"] table { --table-r: 8px; --table-bw: 1px; border-color: var(--line); background: var(--card); box-shadow: none; }
+:root[data-theme="facebook"] :is(th, td) { border-bottom: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="facebook"] thead :is(th, td, td.hover) { border-bottom-color: var(--divider); color: var(--ink-2); font: 600 13px/18px var(--font); white-space: nowrap; }
+:root[data-theme="facebook"] thead th .column { border: 0; border-radius: 8px; box-shadow: var(--pop-shadow); }
+:root[data-theme="facebook"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--hover); color: var(--ink); }
+:root[data-theme="facebook"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
+:root[data-theme="facebook"] .odds tbody tr { background: transparent; }
+:root[data-theme="facebook"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="facebook"] .checkable tbody td { height: 40px; padding-block: 0; }
+/* ligne cochée : teinte bleu pâle, liseré bleu à gauche */
+:root[data-theme="facebook"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="facebook"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--blue-tint); }
+:root[data-theme="facebook"].js .checkable .checked > :first-child { box-shadow: inset 3px 0 0 var(--blue); }
+:root[data-theme="facebook"] tbody td.number { font-variant-numeric: tabular-nums; }
+:root[data-theme="facebook"] :is(td, th).check { width: 1%; padding-inline: 12px 8px; text-align: start; }
+:root[data-theme="facebook"] td.check a.edit {
+  position: relative; display: inline-block; width: 28px; height: 28px; margin: -4px 4px -4px 0; border-radius: 50%; font-size: 0; vertical-align: middle;
+}
+:root[data-theme="facebook"] td.check a.edit::before { content: ""; position: absolute; inset: 5px; background-color: var(--ink-2); mask: var(--i-pencil) center / 17px no-repeat; }
+:root[data-theme="facebook"] td.check a.edit:hover { background: var(--grey); }
+:root[data-theme="facebook"] td.check a.edit:hover::before { background-color: var(--ink); }
+
+/* ---------- Filtres de la page « Sélectionner » ---------- */
+:root[data-theme="facebook"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+:root[data-theme="facebook"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="facebook"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 0; border: 0; background: none; box-shadow: none; }
+:root[data-theme="facebook"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0 0 0 4px; background: none; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="facebook"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5.5em; min-width: 0; }
+:root[data-theme="facebook"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : encadrés blancs ombrés ; repliées, puces grises à flèche ---------- */
+:root[data-theme="facebook"] fieldset { padding: 8px 16px 14px; border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow); }
+:root[data-theme="facebook"] legend { padding: 0 6px; background: none; border-radius: 0; color: var(--ink); font-weight: 600; }
+:root[data-theme="facebook"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 10px; height: 7px; margin-left: 8px; vertical-align: 2px; background: var(--caret) center / 10px 7px no-repeat; rotate: 180deg;
+}
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { padding: 0; background: none; box-shadow: none; }
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  margin: 0; padding: 0; border: 0; border-radius: 18px; background: var(--grey); box-shadow: none; transition: none;
+}
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { display: block; padding: 0 14px; color: var(--ink); font-weight: 600; font-size: 15px; line-height: 36px; }
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--grey-hover); transform: none; }
+:root[data-theme="facebook"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); text-decoration: none; }
+:root[data-theme="facebook"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 6px; background: none; }
+:root[data-theme="facebook"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="facebook"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="facebook"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* pied collant (actions, pagination) : bandeau blanc d'un bord à l'autre du contenu, ombre vers le haut */
+:root[data-theme="facebook"] .footer { margin-inline: calc(-1 * var(--content-end)); }
+:root[data-theme="facebook"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px var(--content-end);
+  background: var(--card); box-shadow: 0 -1px 2px rgb(0 0 0 / .1), 0 -2px 6px rgb(0 0 0 / .04);
+}
+:root[data-theme="facebook"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+:root[data-theme="facebook"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="facebook"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- Formulaires : champs arrondis à filet gris, listes en boutons gris, cases bleues ---------- */
+:root[data-theme="facebook"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="facebook"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge de la flèche ci-dessous */
+  min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid var(--field); border-radius: 6px; background-color: var(--card);
+  color: var(--ink); font-size: 15px; line-height: 22px; box-shadow: none;
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) */
+:root[data-theme="facebook"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 4px rgb(8 102 255 / .2); outline: none;
+}
+:root[data-theme="facebook"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--page); color: #6d7075; box-shadow: none; }
+:root[data-theme="facebook"] select:not([multiple]) {
+  appearance: none; padding-right: 32px; border-color: transparent; border-radius: 6px;
+  background: var(--caret) right 12px center / 12px 8px no-repeat, var(--grey); font-weight: 600;
+}
+:root[data-theme="facebook"] select:not([multiple]):hover { background-color: var(--grey-hover); }
+:root[data-theme="facebook"] select option { background: var(--card); color: var(--ink); font-weight: 400; }
+:root[data-theme="facebook"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="facebook"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+:root[data-theme="facebook"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 18px; height: 18px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -4px;
+  border: 2px solid var(--field); border-radius: 4px; background: var(--card); box-shadow: none; cursor: pointer;
+}
+:root[data-theme="facebook"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="facebook"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="facebook"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--ink-2); }
+:root[data-theme="facebook"] input[type=checkbox]:checked { border-color: var(--blue); background: var(--check) center / 14px no-repeat, var(--blue); }
+:root[data-theme="facebook"] input[type=checkbox]:indeterminate { border-color: var(--blue); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--blue); }
+:root[data-theme="facebook"] input[type=radio]:checked { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 0 4px, #fff 4.5px); }
+:root[data-theme="facebook"] input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 1px; }
+:root[data-theme="facebook"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+@media (forced-colors: active) {
+  :root[data-theme="facebook"] input:is([type=checkbox], [type=radio]) { appearance: auto; }
+}
+
+/* boutons : action principale bleue ; boutons secondaires gris, suppressions grises à texte rouge */
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--blue); color: #fff;
+  font: 600 15px/36px var(--font); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--blue-hover); transform: none; filter: none; }
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: none; }
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+:root[data-theme="facebook"] input[type=button] { background: var(--grey); color: var(--ink); }
+:root[data-theme="facebook"] input[type=button]:hover { background: var(--grey-hover); }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="facebook"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--grey); color: var(--red); }
+:root[data-theme="facebook"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--grey-hover); }
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button]):disabled:hover {
+  background: var(--grey); color: #6d7075; cursor: not-allowed;
+}
+:root[data-theme="facebook"] button.icon { background-color: var(--ink-2); border-radius: 4px; }
+:root[data-theme="facebook"] button.icon:hover { background-color: var(--blue); }
+
+/* ---------- Messages : succès en publication d'« Adminer », erreurs en encadré rouge ---------- */
+/* avatar en fond ; nom et « Just now » en ::before (deux lignes, la seconde grise : texte découpé dans un dégradé) ;
+   J'aime / Commenter / Partager en ::after, sous un filet */
+:root[data-theme="facebook"] #content .message {
+  position: relative; padding: 64px 16px 56px; border: 0; border-radius: 8px; color: var(--ink); box-shadow: var(--card-shadow);
+  background: var(--logo) 16px 12px / 40px no-repeat, var(--card); font-size: 15px;
+}
+:root[data-theme="facebook"] #content .message::before {
+  content: "Adminer\A Just now · " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5z'/%3E%3C/svg%3E"); content: "Adminer\A Just now · " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5z'/%3E%3C/svg%3E") / "";
+  position: absolute; top: 12px; left: 64px; white-space: pre; font: 600 15px/20px var(--font);
+  background: linear-gradient(var(--ink) 0 20px, var(--ink-2) 20px); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="facebook"] #content .message::after {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v9.5H4.5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM7 10l3.4-6.2c.3-.5.8-.8 1.4-.8 1 0 1.8.9 1.6 1.9L12.8 9h5.4c1.3 0 2.3 1.2 2 2.5l-1.4 6.4c-.2.9-1 1.6-2 1.6H7'/%3E%3C/svg%3E") "\2002 Like " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4c-4.7 0-8.5 3.2-8.5 7.2 0 2.2 1.2 4.2 3 5.5V20l3.2-1.8c.7.1 1.5.2 2.3.2 4.7 0 8.5-3.2 8.5-7.2S16.7 4 12 4z'/%3E%3C/svg%3E") "\2002 Comment " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 5 20 11l-6.5 6v-3.5c-4.5 0-7.5 1.2-10 4.5.8-5 3.8-9 10-9.5z'/%3E%3C/svg%3E") "\2002 Share";
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v9.5H4.5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM7 10l3.4-6.2c.3-.5.8-.8 1.4-.8 1 0 1.8.9 1.6 1.9L12.8 9h5.4c1.3 0 2.3 1.2 2 2.5l-1.4 6.4c-.2.9-1 1.6-2 1.6H7'/%3E%3C/svg%3E") "\2002 Like " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4c-4.7 0-8.5 3.2-8.5 7.2 0 2.2 1.2 4.2 3 5.5V20l3.2-1.8c.7.1 1.5.2 2.3.2 4.7 0 8.5-3.2 8.5-7.2S16.7 4 12 4z'/%3E%3C/svg%3E") "\2002 Comment " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 5 20 11l-6.5 6v-3.5c-4.5 0-7.5 1.2-10 4.5.8-5 3.8-9 10-9.5z'/%3E%3C/svg%3E") "\2002 Share" / "";
+  position: absolute; left: 16px; right: 16px; bottom: 4px; padding: 0 8%; border-top: 1px solid var(--divider);
+  color: var(--ink-2); font: 600 15px/40px var(--font); white-space: nowrap; text-align: justify; text-align-last: justify;
+}
+:root[data-theme="facebook"] #content .message :is(code, .time) { white-space: normal; }
+:root[data-theme="facebook"] .error {
+  position: relative; padding: 12px 16px 12px 46px; border: 1px solid var(--red); border-radius: 8px; background: var(--red-bg); color: var(--ink); box-shadow: none;
+}
+:root[data-theme="facebook"] .error::before {
+  content: ""; position: absolute; left: 16px; top: 12px; width: 20px; height: 20px; background-color: var(--red); mask: var(--i-err) center / 20px no-repeat;
+}
+
+/* bulle d'aide (fonctions SQL) : bulle blanche ombrée */
+:root[data-theme="facebook"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="facebook"] [contenteditable].jush { border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--field); }
+:root[data-theme="facebook"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 3px rgb(8 102 255 / .2); outline: none; }
+
+/* ---------- Schéma de la base : tables en cartes ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="facebook"] #schema { margin-bottom: 40px; }
+:root[data-theme="facebook"] #schema .table { padding: 0 8px 4px; border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow); line-height: 1.25; }
+:root[data-theme="facebook"] #schema .table a:first-child { font-weight: 700; }
+
+/* ---------- Page de connexion : fenêtre « Create post » ---------- */
+/* Repérée par le champ mot de passe. La fenêtre (#content) : titre centré (h2, dont le texte « Login » reste lu) et rond
+   de fermeture décoratif ; auteur « Adminer » et sa pastille « Public » (form::before, div::before) ; les champs ;
+   l'encadré « Add to your post » (p::before) ; le bouton bleu pleine largeur. Logo dans l'en-tête, langue dessous. */
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(500px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: calc(var(--hdr) + 40px) 16px 32px;
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; margin: 0 !important; padding: 0 16px 16px; border-radius: 8px; background: var(--card); box-shadow: var(--pop-shadow);
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2 {
+  position: relative; margin: 0 -16px 16px; padding: 0 64px; border-bottom: 1px solid var(--divider); font: 700 0/60px var(--font); text-align: center;
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2::before { content: "Create post"; font-size: 20px; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: ""; position: absolute; top: 12px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--close) center / 20px no-repeat, var(--grey);
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content .error { margin: 16px 0; }
+/* auteur : avatar, nom, pastille « Public » */
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form::before {
+  content: "Adminer"; display: block; height: 40px; padding: 0 0 0 52px; background: var(--logo) 0 0 / 40px no-repeat; color: var(--ink); font: 600 15px/20px var(--font);
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > div:first-child { display: block; margin: -20px 0 16px 52px; height: 24px; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > div:first-child::before {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23050505' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5z'/%3E%3C/svg%3E") "\2002 Public\2002 " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5h9L6 6.5z' fill='%23050505'/%3E%3C/svg%3E"); content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23050505' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5z'/%3E%3C/svg%3E") "\2002 Public\2002 " url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5h9L6 6.5z' fill='%23050505'/%3E%3C/svg%3E") / "";
+  display: inline-block; padding: 0 8px; border-radius: 6px; background: var(--grey); color: var(--ink); font: 600 13px/24px var(--font);
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0; background: none; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout tr { margin: 0 0 12px; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout :is(th, td) { padding: 0; border: 0; background: none; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout th { margin: 0 0 4px; color: var(--ink-2); font: 600 13px/18px var(--font); text-transform: none; letter-spacing: 0; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; min-height: 40px; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 16px 0 0; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p::before {
+  content: "Add to your post"; order: -1; padding: 0 172px 0 16px; border: 1px solid var(--divider); border-radius: 8px;
+  background: var(--add) right 12px center / 164px 24px no-repeat; color: var(--ink); font: 600 15px/56px var(--font);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { width: 100%; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p label { display: flex; align-items: center; color: var(--ink); cursor: pointer; }
+/* logo dans l'en-tête, langue sous la fenêtre */
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 8px; left: 16px; height: 40px; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #menu #lang { width: 240px; margin: 24px auto 0; padding: 0; border: 0; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; }
+
+/* ---------- Écran moyen : onglets en tête de la colonne de gauche, bloc de droite réduit ---------- */
+@media (min-width: 801px) and (max-width: 1240px) {
+  :root[data-theme="facebook"] { --side: 260px; --account: 300px; }
+  :root[data-theme="facebook"] .logout::before { content: none; }
+  :root[data-theme="facebook"] #breadcrumb { right: calc(var(--account) + 8px); max-width: 360px; }
+  :root[data-theme="facebook"] #menu > p.links {
+    position: static; flex-direction: column; width: auto; height: auto; margin: 0 0 8px; padding: 0;
+  }
+  :root[data-theme="facebook"] #menu > p.links a {
+    flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; height: 44px; margin: 0; padding: 0 8px;
+    color: var(--ink); font: 500 15px/20px var(--font);
+  }
+  :root[data-theme="facebook"] #menu > p.links a::before {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--icon, var(--i-other)) center / 20px no-repeat, var(--grey);
+    mask: none; -webkit-mask: none;
+  }
+  :root[data-theme="facebook"] #menu > p.links a:hover { background: var(--hover-on-page); color: var(--ink); }
+  :root[data-theme="facebook"] #menu > p.links a.active { background: var(--grey); color: var(--ink); font-weight: 700; }
+  :root[data-theme="facebook"] #menu > p.links a.active::after { content: none; }
+}
+
+/* ---------- Mobile : barre (menu, logo, recherche), menu en volet ---------- */
+@media (max-width: 800px) {
+  /* logo de la barre (le menu est dans le volet) : peint par body::after, à côté du bouton du menu */
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) body::after {
+    content: ""; position: absolute; z-index: 2; top: 8px; left: 56px; width: 40px; height: 40px;
+    background: var(--logo) center / 40px no-repeat; pointer-events: none;
+  }
+  :root[data-theme="facebook"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 12px; --content-end: 12px; }
+  :root[data-theme="facebook"] td.check:has(a.edit) { position: relative; }
+  :root[data-theme="facebook"] #breadcrumb { top: 8px; left: 104px !important; right: 12px; z-index: 3; }
+  :root[data-theme="facebook"].js #menuopen { top: 8px; left: 8px; z-index: 3; }
+  :root[data-theme="facebook"] #menuopen button.icon {
+    width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--grey);
+  }
+  :root[data-theme="facebook"] #menuopen button.icon::before { content: ""; position: absolute; inset: 10px; background-color: var(--ink); mask: var(--i-menu) center / 20px no-repeat; }
+  :root[data-theme="facebook"] #menuopen button.icon { position: relative; font-size: 0; }
+  :root[data-theme="facebook"] #menuopen button.icon:hover { background: var(--grey-hover); }
+  /* volet gris sous l'en-tête ; en tête, la carte du compte (avatar, nom, déconnexion, sélecteur) */
+  :root[data-theme="facebook"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(340px, calc(100% - 40px)); padding-bottom: 8px; background: var(--page); box-shadow: 0 8px 24px rgb(0 0 0 / .25);
+  }
+  :root[data-theme="facebook"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 8px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="facebook"].js #foot .logout {
+    display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px 12px; margin: 8px 8px 0; padding: 12px;
+    border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow); text-align: left;
+  }
+  :root[data-theme="facebook"].js #foot .logout::before,
+  :root[data-theme="facebook"].js #foot .logout::after { content: none; }
+  :root[data-theme="facebook"].js #foot .logout span[title=Username] {
+    order: 2; flex: 1 1 auto; width: auto; height: auto; padding: 0 0 0 48px; border-radius: 0; overflow: hidden; text-overflow: ellipsis;
+    background: var(--me) 0 center / 40px no-repeat; color: var(--ink); font: 600 17px/40px var(--font); text-align: left;
+  }
+  :root[data-theme="facebook"].js #foot .logout span[title=Username]::first-letter { font-size: inherit; text-transform: none; }
+  :root[data-theme="facebook"].js #foot .logout #logout { order: 3; }
+  :root[data-theme="facebook"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; justify-content: flex-start; margin: 0; }
+  /* actions du menu : entrées à icône ronde grise */
+  :root[data-theme="facebook"] #menu > p.links {
+    position: static; display: flex; flex-direction: column; align-items: stretch; width: auto; height: auto; margin: 0 0 8px; padding: 0 0 8px;
+    border-bottom: 1px solid var(--divider);
+  }
+  :root[data-theme="facebook"] #menu > p.links a {
+    flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; height: 48px; margin: 0; padding: 0 8px;
+    color: var(--ink); font: 500 15px/20px var(--font);
+  }
+  :root[data-theme="facebook"] #menu > p.links a::before {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--icon, var(--i-other)) center / 20px no-repeat, var(--grey);
+    mask: none; -webkit-mask: none;
+  }
+  :root[data-theme="facebook"] #menu > p.links a:hover { background: var(--hover-on-page); color: var(--ink); }
+  :root[data-theme="facebook"] #menu > p.links a.active { background: var(--grey); color: var(--ink); font-weight: 700; }
+  :root[data-theme="facebook"] #menu > p.links a.active::after { content: none; }
+  :root[data-theme="facebook"] #tables { border-top: 0 !important; padding-top: 0; }
+
+  /* connexion : la fenêtre sur toute la largeur */
+  :root[data-theme="facebook"]:has(input[name="auth[password]"]) body { padding: calc(var(--hdr) + 16px) 12px 24px; }
+  :root[data-theme="facebook"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="facebook"]:has(input[name="auth[password]"]) #menu h1 { top: 8px; left: 12px; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="facebook"] #kawaii-switcher { top: 8px; }
+  :root[data-theme="facebook"]:has(input[name="auth[password]"]) #menu .version { display: none; }
+  :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p::before { padding-right: 16px; background: none; }
+}

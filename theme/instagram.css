@@ -1,0 +1,569 @@
+/* ===== Thème Instagram =====
+   Actif quand <html data-theme="instagram">. Adminer présenté comme un réseau de photos à la manière d'Instagram
+   (clin d'œil non officiel, sans le logo ni l'appareil photo d'Instagram) :
+   - à gauche, la colonne de navigation : logo « adminergram » (une pile de base de données dans un carré au dégradé
+     jaune, orange, rose et violet), les actions du menu (SQL command, Import, Export…) en entrées à pictogramme, la
+     base, et la langue en pied ;
+   - en haut, les tables en stories : une rangée de cercles cerclés du dégradé, le nom dessous, la table ouverte en
+     premier ; à droite, le compte (avatar, nom), le sélecteur de thème et la déconnexion ;
+   - le titre en en-tête de profil (avatar cerclé, nom en gras), les liens de la table en onglets « publications »
+     (petites capitales, filet noir au-dessus de l'onglet courant), des tableaux sobres, les cases des lignes en cœurs,
+     les boutons bleus, des messages sobres à pictogramme ;
+   - la connexion en publication : en-tête « adminer », grande image, barre d'actions, « 12,345 likes », légende, puis
+     les champs et le bouton ; elle n'imite pas la page de connexion d'Instagram.
+   Pas de police embarquée : la pile système, et une cursive (Segoe Script, Brush Script) pour le logo. */
+
+:root[data-theme="instagram"] {
+  /* palette Instagram (le bleu des boutons est foncé : #0095f6 ne fait que 3:1 avec du texte blanc) */
+  --ink: #000000; --ink-2: #737373; --line: #dbdbdb; --line-2: #efefef; --field: #8f8f8f;
+  --tint: #efefef; --tint-hover: #dbdbdb; --hover: #f2f2f2; --faint: #fafafa;
+  --blue: #0073cc; --blue-hover: #005fa8; --link: #00376b;
+  --success: #1a7f37; --danger: #b8151f;
+  --grad: linear-gradient(45deg, #feda75 0%, #fa7e1e 28%, #d62976 60%, #962fbf 100%);
+  --pop-shadow: 0 4px 12px rgb(0 0 0 / .15);
+
+  --bg: #ffffff; --surface: #ffffff; --surface-2: var(--faint); --text: var(--ink); --muted: var(--ink-2); --border: var(--line);
+  --accent: var(--blue); --on-accent: #ffffff; --accent-text: var(--blue);
+  --ok: var(--success); --err: var(--danger); --on-err: #ffffff;
+  --jush-str: #17752f; --jush-num: #962fbf; --jush-id: #c4314b;
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 8px; --radius-sm: 8px; --pill: 8px;
+  --fs: 14px; --pad-y: 7px; --pad-x: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: var(--font);
+  --font-script: "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--faint); --th-text: var(--ink);
+  --zebra: #ffffff; --row-hover: var(--faint);
+  --lit: var(--faint); --dim: var(--tint);
+
+  --side: 245px;                                 /* colonne de navigation */
+  --sh: 116px;                                   /* rangée des stories */
+  --account: 400px;                              /* compte, à droite des stories */
+
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23feda75'/%3E%3Cstop offset='.28' stop-color='%23fa7e1e'/%3E%3Cstop offset='.6' stop-color='%23d62976'/%3E%3Cstop offset='1' stop-color='%23962fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Cellipse cx='16' cy='9.6' rx='7' ry='2.6'/%3E%3Cpath d='M9 9.6V22.2c0 1.46 3.15 2.60 7 2.60s7 -1.14 7 -2.60V9.6M9 15.9c0 1.46 3.15 2.60 7 2.60s7 -1.14 7 -2.60'/%3E%3C/g%3E%3C/svg%3E");
+  --avatar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23feda75'/%3E%3Cstop offset='.28' stop-color='%23fa7e1e'/%3E%3Cstop offset='.6' stop-color='%23d62976'/%3E%3Cstop offset='1' stop-color='%23962fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='22' cy='22' r='20.5' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='16.5' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Cellipse cx='22' cy='15.4' rx='7.2' ry='2.7'/%3E%3Cpath d='M14.8 15.4V28.4c0 1.51 3.24 2.70 7.2 2.70s7.2 -1.19 7.2 -2.70V15.4M14.8 21.9c0 1.51 3.24 2.70 7.2 2.70s7.2 -1.19 7.2 -2.70'/%3E%3C/g%3E%3C/svg%3E");
+  --me: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23feda75'/%3E%3Cstop offset='.28' stop-color='%23fa7e1e'/%3E%3Cstop offset='.6' stop-color='%23d62976'/%3E%3Cstop offset='1' stop-color='%23962fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='22' cy='22' r='20.5' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3CclipPath id='c'%3E%3Ccircle cx='22' cy='22' r='16.5'/%3E%3C/clipPath%3E%3Ccircle cx='22' cy='22' r='16.5' fill='%23c7c7c7'/%3E%3Cg clip-path='url(%23c)' fill='%23fff'%3E%3Ccircle cx='22' cy='18' r='6'/%3E%3Cellipse cx='22' cy='35.5' rx='12' ry='9.5'/%3E%3C/g%3E%3C/svg%3E");
+  --post: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 382 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23feda75'/%3E%3Cstop offset='.28' stop-color='%23fa7e1e'/%3E%3Cstop offset='.6' stop-color='%23d62976'/%3E%3Cstop offset='1' stop-color='%23962fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='382' height='200' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='7'%3E%3Cellipse cx='191' cy='62' rx='42' ry='14'/%3E%3Cpath d='M149 62V138c0 7.84 18.90 14.00 42 14.00s42 -6.16 42 -14.00V62M149 100.0c0 7.84 18.90 14.00 42 14.00s42 -6.16 42 -14.00'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Cpath transform='translate(265 58) scale(1.6)' d='M0-9C.6-2.5 2.5-.6 9 0 2.5.6.6 2.5 0 9-.6 2.5-2.5.6-9 0-2.5-.6-.6-2.5 0-9z'/%3E%3Cpath transform='translate(118 140)' d='M0-9C.6-2.5 2.5-.6 9 0 2.5.6.6 2.5 0 9-.6 2.5-2.5.6-9 0-2.5-.6-.6-2.5 0-9z'/%3E%3Cpath transform='translate(292 136) scale(.8)' d='M0-9C.6-2.5 2.5-.6 9 0 2.5.6.6 2.5 0 9-.6 2.5-2.5.6-9 0-2.5-.6-.6-2.5 0-9z'/%3E%3Cpath transform='translate(100 52) scale(.7)' d='M0-9C.6-2.5 2.5-.6 9 0 2.5.6.6 2.5 0 9-.6 2.5-2.5.6-9 0-2.5-.6-.6-2.5 0-9z'/%3E%3C/g%3E%3C/svg%3E");
+  --heart-0: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --heart-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z' fill='none' stroke='%23737373' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --heart-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z' fill='%23ff3040' stroke='%23ff3040' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --heart-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3CclipPath id='h'%3E%3Crect y='12.5' width='24' height='12'/%3E%3C/clipPath%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z' fill='%23ff3040' clip-path='url(%23h)'/%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z' fill='none' stroke='%23ff3040' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --actions: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z'/%3E%3Cpath transform='translate(40)' d='M20.7 17a9.3 9.3 0 1 0-3.4 3.5L21.8 22z'/%3E%3Cpath transform='translate(80)' d='M21.5 2.5 9.6 10.2M21.5 2.5 2.5 8.6l7.1 1.6 3.3 10.3z'/%3E%3C/g%3E%3C/svg%3E");
+  --bookmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 21.2 12 14.6l-7 6.6V2.8h14z' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Ccircle cx='5' cy='12' r='1.6'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3Ccircle cx='19' cy='12' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6.5h18M3 12h18M3 17.5h18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.5 2.5 9.6 10.2M21.5 2.5 2.5 8.6l7.1 1.6 3.3 10.3z' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v11.5M7.2 9.8 12 14.6l4.8-4.8M3.5 15v5.5h17V15' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-export: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 14.5V3M7.2 7.8 12 3l4.8 4.8M3.5 15v5.5h17V15' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-create: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5'/%3E%3Cpath d='M12 7.2v9.6M7.2 12h9.6'/%3E%3C/g%3E%3C/svg%3E");
+  --i-explore: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m9.1 14.9 1.5-4.3 4.3-1.5-1.5 4.3z'/%3E%3C/g%3E%3C/svg%3E");
+  --i-db: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cellipse cx='12' cy='5.6' rx='7.5' ry='2.8'/%3E%3Cpath d='M4.5 5.6V18.4c0 1.57 3.38 2.80 7.5 2.80s7.5 -1.23 7.5 -2.80V5.6M4.5 12.0c0 1.57 3.38 2.80 7.5 2.80s7.5 -1.23 7.5 -2.80'/%3E%3C/g%3E%3C/svg%3E");
+  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.5 2.6 3.8 5.8 3.8 9.5s-1.3 6.9-3.8 9.5C9.5 18.9 8.2 15.7 8.2 12s1.3-6.9 3.8-9.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --i-table: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M3.5 9.5h17M3.5 14.5h17M10 9.5v10'/%3E%3C/g%3E%3C/svg%3E");
+  --i-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='1'/%3E%3Cpath d='M9 3v18M15 3v18M3 9h18M3 15h18'/%3E%3C/g%3E%3C/svg%3E");
+  --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 6h12M8.5 12h12M8.5 18h12M3.8 6h.01M3.8 12h.01M3.8 18h.01' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2'/%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 3.8 20.2 8.5 9 19.7H4.3V15zM13.3 6l4.7 4.7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4.5v15M4.5 12h15' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm4.3 5.3-5.6 5.6-2.9-2.9-1.4 1.4 4.3 4.3 7-7z'/%3E%3C/svg%3E");
+  --i-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 5h2v6.5H9zm0 8h2v2H9z'/%3E%3C/svg%3E");
+}
+/* poignée grise à 3:1 sur le blanc (voir base.css) */
+:root[data-theme="instagram"], :root[data-theme="instagram"] * { scrollbar-color: var(--field) transparent; }
+/* focus clavier : anneau bleu */
+:root[data-theme="instagram"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Page : blanc, texte noir, liens bleu nuit ---------- */
+:root[data-theme="instagram"] body { font: 400 var(--fs)/18px var(--font); }
+:root[data-theme="instagram"] h3 { margin: 20px 0 8px; font: 600 16px/22px var(--font-heading); }
+:root[data-theme="instagram"] a:is(:link, :visited) { color: var(--link); font-weight: 400; }
+:root[data-theme="instagram"] a:is(:link, :visited):hover { color: var(--link); text-decoration: underline; }
+:root[data-theme="instagram"] code { padding: 1px 5px; border-radius: 4px; background: var(--tint); color: var(--ink); font-size: 13px; }
+:root[data-theme="instagram"] pre.jush { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--faint); }
+:root[data-theme="instagram"] hr { border: 0; border-top: 1px solid var(--line); }
+:root[data-theme="instagram"] mark { background: #ffe3e8; color: var(--ink); }
+:root[data-theme="instagram"] .time { color: var(--ink-2); font-size: 12px; }
+
+/* ---------- Écran large : colonne de navigation, stories et compte en haut ---------- */
+@media not all and (max-width: 800px) {
+  :root[data-theme="instagram"] #menu {
+    top: 0; bottom: 0; width: var(--side); margin: 0; border-right: 1px solid var(--line);
+  }
+  :root[data-theme="instagram"] #content { margin: var(--sh) 0 0 var(--side); padding: 20px 32px 32px; --content-end: 32px; }
+  /* bandeau du haut (sous les stories et le compte), de la colonne au bord droit */
+  :root[data-theme="instagram"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: fixed; top: 0; left: var(--side); right: 0; z-index: 2; height: var(--sh); box-sizing: border-box;
+    border-bottom: 1px solid var(--line); background: #fff; pointer-events: none;
+  }
+  /* stories : la liste des tables, sortie de la colonne (le menu est fixe, elle l'est donc aussi), jusqu'au compte */
+  :root[data-theme="instagram"] #tables {
+    position: absolute; top: 0; left: calc(100% + 1px); width: calc(100vw - var(--side) - var(--account) - 19px);   /* 100vw : barre de défilement de la page comprise */ height: calc(var(--sh) - 1px);
+  }
+  /* (plus spécifique que base.css, qui la fait défiler en hauteur avec !important ; max-height : posé en ligne par
+     switcher.js pour une liste verticale, sans objet ici) */
+  :root[data-theme="instagram"].js:not(:has(input[name="auth[password]"])) #tables { overflow: auto hidden !important; max-height: none !important; }
+  :root[data-theme="instagram"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: var(--sh); }
+  :root[data-theme="instagram"]:not(:has(input[name="auth[password]"])) #menu { z-index: 3; }
+  :root[data-theme="instagram"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--sh); }
+  /* compte : avatar et nom, sélecteur de thème, déconnexion en lien bleu (« Switch ») */
+  :root[data-theme="instagram"] .logout {
+    position: fixed; z-index: 4; top: 0; right: 0; width: var(--account); height: calc(var(--sh) - 1px); box-sizing: border-box; margin: 0;
+    padding: 0 20px 0 16px; display: flex; align-items: center; gap: 4px; background: #fff; box-shadow: none;
+  }
+}
+
+/* ---------- Colonne de navigation : logo, actions, base, langue en pied ---------- */
+:root[data-theme="instagram"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; padding: 8px 12px 20px;
+  background: #fff; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="instagram"] #menu > * { order: 4; }
+:root[data-theme="instagram"] #menu > h1 { order: 0; }
+:root[data-theme="instagram"] #menu > p.links { order: 1; }
+:root[data-theme="instagram"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="instagram"] #menu > form:has(#lang) { order: 9; margin-top: auto; }
+:root[data-theme="instagram"] #menu :is(p, #dbs, #logins) { border: 0; }
+:root[data-theme="instagram"] #menu a:hover { background: none; }
+
+/* logo : le carré au dégradé et « adminergram » en cursive (le texte « Adminer » reste lu), version en gris */
+:root[data-theme="instagram"] #menu h1 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; box-sizing: border-box; margin: 0 0 12px; padding: 18px 0 0; border: 0; }
+:root[data-theme="instagram"] #h1 {
+  display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 10px 0 50px; border-radius: 8px;
+  background: var(--logo) 10px center / 30px no-repeat; color: var(--ink); font: 400 0/1 var(--font-script); font-style: normal;
+}
+:root[data-theme="instagram"] #h1::after { content: "adminergram"; font-size: 23px; line-height: 44px; letter-spacing: .01em; }
+:root[data-theme="instagram"] #h1 img { display: none; }
+:root[data-theme="instagram"] #menu #h1:hover { background-color: var(--hover); color: var(--ink); text-decoration: none; }
+:root[data-theme="instagram"] #menu .version { flex: 1 0 100%; margin: 0; padding: 0 0 0 50px; color: var(--ink-2); font: 400 11px/14px var(--font); }
+:root[data-theme="instagram"] #menu .version a:is(:link, :visited) { color: var(--ink-2); }
+
+/* actions : entrées à pictogramme, comme « Home », « Search », « Create » (pictogramme choisi d'après le lien) */
+:root[data-theme="instagram"] #menu > p.links { display: flex; flex-direction: column; gap: 2px; margin: 0 0 8px; padding: 0; }
+:root[data-theme="instagram"] #menu > p.links a {
+  --icon: var(--i-explore);
+  display: flex; align-items: center; gap: 16px; margin: 0; padding: 12px; border: 0; border-radius: 8px; background: none;
+  color: var(--ink); font: 400 16px/24px var(--font); text-align: start; white-space: nowrap;
+}
+:root[data-theme="instagram"] #menu > p.links a::before { content: ""; flex: none; width: 24px; height: 24px; background-color: currentColor; mask: var(--icon) center / 24px no-repeat; }
+:root[data-theme="instagram"] #menu > p.links a[href*="&sql="] { --icon: var(--i-send); }
+:root[data-theme="instagram"] #menu > p.links a[href*="&import="] { --icon: var(--i-import); }
+:root[data-theme="instagram"] #menu > p.links a[href*="&dump="] { --icon: var(--i-export); }
+:root[data-theme="instagram"] #menu > p.links a:is([href*="&create="], [href*="&database="]) { --icon: var(--i-create); }
+:root[data-theme="instagram"] #menu > p.links a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
+:root[data-theme="instagram"] #menu > p.links a.active { background: none; color: var(--ink); font-weight: 700; }
+:root[data-theme="instagram"] #menu > p.links a.active:hover { background: var(--hover); }
+:root[data-theme="instagram"] #menu > p.links a:focus-visible { outline-offset: -2px; }
+
+/* base et langue : entrées à pictogramme dont la liste tient lieu de libellé (le texte « DB: » reste lu) */
+:root[data-theme="instagram"] #menu :is(#dbs, #lang) { position: static; margin: 0; padding: 4px 0; }
+:root[data-theme="instagram"] #menu :is(#dbs, #lang) label {
+  display: flex; align-items: center; gap: 4px; padding: 0 0 0 12px; color: var(--ink); font: 400 0/0 var(--font);
+}
+:root[data-theme="instagram"] #menu :is(#dbs, #lang) label::before {
+  content: ""; flex: none; width: 24px; height: 24px; margin-right: 8px; background-color: currentColor; mask: var(--i-db) center / 24px no-repeat;
+}
+:root[data-theme="instagram"] #menu #lang label::before { mask-image: var(--i-globe); }
+:root[data-theme="instagram"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; font-size: 14px; line-height: 20px; }
+
+/* ---------- Stories : la liste des tables en rangée de cercles (placée et rendue défilante en largeur plus haut) ---------- */
+:root[data-theme="instagram"] #tables {
+  z-index: 1; display: flex; gap: 14px; box-sizing: border-box; margin: 0; padding: 14px 20px 4px; background: #fff;
+  overscroll-behavior-x: contain; scroll-padding-inline: 20px; scrollbar-width: thin;
+}
+:root[data-theme="instagram"] #tables::before { content: none; }
+:root[data-theme="instagram"] #tables::after { content: ""; flex: 0 0 6px; height: 1px; }   /* marge de fin, que le défilement ignore sinon */
+:root[data-theme="instagram"] #tables li { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 74px; margin: 0; border-radius: 0; }
+:root[data-theme="instagram"] #tables li:hover,
+:root[data-theme="instagram"] #tables li:has(a.active) { background: none; box-shadow: none; }
+:root[data-theme="instagram"] #tables li:has(a.active) { order: -1; }   /* la table ouverte en premier */
+/* le cercle : anneau au dégradé, liseré blanc, disque pastel et pictogramme de table */
+:root[data-theme="instagram"] #tables a.select {
+  --disc: #fde8ef;
+  order: 0; display: grid; place-items: center; width: 66px; height: 66px; box-sizing: border-box; margin: 0; padding: 0;
+  border: 2.5px solid transparent; border-radius: 50%; opacity: 1;
+  background: linear-gradient(var(--disc), var(--disc)) padding-box, var(--grad) border-box; box-shadow: inset 0 0 0 3px #fff; transition: none;
+}
+:root[data-theme="instagram"] #tables a.select::before {
+  content: ""; width: 26px; height: 26px; background-color: #262626; mask: var(--i-table) center / 26px no-repeat;
+}
+:root[data-theme="instagram"] #tables li:nth-child(5n+2) a.select { --disc: #fff0dc; }
+:root[data-theme="instagram"] #tables li:nth-child(5n+3) a.select { --disc: #f1e6ff; }
+:root[data-theme="instagram"] #tables li:nth-child(5n+4) a.select { --disc: #e3eeff; }
+:root[data-theme="instagram"] #tables li:nth-child(5n) a.select { --disc: #e2f6ea; }
+:root[data-theme="instagram"] #menu #tables a.select:hover { background: linear-gradient(var(--disc), var(--disc)) padding-box, var(--grad) border-box; }
+:root[data-theme="instagram"] #tables a.select:hover::before { background-color: var(--ink-2); }
+/* la table ouverte : anneau plus épais */
+:root[data-theme="instagram"] #tables li:has(a.active) a.select { border-width: 3.5px; box-shadow: inset 0 0 0 2.5px #fff; }
+/* le nom sous le cercle */
+:root[data-theme="instagram"] #tables :is(a.structure, a.view) {
+  order: 1; flex: none; box-sizing: border-box; width: 100%; padding: 0 2px; border-radius: 4px; color: var(--ink);
+  font: 400 12px/16px var(--font); text-align: center;
+}
+:root[data-theme="instagram"] #tables a.view { font-style: italic; }
+:root[data-theme="instagram"] #menu #tables :is(a.structure, a.view):hover { background: none; color: var(--ink); text-decoration: underline; }
+:root[data-theme="instagram"] #tables li:has(a.active) :is(a.structure, a.view) { font-weight: 600; }
+:root[data-theme="instagram"] #tables :is(a.structure, a.view):focus-visible { outline-offset: 0; }
+:root[data-theme="instagram"] #tables a.select:focus-visible { outline-offset: 2px; }
+:root[data-theme="instagram"] #menu .message { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink-2); }
+:root[data-theme="instagram"] #menu .message::before { content: none; }
+
+/* ---------- Compte : avatar cerclé, nom en gras, « Switch » en bleu ---------- */
+:root[data-theme="instagram"] .logout span[title=Username] {
+  order: 0; flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 4px 0 4px 54px; text-align: start; background: var(--me) 0 center / 44px no-repeat;
+  color: var(--ink); font: 600 14px/18px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default;
+}
+:root[data-theme="instagram"] .logout span[title=Username]::after { content: "Database user"; display: block; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="instagram"] .logout #logout {
+  order: 2; flex: none; min-height: 32px; margin: 0; padding: 0 4px; border: 0; border-radius: 4px; background: none;
+  color: var(--blue); font: 600 12px/18px var(--font); box-shadow: none;
+}
+:root[data-theme="instagram"] .logout #logout:hover { background: none; color: var(--ink); transform: none; filter: none; }
+
+/* sélecteur de thème : bouton gris (« Edit profile »), dans la barre du compte ; sans elle (connexion), en haut à droite */
+:root[data-theme="instagram"] #kawaii-switcher { top: 12px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font-size: 14px; }
+:root[data-theme="instagram"] #kawaii-switcher.in-bar { order: 1; flex: none; top: auto; margin: 0; }
+:root[data-theme="instagram"] #kawaii-switcher button.theme { min-height: 32px; border: 0; border-radius: 8px; background: var(--tint); color: var(--ink); font-weight: 600; }
+:root[data-theme="instagram"] #kawaii-switcher button.theme:hover,
+:root[data-theme="instagram"] #kawaii-switcher button.theme[aria-expanded="true"] { background: var(--tint-hover); }
+
+/* ---------- Titre : en-tête de profil (avatar cerclé du dégradé, nom en gras) ---------- */
+:root[data-theme="instagram"] #breadcrumb {
+  position: static; height: auto; margin: 0 0 18px; padding: 0; border-radius: 0; background: none; color: var(--ink-2);
+  font: 400 12px/16px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="instagram"] #breadcrumb a:is(:link, :visited) { color: var(--ink-2); }
+:root[data-theme="instagram"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="instagram"] h2 {
+  display: flex; align-items: center; gap: 20px; min-height: 80px; margin: 0 0 24px; padding: 0; border: 0; background: none;
+  color: var(--ink); font: 400 20px/26px var(--font-heading); overflow-wrap: anywhere;
+}
+:root[data-theme="instagram"] h2::before { content: ""; flex: none; width: 80px; height: 80px; background: var(--avatar) center / 80px no-repeat; }
+
+/* liens de la table : onglets « Posts / Reels / Tagged » (petites capitales, filet noir au-dessus de l'onglet courant) */
+:root[data-theme="instagram"] #content .links { display: flex; flex-wrap: wrap; gap: 0 48px; margin: 0 0 16px; }
+:root[data-theme="instagram"] #content .links a {
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink-2); font: 600 13px/32px var(--font);
+}
+:root[data-theme="instagram"] #content .links a:hover { color: var(--ink); text-decoration: none; }
+:root[data-theme="instagram"] #content .links:has(a.active) { justify-content: center; margin: 0 0 18px; border-top: 1px solid var(--line); }
+:root[data-theme="instagram"] #content .links:has(a.active) a {
+  --icon: var(--i-grid);
+  display: inline-flex; align-items: center; gap: 6px; margin-top: -1px; border-top: 1px solid transparent;
+  font: 600 12px/48px var(--font); letter-spacing: .08em; text-transform: uppercase;
+}
+:root[data-theme="instagram"] #content .links:has(a.active) a::before { content: ""; width: 14px; height: 14px; background-color: currentColor; mask: var(--icon) center / 14px no-repeat; }
+:root[data-theme="instagram"] #content .links:has(a.active) a[href*="&table="] { --icon: var(--i-list); }
+:root[data-theme="instagram"] #content .links:has(a.active) a[href*="&create="] { --icon: var(--i-pencil); }
+:root[data-theme="instagram"] #content .links:has(a.active) a[href*="&edit="] { --icon: var(--i-plus); }
+:root[data-theme="instagram"] #content .links:has(a.active) a.active { border-top-color: var(--ink); color: var(--ink); font-weight: 600; }
+:root[data-theme="instagram"] #content .links a:focus-visible { outline-offset: -2px; }
+
+/* ---------- Tableaux : sobres, filets gris, en-têtes en gras ---------- */
+:root[data-theme="instagram"] table { --table-r: 8px; --table-bw: 1px; border-color: var(--line); background: #fff; box-shadow: none; }
+:root[data-theme="instagram"] :is(th, td) { border-bottom: 1px solid var(--line-2); line-height: 18px; }
+:root[data-theme="instagram"] thead :is(th, td, td.hover) { border-bottom-color: var(--line); background: var(--faint); color: var(--ink); font: 600 13px/18px var(--font); white-space: nowrap; }
+:root[data-theme="instagram"] thead th .column { border-color: var(--line); border-radius: 8px; box-shadow: var(--pop-shadow); }
+:root[data-theme="instagram"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--tint); color: var(--ink); }
+:root[data-theme="instagram"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }   /* le cadre ferme la boîte */
+:root[data-theme="instagram"] .odds tbody tr { background: transparent; }   /* Adminer zèbre les lignes en #f5f5f5 */
+:root[data-theme="instagram"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="instagram"] .checkable tbody td { height: 40px; padding-block: 0; }
+/* ligne aimée (cochée) : rose très pâle */
+:root[data-theme="instagram"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="instagram"].js .checkable .checked:hover :is(td, th, td.hover) { background: #fff5f7; }
+:root[data-theme="instagram"] tbody td.number { font-variant-numeric: tabular-nums; }
+/* cœur de sélection, puis crayon « edit » */
+:root[data-theme="instagram"] :is(td, th).check { width: 1%; padding-inline: 12px 8px; text-align: start; }
+:root[data-theme="instagram"] td.check a.edit {
+  position: relative; display: inline-block; width: 28px; height: 28px; margin: -4px 2px -4px 0; border-radius: 50%; font-size: 0; vertical-align: middle;
+}
+:root[data-theme="instagram"] td.check a.edit::before { content: ""; position: absolute; inset: 5px; background-color: var(--ink); mask: var(--i-pencil) center / 17px no-repeat; }
+:root[data-theme="instagram"] td.check a.edit:hover { background: var(--tint); }
+
+/* ---------- Filtres de la page « Sélectionner » ---------- */
+:root[data-theme="instagram"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+:root[data-theme="instagram"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="instagram"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 0; border: 0; background: none; }
+:root[data-theme="instagram"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0 0 0 4px; background: none; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="instagram"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5.5em; min-width: 0; }
+/* fieldset « Action » : le bouton seul (titre lu par les lecteurs d'écran) */
+:root[data-theme="instagram"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : encadrés à filet gris ; repliées, boutons gris (« Edit profile ») ---------- */
+:root[data-theme="instagram"] fieldset { padding: 6px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: none; }
+:root[data-theme="instagram"] legend { padding: 0 6px; background: none; border-radius: 0; color: var(--ink); font-weight: 600; }
+:root[data-theme="instagram"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 9px; height: 6px; margin-left: 8px; vertical-align: 2px; background: var(--chev) center / 9px 6px no-repeat; rotate: 180deg;
+}
+:root[data-theme="instagram"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border: 0; border-radius: 8px; background: var(--tint); box-shadow: none; transition: none; }
+:root[data-theme="instagram"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 14px; color: var(--ink); font-weight: 600; font-size: 14px; line-height: 32px; }
+:root[data-theme="instagram"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="instagram"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="instagram"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--tint-hover); transform: none; }
+:root[data-theme="instagram"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); text-decoration: none; }
+:root[data-theme="instagram"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 6px; background: none; }
+:root[data-theme="instagram"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="instagram"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="instagram"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* pied collant (actions, pagination) : bandeau blanc à filet, d'un bord à l'autre du contenu ; titres à côté des boutons */
+:root[data-theme="instagram"] .footer { margin-inline: calc(-1 * var(--content-end)); }
+:root[data-theme="instagram"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px var(--content-end);
+  background: #fff; border-top: 1px solid var(--line); box-shadow: none;
+}
+:root[data-theme="instagram"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; }
+:root[data-theme="instagram"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="instagram"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- Formulaires : champs à fond gris clair, listes grises à chevron ---------- */
+:root[data-theme="instagram"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="instagram"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 34px; padding: 6px 10px; border: 1px solid var(--field); border-radius: 6px; background-color: var(--faint);
+  color: var(--ink); line-height: 20px; box-shadow: none;
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) */
+:root[data-theme="instagram"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--ink); background-color: #fff; box-shadow: 0 0 0 1px var(--ink); outline: none;
+}
+:root[data-theme="instagram"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--tint); color: #6b6b6b; }
+:root[data-theme="instagram"] input::placeholder { color: var(--ink-2); }
+:root[data-theme="instagram"] select:not([multiple]) {
+  appearance: none; padding-right: 30px; border-color: transparent; border-radius: 8px;
+  background: var(--chev) right 11px center / 10px 6px no-repeat, var(--tint); font-weight: 600;
+}
+:root[data-theme="instagram"] select:not([multiple]):hover { background-color: var(--tint-hover); }
+:root[data-theme="instagram"] select:not([multiple]):focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+:root[data-theme="instagram"] select option { background: #fff; color: var(--ink); font-weight: 400; }
+/* autocomplétion de l'éditeur SQL (liste ouverte) : menu flottant, sans chevron */
+:root[data-theme="instagram"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 8px; background: #fff; box-shadow: var(--pop-shadow); font-weight: 400; }
+:root[data-theme="instagram"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+/* cases ordinaires : carrés simples, cochés en bleu */
+:root[data-theme="instagram"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 16px; height: 16px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -3px;
+  border: 1.5px solid var(--ink-2); border-radius: 4px; background: #fff; cursor: pointer;
+}
+:root[data-theme="instagram"] input[type=radio] { border-radius: 50%; }
+/* case après son texte (colonne « Data » de l'export, alignée à droite) */
+:root[data-theme="instagram"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="instagram"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--ink); }
+:root[data-theme="instagram"] input[type=checkbox]:checked { border-color: var(--blue); background: var(--check) center / 14px no-repeat, var(--blue); }
+:root[data-theme="instagram"] input[type=checkbox]:indeterminate { border-color: var(--blue); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--blue); }
+:root[data-theme="instagram"] input[type=radio]:checked { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 0 4px, #fff 4.5px); }
+:root[data-theme="instagram"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs de base.css : l'anneau du clavier suffit */
+:root[data-theme="instagram"] input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 1px; }
+:root[data-theme="instagram"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+/* cases des lignes (et « toute la page ») : cœurs, contour noir, rouges pleins une fois cochés, à moitié pleins en partie */
+:root[data-theme="instagram"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] {
+  width: 24px; height: 24px; margin: 0; vertical-align: middle; border: 0; border-radius: 4px; background: var(--heart-0) center / 22px no-repeat;
+}
+:root[data-theme="instagram"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox]:hover { background-image: var(--heart-h); }
+:root[data-theme="instagram"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox]:checked { background: var(--heart-1) center / 22px no-repeat; }
+:root[data-theme="instagram"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox]:indeterminate { background: var(--heart-m) center / 22px no-repeat; }
+:root[data-theme="instagram"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox]:focus-visible { outline-offset: 0; }
+@media (forced-colors: active) {
+  :root[data-theme="instagram"] input:is([type=checkbox], [type=radio]),
+  :root[data-theme="instagram"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { appearance: auto; background: none; }
+  /* pictogrammes en masque : peints en couleur de lien ou de texte du système (sinon effacés avec les fonds) */
+  :root[data-theme="instagram"] :is(td.check a.edit, #tables a.select, #menu > p.links a, #content .links a)::before { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="instagram"] :is(#menu #dbs label, #menu #lang label, #content .message, .error)::before { forced-color-adjust: none; background-color: CanvasText; }
+}
+
+/* boutons : bleus, texte blanc en gras ; boutons secondaires gris ; suppressions en gris à texte rouge */
+:root[data-theme="instagram"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 32px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--blue); color: #fff;
+  font: 600 14px/32px var(--font); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="instagram"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--blue-hover); transform: none; filter: none; }
+:root[data-theme="instagram"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: none; opacity: .8; }
+:root[data-theme="instagram"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* boutons « Use » et autres boutons de formulaire secondaires : gris */
+:root[data-theme="instagram"] input[type=button] { background: var(--tint); color: var(--ink); }
+:root[data-theme="instagram"] input[type=button]:hover { background: var(--tint-hover); }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="instagram"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--tint); color: var(--danger); }
+:root[data-theme="instagram"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--tint-hover); }
+:root[data-theme="instagram"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="instagram"] :is(input[type=submit], input[type=button]):disabled:hover {
+  background: var(--tint); color: #6b6b6b; box-shadow: none; opacity: 1; cursor: not-allowed;
+}
+/* boutons-icônes d'Adminer (ajouter, supprimer une colonne) : pictogramme noir, gris au survol */
+:root[data-theme="instagram"] button.icon { background-color: var(--ink); border-radius: 4px; }
+:root[data-theme="instagram"] button.icon:hover { background-color: var(--ink-2); }
+
+/* ---------- Messages : encadrés blancs à filet gris, pictogramme vert ou rouge ---------- */
+:root[data-theme="instagram"] :is(#content .message, .error) {
+  position: relative; padding: 12px 16px 12px 46px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: none;
+}
+:root[data-theme="instagram"] :is(#content .message, .error)::before {
+  content: ""; position: absolute; left: 16px; top: 12px; width: 18px; height: 18px; mask: var(--icon) center / 18px no-repeat;
+}
+:root[data-theme="instagram"] #content .message { --icon: var(--i-ok); }
+:root[data-theme="instagram"] #content .message::before { background-color: var(--success); }
+:root[data-theme="instagram"] .error { --icon: var(--i-err); }
+:root[data-theme="instagram"] .error::before { background-color: var(--danger); }
+:root[data-theme="instagram"] #content .message :is(code, .time) { white-space: normal; }
+
+/* bulle d'aide (fonctions SQL) : bulle blanche ombrée */
+:root[data-theme="instagram"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); box-shadow: var(--pop-shadow); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="instagram"] [contenteditable].jush { border-radius: 8px; background: var(--faint); box-shadow: inset 0 0 0 1px var(--field); }
+:root[data-theme="instagram"] [contenteditable].jush:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); outline: none; }   /* le contour noir fait office d'anneau */
+
+/* ---------- Schéma de la base : tables en cartes ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="instagram"] #schema { margin-bottom: 40px; }
+:root[data-theme="instagram"] #schema .table { padding: 0 8px 4px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: none; line-height: 1.25; }
+:root[data-theme="instagram"] #schema .table a:first-child { font-weight: 600; }
+
+/* ---------- Page de connexion : une publication ---------- */
+/* Repérée par le champ mot de passe. Une carte d'une colonne : en-tête « adminer » (h2, dont le texte « Login » reste
+   lu), l'image (#content::before), la barre d'actions (form::before), « 12,345 likes » et les mots-clés (::before et
+   ::after du premier div du formulaire), la légende (#menuopen, inutile ici), puis les champs et le bouton. Le formulaire
+   et son premier div ne font pas de boîte (display: contents) : leurs pseudo-éléments se rangent dans la carte. Logo en
+   haut à gauche, langue sous la carte. */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(470px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 76px 24px 32px;
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; display: grid; grid-template-columns: 100%; margin: 0 !important; padding: 0 0 16px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) :is(#content > *, #content > form > *) { order: 7; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) :is(#content > form, #content > form > div:first-child) { display: contents; }
+/* en-tête de la publication : avatar cerclé, « adminer », « … » */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > h2 {
+  order: 0; min-height: 0; margin: 0; padding: 10px 12px 10px 14px; gap: 0; font: 600 0/1 var(--font);
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: "adminer"; width: auto; height: 38px; padding: 0 0 0 46px; background: var(--avatar) 0 center / 36px no-repeat; font-size: 14px; line-height: 38px;
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: ""; width: 24px; height: 24px; margin-left: auto; background: var(--more) center / 24px no-repeat;
+}
+/* image */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content::before { content: ""; order: 1; aspect-ratio: 382 / 200; background: var(--post) center / cover no-repeat; }
+/* barre d'actions : j'aime, commenter, partager ; signet à droite */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > form::before {
+  content: ""; order: 2; height: 24px; margin: 12px 14px 8px; background: var(--actions) 0 center / 112px 24px no-repeat, var(--bookmark) right center / 24px no-repeat;
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > form > div:first-child::before {
+  content: "12,345 likes"; order: 3; padding: 0 16px 6px; color: var(--ink); font: 600 14px/18px var(--font);
+}
+/* légende : « adminer » en gras, puis le texte ; les mots-clés en bleu nuit, sur la ligne suivante */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > #menuopen { position: static; order: 4; display: block; padding: 0 16px; pointer-events: none; color: var(--ink); font: 400 14px/18px var(--font); }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menuopen button { display: none; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menuopen::before { content: "adminer\2002"; font-weight: 600; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menuopen::after { content: "Log in to your database \2728"; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > form > div:first-child::after {
+  content: "#mysql #postgres #sqlite #adminer"; order: 5; padding: 2px 16px 0; color: var(--link); font: 400 14px/18px var(--font);
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content::after {
+  content: "2 hours ago"; order: 6; margin: 0 16px 14px; padding: 8px 0 14px; border-bottom: 1px solid var(--line-2);
+  color: var(--ink-2); font: 400 12px/16px var(--font);
+}
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #ajaxstatus { order: 9; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content .error { order: 0; margin: 12px 12px 4px; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content .error ~ h2 { order: 0; }
+/* champs : comme des commentaires, libellé gris au-dessus ; bouton bleu pleine largeur */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0 16px; background: none; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) table.layout tr { margin: 0 0 10px; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) table.layout :is(th, td) { padding: 0; border: 0; background: none; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) table.layout th { margin: 0 0 3px; color: var(--ink-2); font: 400 12px/16px var(--font); text-transform: none; letter-spacing: 0; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content form > p { order: 8; display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 6px 16px 0; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { width: 100%; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #content form > p label { display: flex; align-items: center; color: var(--ink); cursor: pointer; }
+/* logo en haut à gauche, langue sous la carte */
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 12px; left: 12px; margin: 0; padding: 0; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menu .version { flex-basis: auto; padding: 0; align-self: flex-end; margin-bottom: 8px; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #menu #lang { width: 240px; margin: 20px auto 0; }
+:root[data-theme="instagram"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; }
+
+/* écran moyen : colonne et compte plus étroits (sans la ligne « Database user »), pour laisser place aux stories */
+@media (min-width: 801px) and (max-width: 1100px) {
+  :root[data-theme="instagram"] { --side: 196px; --account: 322px; }
+  :root[data-theme="instagram"] #h1 { padding-left: 46px; background-position: 8px center; }
+  :root[data-theme="instagram"] #h1::after { font-size: 17px; }
+  :root[data-theme="instagram"] #menu .version { padding-left: 46px; }
+  :root[data-theme="instagram"] #menu > p.links a { gap: 12px; padding: 10px; font-size: 15px; }
+  :root[data-theme="instagram"] .logout span[title=Username] { padding-block: 13px; }
+  :root[data-theme="instagram"] .logout span[title=Username]::after { content: none; }
+  :root[data-theme="instagram"] #content .links:has(a.active) { gap: 0 28px; }
+}
+
+/* ---------- Mobile : barre du haut (menu, logo), menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="instagram"] { --hdr: 56px; }
+  /* barre blanche à filet, logo peint par body::after à côté du bouton du menu (le menu est dans le volet) */
+  :root[data-theme="instagram"] body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); box-sizing: border-box;
+    border-bottom: 1px solid var(--line); background: #fff; pointer-events: none;
+  }
+  :root[data-theme="instagram"]:not(:has(input[name="auth[password]"])) body::after {
+    content: "adminergram"; position: absolute; z-index: 2; top: 10px; left: 56px; height: 36px; padding: 0 0 0 38px;
+    background: var(--logo) 0 center / 28px no-repeat; color: var(--ink); font: 400 22px/36px var(--font-script); pointer-events: none;
+  }
+  :root[data-theme="instagram"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 16px; --content-end: 16px; }
+  :root[data-theme="instagram"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
+  :root[data-theme="instagram"].js #menuopen { top: 8px; left: 8px; z-index: 3; }
+  :root[data-theme="instagram"] #menuopen button.icon { width: 40px; height: 40px; border-radius: 8px; background: var(--i-menu) center / 24px no-repeat transparent; }
+  :root[data-theme="instagram"] #menuopen button.icon:hover { background-color: var(--hover); }
+  :root[data-theme="instagram"] h2 { gap: 14px; min-height: 60px; margin-bottom: 18px; font-size: 18px; line-height: 24px; }
+  :root[data-theme="instagram"] h2::before { width: 60px; height: 60px; background-size: 60px; }
+  :root[data-theme="instagram"] #content .links:has(a.active) { gap: 0 20px; }
+  /* volet blanc sous la barre ; le compte en tête */
+  :root[data-theme="instagram"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(320px, calc(100% - 40px)); background: #fff; border-right: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  }
+  :root[data-theme="instagram"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 8px 12px 16px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="instagram"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="instagram"] #menu > form:has(#lang) { margin-top: 12px; }
+  :root[data-theme="instagram"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: none;
+  }
+  :root[data-theme="instagram"].js #foot .logout #logout { min-height: 40px; }
+  :root[data-theme="instagram"].js #foot #kawaii-switcher.in-bar { order: 1; }
+  :root[data-theme="instagram"].js #foot #kawaii-switcher.in-bar:has(> .opts:not([hidden])) { order: -1; justify-content: flex-start; margin: 0 0 4px; }
+  /* tables : liste « Following », petit cercle à gauche du nom */
+  :root[data-theme="instagram"] #tables { flex-direction: column; gap: 2px; margin: 4px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); background: none; }
+  :root[data-theme="instagram"] #tables::before { content: "Tables"; display: block; margin: 0 12px 6px; color: var(--ink); font: 600 16px/22px var(--font); letter-spacing: 0; text-transform: none; }
+  :root[data-theme="instagram"] #tables::after { content: none; }
+  :root[data-theme="instagram"] #tables li { flex-direction: row; gap: 12px; width: auto; padding: 4px 12px; }
+  :root[data-theme="instagram"] #tables li:has(a.active) { order: 0; background: var(--faint); }
+  :root[data-theme="instagram"] #tables a.select { width: 48px; height: 48px; border-width: 2px; box-shadow: inset 0 0 0 2.5px #fff; }
+  :root[data-theme="instagram"] #tables li:has(a.active) a.select { border-width: 3px; box-shadow: inset 0 0 0 2px #fff; }
+  :root[data-theme="instagram"] #tables a.select::before { width: 20px; height: 20px; mask-size: 20px; }
+  :root[data-theme="instagram"] #tables :is(a.structure, a.view) { flex: 1; width: auto; min-width: 0; padding: 10px 0; font-size: 14px; line-height: 20px; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* connexion : la carte pleine largeur */
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) body { padding: calc(var(--hdr) + 12px) 12px 24px; }
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) #menu h1 { top: 6px; left: 8px; }
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) #content > h2 { font-size: 0; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="instagram"] #kawaii-switcher { top: 10px; }
+  /* connexion : logo plus petit, version masquée, pour laisser la place au sélecteur de thème */
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) #h1::after { font-size: 20px; }
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) #menu .version { display: none; }
+}
+@media (max-width: 380px) {
+  :root[data-theme="instagram"]:has(input[name="auth[password]"]) #h1::after { content: none; }   /* le carré seul */
+}

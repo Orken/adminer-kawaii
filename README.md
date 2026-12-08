@@ -18,9 +18,12 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 🎓 Adminiz | `adminiz.css` | back-office Material 3 blanc, rouge et bleu nuit ; connexion sur fond corail |
 | 📦 Amazon | `amazon.css` | Adminer présenté comme une boutique en ligne : en-tête bleu nuit avec logo en carton, fil d'Ariane en barre de recherche (loupe sur fond orange), « Hello, root / Account & Lists » et panier qui compte les lignes cochées ; barre des rayons pour les actions du menu, tables en colonne de filtres, onglets en boutons de variante, tableaux en historique de commandes, boutons en pilules jaunes ; connexion en fiche produit, le formulaire dans l'encadré d'achat |
 | ▶ DBHub (par défaut) | `dbhub.css` | noir et orange, plat et dense |
+| 👍 Facebook | `facebook.css` | Adminer présenté comme un fil d'actualité : en-tête blanc avec logo rond bleu, fil d'Ariane en recherche en pilule grise, actions du menu en onglets à icône au centre (l'onglet courant souligné de bleu), cloche qui compte les lignes cochées, avatar à l'initiale ; tables en raccourcis à tuile de couleur, titre et onglets de la table en carte blanche, tableaux et filtres en cartes, boutons gris (bleus pour l'action principale) ; messages de succès en publication « Adminer » (J'aime, Commenter, Partager), connexion en fenêtre « Create post » |
 | 🐙 GitHub | `github.css` | Adminer présenté comme un dépôt : en-tête gris aux onglets soulignés de corail, tables en arborescence de fichiers, boîtes à filet, bouton principal vert ; connexion en fichier YAML dans la vue de code (numéros de ligne, ligne active surlignée) |
 | 🦊 GitLab | `gitlab.css` | inspiré du design system Pajamas |
 | ✉️ Gmail | `gmail.css` | « GAdminer » : chaque table rangée comme une boîte de réception Gmail, en densité condensée (lignes qui se soulèvent au survol et bleuissent une fois cochées, onglets, puces de filtre) ; connexion dans une fenêtre « Nouveau message » |
+| 📷 Instagram | `instagram.css` | Adminer présenté comme un réseau de photos : colonne de navigation avec le logo « adminergram » (une pile de base de données sur un carré au dégradé jaune-orange-rose-violet), les actions du menu en entrées à pictogramme ; tables en stories (cercles cerclés du dégradé, la table ouverte en premier) ; titre en en-tête de profil, onglets en petites capitales, cases des lignes en cœurs rouges, boutons bleus ; connexion en publication (image, « 12,345 likes », légende et mots-clés) |
+| 💼 LinkedIn | `linkedin.css` | Adminer présenté comme un réseau professionnel : en-tête blanc avec recherche et onglets à pictogramme, carte de profil et carte « Groups » des tables à gauche, liens de la table en filtres pilules, boutons pilules bleus, cases vertes ; connexion en fenêtre de candidature « Easy Apply » |
 | 🎧 Spotify | `spotify.css` | Adminer présenté comme un lecteur de musique : panneaux sombres sur fond noir, recherche en pilule, bibliothèque où chaque table a sa pochette et où la table ouverte s'anime d'un égaliseur vert, pages en playlists (grand titre gras sur un en-tête coloré), lignes en liste de morceaux numérotés, boutons en pilules ; 3 variantes de couleur (violet, rose, sarcelle) ; connexion en playlist, avec le bouton vert de lecture |
 | **Rétro** | | |
 | 🗄️ Adminer classic | `classic.css` | L'allure d'origine d'Adminer, reprise au propre : Verdana, bandeau gris du titre en italique, bandeau lavande des pages, tableaux à grille fine, liens bleus qui rougissent au survol ; variantes clair (d'après default.css) et nuit (le marine de dark.css) ; connexion en boîte de dialogue |
@@ -61,37 +64,42 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 </tr>
 <tr>
 <td><b>▶ DBHub</b><br><a href="docs/screenshots/dbhub-select.webp"><img src="docs/screenshots/dbhub-select.webp" width="380" alt="Thème DBHub : données d'une table"></a></td>
+<td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-select.webp"><img src="docs/screenshots/facebook-select.webp" width="380" alt="Thème Facebook : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-select.webp"><img src="docs/screenshots/github-select.webp" width="380" alt="Thème GitHub : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-select.webp"><img src="docs/screenshots/gitlab-select.webp" width="380" alt="Thème GitLab : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-select.webp"><img src="docs/screenshots/gmail-select.webp" width="380" alt="Thème Gmail : données d'une table"></a></td>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-select.webp"><img src="docs/screenshots/instagram-select.webp" width="380" alt="Thème Instagram : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-select.webp"><img src="docs/screenshots/linkedin-select.webp" width="380" alt="Thème LinkedIn : données d'une table"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Thème Spotify : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Thème Adminer classic : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="Thème AdminerXP : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="Thème BBS : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Thème Minitel : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Thème Netscape : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Thème Kawaii : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Thème Skeuomorphic : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Thème Verre : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
-<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
 </tr>
 </table>
@@ -106,11 +114,16 @@ Et les pages de connexion mises en scène :
 </tr>
 <tr>
 <td><b>📦 Amazon</b><br><a href="docs/screenshots/amazon-login.webp"><img src="docs/screenshots/amazon-login.webp" width="245" alt="Thème Amazon : page de connexion"></a></td>
+<td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-login.webp"><img src="docs/screenshots/facebook-login.webp" width="245" alt="Thème Facebook : page de connexion"></a></td>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-login.webp"><img src="docs/screenshots/github-login.webp" width="245" alt="Thème GitHub : page de connexion"></a></td>
-<td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="Thème GitLab : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="Thème GitLab : page de connexion"></a></td>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Thème Gmail : page de connexion"></a></td>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Thème Instagram : page de connexion"></a></td>
+</tr>
+<tr>
+<td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="Thème LinkedIn : page de connexion"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Thème Spotify : page de connexion"></a></td>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Thème Adminer classic : page de connexion"></a></td>
 </tr>
@@ -357,9 +370,12 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 🎓 Adminiz | `adminiz.css` | white, red and navy Material 3 back office; login card on a coral background |
 | 📦 Amazon | `amazon.css` | Adminer dressed as an online store: navy header with a cardboard box logo, the breadcrumb as a search bar (magnifier on orange), “Hello, root / Account & Lists” and a cart that counts the checked rows; a department bar for the menu actions, tables as a filter column, tabs as variation buttons, tables as an order history, yellow pill buttons; login as a product page, with the form in the buy box |
 | ▶ DBHub (default) | `dbhub.css` | black and orange, flat and dense |
+| 👍 Facebook | `facebook.css` | Adminer dressed as a news feed: white header with a round blue logo, the breadcrumb as a grey pill search, the menu actions as centre icon tabs (the current one underlined in blue), a bell that counts the checked rows, an initial avatar; tables as shortcuts with coloured tiles, the page title and table tabs in a white card, tables and filters as cards, grey buttons (blue for the main action); success messages as an “Adminer” post (Like, Comment, Share), login as a “Create post” dialog |
 | 🐙 GitHub | `github.css` | Adminer dressed as a repository: grey header with coral-underlined tabs, tables as a file tree, bordered boxes, green primary button; login as a YAML file in the code view (line numbers, highlighted active line) |
 | 🦊 GitLab | `gitlab.css` | inspired by the Pajamas design system |
 | ✉️ Gmail | `gmail.css` | “GAdminer”: every table laid out like a Gmail inbox in compact density (rows that lift on hover and turn blue when checked, category tabs, filter chips); login in a “New message” window |
+| 📷 Instagram | `instagram.css` | Adminer dressed as a photo network: navigation column with an “adminergram” logo (a database stack on a yellow-orange-pink-purple gradient square) and the menu actions as icon entries; tables as stories (gradient-ringed circles, the open table first); title as a profile header, small-caps tabs, row checkboxes as red hearts, blue buttons; login as a post (image, “12,345 likes”, caption and hashtags) |
+| 💼 LinkedIn | `linkedin.css` | Adminer dressed as a professional network: white header with search and icon tabs, a profile card and a “Groups” card for the tables on the left, the table links as pill filters, blue pill buttons, green checkboxes; login as an “Easy Apply” job application window |
 | 🎧 Spotify | `spotify.css` | Adminer dressed as a music player: dark panels on black, pill-shaped search, a library where each table gets its cover art and the open one shows a green equaliser, pages as playlists (big bold title over a coloured header), rows as numbered track lists, pill buttons; 3 colour variants (violet, pink, teal); login as a playlist with the green play button |
 | **Retro** | | |
 | 🗄️ Adminer classic | `classic.css` | Adminer's original look, tidied up: Verdana, grey italic title bar, lavender page headings, fine-grid tables, blue links that turn red on hover; light (after default.css) and night (dark.css navy) variants; login as a dialog box |
@@ -401,37 +417,42 @@ A table's data with each theme (click an image to enlarge it):
 </tr>
 <tr>
 <td><b>▶ DBHub</b><br><a href="docs/screenshots/dbhub-select.webp"><img src="docs/screenshots/dbhub-select.webp" width="380" alt="DBHub theme: table data"></a></td>
+<td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-select.webp"><img src="docs/screenshots/facebook-select.webp" width="380" alt="Facebook theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-select.webp"><img src="docs/screenshots/github-select.webp" width="380" alt="GitHub theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-select.webp"><img src="docs/screenshots/gitlab-select.webp" width="380" alt="GitLab theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-select.webp"><img src="docs/screenshots/gmail-select.webp" width="380" alt="Gmail theme: table data"></a></td>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-select.webp"><img src="docs/screenshots/instagram-select.webp" width="380" alt="Instagram theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-select.webp"><img src="docs/screenshots/linkedin-select.webp" width="380" alt="LinkedIn theme: table data"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Spotify theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Adminer classic theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="AdminerXP theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="BBS theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Minitel theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Netscape theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Kawaii theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Skeuomorphic theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Verre theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
-<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
 </tr>
 </table>
@@ -446,11 +467,16 @@ And the themes with a staged login page:
 </tr>
 <tr>
 <td><b>📦 Amazon</b><br><a href="docs/screenshots/amazon-login.webp"><img src="docs/screenshots/amazon-login.webp" width="245" alt="Amazon theme: login page"></a></td>
+<td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-login.webp"><img src="docs/screenshots/facebook-login.webp" width="245" alt="Facebook theme: login page"></a></td>
 <td><b>🐙 GitHub</b><br><a href="docs/screenshots/github-login.webp"><img src="docs/screenshots/github-login.webp" width="245" alt="GitHub theme: login page"></a></td>
-<td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="GitLab theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="GitLab theme: login page"></a></td>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Gmail theme: login page"></a></td>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Instagram theme: login page"></a></td>
+</tr>
+<tr>
+<td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="LinkedIn theme: login page"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Spotify theme: login page"></a></td>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Adminer classic theme: login page"></a></td>
 </tr>

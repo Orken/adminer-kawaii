@@ -125,6 +125,31 @@
         '<path d="M27 9.3 16 14.1V27l11-4.8z" fill="#b0702c"/>' +
         '<path d="M10.5 6.9 21.5 11.7v12.9" fill="none" stroke="#f9e2b6" stroke-width="2.6" stroke-linejoin="round"/>'
     },
+    facebook: {
+      label: '👍 Facebook',
+      group: 'Sites et applis',
+      // disque bleu marqué d'une pile de base de données blanche, comme le logo de l'en-tête
+      icon: '<circle cx="16" cy="16" r="16" fill="#0866ff"/>' +
+        '<path fill="#fff" d="M8 9.5C8 7.6 11.6 6 16 6s8 1.6 8 3.5S20.4 13 16 13s-8-1.6-8-3.5zM8 12.4c1.6 1.4 4.6 2.3 8 2.3s6.4-.9 8-2.3V16c0 1.9-3.6 3.5-8 3.5S8 17.9 8 16zM8 18.9c1.6 1.4 4.6 2.3 8 2.3s6.4-.9 8-2.3v3.6C24 24.4 20.4 26 16 26s-8-1.6-8-3.5z"/>'
+    },
+    instagram: {
+      label: '📷 Instagram',
+      group: 'Sites et applis',
+      // carré au dégradé jaune-orange-rose-violet marqué d'une pile de base de données, comme le logo du menu
+      icon: '<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/>' +
+        '<stop offset=".28" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs>' +
+        '<rect width="32" height="32" rx="9" fill="url(#g)"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.2"><ellipse cx="16" cy="9.6" rx="7" ry="2.6"/>' +
+        '<path d="M9 9.6v12.6c0 1.46 3.15 2.6 7 2.6s7-1.14 7-2.6V9.6M9 15.9c0 1.46 3.15 2.6 7 2.6s7-1.14 7-2.6"/></g>'
+    },
+    linkedin: {
+      label: '💼 LinkedIn',
+      group: 'Sites et applis',
+      // carré bleu arrondi marqué d'une pile de base de données, comme le logo de l'en-tête
+      icon: '<rect width="32" height="32" rx="5" fill="#0a66c2"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.2"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
+    },
     github: {
       label: '🐙 GitHub',
       group: 'Sites et applis',
