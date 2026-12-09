@@ -114,13 +114,15 @@
   :root[data-theme="amazon"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--top); }
 }
 
+/* textes de décor (« Hello, », « Cart », la fiche produit…) : « content: "…" / "" » les tait aux lecteurs d'écran ; la
+   déclaration simple qui précède sert aux navigateurs qui ignorent cette syntaxe */
 /* fil d'Ariane : barre de recherche blanche, rayon « All » gris à gauche, loupe sur fond orange à droite */
 :root[data-theme="amazon"] #breadcrumb {
   height: 40px; box-sizing: border-box; margin: 0; padding: 0 58px 0 66px; border-radius: 4px;
   background: #fff; color: var(--ink); font: 400 15px/40px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
 }
 :root[data-theme="amazon"] #breadcrumb::before {
-  content: "All"; position: absolute; top: 0; left: 0; bottom: 0; width: 54px; box-sizing: border-box; padding: 0 0 0 10px;
+  content: "All"; content: "All" / ""; position: absolute; top: 0; left: 0; bottom: 0; width: 54px; box-sizing: border-box; padding: 0 0 0 10px;
   border-right: 1px solid #cdcdcd; border-radius: 4px 0 0 4px; background: var(--chev-grey) right 9px center / 9px 6px no-repeat, #e6e6e6;
   color: #555; font-size: 12px; line-height: 40px;
 }
@@ -138,22 +140,23 @@
   order: 2; display: inline-block; flex: none; padding: 8px 8px 6px; border: 1px solid transparent; border-radius: 2px;
   color: #fff; font: 400 12px/14px var(--font); white-space: nowrap; cursor: default;
 }
-:root[data-theme="amazon"] .logout span[title=Username]::before { content: "Hello, "; }
-:root[data-theme="amazon"] .logout span[title=Username]::after { content: "Account & Lists"; display: block; font: 700 14px/18px var(--font); }
+:root[data-theme="amazon"] .logout span[title=Username]::before { content: "Hello, "; content: "Hello, " / ""; }
+:root[data-theme="amazon"] .logout span[title=Username]::after { content: "Account & Lists"; content: "Account & Lists" / ""; display: block; font: 700 14px/18px var(--font); }
 :root[data-theme="amazon"] .logout #logout {
   order: 3; min-height: 50px; margin: 0; padding: 0 9px; border: 1px solid transparent; border-radius: 2px; background: none;
   color: #fff; font: 700 14px/18px var(--font); box-shadow: none;
 }
 :root[data-theme="amazon"] .logout #logout:hover { border-color: #fff; background: none; transform: none; filter: none; }
+:root[data-theme="amazon"] .logout #logout:active { border-color: #fff; background: rgb(255 255 255 / .12); }
 :root[data-theme="amazon"] .logout #logout:focus-visible { outline-color: #fff; outline-offset: -3px; }
 /* panier : il compte les lignes cochées de la page (compteur CSS, remis à zéro sur body, voir les cases à cocher) */
 :root[data-theme="amazon"] body { counter-reset: cart; }
 :root[data-theme="amazon"] .checkable tbody input[type=checkbox]:checked { counter-increment: cart; }
 :root[data-theme="amazon"] .logout::after {
-  content: counter(cart); order: 4; flex: none; width: 40px; height: 44px; box-sizing: border-box; padding: 0 0 0 4px;
+  content: counter(cart); content: counter(cart) / ""; order: 4; flex: none; width: 40px; height: 44px; box-sizing: border-box; padding: 0 0 0 4px;
   background: var(--cart) left 0 bottom 2px / 40px 30px no-repeat; color: var(--count); font: 700 16px/20px var(--font); text-align: center;
 }
-:root[data-theme="amazon"] .logout::before { content: "Cart"; order: 5; align-self: flex-end; margin: 0 0 12px -4px; color: #fff; font: 700 14px/18px var(--font); }
+:root[data-theme="amazon"] .logout::before { content: "Cart"; content: "Cart" / ""; order: 5; align-self: flex-end; margin: 0 0 12px -4px; color: #fff; font: 700 14px/18px var(--font); }
 
 /* écran moyen : compte sur une ligne (« Hello, root »), panier sans son mot, pour garder une recherche assez large */
 @media (min-width: 801px) and (max-width: 1100px) {
@@ -169,6 +172,7 @@
 :root[data-theme="amazon"] #kawaii-switcher button.theme { min-height: 36px; border-radius: 2px; color: #fff; font-weight: 700; }
 :root[data-theme="amazon"] #kawaii-switcher button.theme:hover,
 :root[data-theme="amazon"] #kawaii-switcher button.theme[aria-expanded="true"] { border-color: #fff; background: none; }
+:root[data-theme="amazon"] #kawaii-switcher button.theme:active { border-color: #fff; background: rgb(255 255 255 / .12); }
 :root[data-theme="amazon"] #kawaii-switcher button.theme:focus-visible { outline-color: #fff; }
 
 /* ---------- Colonne de gauche : logo, rayons, puis les filtres (base, tables), langue en pied ---------- */
@@ -190,7 +194,7 @@
   display: inline-flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 6px 0 44px; border: 1px solid transparent; border-radius: 2px;
   background: var(--logo) 6px center / 34px no-repeat; color: #fff; font: 700 0/1 var(--font); font-style: normal;
 }
-:root[data-theme="amazon"] #h1::after { content: "adminer"; font-size: 25px; letter-spacing: -.03em; }
+:root[data-theme="amazon"] #h1::after { content: "adminer"; content: "adminer" / ""; font-size: 25px; letter-spacing: -.03em; }
 :root[data-theme="amazon"] #h1 img { display: none; }
 :root[data-theme="amazon"] #menu #h1:hover { border-color: #fff; color: #fff; text-decoration: none; }
 :root[data-theme="amazon"] #menu #h1:focus-visible { outline-color: #fff; outline-offset: -3px; }
@@ -319,7 +323,7 @@
 }
 /* (mêmes :not() que la règle générale, pour passer devant elle) */
 :root[data-theme="amazon"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
-  border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal), 0 0 0 4px var(--ring), inset 0 1px 2px rgb(15 17 17 / .15); outline: none;
+  border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal), 0 0 0 4px var(--ring), inset 0 1px 2px rgb(15 17 17 / .15); outline: 2px solid transparent;
 }
 :root[data-theme="amazon"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--tint); color: #6f7373; box-shadow: none; }
 :root[data-theme="amazon"] select:not([multiple]) {
@@ -355,7 +359,7 @@
   font: 400 13px/29px var(--font); box-shadow: var(--btn-shadow); transition: background-color .1s;
 }
 :root[data-theme="amazon"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { border-color: var(--yellow-hb); background: var(--yellow-h); transform: none; filter: none; }
-:root[data-theme="amazon"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: none; }
+:root[data-theme="amazon"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: inset 0 1px 3px rgb(15 17 17 / .25); filter: brightness(.94); }
 :root[data-theme="amazon"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 /* boutons « Use » et autres boutons de formulaire secondaires : blancs */
 :root[data-theme="amazon"] input[type=button] { border-color: var(--line); background: #fff; }
@@ -389,7 +393,7 @@
 
 /* éditeur SQL : champ comme les autres */
 :root[data-theme="amazon"] [contenteditable].jush { border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--field), inset 0 2px 3px rgb(15 17 17 / .12); }
-:root[data-theme="amazon"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 1px var(--teal), 0 0 0 3px var(--ring); outline: none; }   /* le contour sarcelle fait office d'anneau */
+:root[data-theme="amazon"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 1px var(--teal), 0 0 0 3px var(--ring); outline: 2px solid transparent; }   /* le contour sarcelle fait office d'anneau */
 
 /* ---------- Schéma de la base : tables en fiches ---------- */
 /* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
@@ -418,24 +422,24 @@
   grid-column: 2; grid-row: 1; margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--line-2); font: 400 0/1 var(--font);
 }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content > h2::before {
-  content: "Adminer 6 – Database management in a single PHP file, for MySQL, MariaDB, PostgreSQL, SQLite, MS SQL and Oracle";
+  content: "Adminer 6 – Database management in a single PHP file, for MySQL, MariaDB, PostgreSQL, SQLite, MS SQL and Oracle"; content: "Adminer 6 – Database management in a single PHP file, for MySQL, MariaDB, PostgreSQL, SQLite, MS SQL and Oracle" / "";
   display: block; margin: 0 0 8px; font-size: 24px; line-height: 32px;
 }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content > h2::after {
-  content: "4.5 out of 5 · 12,345 ratings"; display: block; padding: 0 0 0 92px;
+  content: "4.5 out of 5 · 12,345 ratings"; content: "4.5 out of 5 · 12,345 ratings" / ""; display: block; padding: 0 0 0 92px;
   background: var(--stars) 0 center / 84px 16px no-repeat; color: var(--teal); font-size: 14px; line-height: 20px;
 }
 /* prix */
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content::after {
-  content: "$0.00"; grid-column: 2; grid-row: 2; padding: 12px 0 10px; border-bottom: 1px solid var(--line-2);
+  content: "$0.00"; content: "$0.00" / ""; grid-column: 2; grid-row: 2; padding: 12px 0 10px; border-bottom: 1px solid var(--line-2);
   color: var(--ink); font: 400 28px/36px var(--font);
 }
 /* « About this item » */
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #menuopen { position: static; grid-column: 2; grid-row: 3; display: block; padding: 14px 0 0; pointer-events: none; }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #menuopen button { display: none; }
-:root[data-theme="amazon"]:has(input[name="auth[password]"]) #menuopen::before { content: "About this item"; display: block; margin: 0 0 6px; font: 700 16px/24px var(--font); }
+:root[data-theme="amazon"]:has(input[name="auth[password]"]) #menuopen::before { content: "About this item"; content: "About this item" / ""; display: block; margin: 0 0 6px; font: 700 16px/24px var(--font); }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #menuopen::after {
-  content: "•\2002 One PHP file: drop it on a server and start working\A•\2002 Browse tables, edit rows, run SQL commands\A•\2002 Import and export in CSV, SQL and more\A•\2002 Switch themes on the fly, no install required";
+  content: "•\2002 One PHP file: drop it on a server and start working\A•\2002 Browse tables, edit rows, run SQL commands\A•\2002 Import and export in CSV, SQL and more\A•\2002 Switch themes on the fly, no install required"; content: "•\2002 One PHP file: drop it on a server and start working\A•\2002 Browse tables, edit rows, run SQL commands\A•\2002 Import and export in CSV, SQL and more\A•\2002 Switch themes on the fly, no install required" / "";
   display: block; white-space: pre-line; color: var(--ink); font: 400 14px/22px var(--font);
 }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #ajaxstatus { grid-column: 1 / -1; }
@@ -450,12 +454,12 @@
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form {
   grid-column: 3; grid-row: 1 / -1; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
 }
-:root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form::before { content: "$0.00"; display: block; color: var(--ink); font: 400 28px/36px var(--font); }
+:root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form::before { content: "$0.00"; content: "$0.00" / ""; display: block; color: var(--ink); font: 400 28px/36px var(--font); }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > div:first-child { display: block; margin: 0 0 12px; }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > div:first-child::before {
-  content: "FREE delivery Tomorrow. Order within 12 hrs 34 mins"; display: block; margin: 6px 0 10px; color: var(--ink); font: 400 14px/20px var(--font);
+  content: "FREE delivery Tomorrow. Order within 12 hrs 34 mins"; content: "FREE delivery Tomorrow. Order within 12 hrs 34 mins" / ""; display: block; margin: 6px 0 10px; color: var(--ink); font: 400 14px/20px var(--font);
 }
-:root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > div:first-child::after { content: "In Stock"; display: block; color: var(--stock); font: 400 18px/24px var(--font); }
+:root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > div:first-child::after { content: "In Stock"; content: "In Stock" / ""; display: block; color: var(--stock); font: 400 18px/24px var(--font); }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0; background: none; }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) table.layout tr { margin: 0 0 10px; }
@@ -466,7 +470,7 @@
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { width: 100%; min-height: 34px; line-height: 32px; }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > p label { display: flex; align-items: center; color: var(--ink); cursor: pointer; }
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #content form > p::after {
-  content: "Ships from Adminer\ASold by Adminer"; white-space: pre-line; padding: 10px 0 0; border-top: 1px solid var(--line-2); color: var(--ink-2); font: 400 12px/18px var(--font);
+  content: "Ships from Adminer\ASold by Adminer"; content: "Ships from Adminer\ASold by Adminer" / ""; white-space: pre-line; padding: 10px 0 0; border-top: 1px solid var(--line-2); color: var(--ink-2); font: 400 12px/18px var(--font);
 }
 /* logo dans l'en-tête, langue sous la fiche */
 :root[data-theme="amazon"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
@@ -482,15 +486,15 @@
   /* logo de la barre (le menu est dans le volet) : peint par body::after, à côté du bouton du menu */
   :root[data-theme="amazon"] body::before { background: linear-gradient(var(--nav) 0 var(--hdr), var(--nav-2) var(--hdr)); }
   :root[data-theme="amazon"]:not(:has(input[name="auth[password]"])) body::after {
-    content: "adminer"; position: absolute; z-index: 2; top: 8px; left: 52px; height: 36px; padding: 0 0 0 38px;
+    content: "adminer"; content: "adminer" / ""; position: absolute; z-index: 2; top: 8px; left: 52px; height: 36px; padding: 0 0 0 38px;
     background: var(--logo) 0 center / 30px no-repeat; color: #fff; font: 700 22px/36px var(--font); letter-spacing: -.03em; pointer-events: none;
   }
   :root[data-theme="amazon"] #content { margin: var(--top) 0 0; margin-inline-start: 0 !important; padding: 16px; --content-end: 16px; }
   :root[data-theme="amazon"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
   :root[data-theme="amazon"] #breadcrumb { top: calc(var(--hdr) + 6px); left: 10px !important; right: 10px; z-index: 3; }
-  :root[data-theme="amazon"].js #menuopen { top: 6px; left: 6px; z-index: 3; }
-  :root[data-theme="amazon"] #menuopen button.icon { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; background: var(--i-menu) center / 24px no-repeat transparent; }
-  :root[data-theme="amazon"] #menuopen button.icon:hover { border-color: #fff; }
+  :root[data-theme="amazon"].js #menuopen { top: 4px; left: 4px; z-index: 3; }
+  :root[data-theme="amazon"] #menuopen button.icon { width: 44px; height: 44px; border: 1px solid transparent; border-radius: 2px; background: var(--i-menu) center / 24px no-repeat transparent; }
+  :root[data-theme="amazon"] #menuopen button.icon:is(:hover, :active) { border-color: #fff; }
   :root[data-theme="amazon"] #menuopen button.icon:focus-visible { outline-color: #fff; outline-offset: -3px; }
   /* volet blanc sous l'en-tête, tête bleu nuit « Hello, root » (le bouton du menu reste à portée pour le refermer) */
   :root[data-theme="amazon"].js #foot:not(.foot) {
@@ -511,7 +515,7 @@
     position: static; display: flex; flex-direction: column; align-items: stretch; width: auto; max-width: none; height: auto;
     margin: 0 -16px 14px; padding: 0 0 10px; border-bottom: 1px solid var(--line-2); overflow: visible;
   }
-  :root[data-theme="amazon"] #menu > p.links::before { content: "Shop by Department"; padding: 4px 16px 6px; color: var(--ink); font: 700 18px/24px var(--font); }
+  :root[data-theme="amazon"] #menu > p.links::before { content: "Shop by Department"; content: "Shop by Department" / ""; padding: 4px 16px 6px; color: var(--ink); font: 700 18px/24px var(--font); }
   :root[data-theme="amazon"] #menu > p.links a {
     display: flex; justify-content: space-between; align-items: center; padding: 0 16px; border: 0; border-radius: 0; color: var(--ink); font: 400 14px/44px var(--font);
   }
@@ -544,4 +548,31 @@
   /* connexion : logo réduit à son carton, pour laisser la place au sélecteur de thème */
   :root[data-theme="amazon"]:has(input[name="auth[password]"]) #h1::after,
   :root[data-theme="amazon"]:has(input[name="auth[password]"]) #menu .version { display: none; }
+}
+
+/* ---------- Écran tactile : cibles d'au moins 44 px (WCAG 2.5.5), le dessin reste le même ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="amazon"] #content .links a { line-height: 42px; }
+  :root[data-theme="amazon"] #menu :is(#dbs, #lang) select { min-height: 44px; }
+  :root[data-theme="amazon"] #tables li { min-height: 44px; }
+  :root[data-theme="amazon"] #tables :is(a.structure, a.view) { padding-block: 12px; }
+  :root[data-theme="amazon"] #tables a.select { width: 44px; height: 44px; line-height: 44px; }
+  :root[data-theme="amazon"] #kawaii-switcher button.theme { min-height: 44px; }
+}
+@media (pointer: coarse) and (min-width: 801px) {
+  :root[data-theme="amazon"] { --sub: 48px; }   /* barre des rayons */
+  :root[data-theme="amazon"] #menu > p.links a { line-height: 42px; }
+}
+@media (pointer: coarse) and (max-width: 800px) {
+  :root[data-theme="amazon"].js #foot .logout #logout { min-height: 44px; }
+}
+
+/* ---------- Couleurs forcées : les pictogrammes en masque prennent une couleur système (sinon le fond forcé les
+   efface) ; le bouton du menu garde son fond bleu nuit, sous ses traits blancs ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="amazon"] :is(td.check a.edit, #tables a.select)::before,
+  :root[data-theme="amazon"] #tables li:has(a.active) :is(a.structure, a.view)::before,
+  :root[data-theme="amazon"] #menu > p.links a::after { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="amazon"] :is(#content .message, .error)::before { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-theme="amazon"] #menuopen button.icon { forced-color-adjust: none; background-color: var(--nav); }
 }

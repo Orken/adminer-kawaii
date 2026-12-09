@@ -15,9 +15,9 @@
 
 :root[data-theme="facebook"] {
   /* palette Facebook */
-  --blue: #0866ff; --blue-hover: #0759e0; --link: #0064d1; --blue-tint: #ebf5ff;
+  --blue: #0866ff; --blue-hover: #0759e0; --blue-press: #064fc4; --link: #0064d1; --blue-tint: #ebf5ff;
   --ink: #050505; --ink-2: #65676b; --page: #f0f2f5; --card: #ffffff;
-  --grey: #e4e6eb; --grey-hover: #d8dadf; --hover: #f2f2f2; --hover-on-page: #e4e6e9;
+  --grey: #e4e6eb; --grey-hover: #d8dadf; --grey-press: #c9ccd1; --hover: #f2f2f2; --hover-on-page: #e4e6e9;
   --divider: #ced0d4; --line: #dadde1; --field: #7d8085;
   --red: #c41e3a; --badge: #e41e3f; --red-bg: #fff0f1;
   --avatar-bg: #7b4ec2;
@@ -98,6 +98,8 @@
   :root[data-theme="facebook"] #content { margin: var(--hdr) 0 0 var(--side); padding: 16px 24px 24px 16px; --content-end: 24px; }
   /* recherche : après le logo, jusqu'aux onglets (switcher.js n'arrête que le texte) */
   :root[data-theme="facebook"] #breadcrumb { top: 8px; left: 112px; right: calc(50vw + var(--tabs) / 2 + 16px); max-width: 320px; }
+  /* au clavier, la recherche s'élargit par-dessus les onglets (comme celle de Facebook) : le lien focalisé n'est plus rogné */
+  :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #breadcrumb:focus-within { right: auto; z-index: 5; width: max-content; max-width: calc(100vw - 112px - 16px); box-shadow: var(--pop-shadow); }
   :root[data-theme="facebook"] .logout {
     top: 0; right: 0; height: var(--hdr); box-sizing: border-box; margin: 0; padding: 0 16px 0 8px;
     display: flex; align-items: center; gap: 8px; background: var(--card); box-shadow: none;
@@ -119,7 +121,7 @@
 /* fil d'Ariane : recherche en pilule grise, loupe à gauche */
 :root[data-theme="facebook"] #breadcrumb {
   height: 40px; box-sizing: border-box; margin: 0; padding: 0 16px 0 40px; border-radius: 20px;
-  background: var(--page); color: var(--ink-2); font: 400 15px/40px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+  background: var(--page); color: var(--ink-2); font: 400 15px/40px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 :root[data-theme="facebook"] #breadcrumb::before {
   content: ""; position: absolute; left: 13px; top: 11px; width: 18px; height: 18px; background-color: var(--ink-2); mask: var(--i-search) center / 18px no-repeat;
@@ -180,7 +182,7 @@
 :root[data-theme="facebook"] #menu a:hover { background: none; }
 /* pied de colonne : mentions en gris */
 :root[data-theme="facebook"]:not(:has(input[name="auth[password]"])) #menu::after {
-  content: "Privacy · Terms · Advertising · Cookies · More · Adminer © 2026"; order: 10; margin: 12px 8px 0; color: var(--ink-2); font: 400 13px/18px var(--font);
+  content: "Privacy · Terms · Advertising · Cookies · More · Adminer © 2026"; content: "Privacy · Terms · Advertising · Cookies · More · Adminer © 2026" / ""; order: 10; margin: 12px 8px 0; color: var(--ink-2); font: 400 13px/18px var(--font);
 }
 
 /* logo : disque bleu à la pile de base de données (le texte « Adminer » reste lu), version en gris à côté */
@@ -219,14 +221,14 @@
 /* base : intertitre gris, liste grise en pilule */
 :root[data-theme="facebook"] #menu :is(#dbs, #lang) { margin: 0 0 8px; padding: 0 8px; }
 :root[data-theme="facebook"] #menu :is(#dbs, #lang) label { display: flex; flex-direction: column; align-items: stretch; gap: 8px; color: var(--ink-2); font: 600 0/0 var(--font); }
-:root[data-theme="facebook"] #menu #dbs label::before { content: "Your database"; font-size: 17px; line-height: 22px; }
-:root[data-theme="facebook"] #menu #lang label::before { content: "Language"; font-size: 13px; line-height: 18px; }
+:root[data-theme="facebook"] #menu #dbs label::before { content: "Your database"; content: "Your database" / ""; font-size: 17px; line-height: 22px; }
+:root[data-theme="facebook"] #menu #lang label::before { content: "Language"; content: "Language" / ""; font-size: 13px; line-height: 18px; }
 :root[data-theme="facebook"] #menu :is(#dbs, #lang) select { min-width: 0; font-size: 15px; line-height: 20px; }
 :root[data-theme="facebook"] #menu #lang { position: static; margin: 12px 0 0; padding: 12px 8px 0; border-top: 1px solid var(--divider); }
 
 /* tables : raccourcis, tuile de couleur arrondie, la courante sur fond gris ; bouton « données » rond au survol */
 :root[data-theme="facebook"] #tables { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--divider) !important; }
-:root[data-theme="facebook"] #tables::before { content: "Your shortcuts"; margin: 0 8px 4px; color: var(--ink-2); font: 600 17px/22px var(--font); letter-spacing: 0; text-transform: none; }
+:root[data-theme="facebook"] #tables::before { content: "Your shortcuts"; content: "Your shortcuts" / ""; margin: 0 8px 4px; color: var(--ink-2); font: 600 17px/22px var(--font); letter-spacing: 0; text-transform: none; }
 :root[data-theme="facebook"] #tables li { min-height: 52px; margin: 0; padding: 0 8px 0 8px; border-radius: 8px; }
 :root[data-theme="facebook"] #tables li:hover { background: var(--hover-on-page); }
 :root[data-theme="facebook"] #tables li:has(a.active) { background: var(--grey); box-shadow: none; }
@@ -344,7 +346,7 @@
 }
 /* (mêmes :not() que la règle générale, pour passer devant elle) */
 :root[data-theme="facebook"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
-  border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 4px rgb(8 102 255 / .2); outline: none;
+  border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 4px rgb(8 102 255 / .2); outline: 2px solid transparent; outline-offset: 2px;
 }
 :root[data-theme="facebook"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--page); color: #6d7075; box-shadow: none; }
 :root[data-theme="facebook"] select:not([multiple]) {
@@ -352,6 +354,9 @@
   background: var(--caret) right 12px center / 12px 8px no-repeat, var(--grey); font-weight: 600;
 }
 :root[data-theme="facebook"] select:not([multiple]):hover { background-color: var(--grey-hover); }
+/* liste de fonction de l'édition sans fonction choisie : champ blanc à filet plutôt qu'une pilule grise vide */
+:root[data-theme="facebook"] select[name^="function"]:has(> option:checked:empty) { border-color: var(--field); background-color: var(--card); }
+:root[data-theme="facebook"] select[name^="function"]:has(> option:checked:empty):hover { background-color: var(--hover); }
 :root[data-theme="facebook"] select option { background: var(--card); color: var(--ink); font-weight: 400; }
 :root[data-theme="facebook"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--pop-shadow); }
 :root[data-theme="facebook"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
@@ -369,6 +374,14 @@
 :root[data-theme="facebook"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
 @media (forced-colors: active) {
   :root[data-theme="facebook"] input:is([type=checkbox], [type=radio]) { appearance: auto; }
+  /* pictogrammes en masque : le fond forcé les effacerait (bouton « données » des tables, crayon, menu, onglets, loupe) */
+  :root[data-theme="facebook"] #menu > p.links a::before { forced-color-adjust: none; }   /* currentColor, déjà forcé */
+  :root[data-theme="facebook"] :is(#tables a.select, td.check a.edit)::before { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="facebook"] #menuopen button.icon::before { forced-color-adjust: none; background-color: ButtonText; }
+  :root[data-theme="facebook"] :is(#breadcrumb, .error)::before { forced-color-adjust: none; background-color: CanvasText; }
+  /* onglet courant : le soulignement (fond ou ombre) disparaît, un trait système le remplace */
+  :root[data-theme="facebook"] #menu > p.links a.active::after { forced-color-adjust: none; background: Highlight; }
+  :root[data-theme="facebook"] #content > :is(h2 + p, h2 + #ajaxstatus + p, h2 + #ajaxstatus + script + p).links a.active { text-decoration: underline 3px; text-underline-offset: 8px; }
 }
 
 /* boutons : action principale bleue ; boutons secondaires gris, suppressions grises à texte rouge */
@@ -377,10 +390,12 @@
   font: 600 15px/36px var(--font); box-shadow: none; transition: background-color .1s;
 }
 :root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--blue-hover); transform: none; filter: none; }
-:root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: none; }
+:root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--blue-press); transform: none; box-shadow: none; }
 :root[data-theme="facebook"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 :root[data-theme="facebook"] input[type=button] { background: var(--grey); color: var(--ink); }
 :root[data-theme="facebook"] input[type=button]:hover { background: var(--grey-hover); }
+:root[data-theme="facebook"] :is(input[type=button], input[type=submit]:is([name*=delete], [name=drop], [name=truncate]), .logout #logout, #kawaii-switcher button.theme, #menuopen button.icon):active,
+:root[data-theme="facebook"] :is(#content p.links a, #content fieldset > legend, select:not([multiple]), td.check a.edit, #tables a.select):active { background-color: var(--grey-press); }
 /* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
 :root[data-theme="facebook"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--grey); color: var(--red); }
 :root[data-theme="facebook"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--grey-hover); }
@@ -390,6 +405,11 @@
 }
 :root[data-theme="facebook"] button.icon { background-color: var(--ink-2); border-radius: 4px; }
 :root[data-theme="facebook"] button.icon:hover { background-color: var(--blue); }
+:root[data-theme="facebook"] td > button.icon + button.icon { margin-inline-start: 6px; }
+:root[data-theme="facebook"] th a.doc { margin-inline-start: 6px; }
+/* tableaux des tables de la base : en-têtes sur deux lignes (base.css) ; interligne de 24 px pour que le lien de documentation
+   passé à la ligne ne colle pas au lien du dessus (cibles de 24 px) */
+:root[data-theme="facebook"] #tables-views ~ form thead :is(th, td) { line-height: 24px; }
 
 /* ---------- Messages : succès en publication d'« Adminer », erreurs en encadré rouge ---------- */
 /* avatar en fond ; nom et « Just now » en ::before (deux lignes, la seconde grise : texte découpé dans un dégradé) ;
@@ -422,7 +442,7 @@
 
 /* éditeur SQL : champ comme les autres */
 :root[data-theme="facebook"] [contenteditable].jush { border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--field); }
-:root[data-theme="facebook"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 3px rgb(8 102 255 / .2); outline: none; }
+:root[data-theme="facebook"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 3px rgb(8 102 255 / .2); outline: 2px solid transparent; outline-offset: 2px; }
 
 /* ---------- Schéma de la base : tables en cartes ---------- */
 /* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
@@ -444,7 +464,7 @@
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2 {
   position: relative; margin: 0 -16px 16px; padding: 0 64px; border-bottom: 1px solid var(--divider); font: 700 0/60px var(--font); text-align: center;
 }
-:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2::before { content: "Create post"; font-size: 20px; }
+:root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2::before { content: "Create post"; content: "Create post" / ""; font-size: 20px; }
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content > h2::after {
   content: ""; position: absolute; top: 12px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
   background: var(--close) center / 20px no-repeat, var(--grey);
@@ -453,7 +473,7 @@
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content .error { margin: 16px 0; }
 /* auteur : avatar, nom, pastille « Public » */
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form::before {
-  content: "Adminer"; display: block; height: 40px; padding: 0 0 0 52px; background: var(--logo) 0 0 / 40px no-repeat; color: var(--ink); font: 600 15px/20px var(--font);
+  content: "Adminer"; content: "Adminer" / ""; display: block; height: 40px; padding: 0 0 0 52px; background: var(--logo) 0 0 / 40px no-repeat; color: var(--ink); font: 600 15px/20px var(--font);
 }
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > div:first-child { display: block; margin: -20px 0 16px 52px; height: 24px; }
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > div:first-child::before {
@@ -468,7 +488,7 @@
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; min-height: 40px; }
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 16px 0 0; }
 :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p::before {
-  content: "Add to your post"; order: -1; padding: 0 172px 0 16px; border: 1px solid var(--divider); border-radius: 8px;
+  content: "Add to your post"; content: "Add to your post" / ""; order: -1; padding: 0 172px 0 16px; border: 1px solid var(--divider); border-radius: 8px;
   background: var(--add) right 12px center / 164px 24px no-repeat; color: var(--ink); font: 600 15px/56px var(--font);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -565,4 +585,32 @@
   :root[data-theme="facebook"] #kawaii-switcher { top: 8px; }
   :root[data-theme="facebook"]:has(input[name="auth[password]"]) #menu .version { display: none; }
   :root[data-theme="facebook"]:has(input[name="auth[password]"]) #content form > p::before { padding-right: 16px; background: none; }
+}
+
+/* ---------- Pied collant et focus clavier ---------- */
+/* le pied d'Adminer (actions de la sélection, de la base) mesure de 56 à 290 px de haut selon la page et la largeur : le
+   focus clavier défile assez haut pour ne pas finir dessous ; sur un écran bas (téléphone couché, petit téléphone), il n'est
+   plus collant, sinon il mangerait jusqu'à la moitié de la hauteur */
+:root[data-theme="facebook"]:has(#content .footer) { scroll-padding-bottom: 210px; }
+@media (max-width: 800px) {
+  :root[data-theme="facebook"]:has(#content .footer) { scroll-padding-bottom: 300px; }
+}
+@media (max-height: 500px), (max-width: 800px) and (max-height: 700px) {
+  :root[data-theme="facebook"] #content .footer { position: static; }
+  :root[data-theme="facebook"]:has(#content .footer) { scroll-padding-bottom: 0; }
+}
+
+/* ---------- Écran tactile : cibles de 44 px ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="facebook"] #h1 { width: 44px; height: 44px; }   /* le disque reste de 40 px, centré */
+  :root[data-theme="facebook"] #kawaii-switcher button.theme,
+  :root[data-theme="facebook"] .logout #logout { min-height: 44px; border-radius: 22px; line-height: 44px; }
+  :root[data-theme="facebook"] #tables a.select { width: 44px; height: 44px; line-height: 44px; }
+  :root[data-theme="facebook"] #content label:has(> input:is([type=checkbox], [type=radio])):not(.block) { display: inline-flex; align-items: center; min-height: 24px; }
+  :root[data-theme="facebook"] #content label.block:has(> input:is([type=checkbox], [type=radio])) { min-height: 24px; }
+}
+@media (max-width: 800px) and (pointer: coarse) {
+  :root[data-theme="facebook"].js #menuopen { top: 6px; left: 6px; }
+  :root[data-theme="facebook"] #menuopen button.icon { width: 44px; height: 44px; }
+  :root[data-theme="facebook"] #menuopen button.icon::before { inset: 12px; }
 }

@@ -150,7 +150,7 @@
   padding: 5px 8px; border-radius: 50%; background: var(--blue); color: #fff; font: 600 13px/24px var(--font); text-transform: uppercase;
 }
 :root[data-theme="linkedin"] .logout span[title=Username]::after {
-  content: "Me"; display: block; width: fit-content; margin: 2px auto 0; padding: 0 14px 0 0; background: var(--chev) right center / 14px no-repeat;
+  content: "Me"; content: "Me" / ""; display: block; width: fit-content; margin: 2px auto 0; padding: 0 14px 0 0; background: var(--chev) right center / 14px no-repeat;
   font-size: 12px; line-height: 16px;
 }
 :root[data-theme="linkedin"] .logout #logout {
@@ -185,24 +185,30 @@
 :root[data-theme="linkedin"] #menu a:hover { background: none; }
 /* carte de profil : bannière, avatar, nom (::before), titre (::after), puis la base (formulaire #dbs) */
 :root[data-theme="linkedin"]:not(:has(input[name="auth[password]"])) #menu::before {
-  content: "Adminer"; order: -2; display: block; padding: 88px 12px 0; border-radius: 8px 8px 0 0;
+  content: "Adminer"; content: "Adminer" / ""; order: -2; display: block; padding: 88px 12px 0; border-radius: 8px 8px 0 0;
   background: var(--avatar) center 22px / 64px no-repeat, var(--banner-img) top / 100% 56px no-repeat, #fff;
   box-shadow: inset 1px 1px 0 var(--line), inset -1px 0 0 var(--line);
   color: var(--ink); font: 600 16px/24px var(--font); text-align: center;
 }
 :root[data-theme="linkedin"]:not(:has(input[name="auth[password]"])) #menu::after {
-  content: "Database administrator"; order: -1; display: block; padding: 2px 12px 16px; background: #fff;
+  content: "Database administrator"; content: "Database administrator" / ""; order: -1; display: block; padding: 2px 12px 16px; background: #fff;
   box-shadow: inset 1px 0 0 var(--line), inset -1px 0 0 var(--line);
   color: var(--ink-2); font: 400 12px/16px var(--font); text-align: center;
 }
 :root[data-theme="linkedin"] #menu > form:has(#dbs) { margin: 0 0 8px; border: 1px solid var(--line); border-top-color: var(--line); border-radius: 0 0 8px 8px; background: #fff; }
 :root[data-theme="linkedin"] #menu #dbs { margin: 0; padding: 12px; }
 :root[data-theme="linkedin"] #menu :is(#dbs, #lang) label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; color: var(--ink-2); font: 600 0/0 var(--font); }
-:root[data-theme="linkedin"] #menu #dbs label::before { content: "Database"; font-size: 12px; line-height: 16px; }
-:root[data-theme="linkedin"] #menu #lang label::before { content: "Language"; font-size: 12px; line-height: 16px; }
+:root[data-theme="linkedin"] #menu #dbs label::before { content: "Database"; content: "Database" / ""; font-size: 12px; line-height: 16px; }
+:root[data-theme="linkedin"] #menu #lang label::before { content: "Language"; content: "Language" / ""; font-size: 12px; line-height: 16px; }
 :root[data-theme="linkedin"] #menu :is(#dbs, #lang) select { min-width: 0; font-weight: 400; font-size: 14px; }
 :root[data-theme="linkedin"] #menu #lang { position: static; margin: 4px 0 0; padding: 12px; }
 
+/* écran bas (paysage, zoom) : sans la carte de profil (décor), la colonne tient (switcher.js réduit la liste des tables) */
+@media (min-width: 801px) and (max-height: 560px) {
+  :root[data-theme="linkedin"]:not(:has(input[name="auth[password]"])) #menu::before,
+  :root[data-theme="linkedin"]:not(:has(input[name="auth[password]"])) #menu::after { content: none; }   /* (pas de pseudo-élément dans :is()) */
+  :root[data-theme="linkedin"] #menu > form:has(#dbs) { border-radius: 8px; }
+}
 /* logo : le carré bleu seul (le texte « Adminer » reste lu) */
 :root[data-theme="linkedin"] #menu h1 { display: flex; align-items: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; }
 :root[data-theme="linkedin"] #h1 {
@@ -214,7 +220,7 @@
 
 /* tables : carte « Groups », pictogramme devant chaque table, la courante en gras ; bouton « données » à droite */
 :root[data-theme="linkedin"] #tables { margin: 0; padding: 12px 0 4px; border-radius: 8px; background: #fff; box-shadow: var(--card-shadow); }
-:root[data-theme="linkedin"] #tables::before { content: "Groups"; margin: 0 12px 6px; color: var(--ink); font: 600 14px/20px var(--font); letter-spacing: 0; text-transform: none; }
+:root[data-theme="linkedin"] #tables::before { content: "Groups"; content: "Groups" / ""; margin: 0 12px 6px; color: var(--ink); font: 600 14px/20px var(--font); letter-spacing: 0; text-transform: none; }
 :root[data-theme="linkedin"] #tables li { min-height: 28px; margin: 0; padding: 0 8px 0 12px; border-radius: 0; }
 :root[data-theme="linkedin"] #tables li:hover { background: var(--hover); }
 :root[data-theme="linkedin"] #tables li:has(a.active) { background: none; box-shadow: inset 2px 0 0 var(--ink); }
@@ -242,6 +248,7 @@
   color: var(--ink-2); font: 600 14px/30px var(--font);
 }
 :root[data-theme="linkedin"] #content .links a:hover { border-color: var(--ink); background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); text-decoration: none; }
+:root[data-theme="linkedin"] #content .links a:active { background: var(--line); }
 :root[data-theme="linkedin"] #content .links:has(a.active) { margin-bottom: 16px; }
 :root[data-theme="linkedin"] #content .links a.active,
 :root[data-theme="linkedin"] #content .links a.active:hover { border-color: var(--green); background: var(--green); color: #fff; box-shadow: none; }
@@ -309,6 +316,17 @@
 :root[data-theme="linkedin"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; }
 :root[data-theme="linkedin"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
 :root[data-theme="linkedin"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* le pied colle en bas (Adminer) : le défilement au clavier garde au-dessus de lui l'élément qui prend le focus
+   (marge à la hauteur du pied le plus haut, celui des actions de la page de la base, qui grandit en se repliant) */
+:root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 104px; }
+@media (max-width: 1100px) { :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 200px; } }
+@media (max-width: 800px) { :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 240px; } }
+@media (max-width: 360px) { :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 290px; } }
+/* écran bas (paysage, zoom) : le pied ne colle plus, sinon en-tête et pied mangeraient plus de la moitié de la hauteur */
+@media (max-height: 560px) {
+  :root[data-theme="linkedin"] .footer { position: static; }
+  :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 0; }
+}
 
 /* ---------- Formulaires : champs à filet gris foncé, anneau bleu au focus, cases vertes ---------- */
 :root[data-theme="linkedin"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
@@ -318,7 +336,7 @@
 }
 /* (mêmes :not() que la règle générale, pour passer devant elle) */
 :root[data-theme="linkedin"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
-  border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 4px #c5dcf2; outline: none;   /* contour bleu et halo : plus épais, pas seulement plus bleu */
+  border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 4px #c5dcf2; outline: 2px solid transparent;   /* contour bleu et halo : plus épais, pas seulement plus bleu */
 }
 :root[data-theme="linkedin"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--hover); color: #6f6f6f; box-shadow: none; }
 :root[data-theme="linkedin"] select:not([multiple]) {
@@ -347,6 +365,10 @@
   /* pictogrammes en masque : peints dans la couleur du texte du système, sinon ils prendraient celle du fond */
   :root[data-theme="linkedin"] :is(#breadcrumb, #menu > p.links a, #tables a, td.check a.edit, #content .message, .error)::before,
   :root[data-theme="linkedin"] #content > h2::after { forced-color-adjust: none; background-color: CanvasText; }
+  /* ombres et fonds effacés : l'onglet courant reçoit un vrai filet, le filtre actif la couleur de sélection */
+  :root[data-theme="linkedin"] #menu > p.links a.active { border-bottom: 2px solid CanvasText; }
+  :root[data-theme="linkedin"] #tables li:has(a.active) { border-left: 2px solid CanvasText; padding-left: 10px; }
+  :root[data-theme="linkedin"] #content .links a.active { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
 }
 
 /* boutons : pilules bleues ; boutons secondaires à contour bleu, suppressions à contour rouge */
@@ -357,12 +379,17 @@
 :root[data-theme="linkedin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { border-color: var(--blue-h); background: var(--blue-h); transform: none; filter: none; }
 :root[data-theme="linkedin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; }
 :root[data-theme="linkedin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-/* boutons secondaires (« Use », boutons de formulaire) : contour bleu ; au survol fond bleu pâle et contour de 2px */
-:root[data-theme="linkedin"] input[type=button] { background: #fff; color: var(--blue); }
-:root[data-theme="linkedin"] input[type=button]:hover { border-color: var(--blue-h); background: var(--blue-pale); color: var(--blue-h); box-shadow: inset 0 0 0 1px var(--blue-h); }
+/* appui : bleu nuit (la règle générale retire l'enfoncement de base.css) */
+:root[data-theme="linkedin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):not(:disabled):active { border-color: #09223b; background: #09223b; }
+/* boutons secondaires (« Use », boutons de formulaire) : contour bleu ; au survol fond bleu pâle et contour de 2px
+   (:not() répétés : la règle générale, qui contient button:not(.icon):not(.link), l'emportait, texte bleu sur fond bleu) */
+:root[data-theme="linkedin"] input[type=button]:not(.icon):not(.link) { background: #fff; color: var(--blue); }
+:root[data-theme="linkedin"] input[type=button]:not(.icon):not(.link):hover { border-color: var(--blue-h); background: var(--blue-pale); color: var(--blue-h); box-shadow: inset 0 0 0 1px var(--blue-h); }
+:root[data-theme="linkedin"] input[type=button]:not(.icon):not(.link):not(:disabled):active { border-color: var(--blue-h); background: #cfe2f5; color: var(--blue-h); }
 /* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
 :root[data-theme="linkedin"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { border-color: var(--red); background: #fff; color: var(--red); }
 :root[data-theme="linkedin"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { border-color: var(--red); background: var(--red-pale); box-shadow: inset 0 0 0 1px var(--red); }
+:root[data-theme="linkedin"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):not(:disabled):active { border-color: var(--red); background: #f8d5d6; box-shadow: inset 0 0 0 1px var(--red); }
 :root[data-theme="linkedin"] :is(input[type=submit], input[type=button]):disabled,
 :root[data-theme="linkedin"] :is(input[type=submit], input[type=button]):disabled:hover {
   border-color: var(--line); background: var(--hover); color: #6f6f6f; box-shadow: none; cursor: not-allowed;
@@ -389,7 +416,7 @@
 
 /* éditeur SQL : champ comme les autres */
 :root[data-theme="linkedin"] [contenteditable].jush { border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--field); }
-:root[data-theme="linkedin"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 3px #c5dcf2; outline: none; }   /* le contour bleu fait office d'anneau */
+:root[data-theme="linkedin"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 3px #c5dcf2; outline: 2px solid transparent; }   /* le contour bleu fait office d'anneau */
 
 /* ---------- Schéma de la base : tables en cartes ---------- */
 /* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
@@ -412,13 +439,13 @@
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content > h2 {
   position: relative; order: 0; margin: 0; padding: 0; border-bottom: 1px solid var(--line); font: 600 0/1 var(--font);
 }
-:root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content > h2::before { content: "Apply to Adminer"; display: block; padding: 16px 64px 16px 24px; font-size: 20px; line-height: 28px; }
+:root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content > h2::before { content: "Apply to Adminer"; content: "Apply to Adminer" / ""; display: block; padding: 16px 64px 16px 24px; font-size: 20px; line-height: 28px; }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content > h2::after {
   content: ""; position: absolute; top: 18px; right: 20px; width: 24px; height: 24px; background-color: var(--ink-2); mask: var(--i-close) center / 24px no-repeat;
 }
 /* progression : barre grise vide, « 0% » à droite */
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content::after {
-  content: "0%"; order: 1; display: block; padding: 20px 24px 0; text-align: right; color: var(--ink-2); font: 400 12px/16px var(--font);
+  content: "0%"; content: "0%" / ""; order: 1; display: block; padding: 20px 24px 0; text-align: right; color: var(--ink-2); font: 400 12px/16px var(--font);
   background: linear-gradient(var(--line), var(--line)) 24px 24px / calc(100% - 84px) 8px no-repeat;
 }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content .error { order: 2; margin: 16px 24px 0; }
@@ -426,9 +453,9 @@
 /* « Contact info » : avatar, nom et titre */
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menuopen { position: static; order: 3; display: block; margin: 16px 24px 0; padding: 0; pointer-events: none; }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menuopen button { display: none; }
-:root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menuopen::before { content: "Contact info"; display: block; margin: 0 0 8px; color: var(--ink); font: 600 18px/24px var(--font); }
+:root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menuopen::before { content: "Contact info"; content: "Contact info" / ""; display: block; margin: 0 0 8px; color: var(--ink); font: 600 18px/24px var(--font); }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menuopen::after {
-  content: "Adminer\A Database administrator"; display: block; min-height: 48px; box-sizing: border-box; padding: 4px 0 0 60px;
+  content: "Adminer\A Database administrator"; content: "Adminer\A Database administrator" / ""; display: block; min-height: 48px; box-sizing: border-box; padding: 4px 0 0 60px;
   background: var(--avatar) 0 center / 48px no-repeat; white-space: pre-line; color: var(--ink-2); font: 400 14px/20px var(--font);
 }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content form { order: 4; margin: 16px 0 0; padding: 0; }
@@ -444,16 +471,16 @@
 }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content form > p label { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; color: var(--ink); cursor: pointer; }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content form > p::before {
-  content: "Logging in won't change your database."; grid-column: 1 / -1; grid-row: 2; margin: 10px 0 12px; color: var(--ink-2); font: 400 12px/16px var(--font);
+  content: "Logging in won't change your database."; content: "Logging in won't change your database." / ""; grid-column: 1 / -1; grid-row: 2; margin: 10px 0 12px; color: var(--ink-2); font: 400 12px/16px var(--font);
 }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content form > p::after {
   content: ""; grid-column: 1 / -1; grid-row: 3; align-self: start; height: 1px; margin: 0 -24px; background: var(--line);
 }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { grid-column: 2; grid-row: 3; margin: 12px 0 0; }
-/* logo dans l'en-tête (sous l'ombre de la fenêtre), langue sous la fenêtre (au-dessus de l'ombre) */
+/* logo dans l'en-tête, langue sous la fenêtre : tous deux au-dessus de l'ombre (ce sont des contrôles) */
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; z-index: auto; display: block; }   /* sans z-index : la langue passe devant l'ombre */
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
-:root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 9px; left: 24px; }
+:root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 5; top: 9px; left: 24px; }   /* lien : au-dessus de l'ombre, comme le sélecteur */
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menu > form:has(#lang) { position: relative; z-index: 5; }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menu #lang { width: 220px; margin: 16px auto 0; padding: 0; }
 :root[data-theme="linkedin"]:has(input[name="auth[password]"]) #menu #lang label { color: #fff; }
@@ -502,4 +529,15 @@
 }
 @media (max-width: 600px) {
   :root[data-theme="linkedin"] #kawaii-switcher { top: 9px; }
+}
+/* écran tactile : cibles de 44 px (bouton du menu, sélecteur, tables du volet) ; le crayon des lignes garde son dessin,
+   sa zone s'étend sur la hauteur de la ligne (la case, elle, se coche d'un appui n'importe où sur la ligne) */
+@media (pointer: coarse) {
+  :root[data-theme="linkedin"] #menuopen button.icon { width: 44px; height: 44px; }
+  :root[data-theme="linkedin"].js #menuopen { top: 4px; left: 4px; }
+  :root[data-theme="linkedin"] #kawaii-switcher button.theme { min-height: 44px; }
+  :root[data-theme="linkedin"] #tables li { min-height: 44px; }
+  :root[data-theme="linkedin"] #tables :is(a.structure, a.view) { padding-block: 13px; }
+  :root[data-theme="linkedin"] #tables a.select { width: 44px; height: 44px; line-height: 44px; }
+  :root[data-theme="linkedin"] td.check a.edit::after { content: ""; position: absolute; inset: -5px -9px; }
 }

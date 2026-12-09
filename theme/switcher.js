@@ -5,8 +5,8 @@
 // Pour ajouter un thème (ex. Pâques) :
 //   1. déposer theme/paques.css (scopé sur :root[data-theme="paques"]) : le plugin le charge tout seul ;
 //   2. ajouter une entrée dans THEMES ci-dessous. `group`, `variants`, `accent` et `icon` sont optionnels ;
-//      `group` range le thème dans une colonne du panneau (« Sites et applis », « Rétro », « Styles », « Fêtes », ou un
-//      nouveau, placé après eux) ; sans groupe, il va dans « Autres », en dernier.
+//      `group` range le thème dans une colonne du panneau (« Sites et applis », « Réseaux sociaux », « Rétro », « Styles »,
+//      « Fêtes », ou un nouveau, placé après eux) ; sans groupe, il va dans « Autres », en dernier.
 //      `icon` (icône de l'onglet et du panneau des thèmes) est le contenu d'un SVG de 32 × 32, ou une fonction qui le
 //      construit à partir de la couleur d'accent courante. Sans `icon`, l'onglet garde l'icône d'Adminer et le panneau
 //      montre l'emoji qui ouvre le libellé.
@@ -127,14 +127,14 @@
     },
     facebook: {
       label: '👍 Facebook',
-      group: 'Sites et applis',
+      group: 'Réseaux sociaux',
       // disque bleu marqué d'une pile de base de données blanche, comme le logo de l'en-tête
       icon: '<circle cx="16" cy="16" r="16" fill="#0866ff"/>' +
         '<path fill="#fff" d="M8 9.5C8 7.6 11.6 6 16 6s8 1.6 8 3.5S20.4 13 16 13s-8-1.6-8-3.5zM8 12.4c1.6 1.4 4.6 2.3 8 2.3s6.4-.9 8-2.3V16c0 1.9-3.6 3.5-8 3.5S8 17.9 8 16zM8 18.9c1.6 1.4 4.6 2.3 8 2.3s6.4-.9 8-2.3v3.6C24 24.4 20.4 26 16 26s-8-1.6-8-3.5z"/>'
     },
     instagram: {
       label: '📷 Instagram',
-      group: 'Sites et applis',
+      group: 'Réseaux sociaux',
       // carré au dégradé jaune-orange-rose-violet marqué d'une pile de base de données, comme le logo du menu
       icon: '<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/>' +
         '<stop offset=".28" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs>' +
@@ -144,10 +144,20 @@
     },
     linkedin: {
       label: '💼 LinkedIn',
-      group: 'Sites et applis',
+      group: 'Réseaux sociaux',
       // carré bleu arrondi marqué d'une pile de base de données, comme le logo de l'en-tête
       icon: '<rect width="32" height="32" rx="5" fill="#0a66c2"/>' +
         '<g fill="none" stroke="#fff" stroke-width="2.2"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
+    },
+    x: {
+      label: '✖️ X',
+      group: 'Réseaux sociaux',
+      variants: { clair: '#ffffff', sombre: '#000000' },
+      defaultVariant: 'sombre',
+      // carré noir arrondi marqué d'une pile de base de données blanche, comme le logo de la navigation (ni croix ni oiseau)
+      icon: '<rect width="32" height="32" rx="8" fill="#000"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
         '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
     },
     github: {
@@ -160,7 +170,7 @@
     },
     adminit: {
       label: '👽 Adminit',
-      group: 'Sites et applis',
+      group: 'Réseaux sociaux',
       variants: { clair: '#ffffff', sombre: '#0e1113' },
       defaultVariant: 'clair',
       // disque orange marqué d'une pile de base de données, comme le logo de l'en-tête
@@ -170,7 +180,7 @@
     },
     '4dminer': {
       label: '🍀 4dminer',
-      group: 'Sites et applis',
+      group: 'Réseaux sociaux',
       variants: { saumon: '#f0e0d6', bleu: '#d6daf0' },
       defaultVariant: 'saumon',
       // message miniature aux couleurs de la variante : nom vert, ligne de texte vert après « > », lignes du texte
@@ -295,7 +305,7 @@
   // ordre du panneau : par groupe (ceux de GROUPS dans cet ordre, puis les autres par ordre alphabétique, puis les thèmes
   // sans groupe), et dans chaque groupe alphabétique, sur le nom sans l'emoji qui ouvre le libellé
   function title(name) { return String(THEMES[name].label || name).replace(/^[^\p{L}\p{N}]+/u, ''); }
-  var GROUPS = ['Sites et applis', 'Rétro', 'Styles', 'Fêtes'], OTHERS = 'Autres';
+  var GROUPS = ['Sites et applis', 'Réseaux sociaux', 'Rétro', 'Styles', 'Fêtes'], OTHERS = 'Autres';
   function group(name) { return THEMES[name].group || OTHERS; }
   function rank(g) { var i = GROUPS.indexOf(g); return i >= 0 ? i : g === OTHERS ? GROUPS.length + 1 : GROUPS.length; }
   var NAMES = Object.keys(THEMES).sort(function (a, b) {
