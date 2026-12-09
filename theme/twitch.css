@@ -1,0 +1,681 @@
+/* ===== Thème Twitch =====
+   Actif quand <html data-theme="twitch">. Adminer présenté à la manière de Twitch, en sombre (clin d'œil non officiel,
+   sans la bulle « glitch » de Twitch : le logo est une pile de base de données sur un carré violet) :
+   - barre du haut fixe : logo, actions du menu (SQL command, Import, Export…) en liens « Following / Browse », fil
+     d'Ariane en recherche centrée (pilule sombre, bouton loupe), puis le sélecteur de thème, la déconnexion et
+     l'avatar à l'initiale de l'utilisateur ;
+   - à gauche, la colonne « RECOMMENDED CHANNELS » : la base, puis les tables en chaînes (avatar rond coloré qui ouvre
+     les données, nom en gras, catégorie « Database », point rouge et nombre de spectateurs, décoratifs), la courante
+     éclairée ;
+   - en tête de page, la chaîne : avatar cerclé de rouge, badge « LIVE », titre, bouton « Follow » (décoratifs) ; les
+     liens de la table en onglets « Home / About / Schedule / Videos » soulignés de violet ; des tableaux sombres, des
+     cases violettes, des boutons violets ;
+   - les messages de succès en message de discussion (badges, « Adminer » en couleur), les erreurs sobres en rouge ;
+   - la connexion en colonne de discussion d'un direct : la vignette du direct (badge LIVE, spectateurs), « STREAM
+     CHAT », quelques messages, puis les champs et le bouton violet « Login » ; elle n'imite pas la page de connexion
+     de Twitch. Aucune animation.
+   Mobile : barre du haut (bouton du menu, logo), le menu en volet, le compte en tête. Pas de police embarquée. */
+
+:root[data-theme="twitch"] {
+  /* palette Twitch (sombre) */
+  --page: #0e0e10; --bar: #18181b; --side-bg: #1f1f23; --card: #18181b; --card-2: #1f1f23; --hover: #26262c;
+  --line: #2f2f35; --field: #7a7a85; --ink: #efeff1; --ink-2: #adadb8;
+  --purple: #9146ff; --purple-l: #bf94ff; --btn: #772ce8; --btn-h: #5c16c5; --btn-a: #451093;
+  --purple-tint: rgb(145 70 255 / .18);
+  --sec: #2f2f35; --sec-h: #3a3a42; --sec-a: #26262c;
+  --red: #eb0400; --red-text: #ff8280; --red-h: #bf0300; --red-tint: rgb(235 4 0 / .14);
+  --pop-shadow: 0 4px 12px rgb(0 0 0 / .6), 0 0 0 1px var(--line);
+
+  --bg: var(--page); --surface: var(--card); --surface-2: var(--card-2); --text: var(--ink); --muted: var(--ink-2); --border: var(--line);
+  --accent: var(--btn); --on-accent: #ffffff; --accent-text: var(--purple-l);
+  --ok: #00f593; --err: var(--red-text); --on-err: #000000;
+  --jush-str: #2ee88a; --jush-num: #ffb238; --jush-id: #ff7ed0;
+  --shadow: none;
+  color-scheme: dark;
+
+  --radius: 6px; --radius-sm: 4px; --pill: 9999px;
+  --fs: 14px; --pad-y: 5px; --pad-x: 10px;
+  --font: Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--card-2); --th-text: var(--ink-2);
+  --zebra: transparent; --row-hover: var(--hover);
+  --lit: var(--hover); --dim: var(--card-2);
+
+  --hdr: 50px;                                   /* barre du haut */
+  --side: 240px;                                 /* colonne des chaînes */
+  --search-l: 540px;                             /* bande de la recherche : de la fin des actions… */
+  --account: 300px;                              /* …au compte (sélecteur, déconnexion, avatar) */
+
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239146ff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6'%3E%3Cellipse cx='16' cy='9' rx='8' ry='3'/%3E%3Cpath d='M8 9V22.5c0 1.68 3.60 3.00 8 3.00s8 -1.32 8 -3.00V9M8 15.75c0 1.68 3.60 3.00 8 3.00s8 -1.32 8 -3.00'/%3E%3C/g%3E%3C/svg%3E");
+  --chan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%239146ff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.6'%3E%3Cellipse cx='32' cy='21' rx='13' ry='4.8'/%3E%3Cpath d='M19 21V43c0 2.69 5.85 4.80 13 4.80s13 -2.11 13 -4.80V21M19 32.0c0 2.69 5.85 4.80 13 4.80s13 -2.11 13 -4.80'/%3E%3C/g%3E%3C/svg%3E");
+  --me: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3CclipPath id='c'%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3C/clipPath%3E%3Ccircle cx='20' cy='20' r='20' fill='%2300a67e'/%3E%3Cg clip-path='url(%23c)' fill='%23fff'%3E%3Ccircle cx='20' cy='16' r='6.5'/%3E%3Cellipse cx='20' cy='34' rx='12.5' ry='9'/%3E%3C/g%3E%3C/svg%3E");
+  --chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='196' viewBox='0 0 300 196'%3E%3Ctext x='0' y='20' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13' fill='%23adadb8'%3EWelcome to the chat room!%3C/text%3E%3Cg transform='translate(0 38)'%3E%3Crect width='18' height='18' rx='3' fill='%239146ff'/%3E%3Cpath d='M9 3.2l1.7 3.5 3.8.5-2.8 2.6.7 3.8L9 11.8l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z' fill='%23fff'/%3E%3C/g%3E%3Ctext x='24' y='52' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13'%3E%3Ctspan fill='%23ff7f50' font-weight='700' textLength='62' lengthAdjust='spacingAndGlyphs'%3Epgsql_pro%3C/tspan%3E%3Ctspan fill='%23efeff1'%3E: who tried the export?%3C/tspan%3E%3C/text%3E%3Cg transform='translate(0 70)'%3E%3Crect width='18' height='18' rx='3' fill='%2300a67e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cellipse cx='9' cy='5.2' rx='4.8' ry='1.8'/%3E%3Cpath d='M4.2 5.2V12.8c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80V5.2M4.2 9.0c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80'/%3E%3C/g%3E%3C/g%3E%3Ctext x='24' y='84' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13'%3E%3Ctspan fill='%232ee88a' font-weight='700' textLength='78' lengthAdjust='spacingAndGlyphs'%3Equery_queen%3C/tspan%3E%3Ctspan fill='%23efeff1'%3E: %3C/tspan%3E%3C/text%3E%3Cg transform='translate(112 68)'%3E%3Crect width='22' height='22' rx='5' fill='%239146ff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cellipse cx='11' cy='6.5' rx='6' ry='2.2'/%3E%3Cpath d='M5 6.5V16.0c0 1.23 2.70 2.20 6 2.20s6 -0.97 6 -2.20V6.5M5 11.25c0 1.23 2.70 2.20 6 2.20s6 -0.97 6 -2.20'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(138 68)'%3E%3Crect width='22' height='22' rx='5' fill='%239146ff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7'%3E%3Cellipse cx='11' cy='6.5' rx='6' ry='2.2'/%3E%3Cpath d='M5 6.5V16.0c0 1.23 2.70 2.20 6 2.20s6 -0.97 6 -2.20V6.5M5 11.25c0 1.23 2.70 2.20 6 2.20s6 -0.97 6 -2.20'/%3E%3C/g%3E%3C/g%3E%3Ctext x='0' y='116' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13'%3E%3Ctspan fill='%235fa8ff' font-weight='700' textLength='78' lengthAdjust='spacingAndGlyphs'%3Enull_pointer%3C/tspan%3E%3Ctspan fill='%23efeff1'%3E: is it LIVE? it is!%3C/tspan%3E%3C/text%3E%3Cg transform='translate(0 134)'%3E%3Crect width='18' height='18' rx='3' fill='%23e6007e'/%3E%3Cpath transform='translate(3 2.6) scale(.5)' d='M12 20.5s-8.5-5.1-8.5-11A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.7c0 5.9-8.5 11-8.5 11z' fill='%23fff'/%3E%3C/g%3E%3Ctext x='24' y='148' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13'%3E%3Ctspan fill='%23ffb238' font-weight='700' textLength='76' lengthAdjust='spacingAndGlyphs'%3Emariadb_fan%3C/tspan%3E%3Ctspan fill='%23efeff1'%3E: GG%3C/tspan%3E%3C/text%3E%3Cpath transform='translate(132 131) scale(.9)' d='M12 20.5s-8.5-5.1-8.5-11A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.7c0 5.9-8.5 11-8.5 11z' fill='%23ff4f8b'/%3E%3Cpath transform='translate(154 132)' d='M11 1.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L11 16l-5.9 3.3 1.3-6.5L1.5 8.3l6.6-.8z' fill='%23ffca28' stroke='%23b8860b' stroke-width='1'/%3E%3Cg transform='translate(0 166)'%3E%3Crect width='18' height='18' rx='3' fill='%2300a67e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cellipse cx='9' cy='5.2' rx='4.8' ry='1.8'/%3E%3Cpath d='M4.2 5.2V12.8c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80V5.2M4.2 9.0c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(22 166)'%3E%3Crect width='18' height='18' rx='3' fill='%239146ff'/%3E%3Cpath d='M9 3.2l1.7 3.5 3.8.5-2.8 2.6.7 3.8L9 11.8l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z' fill='%23fff'/%3E%3C/g%3E%3Ctext x='46' y='180' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13'%3E%3Ctspan fill='%23bf94ff' font-weight='700' textLength='60' lengthAdjust='spacingAndGlyphs'%3EAdminBot%3C/tspan%3E%3Ctspan fill='%23efeff1'%3E: log in below to chat%3C/tspan%3E%3C/text%3E%3C/svg%3E");
+  --stream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%' cy='45%' r='70%'%3E%3Cstop offset='0' stop-color='%233b1a73'/%3E%3Cstop offset='.55' stop-color='%231b0f33'/%3E%3Cstop offset='1' stop-color='%230b0814'/%3E%3C/radialGradient%3E%3CradialGradient id='h' cx='50%' cy='50%' r='50%'%3E%3Cstop offset='0' stop-color='%239146ff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%239146ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23g)'/%3E%3Cg stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M0 30H640'/%3E%3Cpath d='M0 60H640'/%3E%3Cpath d='M0 90H640'/%3E%3Cpath d='M0 120H640'/%3E%3Cpath d='M0 150H640'/%3E%3Cpath d='M0 180H640'/%3E%3Cpath d='M0 210H640'/%3E%3Cpath d='M0 240H640'/%3E%3Cpath d='M0 270H640'/%3E%3Cpath d='M0 300H640'/%3E%3Cpath d='M0 330H640'/%3E%3Cpath d='M40 0V360'/%3E%3Cpath d='M80 0V360'/%3E%3Cpath d='M120 0V360'/%3E%3Cpath d='M160 0V360'/%3E%3Cpath d='M200 0V360'/%3E%3Cpath d='M240 0V360'/%3E%3Cpath d='M280 0V360'/%3E%3Cpath d='M320 0V360'/%3E%3Cpath d='M360 0V360'/%3E%3Cpath d='M400 0V360'/%3E%3Cpath d='M440 0V360'/%3E%3Cpath d='M480 0V360'/%3E%3Cpath d='M520 0V360'/%3E%3Cpath d='M560 0V360'/%3E%3Cpath d='M600 0V360'/%3E%3C/g%3E%3Ccircle cx='320' cy='170' r='150' fill='url(%23h)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10'%3E%3Cellipse cx='320' cy='112' rx='74' ry='24'/%3E%3Cpath d='M246 112V228c0 13.44 33.30 24.00 74 24.00s74 -10.56 74 -24.00V112M246 170.0c0 13.44 33.30 24.00 74 24.00s74 -10.56 74 -24.00'/%3E%3C/g%3E%3Cg transform='translate(470 250)'%3E%3Crect width='120' height='70' rx='8' fill='%230e0e10' fill-opacity='.7'/%3E%3Cpath d='M14 52l18-20 16 12 22-26 18 14 18-16' fill='none' stroke='%232ee88a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(50 250)'%3E%3Crect width='150' height='70' rx='8' fill='%230e0e10' fill-opacity='.7'/%3E%3Cpath d='M14 18h70M14 34h110M14 50h86' stroke='%23bf94ff' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  --live: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='22' viewBox='0 0 170 22'%3E%3Crect width='42' height='20' y='1' rx='4' fill='%23eb0400'/%3E%3Ctext x='21' y='15.5' text-anchor='middle' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='12' font-weight='700' fill='%23fff'%3ELIVE%3C/text%3E%3Crect x='48' y='1' width='112' height='20' rx='4' fill='%23000' fill-opacity='.6'/%3E%3Ccircle cx='60' cy='11' r='4' fill='%23eb0400'/%3E%3Ctext x='70' y='15.5' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='12' font-weight='600' fill='%23fff'%3E1,337 viewers%3C/text%3E%3C/svg%3E");
+  --follow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='30' viewBox='0 0 92 30'%3E%3Crect width='92' height='30' rx='4' fill='%23772ce8'/%3E%3Cpath transform='translate(10 5) scale(.83)' d='M12 20.5s-8.5-5.1-8.5-11A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.7c0 5.9-8.5 11-8.5 11z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ctext x='35' y='19.5' font-family='Inter,Roobert,Helvetica Neue,Helvetica,Arial,sans-serif' font-size='13' font-weight='700' fill='%23fff'%3EFollow%3C/text%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23efeff1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --points: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='%23bf94ff' stroke-width='2'/%3E%3Cpath d='M6.5 10a3.5 3.5 0 0 1 3.5-3.5' fill='none' stroke='%23bf94ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 4.5 4.5'/%3E%3C/g%3E%3C/svg%3E");
+  --i-sql: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='19' height='17' rx='3'/%3E%3Cpath d='m7 9 3 3-3 3M12.5 15.5H17'/%3E%3C/g%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v11.5M7.2 9.8 12 14.6l4.8-4.8M3.5 15v4a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-export: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15V3.5M7.5 8 12 3.5 16.5 8M3.5 14v5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4.5v15M4.5 12h15' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-stack: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.6'/%3E%3Cpath d='M5 6V18c0 1.46 3.15 2.60 7 2.60s7 -1.14 7 -2.60V6M5 12.0c0 1.46 3.15 2.60 7 2.60s7 -1.14 7 -2.60'/%3E%3C/g%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.2 4.3 19.7 8.8 8.5 20H4v-4.5zM13 6.5l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17M3.5 12h17M3.5 17.5h17' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 5h2v6.5H9zm0 8h2v2H9z'/%3E%3C/svg%3E");
+}
+/* poignée des barres de défilement à 3:1 au moins sur les fonds sombres (voir base.css) */
+:root[data-theme="twitch"], :root[data-theme="twitch"] * { scrollbar-color: var(--field) transparent; }
+/* focus clavier : anneau violet clair (8:1 sur le fond) */
+:root[data-theme="twitch"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--purple-l); outline-offset: 2px; }
+
+/* ---------- Page : fond presque noir, texte clair, liens violets ---------- */
+:root[data-theme="twitch"] body { color: var(--ink); font: 400 var(--fs)/20px var(--font); }
+:root[data-theme="twitch"] h3 { margin: 20px 0 8px; font: 700 16px/22px var(--font-heading); }
+:root[data-theme="twitch"] a:is(:link, :visited) { color: var(--purple-l); font-weight: 400; }
+:root[data-theme="twitch"] a:is(:link, :visited):hover { color: var(--purple-l); text-decoration: underline; }
+:root[data-theme="twitch"] code { padding: 1px 5px; border-radius: 4px; background: var(--card-2); color: var(--ink); font-size: 13px; }
+:root[data-theme="twitch"] pre.jush { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+:root[data-theme="twitch"] hr { border: 0; border-top: 1px solid var(--line); }
+:root[data-theme="twitch"] mark { background: var(--purple-tint); color: var(--ink); }
+:root[data-theme="twitch"] .time { color: var(--ink-2); font-size: 12px; }
+
+/* ---------- Barre du haut, peinte par body::before ---------- */
+:root[data-theme="twitch"] body::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); pointer-events: none;
+  background: var(--bar); box-shadow: 0 1px 0 var(--line), 0 2px 6px rgb(0 0 0 / .5);
+}
+@media not all and (max-width: 800px) {
+  :root[data-theme="twitch"] #menu { top: var(--hdr); left: 0; width: var(--side); }
+  :root[data-theme="twitch"] #content { margin: var(--hdr) 0 0 var(--side); padding: 20px 30px 30px; --content-end: 30px; }
+  /* recherche : centrée dans la bande libre entre les actions et le compte (switcher.js n'arrête que le texte) */
+  :root[data-theme="twitch"] #breadcrumb {
+    top: 7px; left: var(--search-l); right: var(--account); width: min(400px, calc(100vw - var(--search-l) - var(--account))); margin-inline: auto;
+  }
+  :root[data-theme="twitch"] .logout {
+    top: 0; right: 0; height: var(--hdr); box-sizing: border-box; margin: 0; padding: 0 14px 0 8px;
+    display: flex; align-items: center; gap: 10px; background: var(--bar); box-shadow: none;
+  }
+  /* une fois connecté, le menu part du haut de la fenêtre : sa première rangée est dans la barre (le logo et la version,
+     puis les actions, qui débordent de la colonne : largeur de leur contenu), le reste dessous */
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu {
+    top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; padding-top: 0;
+  }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu > * { grid-column: 1 / -1; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu > h1 { grid-column: 1; grid-row: 1; height: var(--hdr); padding-left: 10px; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu > p.links {
+    grid-column: 2; grid-row: 1; width: max-content; max-width: calc(100vw - 160px); height: var(--hdr); margin-left: 14px;
+  }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu > form:has(#dbs) { margin-top: 10px; }
+  /* une fois connecté : barre et colonne fixes, le contenu passe dessous ; la colonne est peinte sur le fond de la
+     page (motif de html, fixe), elle couvre ainsi toute la hauteur quelle que soit la longueur du menu */
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) {
+    --bg-pattern: linear-gradient(90deg, var(--side-bg) 0 var(--side), var(--line) 0 calc(var(--side) + 1px), transparent 0);
+    scroll-padding-top: calc(var(--hdr) + 8px);
+  }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) body::before { position: fixed; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: fixed; z-index: 3; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #foot .logout { position: fixed; z-index: 4; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu { z-index: 3; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hdr); }
+}
+
+/* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les onglets (sur une ligne, découpés ou
+   défilants) ne doivent pas l'élargir, sinon la page déborde ; les tableaux larges défilent dans leur cadre */
+:root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
+
+/* textes de décor (« LIVE », « Database », « STREAM CHAT »…) : « content: "…" / "" » les tait aux lecteurs d'écran ; la
+   déclaration simple qui précède sert aux navigateurs qui ignorent cette syntaxe */
+/* fil d'Ariane : recherche en pilule sombre, bouton loupe gris à droite */
+:root[data-theme="twitch"] #breadcrumb {
+  height: 36px; box-sizing: border-box; padding: 0 48px 0 12px; border: 1px solid #3d3d44; border-radius: 6px;
+  background: var(--page); color: var(--ink-2); font: 400 14px/34px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="twitch"] #breadcrumb::after {
+  content: ""; position: absolute; top: -1px; right: -1px; bottom: -1px; width: 36px; border-radius: 0 6px 6px 0;
+  background: var(--sec);
+}
+:root[data-theme="twitch"] #breadcrumb::before {
+  content: ""; position: absolute; z-index: 1; top: 8px; right: 8px; width: 18px; height: 18px; background-color: var(--ink); mask: var(--i-search) center / 18px no-repeat;
+}
+:root[data-theme="twitch"] #breadcrumb:focus-within { border-color: var(--purple-l); }
+:root[data-theme="twitch"] #breadcrumb a:is(:link, :visited) { color: var(--ink); font-weight: 600; }
+:root[data-theme="twitch"] #breadcrumb a:is(:link, :visited):hover { color: var(--purple-l); text-decoration: none; }
+:root[data-theme="twitch"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+
+/* compte : sélecteur, déconnexion (bouton gris), avatar à l'initiale (le nom entier reste lu) */
+:root[data-theme="twitch"] .logout span[title=Username] {
+  order: 3; display: inline-block; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--purple);
+  color: #fff; font: 700 0/30px var(--font); text-align: center; overflow: hidden; cursor: default;
+}
+:root[data-theme="twitch"] .logout span[title=Username]::first-letter { font-size: 15px; text-transform: uppercase; }
+:root[data-theme="twitch"] .logout #logout {
+  order: 2; min-height: 30px; margin: 0; padding: 0 10px; border: 1px solid transparent; border-radius: 4px; background: var(--sec);
+  color: var(--ink); font: 600 13px/28px var(--font); box-shadow: none;
+}
+:root[data-theme="twitch"] .logout #logout:hover { background: var(--sec-h); transform: none; filter: none; }
+:root[data-theme="twitch"] .logout #logout:active { background: var(--sec-a); }
+
+/* sélecteur de thème : bouton gris de la barre */
+:root[data-theme="twitch"] #kawaii-switcher { top: 7px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font-size: 13px; }
+:root[data-theme="twitch"] #kawaii-switcher.in-bar { order: 1; top: auto; margin: 0; }
+:root[data-theme="twitch"] #kawaii-switcher button.theme {
+  min-height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 4px; background: var(--sec); color: var(--ink); font-weight: 600;
+}
+:root[data-theme="twitch"] #kawaii-switcher button.theme:hover,
+:root[data-theme="twitch"] #kawaii-switcher button.theme[aria-expanded="true"] { background: var(--sec-h); }
+:root[data-theme="twitch"] #kawaii-switcher button.theme:active { background: var(--sec-a); }
+:root[data-theme="twitch"] #kawaii-themes { border: 0; border-radius: 6px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="twitch"] #kawaii-themes button.pick { border-radius: 4px; }
+:root[data-theme="twitch"] #kawaii-themes button.pick:hover { background: var(--hover); }
+:root[data-theme="twitch"] #kawaii-themes button.pick[aria-current] { border-inline-start-color: var(--purple); background: var(--purple-tint); }
+
+/* ---------- Colonne de gauche : la base, puis les tables en chaînes recommandées ---------- */
+:root[data-theme="twitch"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 10px 0 12px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="twitch"] #menu > * { order: 4; }
+:root[data-theme="twitch"] #menu > h1 { order: 0; }
+:root[data-theme="twitch"] #menu > p.links { order: 1; }
+:root[data-theme="twitch"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="twitch"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="twitch"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="twitch"] #menu a:hover { background: none; }
+
+/* logo : la pile sur le carré violet (le texte « Adminer » reste lu), version en gris */
+:root[data-theme="twitch"] #menu h1 { display: flex; align-items: center; gap: 8px; box-sizing: border-box; margin: 0; padding: 0; border: 0; }
+:root[data-theme="twitch"] #h1 {
+  display: inline-block; width: 36px; height: 36px; border-radius: 6px; background: var(--logo) center / 32px no-repeat;
+  font: 700 0/0 var(--font);
+}
+:root[data-theme="twitch"] #h1 img { display: none; }
+:root[data-theme="twitch"] #menu #h1:hover { background-color: var(--hover); text-decoration: none; }
+:root[data-theme="twitch"] #menu .version { margin: 0; color: var(--ink-2); font: 400 12px/16px var(--font); }
+:root[data-theme="twitch"] #menu .version a:is(:link, :visited) { color: var(--purple-l); }
+
+/* actions du menu : liens de la barre en gras, violets au survol, le courant violet souligné */
+:root[data-theme="twitch"] #menu > p.links { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; }
+:root[data-theme="twitch"] #menu > p.links a {
+  --icon: var(--i-sql);
+  position: relative; display: inline-flex; align-items: center; flex: none; box-sizing: border-box; height: 40px; margin: 0; padding: 0 9px;
+  border: 0; border-radius: 4px; background: none; color: var(--ink); font: 600 15px/40px var(--font); text-align: start; white-space: nowrap;
+  transition: color .1s;
+}
+:root[data-theme="twitch"] #menu > p.links a[href*="&import="] { --icon: var(--i-import); }
+:root[data-theme="twitch"] #menu > p.links a[href*="&dump="] { --icon: var(--i-export); }
+:root[data-theme="twitch"] #menu > p.links a:is([href*="&create="], [href*="&database="]) { --icon: var(--i-plus); }
+:root[data-theme="twitch"] #menu > p.links a:hover { background: none; color: var(--purple-l); text-decoration: none; }
+:root[data-theme="twitch"] #menu > p.links a.active { background: none; color: var(--purple-l); }
+:root[data-theme="twitch"] #menu > p.links a.active::after {
+  content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 2px; border-radius: 1px; background: var(--purple-l);
+}
+:root[data-theme="twitch"] #menu > p.links a:focus-visible { outline-offset: -2px; }
+
+/* base : intertitre en petites capitales, liste sombre */
+:root[data-theme="twitch"] #menu #dbs { margin: 0 0 6px; padding: 0 10px; }
+:root[data-theme="twitch"] #menu :is(#dbs, #lang) label { display: flex; flex-direction: column; align-items: stretch; gap: 6px; color: var(--ink); font: 600 0/0 var(--font); }
+:root[data-theme="twitch"] #menu #dbs label::before { content: "DATABASE"; content: "DATABASE" / ""; font-size: 13px; line-height: 18px; letter-spacing: .02em; }
+:root[data-theme="twitch"] #menu #lang label::before { content: "LANGUAGE"; content: "LANGUAGE" / ""; font-size: 13px; line-height: 18px; letter-spacing: .02em; }
+:root[data-theme="twitch"] #menu :is(#dbs, #lang) select { min-width: 0; font-weight: 400; font-size: 13px; }
+:root[data-theme="twitch"] #menu #lang { position: static; margin: 12px 10px 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
+
+/* tables : chaînes recommandées. Grille : l'avatar (le lien « données », rond coloré à pile blanche), le nom en gras et
+   la catégorie dessous (décorative), le point rouge et les spectateurs à droite (décoratifs) */
+:root[data-theme="twitch"] #tables { margin: 0; padding: 0; }
+/* titre « RECOMMENDED CHANNELS » sous la base, hors de la liste (elle défile jusqu'à la table courante) */
+:root[data-theme="twitch"] #tables::before { content: none; }
+:root[data-theme="twitch"] #menu:has(#tables) > form:has(#dbs)::after {
+  content: "RECOMMENDED CHANNELS"; content: "RECOMMENDED CHANNELS" / ""; display: block; margin: 14px 10px 6px; color: var(--ink); font: 600 13px/18px var(--font); letter-spacing: .02em;
+}
+:root[data-theme="twitch"] #tables li {
+  --av: var(--purple);
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 10px; align-items: center;
+  min-height: 42px; box-sizing: border-box; margin: 0; padding: 5px 10px; border-radius: 0;
+}
+:root[data-theme="twitch"] #tables li:nth-child(6n+2) { --av: #00a67e; }
+:root[data-theme="twitch"] #tables li:nth-child(6n+3) { --av: #e66a00; }
+:root[data-theme="twitch"] #tables li:nth-child(6n+4) { --av: #d6248f; }
+:root[data-theme="twitch"] #tables li:nth-child(6n+5) { --av: #1f69ff; }
+:root[data-theme="twitch"] #tables li:nth-child(6n) { --av: #b8860b; }
+:root[data-theme="twitch"] #tables li:hover { background: var(--hover); }
+:root[data-theme="twitch"] #tables li::before {
+  content: "Database"; content: "Database" / ""; grid-area: 2 / 2; color: var(--ink-2); font: 400 13px/16px var(--font);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="twitch"] #tables li:has(a.view)::before { content: "View"; content: "View" / ""; }
+:root[data-theme="twitch"] #tables li::after {
+  content: "1.2K"; content: "1.2K" / ""; grid-area: 1 / 3; padding: 0 0 0 14px; color: var(--ink); font: 400 13px/16px var(--font);
+  background: radial-gradient(circle, var(--red) 0 4px, transparent 4.5px) 0 center / 9px 9px no-repeat;
+}
+:root[data-theme="twitch"] #tables li:nth-child(4n+2)::after { content: "348"; content: "348" / ""; }
+:root[data-theme="twitch"] #tables li:nth-child(4n+3)::after { content: "15.7K"; content: "15.7K" / ""; }
+:root[data-theme="twitch"] #tables li:nth-child(4n)::after { content: "86"; content: "86" / ""; }
+:root[data-theme="twitch"] #tables :is(a.structure, a.view) {
+  grid-area: 1 / 2; padding: 0; border-radius: 2px; color: var(--ink); font: 600 14px/18px var(--font);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+:root[data-theme="twitch"] #tables :is(a.structure, a.view)::before { content: none; }
+:root[data-theme="twitch"] #tables a.view { font-style: italic; }
+:root[data-theme="twitch"] #menu #tables :is(a.structure, a.view):hover { background: none; color: var(--ink); text-decoration: underline; }
+:root[data-theme="twitch"] #tables :is(a.structure, a.view):focus-visible { outline-offset: 1px; }
+/* avatar : flex et interligne nul, le texte caché « select » ne fait pas de seconde ligne sous le pictogramme */
+:root[data-theme="twitch"] #tables a.select {
+  grid-area: 1 / 1 / 3 / 2; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0; padding: 0;
+  border-radius: 50%; background-color: var(--av); opacity: 1; line-height: 0;
+}
+:root[data-theme="twitch"] #tables a.select::before { content: ""; flex: none; width: 18px; height: 18px; background-color: #fff; mask: var(--i-stack) center / 18px no-repeat; }
+:root[data-theme="twitch"] #menu #tables a.select:hover { background-color: var(--av); box-shadow: 0 0 0 2px var(--side-bg), 0 0 0 4px var(--purple-l); }
+:root[data-theme="twitch"] #tables a.select:focus-visible { outline-offset: 2px; }
+/* la table ouverte : ligne éclairée, nom violet */
+:root[data-theme="twitch"] #tables li:has(a.active) { background: var(--hover); box-shadow: inset 3px 0 0 var(--purple); }
+:root[data-theme="twitch"] #tables li:has(a.active) :is(a.structure, a.view) { color: var(--purple-l); }
+:root[data-theme="twitch"] #menu .message { margin: 4px 10px 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink-2); }
+:root[data-theme="twitch"] #menu .message::before { content: none; }
+
+/* ---------- En-tête de chaîne : avatar cerclé de rouge, badge LIVE, titre, « Follow » (décoratifs, sauf le titre) ---------- */
+:root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2 {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; box-sizing: border-box;
+  min-height: 76px; margin: 0 0 14px; padding: 4px 110px 4px 84px; background: var(--follow) right 0 top 23px / 92px 30px no-repeat;
+  color: var(--ink); font: 700 20px/26px var(--font-heading); overflow-wrap: anywhere;
+}
+:root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2::before {
+  content: ""; position: absolute; left: 4px; top: 6px; width: 64px; height: 64px; border-radius: 50%; background: var(--chan) center / 64px no-repeat;
+  box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--red);
+}
+:root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2::after {
+  content: "LIVE"; content: "LIVE" / ""; position: absolute; left: 17px; top: 62px; padding: 0 5px; border-radius: 4px;
+  background: var(--red); color: #fff; font: 700 12px/18px var(--font); letter-spacing: .02em;
+}
+
+/* ---------- Liens de la table : onglets soulignés de violet ; les autres liens en boutons gris ---------- */
+:root[data-theme="twitch"] #content .links { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink-2); }
+:root[data-theme="twitch"] #content .links a {
+  display: inline-flex; align-items: center; min-height: 30px; box-sizing: border-box; margin: 0; padding: 0 10px; border: 1px solid transparent;
+  border-radius: 4px; background: var(--sec); color: var(--ink); font: 600 13px/28px var(--font);
+}
+:root[data-theme="twitch"] #content .links a:hover { background: var(--sec-h); color: var(--ink); text-decoration: none; }
+:root[data-theme="twitch"] #content .links a:active { background: var(--sec-a); }
+:root[data-theme="twitch"] #content .links:has(a.active) {
+  flex-wrap: nowrap; gap: 18px; margin: 0 0 18px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+}
+:root[data-theme="twitch"] #content .links:has(a.active) a {
+  position: relative; flex: none; min-height: 40px; padding: 0 2px; border: 0; border-radius: 0; background: none; color: var(--ink);
+  font: 600 15px/40px var(--font); white-space: nowrap;
+}
+:root[data-theme="twitch"] #content .links:has(a.active) a:hover { color: var(--purple-l); }
+:root[data-theme="twitch"] #content .links:has(a.active) a.active { color: var(--purple-l); }
+:root[data-theme="twitch"] #content .links:has(a.active) a.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--purple-l);
+}
+:root[data-theme="twitch"] #content .links a:focus-visible { outline-offset: -2px; }
+
+/* ---------- Tableaux : sombres, en-têtes gris en gras, survol éclairé ---------- */
+:root[data-theme="twitch"] table { --table-r: 6px; --table-bw: 1px; border-color: var(--line); background: var(--card); box-shadow: none; }
+:root[data-theme="twitch"] :is(th, td) { border-color: var(--line); border-bottom: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="twitch"] thead :is(th, td, td.hover) { border-bottom-color: var(--line); background: var(--card-2); color: var(--ink-2); font: 600 13px/18px var(--font); white-space: nowrap; }
+:root[data-theme="twitch"] thead th .column { border: 0; border-radius: 6px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="twitch"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--hover); color: var(--ink); }
+:root[data-theme="twitch"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
+:root[data-theme="twitch"] .odds tbody tr { background: transparent; }
+:root[data-theme="twitch"] tbody tr:hover :is(td, th) { background: var(--hover); }
+:root[data-theme="twitch"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="twitch"] .checkable tbody td { height: 38px; padding-block: 0; }
+/* ligne cochée : teinte violette, liseré violet à gauche */
+:root[data-theme="twitch"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="twitch"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--purple-tint); }
+:root[data-theme="twitch"].js .checkable .checked > :first-child { box-shadow: inset 3px 0 0 var(--purple); }
+:root[data-theme="twitch"] tbody td.number { font-variant-numeric: tabular-nums; }
+/* case de sélection, puis crayon « edit » (cible de 28 px) */
+:root[data-theme="twitch"] :is(td, th).check { width: 1%; padding-inline: 12px 6px; text-align: start; white-space: nowrap; }
+:root[data-theme="twitch"] td.check a.edit {
+  position: relative; display: inline-block; width: 28px; height: 28px; margin: -4px 2px -4px 0; border-radius: 4px; font-size: 0; vertical-align: middle;
+}
+:root[data-theme="twitch"] td.check a.edit::before { content: ""; position: absolute; inset: 5px; background-color: var(--ink-2); mask: var(--i-pencil) center / 17px no-repeat; }
+:root[data-theme="twitch"] td.check a.edit:hover { background: var(--sec-h); }
+:root[data-theme="twitch"] td.check a.edit:hover::before { background-color: var(--ink); }
+
+/* ---------- Filtres de la page « Sélectionner » ---------- */
+:root[data-theme="twitch"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+:root[data-theme="twitch"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="twitch"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 0; border: 0; background: none; }
+:root[data-theme="twitch"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0 0 0 4px; background: none; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="twitch"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5.5em; min-width: 0; }
+:root[data-theme="twitch"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : encadrés sombres ; repliées, boutons gris à chevron ---------- */
+:root[data-theme="twitch"] fieldset { padding: 8px 14px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); box-shadow: none; }
+:root[data-theme="twitch"] legend { padding: 0 6px; background: none; border-radius: 0; color: var(--ink); font-weight: 600; }
+:root[data-theme="twitch"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 10px; height: 6px; margin-left: 8px; vertical-align: 2px; background: var(--chev) center / 10px 6px no-repeat; rotate: 180deg;
+}
+:root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border: 1px solid transparent; border-radius: 4px; background: var(--sec); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { display: inline-block; padding: 0 10px; color: var(--ink); font-weight: 600; font-size: 13px; line-height: 28px; }
+:root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--sec-h); transform: none; }
+:root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); text-decoration: none; }
+:root[data-theme="twitch"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 6px; background: none; }
+:root[data-theme="twitch"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="twitch"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="twitch"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+:root[data-theme="twitch"] :is(fieldset > legend a, a.toggle) { display: inline-block; line-height: 24px; }
+
+/* pied collant (actions, pagination) : bandeau sombre à filet, d'un bord à l'autre du contenu */
+:root[data-theme="twitch"] .footer { margin-inline: calc(-1 * var(--content-end)); }
+:root[data-theme="twitch"] .footer, :root[data-theme="twitch"] .footer > div { background: none; }
+:root[data-theme="twitch"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px var(--content-end);
+  background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 10px rgb(0 0 0 / .4);
+}
+:root[data-theme="twitch"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; }
+:root[data-theme="twitch"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="twitch"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- Formulaires : champs sombres au contour gris, violets au focus ---------- */
+:root[data-theme="twitch"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="twitch"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 30px; box-sizing: border-box; padding: 4px 9px; border: 1px solid var(--field); border-radius: 4px; background-color: var(--card-2);
+  color: var(--ink); font: 400 14px/20px var(--font); box-shadow: none;
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) ; contour transparent : visible en couleurs forcées */
+:root[data-theme="twitch"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--purple-l); background-color: #000; box-shadow: 0 0 0 1px var(--purple-l); outline: 2px solid transparent;
+}
+:root[data-theme="twitch"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--card); color: var(--ink-2); }
+:root[data-theme="twitch"] input::placeholder { color: var(--ink-2); opacity: 1; }
+:root[data-theme="twitch"] select:not([multiple]) { appearance: none; padding-right: 30px; background: var(--chev) right 10px center / 10px 6px no-repeat, var(--card-2); }
+:root[data-theme="twitch"] select:not([multiple]):hover { border-color: var(--ink-2); }
+:root[data-theme="twitch"] select:not([multiple]):focus { background-color: #000; }
+:root[data-theme="twitch"] select option { background: var(--card); color: var(--ink); }
+:root[data-theme="twitch"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 6px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="twitch"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+/* cases : carrés au contour gris clair, violets pleins une fois cochés ; boutons radio ronds */
+:root[data-theme="twitch"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 16px; height: 16px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -3px;
+  border: 2px solid var(--ink-2); border-radius: 3px; background: none; cursor: pointer;
+}
+:root[data-theme="twitch"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="twitch"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="twitch"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--purple-l); }
+:root[data-theme="twitch"] input[type=checkbox]:checked { border-color: var(--purple); background: var(--check) center / 12px no-repeat, var(--purple); }
+:root[data-theme="twitch"] input[type=checkbox]:indeterminate { border-color: var(--purple); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--purple); }
+:root[data-theme="twitch"] input[type=radio]:checked { border-color: var(--purple-l); background: radial-gradient(circle, var(--purple-l) 0 3px, transparent 3.5px); }
+:root[data-theme="twitch"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs de base.css */
+:root[data-theme="twitch"] input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 2px; }
+:root[data-theme="twitch"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+/* cases des lignes : 18 px, dans une cible de 28 */
+:root[data-theme="twitch"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 18px; height: 18px; margin: 5px; vertical-align: middle; }
+
+/* boutons : violets pleins ; secondaires gris ; suppressions rouges */
+:root[data-theme="twitch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 30px; padding: 0 12px; border: 1px solid transparent; border-radius: 4px; background: var(--btn); color: #fff;
+  font: 600 13px/28px var(--font); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="twitch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--btn-h); transform: none; filter: none; }
+:root[data-theme="twitch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--btn-a); transform: none; box-shadow: none; }
+:root[data-theme="twitch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--purple-l); outline-offset: 2px; }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="twitch"] input[type=button]:not(.icon):not(.link) { background: var(--sec); color: var(--ink); }
+:root[data-theme="twitch"] input[type=button]:not(.icon):not(.link):hover { background: var(--sec-h); }
+:root[data-theme="twitch"] input[type=button]:not(.icon):not(.link):active { background: var(--sec-a); }
+:root[data-theme="twitch"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--red); color: #fff; }
+:root[data-theme="twitch"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--red-h); }
+:root[data-theme="twitch"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):active { background: #990200; }
+:root[data-theme="twitch"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="twitch"] :is(input[type=submit], input[type=button]):disabled:hover { background: var(--sec); color: var(--ink-2); cursor: not-allowed; }
+/* boutons-icônes d'Adminer (ajouter, supprimer une colonne) : pictogramme clair, violet au survol */
+:root[data-theme="twitch"] button.icon { background-color: var(--ink-2); border-radius: 4px; }
+:root[data-theme="twitch"] button.icon:hover { background-color: var(--purple-l); }
+
+/* ---------- Messages : le succès en message de discussion surligné, l'erreur sobre en rouge ---------- */
+/* badges et « Adminer: » en couleur devant le texte (images et texte décoratifs) */
+:root[data-theme="twitch"] #content .message {
+  margin: 12px 0; padding: 6px 12px; border: 0; border-left: 4px solid var(--purple); border-radius: 0 4px 4px 0;
+  background: var(--purple-tint); color: var(--ink); box-shadow: none; font: 400 14px/22px var(--font);
+}
+:root[data-theme="twitch"] #content .message::before {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 18 18'%3E%3Cg transform='translate(0 0)'%3E%3Crect width='18' height='18' rx='3' fill='%2300a67e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cellipse cx='9' cy='5.2' rx='4.8' ry='1.8'/%3E%3Cpath d='M4.2 5.2V12.8c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80V5.2M4.2 9.0c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") "\2002" url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 18 18'%3E%3Cg transform='translate(0 0)'%3E%3Crect width='18' height='18' rx='3' fill='%239146ff'/%3E%3Cpath d='M9 3.2l1.7 3.5 3.8.5-2.8 2.6.7 3.8L9 11.8l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") "\2002" "Adminer: "; content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 18 18'%3E%3Cg transform='translate(0 0)'%3E%3Crect width='18' height='18' rx='3' fill='%2300a67e'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cellipse cx='9' cy='5.2' rx='4.8' ry='1.8'/%3E%3Cpath d='M4.2 5.2V12.8c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80V5.2M4.2 9.0c0 1.01 2.16 1.80 4.8 1.80s4.8 -0.79 4.8 -1.80'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") "\2002" url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 18 18'%3E%3Cg transform='translate(0 0)'%3E%3Crect width='18' height='18' rx='3' fill='%239146ff'/%3E%3Cpath d='M9 3.2l1.7 3.5 3.8.5-2.8 2.6.7 3.8L9 11.8l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") "\2002" "Adminer: " / "";
+  color: #2ee88a; font-weight: 700; vertical-align: 0;
+}
+:root[data-theme="twitch"] #content .message :is(code, .time) { white-space: normal; }
+:root[data-theme="twitch"] .error {
+  position: relative; padding: 10px 14px 10px 44px; border: 1px solid var(--red); border-radius: 6px; background: var(--red-tint); color: var(--ink); box-shadow: none;
+}
+:root[data-theme="twitch"] .error::before {
+  content: ""; position: absolute; left: 14px; top: 11px; width: 20px; height: 20px; background-color: var(--red-text); mask: var(--i-err) center / 20px no-repeat;
+}
+
+/* bulle d'aide (fonctions SQL) */
+:root[data-theme="twitch"] #help { padding: 8px 12px; border: 0; border-radius: 6px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="twitch"] [contenteditable].jush { border-radius: 4px; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--field); }
+:root[data-theme="twitch"] [contenteditable].jush:focus { background: #000; box-shadow: inset 0 0 0 2px var(--purple-l); outline: 2px solid transparent; }
+
+/* ---------- Schéma de la base : tables en cartes ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="twitch"] #schema { margin-bottom: 40px; }
+:root[data-theme="twitch"] #schema .table { padding: 0 8px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); box-shadow: none; line-height: 1.25; }
+:root[data-theme="twitch"] #schema .table a:first-child { font-weight: 700; }
+
+/* ---------- Page de connexion : la colonne de discussion d'un direct ---------- */
+/* Repérée par le champ mot de passe. Deux colonnes : la vignette du direct (#content::before) et sous elle la chaîne
+   (#menuopen, inutile ici) ; la discussion : « STREAM CHAT » (le h2, dont le texte « Login » reste lu), les messages
+   (#content::after), puis le formulaire, à la place de « Send a message » : les champs, « Permanent login », les points
+   de chaîne et le bouton violet. Logo dans la barre, langue sous la discussion. */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(1080px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: calc(var(--hdr) + 24px) 24px 32px;
+}
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto 196px auto;
+  column-gap: 0; align-items: stretch; margin: 0 !important; padding: 0;
+}
+/* vignette du direct : 16:9, badges LIVE et spectateurs */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content::before {
+  content: ""; grid-column: 1; grid-row: 1 / 4; align-self: start; aspect-ratio: 16 / 9;
+  background: var(--live) 12px 12px / 170px 22px no-repeat, var(--stream) center / cover no-repeat, #1b0f33;
+}
+/* la chaîne, sous la vignette : dans la rangée du formulaire, descendue de ce que la vignette (9/16 de la largeur de la
+   colonne : les marges en % se rapportent à elle) dépasse de l'en-tête et des messages (50 + 196 px) */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menuopen {
+  position: static; grid-column: 1; grid-row: 3; align-self: start; display: block; min-height: 64px; margin-top: max(0px, 56.25% - 246px); padding: 14px 20px 0 76px;
+  background: var(--chan) 0 14px / 60px no-repeat; pointer-events: none;
+}
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menuopen button { display: none; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menuopen::before {
+  content: "adminer\A Database management in a single PHP file"; content: "adminer\A Database management in a single PHP file" / "";
+  display: block; white-space: pre-line; color: var(--ink); font: 700 16px/22px var(--font);
+}
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menuopen::after {
+  content: "Software and Game Development"; content: "Software and Game Development" / ""; display: block; color: var(--purple-l); font: 400 14px/20px var(--font);
+}
+/* discussion : en-tête, messages, formulaire, sur la même carte (filet à gauche) */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > :is(h2, form),
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content::after { grid-column: 2; background-color: var(--card); border-left: 1px solid var(--line); }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > h2 {
+  grid-row: 1; display: flex; align-items: center; justify-content: center; height: 50px; box-sizing: border-box; margin: 0; padding: 0;
+  border-bottom: 1px solid var(--line); font: 600 0/0 var(--font);
+}
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > h2::before { content: "STREAM CHAT"; content: "STREAM CHAT" / ""; color: var(--ink); font-size: 13px; line-height: 18px; letter-spacing: .02em; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content::after {
+  content: ""; grid-row: 2; background: var(--chat) 14px calc(100% - 6px) / 300px 196px no-repeat;
+}
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > form { grid-row: 3; margin: 0; padding: 6px 14px 14px; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #ajaxstatus { grid-column: 1 / -1; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > .error { grid-column: 1 / -1; grid-row: 1; margin: 0 0 16px; }
+/* erreur au-dessus : tout descend d'une rangée */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:has(> .error) { grid-template-rows: auto auto 196px auto; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:has(> .error)::before { grid-row: 2 / 5; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:has(> .error) > h2 { grid-row: 2; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:has(> .error)::after { grid-row: 3; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:has(> .error) > form { grid-row: 4; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:has(> .error) #menuopen { grid-row: 4; }
+/* champs : libellé au-dessus, sur toute la largeur */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0; border: 0; background: none; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout tr { margin: 0 0 8px; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout tr:hover :is(th, td) { background: none; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout :is(th, td) { padding: 0; border: 0; background: none; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout th { margin: 0 0 3px; color: var(--ink); font: 600 13px/16px var(--font); text-transform: none; letter-spacing: 0; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; min-height: 34px; }
+/* « Permanent login » sur sa ligne, puis les points de chaîne (décoratifs) et « Login » à droite, comme « Chat » */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 0; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content form > p label { order: 0; flex: 1 0 100%; display: flex; align-items: center; color: var(--ink); cursor: pointer; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content form > p::before {
+  content: "1.2K"; content: "1.2K" / ""; order: 1; flex: 1 1 0; min-width: 0; padding: 0 0 0 26px; background: var(--points) 0 center / 20px no-repeat;
+  color: var(--ink); font: 600 13px/30px var(--font);
+}
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { order: 2; }
+/* logo dans la barre, langue sous la discussion */
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 0; left: 10px; height: var(--hdr); }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #menu #lang { width: 240px; margin: 24px 0 0 auto; padding: 0; border: 0; }
+:root[data-theme="twitch"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; }
+
+/* ---------- Écran moyen : actions en pictogrammes, sélecteur sans son nom ---------- */
+@media (min-width: 801px) and (max-width: 1199px) {
+  :root[data-theme="twitch"] { --side: 220px; --search-l: 330px; --account: 210px; }
+  /* libellés masqués (ils restent lus : nom de chaque lien) */
+  :root[data-theme="twitch"] #menu > p.links a { justify-content: center; width: 40px; padding: 0; font-size: 0; }
+  :root[data-theme="twitch"] #menu > p.links a::before { content: ""; width: 22px; height: 22px; background-color: currentColor; mask: var(--icon) center / 22px no-repeat; }
+  :root[data-theme="twitch"] #menu > p.links a.active::after { left: 6px; right: 6px; }
+  :root[data-theme="twitch"] #kawaii-switcher button.theme .name { display: none; }   /* le bouton garde son nom (aria-label) */
+  :root[data-theme="twitch"] #menu:has(#tables) > form:has(#dbs)::after { font-size: 12px; letter-spacing: 0; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2 { padding-right: 0; background: none; }   /* sans « Follow » */
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+
+/* ---------- Mobile : barre (menu, logo), recherche dans la page, menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) body::after {
+    content: ""; position: absolute; z-index: 2; top: 9px; left: 54px; width: 32px; height: 32px; background: var(--logo) center / 32px no-repeat; pointer-events: none;
+  }
+  :root[data-theme="twitch"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 12px 14px 24px; --content-end: 14px; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 8px; }
+  :root[data-theme="twitch"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: relative; top: auto; left: auto !important; margin: 0 0 14px; }
+  :root[data-theme="twitch"].js #menuopen { top: 3px; left: 4px; z-index: 3; }
+  :root[data-theme="twitch"] #menuopen button.icon { position: relative; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 4px; background: none; font-size: 0; }
+  :root[data-theme="twitch"] #menuopen button.icon::before { content: ""; position: absolute; inset: 10px; background-color: var(--ink); mask: var(--i-menu) center / 22px no-repeat; }
+  :root[data-theme="twitch"] #menuopen button.icon:hover { background: var(--hover); }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2 { min-height: 60px; padding-left: 64px; font-size: 18px; line-height: 24px; background-position: right 0 top 15px; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2::before { width: 48px; height: 48px; background-size: 48px; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2::after { left: 11px; top: 48px; font-size: 12px; line-height: 16px; padding: 0 4px; }
+  /* volet sous la barre ; le compte en tête */
+  :root[data-theme="twitch"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(320px, calc(100% - 40px)); background: var(--side-bg); box-shadow: 4px 0 16px rgb(0 0 0 / .6);
+  }
+  :root[data-theme="twitch"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 8px 0 16px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="twitch"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--bar); box-shadow: none;
+  }
+  :root[data-theme="twitch"].js #foot .logout span[title=Username] {
+    order: 2; flex: 1 1 0; width: auto; min-width: 0; height: auto; padding: 0 0 0 40px; border-radius: 0; background: var(--me) 0 center / 30px no-repeat;
+    font-size: 14px; line-height: 30px; text-align: start; white-space: nowrap; text-overflow: ellipsis;
+  }
+  :root[data-theme="twitch"].js #foot .logout span[title=Username]::first-letter { font-size: inherit; text-transform: none; }
+  :root[data-theme="twitch"].js #foot .logout #logout { order: 3; }
+  :root[data-theme="twitch"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; justify-content: flex-start; margin: 0; }
+  /* actions : liste du volet, pictogramme et libellé */
+  :root[data-theme="twitch"] #menu > p.links {
+    position: static; display: flex; flex-direction: column; align-items: stretch; width: auto; max-width: none; height: auto;
+    margin: 0 0 10px; padding: 0 0 8px; border-bottom: 1px solid var(--line); overflow: visible;
+  }
+  :root[data-theme="twitch"] #menu > p.links a { gap: 14px; height: auto; min-height: 44px; padding: 0 14px; border-radius: 0; font-size: 15px; line-height: 44px; }
+  :root[data-theme="twitch"] #menu > p.links a::before { content: ""; flex: none; width: 20px; height: 20px; background-color: currentColor; mask: var(--icon) center / 20px no-repeat; }
+  :root[data-theme="twitch"] #menu > p.links a:hover { background: var(--hover); }
+  :root[data-theme="twitch"] #menu > p.links a.active { box-shadow: inset 3px 0 0 var(--purple); }
+  :root[data-theme="twitch"] #menu > p.links a.active::after { content: none; }
+  :root[data-theme="twitch"] #menu #dbs { padding: 0 14px; }
+  :root[data-theme="twitch"] #tables li { padding-inline: 14px; }
+  :root[data-theme="twitch"] #menu:has(#tables) > form:has(#dbs)::after { margin-inline: 14px; }
+  :root[data-theme="twitch"] #menu #lang { margin-inline: 14px; }
+
+  /* connexion : une colonne (vignette, chaîne, discussion) */
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) body { padding: calc(var(--hdr) + 14px) 14px 24px; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content { grid-template-columns: 100%; grid-template-rows: none; }
+  /* (:is() avec un id : passe devant les placements de l'écran large) */
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:is(*, :has(> .error)) > :is(h2, form, #menuopen, #ajaxstatus, .error),
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:is(*, :has(> .error))::before,
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content:is(*, :has(> .error))::after { grid-column: 1; grid-row: auto; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content .error { order: -2; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content::before { order: -1; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #menuopen { order: 0; min-height: 0; margin: 0 0 14px; padding: 12px 0 0 60px; background-size: 48px; background-position: 0 12px; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > :is(h2, form),
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content::after { border: 1px solid var(--line); border-block-width: 0; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > h2 { order: 1; border-width: 1px 1px 1px; border-radius: 6px 6px 0 0; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content::after { order: 2; min-height: 196px; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #content > form { order: 3; border-bottom-width: 1px; border-radius: 0 0 6px 6px; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #menu h1 { left: 10px; }
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #menu #lang { margin: 20px auto 0; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="twitch"] #kawaii-switcher { top: 7px; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) #content > h2 { padding-right: 0; background: none; }   /* sans « Follow » */
+  /* connexion : logo seul, pour laisser la place au sélecteur de thème */
+  :root[data-theme="twitch"]:has(input[name="auth[password]"]) #menu .version { display: none; }
+}
+
+/* ---------- Écran tactile : cibles d'au moins 44 px (le dessin reste le même) ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="twitch"] #menu :is(#dbs, #lang) select { min-height: 44px; }
+  :root[data-theme="twitch"] #tables li { min-height: 52px; }
+  :root[data-theme="twitch"] #tables a.select { width: 44px; height: 44px; }
+  :root[data-theme="twitch"] #tables li { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  :root[data-theme="twitch"] #tables :is(a.structure, a.view) { padding-block: 4px; }
+  :root[data-theme="twitch"] :is(#kawaii-switcher button.theme, .logout #logout, #content .links a, #h1) { min-height: 44px; }
+  :root[data-theme="twitch"] #h1 { width: 44px; height: 44px; }
+  :root[data-theme="twitch"] #content .links a { line-height: 42px; }
+  :root[data-theme="twitch"] #content .links:has(a.active) a { line-height: 44px; }
+  :root[data-theme="twitch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { line-height: 42px; }
+  :root[data-theme="twitch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; line-height: 42px; }
+  :root[data-theme="twitch"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="twitch"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
+  :root[data-theme="twitch"] td.check a.edit::before { inset: 13px; }
+  :root[data-theme="twitch"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 22px; height: 22px; margin: 11px; }
+  :root[data-theme="twitch"] .checkable tbody td { height: 48px; }
+  :root[data-theme="twitch"] #kawaii-switcher button.sw { width: 28px; height: 28px; }
+}
+@media (pointer: coarse) and (min-width: 801px) {
+  :root[data-theme="twitch"] { --hdr: 56px; }
+  :root[data-theme="twitch"] #menu > p.links a { height: 44px; line-height: 44px; }
+  :root[data-theme="twitch"] #breadcrumb { top: 6px; height: 44px; line-height: 42px; }
+  :root[data-theme="twitch"] #breadcrumb::before { top: 12px; }
+  :root[data-theme="twitch"] #breadcrumb::after { width: 44px; }
+}
+
+/* écran très bas (téléphone en paysage) : ni barre ni colonne ni en-têtes collants, ils masqueraient l'élément focalisé */
+@media (max-height: 500px) and (min-width: 801px) {
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) body::before,
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) :is(#breadcrumb, #foot .logout, #menu) { position: absolute; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
+  :root[data-theme="twitch"]:not(:has(input[name="auth[password]"])) { --bg-pattern: linear-gradient(90deg, var(--side-bg) 0 var(--side), var(--line) 0 calc(var(--side) + 1px), transparent 0); scroll-padding-top: 8px; }
+}
+
+/* ---------- Couleurs forcées : contrôles natifs, pictogrammes repeints, onglet courant marqué ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="twitch"] input:is([type=checkbox], [type=radio]) { appearance: auto; background: none; }
+  :root[data-theme="twitch"] :is(td.check a.edit, #tables a.select, #menu > p.links a)::before { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="twitch"] :is(.error, #breadcrumb)::before { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-theme="twitch"] :is(#content .links:has(a.active) a.active, #menu > p.links a.active)::after { forced-color-adjust: none; background: Highlight; }
+  :root[data-theme="twitch"] #tables li:has(a.active) { border-left: 4px solid Highlight; }
+  :root[data-theme="twitch"] #tables a.select { border: 1px solid LinkText; }
+  :root[data-theme="twitch"] #menuopen button.icon::before { forced-color-adjust: none; background-color: ButtonText; }
+  :root[data-theme="twitch"] .logout span[title=Username] { border: 1px solid CanvasText; }
+}

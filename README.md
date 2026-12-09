@@ -26,6 +26,9 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 👍 Facebook | `facebook.css` | Adminer présenté comme un fil d'actualité : en-tête blanc avec logo rond bleu, fil d'Ariane en recherche en pilule grise, actions du menu en onglets à icône au centre (l'onglet courant souligné de bleu), cloche qui compte les lignes cochées, avatar à l'initiale ; tables en raccourcis à tuile de couleur, titre et onglets de la table en carte blanche, tableaux et filtres en cartes, boutons gris (bleus pour l'action principale) ; messages de succès en publication « Adminer » (J'aime, Commenter, Partager), connexion en fenêtre « Create post » |
 | 📷 Instagram | `instagram.css` | Adminer présenté comme un réseau de photos : colonne de navigation avec le logo « adminergram » (une pile de base de données sur un carré au dégradé jaune-orange-rose-violet), les actions du menu en entrées à pictogramme ; tables en stories (cercles cerclés du dégradé, la table ouverte en premier) ; titre en en-tête de profil, onglets en petites capitales, cases des lignes en cœurs rouges, boutons bleus ; connexion en publication (image, « 12,345 likes », légende et mots-clés) |
 | 💼 LinkedIn | `linkedin.css` | Adminer présenté comme un réseau professionnel : en-tête blanc avec recherche et onglets à pictogramme, carte de profil et carte « Groups » des tables à gauche, liens de la table en filtres pilules, boutons pilules bleus, cases vertes ; connexion en fenêtre de candidature « Easy Apply » |
+| 🎵 TikTok | `tiktok.css` | Adminer présenté comme un réseau de vidéos courtes, en sombre : en-tête avec le logo (une pile de base de données décalée en cyan et en rose), la recherche en pilule au centre et le compte à droite ; navigation à gauche, avec les actions du menu en grandes entrées à pictogramme (l'action ouverte en rose) et les tables en « Following accounts » (avatars ronds colorés) ; titre en en-tête de profil avec un bouton « Follow » rouge décoratif, onglets soulignés de blanc, boutons et cases rouges ; succès en commentaire ; connexion en page « Upload video » de studio (zone d'envoi en tirets, champs en « Details ») |
+| 🎮 Twitch | `twitch.css` | Adminer présenté comme Twitch, en sombre : barre du haut fixe (logo en pile de base de données sur un carré violet, actions du menu en liens façon « Following / Browse », recherche centrée, avatar à l'initiale), à gauche les tables en « Recommended channels » (avatar rond coloré, catégorie, point rouge et spectateurs), en tête de page la chaîne (avatar cerclé de rouge, badge « LIVE », « Follow »), des onglets soulignés de violet ; messages de succès en messages de discussion surlignés (badges, « Adminer: ») ; connexion en colonne de discussion d'un direct (vignette LIVE, « STREAM CHAT », champs et bouton « Login » à la place de « Send a message ») |
+| 💬 WhatsApp | `whatsapp.css` | Adminer présenté comme une messagerie : à gauche une barre de pictogrammes (logo en pile de base de données dans une bulle verte, actions du menu avec leur libellé, le compte en bas avec un avatar à l'initiale), puis le panneau « Chats » (la base, la recherche en pilule, les tables en discussions à avatar rond coloré), la page en conversation sur fond à motif sous un en-tête « click here for info », les liens en puces ; messages de succès en bulles vertes envoyées (heure, double coche bleue), erreurs en bulles reçues à bord rouge, cases vertes, rondes pour les lignes ; 2 variantes (clair, sombre) ; connexion en conversation avec « Adminer » (« online », « Hi! Which database do you want to open? », barre de saisie) |
 | ✖️ X | `x.css` | Adminer présenté comme X (ex-Twitter) : trois colonnes, la navigation à gauche (logo en pile de base de données, actions du menu en grandes entrées à pictogramme, « Create table » en pilule bleue façon « Post », le compte en bas), le contenu sous un en-tête translucide avec des onglets soulignés de bleu, à droite la recherche en pilule et les tables en tendances « What's happening » ; messages de succès en posts d'« Adminer » (badge vérifié, barre d'actions) ; 2 variantes (sombre « Lights out », clair) ; connexion en rédacteur de post (« What's happening? », « Everyone can reply ») |
 | **Rétro** | | |
 | 🗄️ Adminer classic | `classic.css` | L'allure d'origine d'Adminer, reprise au propre : Verdana, bandeau gris du titre en italique, bandeau lavande des pages, tableaux à grille fine, liens bleus qui rougissent au survol ; variantes clair (d'après default.css) et nuit (le marine de dark.css) ; connexion en boîte de dialogue |
@@ -81,30 +84,35 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-select.webp"><img src="docs/screenshots/linkedin-select.webp" width="380" alt="Thème LinkedIn : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-select.webp"><img src="docs/screenshots/tiktok-select.webp" width="380" alt="Thème TikTok : données d'une table"></a></td>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-select.webp"><img src="docs/screenshots/twitch-select.webp" width="380" alt="Thème Twitch : données d'une table"></a></td>
+</tr>
+<tr>
+<td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-select.webp"><img src="docs/screenshots/whatsapp-select.webp" width="380" alt="Thème WhatsApp : données d'une table"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-select.webp"><img src="docs/screenshots/x-select.webp" width="380" alt="Thème X : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Thème Adminer classic : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="Thème AdminerXP : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="Thème BBS : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Thème Minitel : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Thème Netscape : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Thème Kawaii : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Thème Skeuomorphic : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Thème Verre : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
-<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
 </tr>
 </table>
@@ -130,6 +138,11 @@ Et les pages de connexion mises en scène :
 <tr>
 <td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Thème Instagram : page de connexion"></a></td>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="Thème LinkedIn : page de connexion"></a></td>
+<td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-login.webp"><img src="docs/screenshots/tiktok-login.webp" width="245" alt="Thème TikTok : page de connexion"></a></td>
+</tr>
+<tr>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Thème Twitch : page de connexion"></a></td>
+<td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-login.webp"><img src="docs/screenshots/whatsapp-login.webp" width="245" alt="Thème WhatsApp : page de connexion"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-login.webp"><img src="docs/screenshots/x-login.webp" width="245" alt="Thème X : page de connexion"></a></td>
 </tr>
 <tr>
@@ -384,6 +397,9 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 👍 Facebook | `facebook.css` | Adminer dressed as a news feed: white header with a round blue logo, the breadcrumb as a grey pill search, the menu actions as centre icon tabs (the current one underlined in blue), a bell that counts the checked rows, an initial avatar; tables as shortcuts with coloured tiles, the page title and table tabs in a white card, tables and filters as cards, grey buttons (blue for the main action); success messages as an “Adminer” post (Like, Comment, Share), login as a “Create post” dialog |
 | 📷 Instagram | `instagram.css` | Adminer dressed as a photo network: navigation column with an “adminergram” logo (a database stack on a yellow-orange-pink-purple gradient square) and the menu actions as icon entries; tables as stories (gradient-ringed circles, the open table first); title as a profile header, small-caps tabs, row checkboxes as red hearts, blue buttons; login as a post (image, “12,345 likes”, caption and hashtags) |
 | 💼 LinkedIn | `linkedin.css` | Adminer dressed as a professional network: white header with search and icon tabs, a profile card and a “Groups” card for the tables on the left, the table links as pill filters, blue pill buttons, green checkboxes; login as an “Easy Apply” job application window |
+| 🎵 TikTok | `tiktok.css` | Adminer dressed as a dark short-video network: a header with the logo (a database stack offset in cyan and pink), a pill-shaped search in the middle and the account on the right; navigation on the left, with the menu actions as large icon entries (the open one in pink) and the tables as “Following accounts” (coloured round avatars); title as a profile header with a decorative red “Follow” button, white-underlined tabs, red buttons and checkboxes; success messages as comments; login as a studio “Upload video” page (dashed upload zone, fields under “Details”) |
+| 🎮 Twitch | `twitch.css` | Adminer dressed as Twitch, in dark mode: fixed top bar (database-stack logo on a purple square, menu actions as “Following / Browse”-style links, centered search, initial avatar), the tables on the left as “Recommended channels” (colored round avatar, category, red dot and viewer count), the page header as a channel (red-ringed avatar, “LIVE” badge, “Follow”), purple-underlined tabs; success messages as highlighted chat messages (badges, “Adminer:”); login as a stream's chat column (LIVE thumbnail, “STREAM CHAT”, fields and “Login” button in place of “Send a message”) |
+| 💬 WhatsApp | `whatsapp.css` | Adminer dressed as a messaging app: an icon rail on the left (database-stack logo in a green bubble, menu actions with their labels, the account at the bottom with an initial avatar), then a “Chats” panel (the database, a pill-shaped search, the tables as chats with round coloured avatars), the page as a conversation on a doodle background under a “click here for info” header, links as chips; success messages as green sent bubbles (time, blue double tick), errors as received bubbles with a red edge, green checkboxes, round for rows; 2 variants (light, dark); login as a chat with “Adminer” (“online”, “Hi! Which database do you want to open?”, message bar) |
 | ✖️ X | `x.css` | Adminer dressed as X (formerly Twitter): three columns, the navigation on the left (database-stack logo, menu actions as large icon entries, “Create table” as a blue “Post”-style pill, the account at the bottom), the content under a translucent sticky header with blue-underlined tabs, on the right a pill-shaped search and the tables as “What's happening” trends; success messages as posts by “Adminer” (verified badge, action bar); 2 variants (dark “Lights out”, light); login as a post composer (“What's happening?”, “Everyone can reply”) |
 | **Retro** | | |
 | 🗄️ Adminer classic | `classic.css` | Adminer's original look, tidied up: Verdana, grey italic title bar, lavender page headings, fine-grid tables, blue links that turn red on hover; light (after default.css) and night (dark.css navy) variants; login as a dialog box |
@@ -440,30 +456,35 @@ A table's data with each theme (click an image to enlarge it):
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-select.webp"><img src="docs/screenshots/linkedin-select.webp" width="380" alt="LinkedIn theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-select.webp"><img src="docs/screenshots/tiktok-select.webp" width="380" alt="TikTok theme: table data"></a></td>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-select.webp"><img src="docs/screenshots/twitch-select.webp" width="380" alt="Twitch theme: table data"></a></td>
+</tr>
+<tr>
+<td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-select.webp"><img src="docs/screenshots/whatsapp-select.webp" width="380" alt="WhatsApp theme: table data"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-select.webp"><img src="docs/screenshots/x-select.webp" width="380" alt="X theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Adminer classic theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="AdminerXP theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="BBS theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Minitel theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Netscape theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Kawaii theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Skeuomorphic theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Verre theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
-<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
 </tr>
 </table>
@@ -489,6 +510,11 @@ And the themes with a staged login page:
 <tr>
 <td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Instagram theme: login page"></a></td>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="LinkedIn theme: login page"></a></td>
+<td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-login.webp"><img src="docs/screenshots/tiktok-login.webp" width="245" alt="TikTok theme: login page"></a></td>
+</tr>
+<tr>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Twitch theme: login page"></a></td>
+<td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-login.webp"><img src="docs/screenshots/whatsapp-login.webp" width="245" alt="WhatsApp theme: login page"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-login.webp"><img src="docs/screenshots/x-login.webp" width="245" alt="X theme: login page"></a></td>
 </tr>
 <tr>

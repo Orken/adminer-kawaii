@@ -149,7 +149,6 @@
   }
   :root[data-theme="x"]:not(:has(input[name="auth[password]"])) #menu { z-index: 3; }
   :root[data-theme="x"] :is(#content .footer) { margin-inline: calc(-1 * var(--content-end)); }
-  :root[data-theme="x"]:has(#content .footer) { scroll-padding-bottom: 130px; }   /* pied collant des actions : le focus reste au-dessus */
 }
 
 /* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les onglets (sur une ligne, découpés ou
@@ -453,6 +452,10 @@
 /* boutons-icônes d'Adminer (ajouter, supprimer une colonne) : pictogramme clair, bleu au survol */
 :root[data-theme="x"] button.icon { background-color: var(--ink); border-radius: 4px; }
 :root[data-theme="x"] button.icon:hover { background-color: var(--blue); }
+/* l'image d'Adminer est un dessin blanc sur fond transparent : sur le fond clair de la variante sombre il disparaissait.
+   Inversé avec un fond complémentaire, comme dans dbhub : pictogramme sombre sur pastille claire */
+:root[data-theme="x"]:not([data-variant="clair"]) button.icon { filter: invert(1); background-color: rgb(from var(--ink) calc(255 - r) calc(255 - g) calc(255 - b)); }
+:root[data-theme="x"]:not([data-variant="clair"]) button.icon:hover { background-color: rgb(from var(--blue) calc(255 - r) calc(255 - g) calc(255 - b)); }
 
 /* ---------- Messages : le succès en post d'« Adminer », l'erreur sobre ---------- */
 /* avatar et barre d'actions en fond ; « Adminer », le badge et « @adminer · now » en ::before (deux lignes, la seconde
@@ -612,7 +615,6 @@
   :root[data-theme="x"] #content .links:has(a.active) { margin-inline: -12px; }
   :root[data-theme="x"] #content .message { margin-inline: -12px; }
   :root[data-theme="x"] .footer { margin-inline: -12px; }
-  :root[data-theme="x"]:has(#content .footer) { scroll-padding-bottom: min(300px, 50vh); }   /* le pied est haut au téléphone */
   :root[data-theme="x"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
   /* recherche : sous la barre, dans le contenu */
   :root[data-theme="x"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: relative; top: auto; left: auto !important; margin: 8px 0 4px; }
@@ -682,7 +684,7 @@
   :root[data-theme="x"]:not(:has(input[name="auth[password]"])) #content > h2 { position: static; }
   :root[data-theme="x"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
   :root[data-theme="x"] .footer { position: static; }
-  :root[data-theme="x"]:not(:has(input[name="auth[password]"])), :root[data-theme="x"]:has(#content .footer) { scroll-padding-block: 48px 8px; }
+  :root[data-theme="x"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 48px; }
 }
 
 /* ---------- Couleurs forcées : contrôles natifs, pictogrammes repeints ---------- */

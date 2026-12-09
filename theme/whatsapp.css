@@ -1,0 +1,744 @@
+/* ===== Thème WhatsApp (2 variantes) =====
+   Actif quand <html data-theme="whatsapp">. Variante : data-variant = clair (défaut) | sombre. Adminer présenté à la
+   manière de WhatsApp Web (clin d'œil non officiel, sans le combiné de WhatsApp : le logo est une pile de base de
+   données dans une bulle verte) :
+   - à gauche une barre de pictogrammes (logo, actions du menu avec leur libellé dessous, le compte en bas : sélecteur
+     de thème, avatar à l'initiale, déconnexion) ;
+   - puis le panneau « Chats » : la base, la recherche (le fil d'Ariane en pilule), les tables en discussions (avatar
+     rond coloré, nom en gras, aperçu et heure décoratifs, la table ouverte sur fond gris), la langue en pied ;
+   - à droite la conversation : en-tête (avatar, titre de la page, « click here for info »), les liens de la table en
+     puces, le contenu sur le fond à motif, les tableaux et formulaires en cartes blanches ;
+   - les messages de succès en bulles vertes envoyées (heure et double coche bleue, décoratives), les erreurs en bulles
+     reçues à bord rouge ; des cases vertes, rondes pour les lignes ;
+   - la connexion en conversation avec « Adminer » : en-tête « online », une bulle reçue (« Hi! Which database do you
+     want to open? »), les champs dans une bulle envoyée, la barre de saisie et le bouton « Login » ; elle n'imite pas
+     la page de connexion de WhatsApp Web (ni code QR ni appareil à associer).
+   Mobile : barre d'application (bouton du menu, titre), le menu en volet, le compte en tête. Pas de police embarquée. */
+
+/* ---------- Variables : clair (variante par défaut) ---------- */
+:root[data-theme="whatsapp"] {
+  --ink: #111b21; --ink-2: #54656f; --line: #e9edef; --field: #7b8b95; --icon: #54656f;
+  --page: #efeae2; --panel: #ffffff; --bar: #f0f2f5; --hover: #f5f6f6; --sel: #f0f2f5; --sel-ink-2: var(--ink-2);
+  --out: #d9fdd3; --out-ink-2: #54656f; --in: #ffffff;
+  --green: #008069; --on-green: #ffffff; --green-hover: #017561; --green-text: #017561;
+  --chip-on: #d9fdd3; --chip-on-ink: #005c4b;
+  --link: #00699a; --checked: #d9fdd3;
+  --red: #c8102e; --red-tint: #fde8eb;
+  --avatar: #dfe5e7; --avatar-ink: #3b4a54;
+  --appbar: #008069; --on-appbar: #ffffff;
+  --backdrop: #d1d7db;
+  --bubble-shadow: 0 1px .5px rgb(11 20 26 / .13);
+  --pop-shadow: 0 2px 5px rgb(11 20 26 / .26), 0 2px 10px rgb(11 20 26 / .16);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233b4a54' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ticks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1.5 6.5 4.6 9.6 11 2.8M7.6 9.2l.4.4 6.5-6.8' fill='none' stroke='%23027eb5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%234a3c28' stroke-opacity='0.09' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(24 20)'%3E%3Cellipse cx='12' cy='4' rx='11' ry='4'/%3E%3Cpath d='M1 4v18c0 2.2 4.9 4 11 4s11-1.8 11-4V4M1 13c0 2.2 4.9 4 11 4s11-1.8 11-4'/%3E%3C/g%3E%3Cg transform='translate(120 34)'%3E%3Cpath d='M3 4h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H11l-6 5v-5H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/%3E%3Cpath d='M7 11h14M7 16h9'/%3E%3C/g%3E%3Cg transform='translate(222 22) rotate(25 12 12)'%3E%3Ccircle cx='7' cy='12' r='5'/%3E%3Cpath d='M12 12h13M21 12v5M25 12v4'/%3E%3C/g%3E%3Cg transform='translate(282 92)'%3E%3Cpath d='m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z'/%3E%3C/g%3E%3Cg transform='translate(70 96)'%3E%3Crect x='0' y='0' width='28' height='22' rx='3'/%3E%3Cpath d='M0 7h28M0 14.5h28M10 0v22'/%3E%3C/g%3E%3Cg transform='translate(176 104)'%3E%3Cpath d='M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z'/%3E%3C/g%3E%3Cg transform='translate(14 170)'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 7 7'/%3E%3C/g%3E%3Cg transform='translate(110 176)'%3E%3Cpath d='M8 22h17a6 6 0 0 0 0-12 9 9 0 0 0-17-1 6.5 6.5 0 0 0 0 13z'/%3E%3C/g%3E%3Cg transform='translate(232 172)'%3E%3Cpath d='M14 2 4 15h8l-2 11 10-14h-8z'/%3E%3C/g%3E%3Cg transform='translate(40 252)'%3E%3Cpath d='M1 8l5 5 9-10M11 13l.5.5 9-10'/%3E%3C/g%3E%3Cg transform='translate(150 246)'%3E%3Crect x='2' y='10' width='20' height='15' rx='3'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3M12 16v3'/%3E%3C/g%3E%3Cg transform='translate(256 252)'%3E%3Cpath d='M9 20V5l12-3v15'/%3E%3Ccircle cx='6' cy='20' r='3'/%3E%3Ccircle cx='18' cy='17' r='3'/%3E%3C/g%3E%3Ccircle cx='96' cy='290' r='3'/%3E%3Ccircle cx='300' cy='20' r='2.5'/%3E%3Ccircle cx='200' cy='300' r='2'/%3E%3Ccircle cx='300' cy='220' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --out-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14M10 16.5 5.5 12 10 7.5M5.5 12H15' fill='none' stroke='%233b4a54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tools: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24'%3E%3Cg fill='none' stroke='%2354656f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.3 14.2c2 2.2 5.4 2.2 7.4 0'/%3E%3Cpath d='M9 9.3v.4M15 9.3v.4' stroke-width='2.4'/%3E%3Cpath transform='translate(40)' d='m19.5 11.2-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5'/%3E%3C/g%3E%3C/svg%3E");
+  --stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Ctext x='40' y='12.5' text-anchor='end' fill='%2354656f' font-family='Segoe UI, Roboto, Helvetica, Arial, sans-serif' font-size='12'%3E10:41%3C/text%3E%3C/svg%3E");
+
+  --bg: var(--page); --surface: var(--panel); --surface-2: var(--bar); --text: var(--ink); --muted: var(--ink-2); --border: var(--line);
+  --accent: var(--green); --on-accent: var(--on-green); --accent-text: var(--link);
+  --ok: var(--green); --err: var(--red); --on-err: #ffffff;
+  --jush-str: #017561; --jush-num: #7a4fb5; --jush-id: #b5306b;
+  --shadow: none;
+  --bg-pattern: var(--doodle); --bg-size: 320px 320px; --bg-pos: 0 0;
+  color-scheme: light;
+
+  --radius: 8px; --radius-sm: 6px; --pill: 9999px;
+  --fs: 14.2px; --pad-y: 6px; --pad-x: 12px;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--bar); --th-text: var(--ink);
+  --zebra: transparent; --row-hover: var(--hover);
+  --lit: var(--panel); --dim: var(--bar);
+
+  /* colonnes : barre de pictogrammes, panneau « Chats » ; en-tête de la conversation ; marges du contenu */
+  --rail: 76px; --chats: 360px;
+  --hh: 60px;
+  --cpad: clamp(16px, 3vw, 40px);
+  --dbs-h: 104px;   /* haut du panneau : « Chats » et la base */
+  --srch-h: 52px;   /* la recherche */
+  --lang-h: 60px;   /* pied du panneau : la langue */
+  --acct: 196px;    /* compte, en bas de la barre */
+
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.8'%3E%3Cellipse cx='16' cy='8' rx='8.5' ry='3.2'/%3E%3Cpath d='M7.5 8V23.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20V8M7.5 15.75c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20'/%3E%3C/g%3E%3C/svg%3E");
+  --bubble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5c7.5 0 13.5 5.9 13.5 13.3S23.5 29.1 16 29.1c-2.3 0-4.5-.6-6.4-1.6L3 29.5l2.1-6.2A13 13 0 0 1 2.5 15.8C2.5 8.4 8.5 2.5 16 2.5z'/%3E%3C/svg%3E");
+  --adminer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23008069'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cellipse cx='20' cy='13' rx='8' ry='3'/%3E%3Cpath d='M12 13V27c0 1.68 3.60 3.00 8 3.00s8 -1.32 8 -3.00V13M12 20.0c0 1.68 3.60 3.00 8 3.00s8 -1.32 8 -3.00'/%3E%3C/g%3E%3C/svg%3E");
+  --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m15.8 15.8 5 5'/%3E%3C/g%3E%3C/svg%3E");
+  --i-sql: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='19' height='17' rx='3'/%3E%3Cpath d='m7 9 3 3-3 3M12.5 15.5H17'/%3E%3C/g%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v11.5M7.2 9.8 12 14.6l4.8-4.8M3.5 15v4a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-export: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15V3.5M7.5 8 12 3.5 16.5 8M4.5 13.5v6a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 12.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V6A2.5 2.5 0 0 1 6 3.5h5.5'/%3E%3Cpath d='M18 2.5v7M14.5 6h7'/%3E%3C/g%3E%3C/svg%3E");
+  --i-db: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cellipse cx='12' cy='5.6' rx='7.5' ry='2.8'/%3E%3Cpath d='M4.5 5.6V18.4c0 1.57 3.38 2.80 7.5 2.80s7.5 -1.23 7.5 -2.80V5.6M4.5 12.0c0 1.57 3.38 2.80 7.5 2.80s7.5 -1.23 7.5 -2.80'/%3E%3C/g%3E%3C/svg%3E");
+  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.5 2.6 3.8 5.8 3.8 9.5s-1.3 6.9-3.8 9.5C9.5 18.9 8.2 15.7 8.2 12s1.3-6.9 3.8-9.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --i-table: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='M3 9.5h18M3 15h18M9.5 9.5V20'/%3E%3C/g%3E%3C/svg%3E");
+  --i-view: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.2 4.3 19.7 8.8 8.5 20H4v-4.5zM13 6.5l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17M3.5 12h17M3.5 17.5h17' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 5h2v6.5H9zm0 8h2v2H9z'/%3E%3C/svg%3E");
+}
+/* ---------- Variables : sombre ---------- */
+:root[data-theme="whatsapp"][data-variant="sombre"] {
+  --ink: #e9edef; --ink-2: #8696a0; --line: #222d34; --field: #8696a0; --icon: #aebac1;
+  --page: #0b141a; --panel: #111b21; --bar: #202c33; --hover: #202c33; --sel: #2a3942; --sel-ink-2: #aebac1;
+  --out: #005c4b; --out-ink-2: #c3d7d2; --in: #202c33;
+  --green: #00a884; --on-green: #111b21; --green-hover: #06cf9c; --green-text: #00a884;
+  --chip-on: #0a332c; --chip-on-ink: #06cf9c;
+  --link: #53bdeb; --checked: #0f2e29;
+  --red: #f15c6d; --red-tint: #3b1d23;
+  --avatar: #5f6f78; --avatar-ink: #ffffff;
+  --appbar: #202c33; --on-appbar: #e9edef;
+  --backdrop: #111b21;
+  --bubble-shadow: 0 1px .5px rgb(0 0 0 / .3);
+  --pop-shadow: 0 2px 5px rgb(0 0 0 / .5), 0 2px 10px rgb(0 0 0 / .35);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23aebac1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23111b21' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ticks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1.5 6.5 4.6 9.6 11 2.8M7.6 9.2l.4.4 6.5-6.8' fill='none' stroke='%2353bdeb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(24 20)'%3E%3Cellipse cx='12' cy='4' rx='11' ry='4'/%3E%3Cpath d='M1 4v18c0 2.2 4.9 4 11 4s11-1.8 11-4V4M1 13c0 2.2 4.9 4 11 4s11-1.8 11-4'/%3E%3C/g%3E%3Cg transform='translate(120 34)'%3E%3Cpath d='M3 4h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H11l-6 5v-5H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/%3E%3Cpath d='M7 11h14M7 16h9'/%3E%3C/g%3E%3Cg transform='translate(222 22) rotate(25 12 12)'%3E%3Ccircle cx='7' cy='12' r='5'/%3E%3Cpath d='M12 12h13M21 12v5M25 12v4'/%3E%3C/g%3E%3Cg transform='translate(282 92)'%3E%3Cpath d='m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z'/%3E%3C/g%3E%3Cg transform='translate(70 96)'%3E%3Crect x='0' y='0' width='28' height='22' rx='3'/%3E%3Cpath d='M0 7h28M0 14.5h28M10 0v22'/%3E%3C/g%3E%3Cg transform='translate(176 104)'%3E%3Cpath d='M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z'/%3E%3C/g%3E%3Cg transform='translate(14 170)'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 7 7'/%3E%3C/g%3E%3Cg transform='translate(110 176)'%3E%3Cpath d='M8 22h17a6 6 0 0 0 0-12 9 9 0 0 0-17-1 6.5 6.5 0 0 0 0 13z'/%3E%3C/g%3E%3Cg transform='translate(232 172)'%3E%3Cpath d='M14 2 4 15h8l-2 11 10-14h-8z'/%3E%3C/g%3E%3Cg transform='translate(40 252)'%3E%3Cpath d='M1 8l5 5 9-10M11 13l.5.5 9-10'/%3E%3C/g%3E%3Cg transform='translate(150 246)'%3E%3Crect x='2' y='10' width='20' height='15' rx='3'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3M12 16v3'/%3E%3C/g%3E%3Cg transform='translate(256 252)'%3E%3Cpath d='M9 20V5l12-3v15'/%3E%3Ccircle cx='6' cy='20' r='3'/%3E%3Ccircle cx='18' cy='17' r='3'/%3E%3C/g%3E%3Ccircle cx='96' cy='290' r='3'/%3E%3Ccircle cx='300' cy='20' r='2.5'/%3E%3Ccircle cx='200' cy='300' r='2'/%3E%3Ccircle cx='300' cy='220' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --out-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14M10 16.5 5.5 12 10 7.5M5.5 12H15' fill='none' stroke='%23aebac1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tools: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24'%3E%3Cg fill='none' stroke='%238696a0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.3 14.2c2 2.2 5.4 2.2 7.4 0'/%3E%3Cpath d='M9 9.3v.4M15 9.3v.4' stroke-width='2.4'/%3E%3Cpath transform='translate(40)' d='m19.5 11.2-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5'/%3E%3C/g%3E%3C/svg%3E");
+  --stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Ctext x='40' y='12.5' text-anchor='end' fill='%238696a0' font-family='Segoe UI, Roboto, Helvetica, Arial, sans-serif' font-size='12'%3E10:41%3C/text%3E%3C/svg%3E");
+  --jush-str: #06cf9c; --jush-num: #f7c86b; --jush-id: #ff8ab4;
+  color-scheme: dark;
+}
+
+/* poignée des barres de défilement à 3:1 au moins sur les fonds (voir base.css) */
+:root[data-theme="whatsapp"], :root[data-theme="whatsapp"] * { scrollbar-color: var(--field) transparent; }
+/* focus clavier : anneau bleu (lien) ; les champs ont le leur (voir Formulaires) */
+:root[data-theme="whatsapp"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ---------- Page : fond à motif de la conversation, texte sombre, liens bleus ---------- */
+:root[data-theme="whatsapp"] body { color: var(--ink); font: 400 var(--fs)/20px var(--font); }
+:root[data-theme="whatsapp"] h3 { margin: 20px 0 8px; color: var(--ink); font: 600 16px/22px var(--font-heading); }
+:root[data-theme="whatsapp"] a:is(:link, :visited) { color: var(--link); font-weight: 400; text-decoration: none; }
+:root[data-theme="whatsapp"] a:is(:link, :visited):hover { color: var(--link); text-decoration: underline; }
+:root[data-theme="whatsapp"] code { padding: 1px 5px; border-radius: 4px; background: var(--bar); color: var(--ink); font-size: 13px; }
+:root[data-theme="whatsapp"] pre.jush { padding: 10px 12px; border-radius: 8px; background: var(--panel); box-shadow: var(--bubble-shadow); }
+:root[data-theme="whatsapp"] hr { border: 0; border-top: 1px solid var(--line); }
+:root[data-theme="whatsapp"] mark { background: var(--chip-on); color: var(--ink); }
+:root[data-theme="whatsapp"] :is(i, .null, .time) { color: var(--ink-2); }
+:root[data-theme="whatsapp"] .time { font-size: 12px; }
+
+/* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les puces (sur une ligne) ne doivent pas
+   l'élargir, sinon la page déborde ; les tableaux larges défilent dans leur cadre */
+:root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
+
+/* ---------- Écran large : barre de pictogrammes, panneau « Chats », conversation ---------- */
+@media not all and (max-width: 800px) {
+  /* barre de pictogrammes : le menu, fixe tout à gauche (le compte est posé en bas, voir .logout) */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu {
+    top: 0; bottom: 0; left: 0; z-index: 3; width: var(--rail); margin: 0; padding: 10px 0 var(--acct);
+    border-right: 1px solid var(--line); background: var(--bar);
+  }
+  /* panneau « Chats » : un fond fixe, et dessus la base, la recherche, les tables, la langue (posées dans le menu ou
+     le contenu, fixes) */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: fixed; z-index: 2; top: 0; bottom: 0; left: var(--rail); width: var(--chats); box-sizing: border-box;
+    border-right: 1px solid var(--line); background: var(--panel); pointer-events: none;
+  }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu > form:has(#dbs) {
+    position: fixed; top: 0; left: var(--rail); width: var(--chats); height: var(--dbs-h); box-sizing: border-box; padding: 0 16px;
+  }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #breadcrumb {
+    position: fixed; z-index: 3; top: calc(var(--dbs-h) + 8px); left: calc(var(--rail) + 12px) !important; width: calc(var(--chats) - 24px); margin: 0;
+  }
+  :root[data-theme="whatsapp"].js:not(:has(input[name="auth[password]"])) #tables {
+    position: fixed; top: calc(var(--dbs-h) + var(--srch-h)); left: var(--rail); width: var(--chats); box-sizing: border-box;
+    max-height: calc(100vh - var(--dbs-h) - var(--srch-h) - var(--lang-h)) !important;   /* au-dessus de la langue (switcher.js n'a rien à raccourcir) */
+  }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu > .message {
+    position: fixed; top: calc(var(--dbs-h) + var(--srch-h)); left: var(--rail); width: var(--chats); box-sizing: border-box;
+  }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu > form:has(#lang) {
+    position: fixed; bottom: 0; left: var(--rail); width: var(--chats); height: var(--lang-h); box-sizing: border-box; padding: 0 16px;
+    border-top: 1px solid var(--line); background: var(--panel);
+  }
+  /* compte : en bas de la barre de pictogrammes */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #foot .logout {
+    position: fixed; z-index: 4; top: auto; bottom: 0; left: 0; right: auto; width: var(--rail); height: var(--acct);
+    box-sizing: border-box; margin: 0; padding: 8px 4px 14px; background: var(--bar); box-shadow: none;
+    flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-end;
+  }
+  /* conversation : à droite du panneau, sur le fond à motif */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #content {
+    min-height: 100vh; box-sizing: border-box; margin: 0 0 0 calc(var(--rail) + var(--chats)); padding: 0 var(--cpad) 40px; --content-end: var(--cpad);
+  }
+  /* en-tête collant de la conversation (le titre) : le focus et les en-têtes de tableau passent dessous */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: calc(var(--hh) + 8px); }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hh); }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #content > h2 { position: sticky; top: 0; z-index: 3; }
+}
+
+/* ---------- Barre de pictogrammes : logo, actions avec leur libellé ---------- */
+:root[data-theme="whatsapp"] #menu {
+  display: flex; flex-direction: column; align-items: center; box-sizing: border-box;
+  background: var(--bar); border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="whatsapp"] #menu > * { order: 4; }
+:root[data-theme="whatsapp"] #menu > h1 { order: 0; }
+:root[data-theme="whatsapp"] #menu > p.links { order: 1; }
+:root[data-theme="whatsapp"] #menu :is(p, #dbs, #logins) { border: 0; }
+:root[data-theme="whatsapp"] #menu a:hover { background: none; }
+
+/* logo : la pile de base de données dans une bulle verte (le texte « Adminer » reste lu) ; version dessous */
+:root[data-theme="whatsapp"] #menu h1 { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 0 10px; padding: 0; border: 0; font-size: 0; }
+:root[data-theme="whatsapp"] #h1 { position: relative; display: block; width: 44px; height: 44px; border-radius: 50%; font: 400 0/0 var(--font); }
+:root[data-theme="whatsapp"] #h1::before {
+  content: ""; position: absolute; inset: 4px; background-color: var(--green); mask: var(--bubble) center / 36px no-repeat;
+}
+:root[data-theme="whatsapp"] #h1::after {
+  content: ""; position: absolute; inset: 4px; background-color: #fff; mask: var(--logo) center / 36px no-repeat;
+}
+:root[data-theme="whatsapp"][data-variant="sombre"] #h1::after { background-color: #111b21; }
+:root[data-theme="whatsapp"] #h1 img { display: none; }
+:root[data-theme="whatsapp"] #menu #h1:hover { background: var(--hover); }
+:root[data-theme="whatsapp"] #menu .version { margin: 0; color: var(--ink-2); font: 400 12px/16px var(--font); }
+:root[data-theme="whatsapp"] #menu .version a:is(:link, :visited) { color: var(--link); font-weight: 600; }
+
+/* actions : pictogramme et libellé dessous (12 px), fond gris au survol, vert pâle pour la page ouverte */
+:root[data-theme="whatsapp"] #menu > p.links { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; margin: 0; padding: 0; }
+:root[data-theme="whatsapp"] #menu > p.links a {
+  --i: var(--i-sql);
+  display: flex; flex-direction: column; align-items: center; gap: 3px; box-sizing: border-box; width: 72px; min-height: 52px; margin: 0; padding: 6px 2px;
+  border: 0; border-radius: 12px; background: none; color: var(--ink-2); font: 400 12px/14px var(--font); text-align: center; white-space: normal; overflow-wrap: break-word;
+  transition: background-color .15s, color .15s;
+}
+:root[data-theme="whatsapp"] #menu > p.links a::before { content: ""; flex: none; width: 24px; height: 24px; background-color: var(--icon); mask: var(--i) center / 24px no-repeat; }
+:root[data-theme="whatsapp"] #menu > p.links a[href*="&import="] { --i: var(--i-import); }
+:root[data-theme="whatsapp"] #menu > p.links a[href*="&dump="] { --i: var(--i-export); }
+:root[data-theme="whatsapp"] #menu > p.links a:is([href*="&create="], [href*="&database="]) { --i: var(--i-plus); }
+:root[data-theme="whatsapp"] #menu > p.links a:is(:link, :visited) { color: var(--ink-2); }
+:root[data-theme="whatsapp"] #menu > p.links a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
+:root[data-theme="whatsapp"][data-variant="sombre"] #menu > p.links a:hover { background: var(--sel); }
+:root[data-theme="whatsapp"] #menu > p.links a:active { background: var(--sel); }
+:root[data-theme="whatsapp"] #menu > p.links a.active { background: var(--chip-on); color: var(--chip-on-ink); font-weight: 600; }
+:root[data-theme="whatsapp"] #menu > p.links a.active::before { background-color: var(--chip-on-ink); }
+:root[data-theme="whatsapp"] #menu > p.links a:focus-visible { outline-offset: -2px; }
+
+/* ---------- Panneau « Chats » : la base, la recherche, les tables en discussions, la langue ---------- */
+/* haut du panneau : « Chats » (décoratif), puis la base, avec son pictogramme (le texte « DB: » reste lu) */
+:root[data-theme="whatsapp"] #menu #dbs { position: static; margin: 0; padding: 0; overflow: visible; }
+:root[data-theme="whatsapp"] #menu > form:has(#dbs)::before {
+  content: "Chats"; content: "Chats" / ""; display: block; height: var(--hh); color: var(--ink); font: 700 22px/var(--hh) var(--font-heading);
+}
+:root[data-theme="whatsapp"] #menu :is(#dbs, #lang) label { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 400 0/0 var(--font); }
+:root[data-theme="whatsapp"] #menu :is(#dbs, #lang) label::before {
+  content: ""; flex: none; width: 22px; height: 22px; background-color: var(--icon); mask: var(--i-db) center / 22px no-repeat;
+}
+:root[data-theme="whatsapp"] #menu #lang label::before { mask-image: var(--i-globe); }
+:root[data-theme="whatsapp"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; max-width: none; font-size: 14px; line-height: 20px; }
+
+/* recherche : le fil d'Ariane en pilule grise, loupe à gauche */
+:root[data-theme="whatsapp"] #breadcrumb {
+  height: 36px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1px solid transparent; border-radius: 8px;
+  background: var(--bar); color: var(--ink-2); font: 400 14px/34px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="whatsapp"] #breadcrumb::before {
+  content: ""; position: absolute; left: 14px; top: 9px; width: 17px; height: 17px; background-color: var(--icon); mask: var(--i-search) center / 17px no-repeat;
+}
+:root[data-theme="whatsapp"] #breadcrumb:focus-within { border-color: var(--green); }
+:root[data-theme="whatsapp"] #breadcrumb:focus-within::before { background-color: var(--green-text); }
+:root[data-theme="whatsapp"] #breadcrumb a:is(:link, :visited) { color: var(--ink); }
+:root[data-theme="whatsapp"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
+:root[data-theme="whatsapp"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+
+/* tables : une discussion par ligne (avatar rond coloré, nom en gras, heure et aperçu décoratifs), filet décalé */
+:root[data-theme="whatsapp"] #tables { margin: 0; padding: 0; border: 0; background: var(--panel); scrollbar-width: thin; }
+:root[data-theme="whatsapp"] #tables::before { content: none; }
+:root[data-theme="whatsapp"] #tables::after { height: 4px; }
+:root[data-theme="whatsapp"] #tables li {
+  --av: #008069;
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center;
+  margin: 0; padding: 10px 16px 10px 14px; border-radius: 0;
+  background: linear-gradient(var(--line), var(--line)) 76px 100% / calc(100% - 76px) 1px no-repeat;
+  transition: background-color .15s;
+}
+:root[data-theme="whatsapp"] #tables li:nth-child(4n+2) { --av: #0063a6; }
+:root[data-theme="whatsapp"] #tables li:nth-child(4n+3) { --av: #8a4baf; }
+:root[data-theme="whatsapp"] #tables li:nth-child(4n) { --av: #b0461c; }
+/* heure (en haut à droite) et aperçu (sous le nom) : décoratifs */
+:root[data-theme="whatsapp"] #tables li::before {
+  content: "10:42"; content: "10:42" / ""; grid-area: 1 / 3; align-self: start; margin-top: 4px; color: var(--ink-2); font: 400 12px/16px var(--font); white-space: nowrap;
+}
+:root[data-theme="whatsapp"] #tables li:nth-child(3n+2)::before { content: "09:15"; content: "09:15" / ""; }
+:root[data-theme="whatsapp"] #tables li:nth-child(3n)::before { content: "Yesterday"; content: "Yesterday" / ""; }
+:root[data-theme="whatsapp"] #tables li::after {
+  content: "Tap to view rows"; content: "Tap to view rows" / "";
+  grid-area: 2 / 2 / 3 / 4; align-self: end; margin-bottom: 2px; color: var(--ink-2); font: 400 14px/20px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="whatsapp"] #tables li:has(a.view)::after { content: "View · read only"; content: "View · read only" / ""; }
+:root[data-theme="whatsapp"] #tables li:hover { background-color: var(--hover); }
+/* le nom couvre aussi la ligne de l'aperçu : nom et aperçu forment une seule cible (44 px) ; les décors laissent passer
+   le pointeur */
+:root[data-theme="whatsapp"] #tables li::before, :root[data-theme="whatsapp"] #tables li::after { pointer-events: none; }
+:root[data-theme="whatsapp"] #tables :is(a.structure, a.view) {
+  grid-area: 1 / 2 / 3 / 3; align-self: stretch; min-height: 44px; box-sizing: border-box; padding: 2px 0 22px; border-radius: 4px; color: var(--ink); font: 400 16px/21px var(--font);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+:root[data-theme="whatsapp"] #tables :is(a.structure, a.view)::before { content: none; }
+:root[data-theme="whatsapp"] #tables a.view { font-style: italic; }
+:root[data-theme="whatsapp"] #menu #tables :is(a.structure, a.view):hover { background: none; color: var(--ink); text-decoration: underline; }
+:root[data-theme="whatsapp"] #tables :is(a.structure, a.view):focus-visible { outline-offset: 1px; }
+/* avatar : le lien « données », disque coloré à pictogramme blanc (le texte « select » reste lu) */
+:root[data-theme="whatsapp"] #tables a.select {
+  grid-area: 1 / 1 / 3 / 2; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0; padding: 0;
+  border-radius: 50%; background: var(--av); opacity: 1; line-height: 0; font-size: 0; transition: filter .15s;
+}
+:root[data-theme="whatsapp"] #tables a.select::before { content: ""; width: 24px; height: 24px; background-color: #fff; mask: var(--i-table) center / 24px no-repeat; }
+:root[data-theme="whatsapp"] #tables li:has(a.view) a.select::before { mask-image: var(--i-view); }
+:root[data-theme="whatsapp"] #menu #tables a.select:hover { background: var(--av); filter: brightness(1.12); }
+:root[data-theme="whatsapp"] #tables a.select:active { filter: brightness(.9); }
+:root[data-theme="whatsapp"] #tables a.select:focus-visible { outline-offset: 2px; }
+/* la table ouverte : fond gris, nom en gras */
+:root[data-theme="whatsapp"] #tables li:has(a.active) { background-color: var(--sel); box-shadow: none; }
+:root[data-theme="whatsapp"] #tables li:has(a.active) :is(a.structure, a.view) { font-weight: 600; }
+:root[data-theme="whatsapp"] #tables li:has(a.active)::after { color: var(--sel-ink-2); }
+:root[data-theme="whatsapp"] #tables li:has(a.active)::before { color: var(--sel-ink-2); }
+:root[data-theme="whatsapp"] #menu .message { margin: 0; padding: 12px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink-2); }
+:root[data-theme="whatsapp"] #menu .message::before, :root[data-theme="whatsapp"] #menu .message::after { content: none; }
+
+/* langue : en pied du panneau */
+:root[data-theme="whatsapp"] #menu > form:has(#lang) { display: flex; align-items: center; }
+:root[data-theme="whatsapp"] #menu #lang { position: static; flex: 1; margin: 0; padding: 0; }
+
+/* ---------- Compte : sélecteur (pictogramme), avatar à l'initiale, déconnexion ---------- */
+:root[data-theme="whatsapp"] .logout { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* avatar : la première lettre du nom (« root » reste lu en entier) */
+:root[data-theme="whatsapp"] .logout span[title=Username] {
+  order: 1; display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--avatar); color: var(--avatar-ink);
+  font: 600 0/40px var(--font); text-align: center; text-transform: uppercase; overflow: hidden; white-space: nowrap; cursor: default;
+}
+:root[data-theme="whatsapp"] .logout span[title=Username]::first-letter { font-size: 18px; }
+:root[data-theme="whatsapp"] .logout #logout {
+  order: 2; flex: none; width: 40px; height: 40px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
+  background: var(--out-icon) center / 22px no-repeat; color: transparent; font-size: 0; box-shadow: none; transition: background-color .15s;
+}
+:root[data-theme="whatsapp"] .logout #logout:hover { background: var(--out-icon) center / 22px no-repeat, var(--hover); transform: none; filter: none; }
+:root[data-theme="whatsapp"][data-variant="sombre"] .logout #logout:hover { background: var(--out-icon) center / 22px no-repeat, var(--sel); }
+:root[data-theme="whatsapp"] .logout #logout:active { background: var(--out-icon) center / 22px no-repeat, var(--sel); }
+
+/* sélecteur de thème : pilule blanche ; dans la barre, le pictogramme seul (le bouton garde son nom) et les variantes */
+:root[data-theme="whatsapp"] #kawaii-switcher { top: 12px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font-size: 13px; }
+:root[data-theme="whatsapp"] #kawaii-switcher.in-bar { order: 0; flex: none; flex-direction: column; gap: 6px; top: auto; margin: 0; }
+:root[data-theme="whatsapp"] #kawaii-switcher button.theme {
+  min-height: 36px; padding: 0 12px; border: 1px solid var(--field); border-radius: 9999px; background: var(--panel); color: var(--ink); font-weight: 600;
+}
+:root[data-theme="whatsapp"] #kawaii-switcher.in-bar button.theme { padding: 0 8px; }
+:root[data-theme="whatsapp"] #kawaii-switcher.in-bar button.theme .name { display: none; }
+:root[data-theme="whatsapp"] #kawaii-switcher button.theme:hover,
+:root[data-theme="whatsapp"] #kawaii-switcher button.theme[aria-expanded="true"] { background: var(--hover); }
+:root[data-theme="whatsapp"][data-variant="sombre"] #kawaii-switcher button.theme:is(:hover, [aria-expanded="true"]) { background: var(--sel); }
+:root[data-theme="whatsapp"] #kawaii-themes { border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--pop-shadow); }
+:root[data-theme="whatsapp"] #kawaii-themes button.pick { border-radius: 8px; }
+:root[data-theme="whatsapp"] #kawaii-themes button.pick:hover { background: var(--hover); }
+:root[data-theme="whatsapp"] #kawaii-themes button.pick[aria-current] { border-inline-start-color: var(--green); background: var(--chip-on); color: var(--chip-on-ink); }
+
+/* ---------- Conversation : en-tête (avatar, titre, « click here for info »), puces ---------- */
+/* hauteur fixe (--hh, sur laquelle se calent les en-têtes de tableau collants) : titre et sous-titre sur une ligne chacun,
+   tronqués comme le nom d'une discussion */
+:root[data-theme="whatsapp"] #content > h2 {
+  position: relative; height: var(--hh); box-sizing: border-box; margin: 0 calc(-1 * var(--cpad)) 16px;
+  padding: calc((var(--hh) - 41px) / 2) var(--cpad) 0 calc(var(--cpad) + 54px);
+  border: 0; border-left: 1px solid var(--line); background: var(--bar); color: var(--ink); font: 400 16px/21px var(--font-heading);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="whatsapp"] #content > h2::before {
+  content: ""; position: absolute; top: calc((var(--hh) - 40px) / 2); left: var(--cpad); width: 40px; height: 40px; background: var(--adminer) center / 40px no-repeat;
+}
+:root[data-theme="whatsapp"] #content > h2::after {
+  content: "click here for info"; content: "click here for info" / ""; display: block; color: var(--ink-2); font: 400 13px/20px var(--font);
+  overflow: hidden; text-overflow: ellipsis;
+}
+/* liens de la page : puces (la courante en vert pâle) ; ceux de la table défilent sur une ligne */
+:root[data-theme="whatsapp"] #content .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; color: var(--ink-2); }
+:root[data-theme="whatsapp"] #content .links a {
+  display: inline-flex; align-items: center; min-height: 32px; box-sizing: border-box; margin: 0; padding: 0 12px; border: 0;
+  border-radius: 9999px; background: var(--panel); color: var(--ink-2); font: 500 14px/32px var(--font); white-space: nowrap;
+  box-shadow: var(--bubble-shadow); transition: background-color .15s, color .15s;
+}
+:root[data-theme="whatsapp"] #content .links a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
+:root[data-theme="whatsapp"][data-variant="sombre"] #content .links a:hover { background: var(--sel); }
+:root[data-theme="whatsapp"] #content .links a:active { background: var(--sel); }
+:root[data-theme="whatsapp"] #content .links a.active { background: var(--chip-on); color: var(--chip-on-ink); font-weight: 600; }
+:root[data-theme="whatsapp"] #content .links:has(a.active) { flex-wrap: nowrap; padding: 2px 2px 4px; margin-inline: -2px; overflow-x: auto; scrollbar-width: none; }
+
+/* ---------- Tableaux : cartes blanches, en-têtes gris ---------- */
+:root[data-theme="whatsapp"] table { --table-r: 8px; --table-bw: 0px; border: 0; background: var(--panel); box-shadow: var(--bubble-shadow); }
+:root[data-theme="whatsapp"] :is(th, td) { border-color: var(--line); border-bottom: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="whatsapp"] thead :is(th, td, td.hover) { border-bottom-color: var(--line); background: var(--bar); color: var(--ink); font: 600 13.5px/20px var(--font); white-space: nowrap; }
+:root[data-theme="whatsapp"] thead th .column { border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--pop-shadow); }
+:root[data-theme="whatsapp"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--hover); color: var(--ink); }
+:root[data-theme="whatsapp"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
+:root[data-theme="whatsapp"] .odds tbody tr { background: transparent; }
+:root[data-theme="whatsapp"] tbody tr:hover :is(td, th) { background: var(--hover); }
+:root[data-theme="whatsapp"][data-variant="sombre"] tbody tr:hover :is(td, th) { background: var(--bar); }
+:root[data-theme="whatsapp"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="whatsapp"] .checkable tbody td { height: 44px; padding-block: 0; }
+:root[data-theme="whatsapp"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="whatsapp"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--checked); }
+:root[data-theme="whatsapp"] tbody td.number { font-variant-numeric: tabular-nums; }
+/* case de sélection, puis crayon « edit » (cible de 32 px autour d'un dessin de 17) */
+:root[data-theme="whatsapp"] :is(td, th).check { width: 1%; padding-inline: 10px 6px; text-align: start; white-space: nowrap; }
+:root[data-theme="whatsapp"] td.check a.edit {
+  position: relative; display: inline-block; width: 32px; height: 32px; margin: -6px 2px -6px 0; border-radius: 50%; font-size: 0; vertical-align: middle;
+  transition: background-color .15s;
+}
+:root[data-theme="whatsapp"] td.check a.edit::before { content: ""; position: absolute; inset: 7px; background-color: var(--icon); mask: var(--i-pencil) center / 17px no-repeat; }
+:root[data-theme="whatsapp"] td.check a.edit:hover { background: var(--chip-on); }
+:root[data-theme="whatsapp"] td.check a.edit:hover::before { background-color: var(--chip-on-ink); }
+
+/* ---------- Filtres de la page « Sélectionner » : puces blanches ---------- */
+:root[data-theme="whatsapp"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+:root[data-theme="whatsapp"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="whatsapp"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--bubble-shadow); }
+:root[data-theme="whatsapp"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0 0 0 4px; background: none; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="whatsapp"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5.5em; min-width: 0; }
+:root[data-theme="whatsapp"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : encadrés blancs ; repliées, puces ---------- */
+:root[data-theme="whatsapp"] fieldset { padding: 8px 14px 12px; border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--bubble-shadow); }
+:root[data-theme="whatsapp"] legend { padding: 0 4px; background: none; border-radius: 0; color: var(--ink); font-weight: 600; }
+:root[data-theme="whatsapp"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 10px; height: 6px; margin-left: 8px; vertical-align: 2px; background: var(--chev) center / 10px 6px no-repeat; rotate: 180deg;
+}
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { padding: 0; background: none; box-shadow: none; }
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border-radius: 9999px; background: var(--panel); box-shadow: var(--bubble-shadow); transition: background-color .15s;
+}
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { display: inline-block; padding: 0 12px; color: var(--ink); font-weight: 500; font-size: 14px; line-height: 32px; }
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--hover); transform: none; }
+:root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); text-decoration: none; }
+:root[data-theme="whatsapp"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 4px; background: none; }
+:root[data-theme="whatsapp"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="whatsapp"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="whatsapp"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* liens des légendes (Modifier, Importer…) : cible de 24 px */
+:root[data-theme="whatsapp"] :is(fieldset > legend a, a.toggle) { display: inline-block; line-height: 24px; }
+/* pied collant (actions, pagination) : la barre de saisie grise, d'un bord à l'autre de la conversation */
+:root[data-theme="whatsapp"] .footer { margin-inline: calc(-1 * var(--content-end)); }
+:root[data-theme="whatsapp"] .footer, :root[data-theme="whatsapp"] .footer > div { background: none; }
+:root[data-theme="whatsapp"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px var(--content-end);
+  border-top: 1px solid var(--line); background: var(--bar); box-shadow: none;
+}
+:root[data-theme="whatsapp"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+:root[data-theme="whatsapp"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="whatsapp"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- Formulaires : champs arrondis au contour gris, verts au focus ---------- */
+:root[data-theme="whatsapp"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="whatsapp"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 36px; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--field); border-radius: 8px; background-color: var(--panel);
+  color: var(--ink); font: 400 14px/20px var(--font); box-shadow: none;
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) ; contour transparent : visible en couleurs forcées */
+:root[data-theme="whatsapp"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--green); box-shadow: 0 0 0 1px var(--green); outline: 2px solid transparent;
+}
+:root[data-theme="whatsapp"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus-visible {
+  box-shadow: 0 0 0 1px var(--green), 0 0 0 3px var(--link); outline: 2px solid transparent; outline-offset: 2px;
+}
+:root[data-theme="whatsapp"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--bar); color: var(--ink-2); }
+:root[data-theme="whatsapp"] input::placeholder { color: var(--ink-2); opacity: 1; }
+:root[data-theme="whatsapp"] select:not([multiple]) { appearance: none; padding-right: 32px; background: var(--chev) right 12px center / 10px 6px no-repeat, var(--panel); }
+:root[data-theme="whatsapp"] select:not([multiple]):hover { border-color: var(--ink-2); }
+:root[data-theme="whatsapp"] select option { background: var(--panel); color: var(--ink); }
+:root[data-theme="whatsapp"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--pop-shadow); }
+:root[data-theme="whatsapp"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+/* cases : carrés arrondis au contour gris, verts pleins une fois cochés ; boutons radio ronds */
+:root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 18px; height: 18px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -4px;
+  border: 2px solid var(--field); border-radius: 4px; background: none; cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+:root[data-theme="whatsapp"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="whatsapp"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--green); }
+:root[data-theme="whatsapp"] input[type=checkbox]:checked { border-color: var(--green); background: var(--check) center / 14px no-repeat, var(--green); }
+:root[data-theme="whatsapp"] input[type=checkbox]:indeterminate { border-color: var(--green); background: linear-gradient(var(--on-green), var(--on-green)) center / 8px 2px no-repeat, var(--green); }
+:root[data-theme="whatsapp"] input[type=radio]:checked { border-color: var(--green); background: radial-gradient(circle, var(--green) 0 4px, transparent 4.5px); }
+:root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs de base.css */
+:root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 2px; }
+:root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+/* cases des lignes : rondes, 20 px, dans une cible de 32 (la cellule les centre) */
+:root[data-theme="whatsapp"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 20px; height: 20px; margin: 6px; border-radius: 50%; vertical-align: middle; }
+
+/* boutons : pilules ; le principal vert plein, les secondaires au contour vert */
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 36px; padding: 0 20px; border: 1px solid var(--green); border-radius: 9999px; background: var(--green); color: var(--on-green);
+  font: 500 14px/34px var(--font); box-shadow: none; transition: background-color .15s, border-color .15s;
+}
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { border-color: var(--green-hover); background: var(--green-hover); transform: none; filter: none; }
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: none; filter: brightness(.9); }
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* (:not() répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="whatsapp"] input[type=button]:not(.icon):not(.link) { border-color: var(--field); background: var(--panel); color: var(--green-text); }
+:root[data-theme="whatsapp"] input[type=button]:not(.icon):not(.link):hover { border-color: var(--green); background: var(--hover); }
+:root[data-theme="whatsapp"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { border-color: var(--red); background: var(--panel); color: var(--red); }
+:root[data-theme="whatsapp"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { border-color: var(--red); background: var(--red-tint); }
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button]):disabled:hover { opacity: .5; cursor: not-allowed; }
+/* boutons-icônes d'Adminer (ajouter, supprimer une colonne) : pictogramme gris, vert au survol */
+:root[data-theme="whatsapp"] button.icon { background-color: var(--icon); border-radius: 4px; }
+:root[data-theme="whatsapp"] button.icon:hover { background-color: var(--green); }
+
+/* ---------- Messages : le succès en bulle verte envoyée, l'erreur en bulle reçue à bord rouge ---------- */
+/* queue de la bulle (::before) ; l'heure et la double coche bleue en bas à droite (::after, décoratives) */
+:root[data-theme="whatsapp"] #content .message {
+  position: relative; width: fit-content; max-width: min(100%, 640px); box-sizing: border-box; min-height: 0; margin: 8px 8px 8px auto;
+  padding: 6px 10px 20px; border: 0; border-radius: 8px 0 8px 8px; background: var(--out); color: var(--ink); box-shadow: var(--bubble-shadow); font-size: 14.2px;
+}
+:root[data-theme="whatsapp"] #content .message::before {
+  content: ""; position: absolute; top: 0; right: -8px; width: 8px; height: 13px; background: var(--out); clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+:root[data-theme="whatsapp"] #content .message::after {
+  content: "now"; content: "now" / ""; position: absolute; right: 8px; bottom: 3px; padding-right: 21px;
+  background: var(--ticks) right center / 17px 11px no-repeat; color: var(--out-ink-2); font: 400 12px/16px var(--font);
+}
+:root[data-theme="whatsapp"] #content .message .time { color: var(--out-ink-2); }
+:root[data-theme="whatsapp"] #content .message :is(code, .time) { white-space: normal; }
+:root[data-theme="whatsapp"] #content .message a:is(:link, :visited) { color: var(--link); }
+:root[data-theme="whatsapp"][data-variant="sombre"] #content .message a:is(:link, :visited) { color: #7fd3f7; }
+:root[data-theme="whatsapp"] .error {
+  position: relative; width: fit-content; max-width: min(100%, 640px); box-sizing: border-box; margin: 8px auto 8px 0;
+  padding: 7px 12px 8px 38px; border: 0; border-left: 4px solid var(--red); border-radius: 0 8px 8px 0; background: var(--in); color: var(--ink); box-shadow: var(--bubble-shadow);
+}
+:root[data-theme="whatsapp"] .error::before {
+  content: ""; position: absolute; left: 10px; top: 9px; width: 18px; height: 18px; background-color: var(--red); mask: var(--i-err) center / 18px no-repeat;
+}
+
+/* bulle d'aide (fonctions SQL) */
+:root[data-theme="whatsapp"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--panel); color: var(--ink); box-shadow: var(--pop-shadow); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="whatsapp"] [contenteditable].jush { border-radius: 8px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--field); }
+:root[data-theme="whatsapp"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--green); }
+:root[data-theme="whatsapp"] [contenteditable].jush:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ---------- Schéma de la base : tables en bulles ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="whatsapp"] #schema { margin-bottom: 40px; }
+:root[data-theme="whatsapp"] #schema .table { padding: 0 8px 4px; border: 0; border-radius: 8px; background: var(--panel); box-shadow: var(--bubble-shadow); line-height: 1.25; }
+:root[data-theme="whatsapp"] #schema .table a:first-child { font-weight: 600; }
+
+/* ---------- Page de connexion : une conversation avec « Adminer » ---------- */
+/* Repérée par le champ mot de passe. Une fenêtre de discussion : l'en-tête (le h2, dont le texte « Login » reste lu :
+   avatar, « Adminer », « online »), une bulle reçue (form::before), les champs dans une bulle envoyée (le tableau, heure
+   et double coche en ::after), puis la barre de saisie (p : émoji et trombone, « Type a message », le bouton « Login »).
+   Logo en haut à gauche, langue sous la fenêtre. */
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) { --bg: var(--backdrop); --bg-pattern: none; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(720px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 76px 24px 32px;
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; display: flex; flex-direction: column; min-height: 0; margin: 0 !important; padding: 0; border-radius: 12px; overflow: clip;
+  background: var(--doodle) 0 0 / 320px 320px, var(--page); box-shadow: var(--pop-shadow);
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > h2 {
+  order: 0; height: auto; margin: 0; padding: 10px 16px 10px 68px; border: 0; background: var(--bar); font-size: 0; line-height: 0; white-space: normal;
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > h2::before { top: 10px; left: 16px; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "Adminer\A online"; content: "Adminer\A online" / ""; white-space: pre; font: 400 16px/20px var(--font);
+  background: linear-gradient(var(--ink) 0 20px, var(--ink-2) 20px); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > .error { order: 1; margin: 16px auto 0 16px; max-width: calc(100% - 64px); }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > #ajaxstatus { order: 3; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > form { order: 2; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 16px 16px 0; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > form > div { display: contents; }
+/* bulle reçue (décorative) ; l'heure en image en bas à droite (le texte de la bulle est d'une seule couleur) */
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > form::before {
+  content: "Hi! Which database do you want to open?"; content: "Hi! Which database do you want to open?" / "";
+  align-self: flex-start; max-width: calc(100% - 64px); box-sizing: border-box; padding: 6px 10px 20px; border-radius: 0 8px 8px 8px;
+  background: var(--stamp) right 8px bottom 4px / 40px 16px no-repeat, var(--in); color: var(--ink); font: 400 14.2px/20px var(--font); box-shadow: var(--bubble-shadow);
+}
+/* bulle envoyée : les champs, libellé au-dessus ; heure et double coche en bas à droite */
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout {
+  --table-r: 8px; --table-bw: 0px; position: relative; display: block; align-self: flex-end; width: min(100%, 440px); box-sizing: border-box;
+  margin: 0 0 6px; padding: 10px 12px 26px; border: 0; border-radius: 8px 0 8px 8px; background: var(--out); box-shadow: var(--bubble-shadow);
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout::after {
+  content: "10:42"; content: "10:42" / ""; position: absolute; right: 8px; bottom: 4px; padding-right: 21px;
+  background: var(--ticks) right center / 17px 11px no-repeat; color: var(--out-ink-2); font: 400 12px/16px var(--font);
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout tr { margin: 0 0 10px; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout tr:last-child { margin: 0; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout tr:hover :is(th, td) { background: none; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout :is(th, td) { padding: 0; border: 0; border-radius: 0; background: none; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout th { margin: 0 0 3px; color: var(--out-ink-2); font: 500 13px/16px var(--font); text-transform: none; letter-spacing: 0; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; min-height: 40px; }
+/* barre de saisie : « Permanent login » sur sa ligne, puis émoji et trombone (décoratifs), « Type a message », « Login » */
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px -16px 0; padding: 8px 16px 10px; background: var(--bar);
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p label { order: 0; flex: 1 0 100%; display: flex; align-items: center; min-height: 28px; color: var(--ink); cursor: pointer; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p::before {
+  content: ""; order: 1; flex: none; width: 64px; height: 24px; background: var(--tools) 0 center / 64px 24px no-repeat;
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p::after {
+  content: "Type a message"; content: "Type a message" / ""; order: 2; flex: 1 1 0; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px;
+  border-radius: 8px; background: var(--panel); color: var(--ink-2); font: 400 15px/40px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { order: 3; min-height: 40px; }
+/* logo en haut à gauche, langue sous la fenêtre */
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menu { position: static; align-items: center; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 12px; left: 16px; flex-direction: row; gap: 8px; margin: 0; }
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menu #lang { width: 280px; margin: 20px auto 0; }
+:root[data-theme="whatsapp"]:not([data-variant="sombre"]):has(input[name="auth[password]"]) #menu .version { color: #3b4a54; }   /* 4,5:1 sur le fond gris */
+:root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; }
+
+/* ---------- Écran moyen : panneau plus étroit ---------- */
+@media (min-width: 801px) and (max-width: 1099px) {
+  :root[data-theme="whatsapp"] { --chats: 290px; --cpad: 16px; }
+  :root[data-theme="whatsapp"] #tables li { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 12px; padding-inline: 12px 12px; background-position: 68px 100%; background-size: calc(100% - 68px) 1px; }
+  :root[data-theme="whatsapp"] #tables a.select { width: 44px; height: 44px; }
+}
+/* écran bas : libellés de la barre masqués (ils restent lus : nom de chaque lien) */
+@media not all and (max-width: 800px) {
+  @media (max-height: 600px) {
+    :root[data-theme="whatsapp"] { --dbs-h: 92px; --hh: 52px; }
+    :root[data-theme="whatsapp"] #menu > p.links a { justify-content: center; width: 48px; min-height: 44px; padding: 0; gap: 0; font-size: 0; }
+    :root[data-theme="whatsapp"] #menu > p.links a::before { width: 24px; }
+    :root[data-theme="whatsapp"] #menu > form:has(#dbs)::before { height: 48px; line-height: 48px; }
+  }
+  /* très bas (téléphone en paysage) : la barre défile avec la page, le compte sous le logo */
+  @media (max-height: 500px) {
+    :root[data-theme="whatsapp"] { --lang-h: 52px; }
+    :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu { position: absolute; bottom: auto; min-height: 100%; padding-bottom: 16px; }
+    :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu > h1 { margin-bottom: var(--acct); }
+    :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #foot .logout { position: absolute; top: 70px; bottom: auto; }
+  }
+}
+
+/* ---------- Mobile : barre d'application (menu, titre), menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="whatsapp"] { --hdr: 56px; --cpad: 12px; --hh: 56px; }
+  /* barre verte (grise en sombre) qui défile avec la page, titre « Adminer » ; le menu est dans le volet */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); background: var(--appbar); pointer-events: none;
+  }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) body::after {
+    content: "Adminer"; content: "Adminer" / ""; position: absolute; z-index: 2; top: 0; left: 64px; color: var(--on-appbar); font: 500 20px/var(--hdr) var(--font-heading); pointer-events: none;
+  }
+  :root[data-theme="whatsapp"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 0 var(--cpad) 24px; --content-end: var(--cpad); }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #content > h2 { position: sticky; top: 0; z-index: 3; border-left: 0; }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hh); }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: calc(var(--hh) + 8px); }
+  :root[data-theme="whatsapp"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
+  /* recherche : sous la barre, dans le contenu (fond blanc d'un bord à l'autre) */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: relative; top: auto; left: auto !important; margin: 0 calc(-1 * var(--cpad)); border-radius: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding-left: calc(var(--cpad) + 32px);
+    overflow-clip-margin: 0px;   /* d'un bord à l'autre : la marge de rognage ferait déborder la page (l'anneau des liens est intérieur) */
+  }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #breadcrumb::before { left: var(--cpad); }
+  :root[data-theme="whatsapp"].js #menuopen { top: 6px; left: 8px; z-index: 3; }
+  :root[data-theme="whatsapp"] #menuopen button.icon {
+    position: relative; width: 44px; height: 44px; border-radius: 50%; background: none; font-size: 0;
+  }
+  :root[data-theme="whatsapp"] #menuopen button.icon::before { content: ""; position: absolute; inset: 10px; background-color: var(--on-appbar); mask: var(--i-menu) center / 24px no-repeat; }
+  :root[data-theme="whatsapp"] #menuopen button.icon:hover { background: rgb(255 255 255 / .15); }
+  :root[data-theme="whatsapp"] #menuopen button.icon:active { background: rgb(255 255 255 / .25); }
+  :root[data-theme="whatsapp"] #menuopen button.icon:focus-visible { outline-color: var(--on-appbar); outline-offset: -2px; }
+  /* volet sous la barre : le compte en tête, puis les actions en liste, la base, les tables, la langue */
+  :root[data-theme="whatsapp"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(340px, calc(100% - 40px)); background: var(--panel); border-right: 1px solid var(--line);
+    box-shadow: var(--pop-shadow); overflow: hidden auto;
+  }
+  :root[data-theme="whatsapp"] #menu { position: static; align-items: stretch; min-width: 0; width: auto; margin: 0; padding: 4px 0 16px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="whatsapp"] #menu > p.links { align-items: stretch; gap: 0; padding: 4px 0; }
+  :root[data-theme="whatsapp"] #menu > p.links a { flex-direction: row; gap: 20px; width: auto; min-height: 48px; padding: 0 20px; border-radius: 0; font-size: 16px; line-height: 20px; text-align: start; }
+  :root[data-theme="whatsapp"] #menu > form:has(#dbs) { order: 2; margin: 0; padding: 0 16px 8px; border-top: 1px solid var(--line); }
+  :root[data-theme="whatsapp"] #menu > form:has(#dbs)::before { height: 52px; line-height: 52px; }
+  :root[data-theme="whatsapp"] #menu > #tables { order: 3; }
+  :root[data-theme="whatsapp"] #menu > .message { order: 3; }
+  :root[data-theme="whatsapp"] #menu > form:has(#lang) { order: 5; margin-top: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  :root[data-theme="whatsapp"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bar); box-shadow: none;
+  }
+  :root[data-theme="whatsapp"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; flex-direction: row; justify-content: flex-start; margin: 0; }
+  :root[data-theme="whatsapp"].js #foot #kawaii-switcher.in-bar button.theme { padding: 0 12px; }
+  :root[data-theme="whatsapp"].js #foot #kawaii-switcher.in-bar button.theme .name { display: inline; }
+  :root[data-theme="whatsapp"].js #foot .logout span[title=Username] { margin-inline-end: auto; }
+
+  /* connexion : la fenêtre d'un bord à l'autre, sous le logo */
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) body { grid-template-columns: 100%; padding: 64px 0 24px; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content { margin: 0 !important; border-radius: 0; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menu h1 { top: 10px; left: 8px; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menu #lang { width: auto; margin: 20px 16px 0; }
+}
+@media (max-width: 400px) {
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p::before { width: 28px; background-size: 64px 24px; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #menu .version { display: none; }   /* le sélecteur de thème est à côté */
+}
+
+/* ---------- Au doigt : cibles de 44 px ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="whatsapp"] #menu > p.links a { min-height: 48px; }
+  :root[data-theme="whatsapp"] :is(#kawaii-switcher button.theme, #content .links a, fieldset > legend a) { min-height: 44px; }
+  :root[data-theme="whatsapp"] .logout :is(#logout, span[title=Username]) { width: 44px; height: 44px; line-height: 44px; }
+  :root[data-theme="whatsapp"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { line-height: 44px; }
+  :root[data-theme="whatsapp"] #content .links a { line-height: 44px; }
+  :root[data-theme="whatsapp"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; }
+  :root[data-theme="whatsapp"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="whatsapp"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
+  :root[data-theme="whatsapp"] td.check a.edit::before { inset: 13px; }
+  :root[data-theme="whatsapp"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 22px; height: 22px; margin: 11px; }
+  :root[data-theme="whatsapp"] .checkable tbody td { height: 48px; }
+  /* pastilles des variantes : cible de 44 px, pastille de 24 cerclée (bord transparent, anneau en ombre intérieure) */
+  :root[data-theme="whatsapp"] #kawaii-switcher button.sw {
+    width: 44px; height: 44px; padding: 2px; border: 8px solid transparent; background-clip: content-box; box-shadow: inset 0 0 0 2px var(--field);
+  }
+  :root[data-theme="whatsapp"] #kawaii-switcher button.sw[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+  :root[data-theme="whatsapp"] #kawaii-switcher .opts { gap: 0; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content form > p label { min-height: 44px; }
+}
+
+/* écran très bas (paysage) : ni en-tête ni pied collants, ils masqueraient l'élément focalisé */
+@media (max-height: 500px) {
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #content > h2 { position: relative; top: auto; }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
+  :root[data-theme="whatsapp"] .footer { position: static; }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 8px; }
+}
+
+/* ---------- Mouvement : uniquement sans préférence de réduction ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="whatsapp"] #content .message, :root[data-theme="whatsapp"] .error { animation: wa-pop .18s ease-out; }
+  @keyframes wa-pop { from { opacity: 0; translate: 0 6px; } }
+}
+
+/* au doigt sur écran large (tablette) : les pastilles en colonne dans la barre, le compte plus haut */
+@media (pointer: coarse) and (min-width: 801px) {
+  :root[data-theme="whatsapp"] { --acct: 292px; }
+  :root[data-theme="whatsapp"] #kawaii-switcher.in-bar .opts { flex-direction: column; }
+}
+
+/* ---------- Couleurs forcées : contrôles natifs, pictogrammes repeints ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]) { appearance: auto; background: none; }
+  :root[data-theme="whatsapp"] :is(td.check a.edit, #tables a.select, #menu > p.links a, #h1)::before { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="whatsapp"] #h1::after { forced-color-adjust: none; background-color: Canvas; }
+  :root[data-theme="whatsapp"] :is(#menu #dbs label, #menu #lang label, .error, #breadcrumb)::before { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-theme="whatsapp"] #tables a.select { border: 1px solid LinkText; }
+  :root[data-theme="whatsapp"] #tables li:has(a.active) { padding-left: 10px; border-left: 4px solid Highlight; }
+  :root[data-theme="whatsapp"] :is(#menu > p.links a.active, #content .links a.active) { border: 2px solid Highlight; }
+  :root[data-theme="whatsapp"] .logout #logout { width: auto; padding: 0 6px; border: 1px solid ButtonText; border-radius: 8px; background: none; color: ButtonText; font-size: 12px; }
+  :root[data-theme="whatsapp"] #menuopen button.icon::before { forced-color-adjust: none; background-color: ButtonText; }
+  :root[data-theme="whatsapp"] :is(#content .message, .error, table.layout) { border: 1px solid CanvasText; }
+  :root[data-theme="whatsapp"]:has(input[name="auth[password]"]) #content > form::before { border: 1px solid CanvasText; }
+}

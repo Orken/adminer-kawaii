@@ -377,8 +377,11 @@
 :root[data-theme="spotify"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: scale(1); opacity: .7; box-shadow: none; }
 /* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
 :root[data-theme="spotify"] :is(input.default[type=submit], form#form:not([method]) input[type=submit]) {
-  padding: 0 24px; border-color: var(--green); background: var(--green); color: #000;
+  border-color: var(--green); background: var(--green); color: #000;
 }
+/* plus large, seulement pour le bouton toujours principal : Adminer pose .default au focus d'un champ du formulaire ; s'il
+   élargissait le bouton, sa ligne pourrait passer à la ligne et pousser sous le pied collant l'élément qui prend le focus */
+:root[data-theme="spotify"] form#form:not([method]) input[type=submit] { padding: 0 24px; }
 :root[data-theme="spotify"] :is(input.default[type=submit], form#form:not([method]) input[type=submit]):hover { border-color: var(--green-hover); background: var(--green-hover); }
 :root[data-theme="spotify"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { color: var(--danger-text); }
 :root[data-theme="spotify"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { border-color: var(--danger-text); }

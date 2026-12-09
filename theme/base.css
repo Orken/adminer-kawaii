@@ -41,6 +41,9 @@ html {
   /* motif sur html : couvre toute la fenêtre même si le contenu est court */
   background-image: var(--bg-pattern); background-size: var(--bg-size); background-position: var(--bg-pos);
   background-attachment: fixed;
+  /* barre d'actions collante d'Adminer (.footer) : switcher.js publie sa hauteur ; l'élément qui prend le focus au clavier
+     s'arrête au-dessus d'elle au lieu de passer dessous (WCAG 2.4.11). 0 sans barre, ou quand un thème la décolle */
+  scroll-padding-bottom: var(--kawaii-foot, 0px);
 }
 body { background: transparent; color: var(--text); font: var(--fs)/1.35 var(--font); }
 a:link, a:visited { color: var(--accent-text); text-decoration: none; font-weight: 600; }

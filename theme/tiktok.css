@@ -1,0 +1,661 @@
+/* ===== Thème TikTok (sombre) =====
+   Actif quand <html data-theme="tiktok">. Adminer présenté à la manière de TikTok (clin d'œil non officiel, sans la
+   note de musique ni le logo de TikTok : le logo est une pile de base de données, décalée en cyan et en rose) :
+   - un en-tête fixe : le logo et « Adminer » à gauche, la recherche (le fil d'Ariane en pilule) au centre, le compte à
+     droite (sélecteur de thème, avatar, déconnexion) ;
+   - à gauche, la navigation : les actions du menu en grandes entrées à pictogramme façon « For You / Explore / LIVE /
+     Upload » (l'action ouverte en rose), la base, puis les tables en « Following accounts » (un avatar rond coloré qui
+     mène aux données, le nom en gras, une petite ligne grise), la langue et les mentions en pied ;
+   - le titre en en-tête de profil (grand avatar cerclé de cyan et de rose, titre en gras, bouton « Follow » rouge,
+     décoratif), les liens de la table en onglets « Videos / Reposts / Liked » soulignés de blanc ;
+   - des tableaux sombres, des boutons rouges, des cases rouges une fois cochées ;
+   - les messages de succès en commentaire d'« Adminer » (avatar, nom, texte, « now · Reply », cœur), les erreurs sobres ;
+   - la connexion en page « Upload video » de TikTok Studio : zone en tirets « Select video to upload » (décorative),
+     les champs en « Details », le bouton rouge « Login » ; elle n'imite pas la page de connexion de TikTok.
+   Mobile : barre du haut (bouton du menu, logo), le menu en volet, le compte en tête. Pas de police embarquée. */
+
+/* ---------- Variables ---------- */
+:root[data-theme="tiktok"] {
+  --ink: #f1f1f2; --ink-2: rgb(255 255 255 / .75); --line: #2f2f2f; --field: #737373;
+  --page: #121212; --card: #1e1e1e; --pill-bg: #2f2f2f; --pill-hover: #3d3d3d; --hover: rgb(255 255 255 / .08); --row: rgb(255 255 255 / .04);
+  --red: #fe2c55; --red-fill: #e0123b; --red-hover: #c40f33; --red-tint: rgb(254 44 85 / .14);
+  --cyan: #25f4ee; --link: #25f4ee; --green: #3ddc84;
+  --pop-shadow: 0 2px 12px rgb(0 0 0 / .6), 0 0 0 1px #2f2f2f;
+
+  --bg: var(--page); --surface: var(--page); --surface-2: var(--card); --text: var(--ink); --muted: var(--ink-2); --border: var(--line);
+  --accent: var(--red-fill); --on-accent: #ffffff; --accent-text: var(--link);
+  --ok: var(--green); --err: var(--red); --on-err: #ffffff;
+  --jush-str: #7ee787; --jush-num: #ffd166; --jush-id: #ff8fa3;
+  --shadow: none;
+  color-scheme: dark;
+
+  --radius: 8px; --radius-sm: 4px; --pill: 9999px;
+  --fs: 15px; --pad-y: 8px; --pad-x: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--page); --th-text: var(--ink);
+  --zebra: transparent; --row-hover: var(--hover);
+  --lit: var(--card); --dim: var(--card);
+
+  --hh: 60px;        /* en-tête fixe */
+  --nav: 240px;      /* navigation */
+  --acct-w: 400px;   /* compte, à droite de l'en-tête */
+  --logo-w: 270px;   /* logo, « Adminer » et la version, à gauche de l'en-tête */
+  --pad: 32px;       /* marges du contenu */
+
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='translate(-1.6 -1.6)'%3E%3Cg fill='none' stroke='%2325f4ee' stroke-width='3.4'%3E%3Cellipse cx='20' cy='10' rx='10' ry='3.8'/%3E%3Cpath d='M10 10V29c0 2.13 4.50 3.80 10 3.80s10 -1.67 10 -3.80V10M10 19.5c0 2.13 4.50 3.80 10 3.80s10 -1.67 10 -3.80'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(1.6 1.6)'%3E%3Cg fill='none' stroke='%23fe2c55' stroke-width='3.4'%3E%3Cellipse cx='20' cy='10' rx='10' ry='3.8'/%3E%3Cpath d='M10 10V29c0 2.13 4.50 3.80 10 3.80s10 -1.67 10 -3.80V10M10 19.5c0 2.13 4.50 3.80 10 3.80s10 -1.67 10 -3.80'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4'%3E%3Cellipse cx='20' cy='10' rx='10' ry='3.8'/%3E%3Cpath d='M10 10V29c0 2.13 4.50 3.80 10 3.80s10 -1.67 10 -3.80V10M10 19.5c0 2.13 4.50 3.80 10 3.80s10 -1.67 10 -3.80'/%3E%3C/g%3E%3C/svg%3E");
+  --adminer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%232f2f2f'/%3E%3Cg transform='translate(-1.2 -1.2)'%3E%3Cg fill='none' stroke='%2325f4ee' stroke-width='2.6'%3E%3Cellipse cx='24' cy='15.5' rx='8.5' ry='3.2'/%3E%3Cpath d='M15.5 15.5V31.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20V15.5M15.5 23.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(1.2 1.2)'%3E%3Cg fill='none' stroke='%23fe2c55' stroke-width='2.6'%3E%3Cellipse cx='24' cy='15.5' rx='8.5' ry='3.2'/%3E%3Cpath d='M15.5 15.5V31.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20V15.5M15.5 23.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6'%3E%3Cellipse cx='24' cy='15.5' rx='8.5' ry='3.2'/%3E%3Cpath d='M15.5 15.5V31.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20V15.5M15.5 23.5c0 1.79 3.83 3.20 8.5 3.20s8.5 -1.41 8.5 -3.20'/%3E%3C/g%3E%3C/svg%3E");
+  --profile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 116'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2325f4ee'/%3E%3Cstop offset='1' stop-color='%23fe2c55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='58' cy='58' r='56' fill='none' stroke='url(%23r)' stroke-width='4'/%3E%3Ccircle cx='58' cy='58' r='50' fill='%232f2f2f'/%3E%3Cg transform='translate(-2.4 -2.4)'%3E%3Cg fill='none' stroke='%2325f4ee' stroke-width='4.4'%3E%3Cellipse cx='58' cy='39' rx='18' ry='6.8'/%3E%3Cpath d='M40 39V73c0 3.81 8.10 6.80 18 6.80s18 -2.99 18 -6.80V39M40 56.0c0 3.81 8.10 6.80 18 6.80s18 -2.99 18 -6.80'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(2.4 2.4)'%3E%3Cg fill='none' stroke='%23fe2c55' stroke-width='4.4'%3E%3Cellipse cx='58' cy='39' rx='18' ry='6.8'/%3E%3Cpath d='M40 39V73c0 3.81 8.10 6.80 18 6.80s18 -2.99 18 -6.80V39M40 56.0c0 3.81 8.10 6.80 18 6.80s18 -2.99 18 -6.80'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='4.4'%3E%3Cellipse cx='58' cy='39' rx='18' ry='6.8'/%3E%3Cpath d='M40 39V73c0 3.81 8.10 6.80 18 6.80s18 -2.99 18 -6.80V39M40 56.0c0 3.81 8.10 6.80 18 6.80s18 -2.99 18 -6.80'/%3E%3C/g%3E%3C/svg%3E");
+  --me: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234b4b4b'/%3E%3Cstop offset='1' stop-color='%232a2a2a'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='40' height='40' fill='url(%23m)'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%23bdbdbd'/%3E%3Cellipse cx='20' cy='37' rx='13' ry='10' fill='%23bdbdbd'/%3E%3C/g%3E%3C/svg%3E");
+  --out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 20.5H6A2.5 2.5 0 0 1 3.5 18V6A2.5 2.5 0 0 1 6 3.5h3.5M15.5 16.5 20 12l-4.5-4.5M20 12H9' fill='none' stroke='%23f1f1f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.8 3.6c-2.05 0-3.75 1.05-4.8 2.65C10.95 4.65 9.25 3.6 7.2 3.6 4.15 3.6 1.9 6.05 1.9 9.15c0 4.85 5.45 9.05 10.1 12.25 4.65-3.2 10.1-7.4 10.1-12.25 0-3.1-2.25-5.55-5.3-5.55z' fill='none' stroke='%23a8a8a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cg fill='none' stroke='%23a8a8a8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 40h-3.5C8.7 40 4 35.5 4 29.8c0-5 3.6-9.1 8.4-10C13.6 11.4 20.6 5 29 5c7.4 0 13.7 4.9 15.9 11.6 C53 16.8 60 23.3 60 31.3 60 36.2 56 40 51 40h-5'/%3E%3Cpath d='M32 44V22M24.5 29.5 32 22l7.5 7.5'/%3E%3C/g%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m15.8 15.8 5 5'/%3E%3C/g%3E%3C/svg%3E");
+  --i-sql: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='19' height='17' rx='4'/%3E%3Cpath d='m7 9 3 3-3 3M12.5 15.5H17'/%3E%3C/g%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v11.5M7.2 9.8 12 14.6l4.8-4.8M3.5 15v4a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-export: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15V3.5M7.5 8 12 3.5 16.5 8M4.5 13.5v6a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5'/%3E%3Cpath d='M12 7.5v9M7.5 12h9'/%3E%3C/g%3E%3C/svg%3E");
+  --i-db: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cellipse cx='12' cy='5.6' rx='7.5' ry='2.8'/%3E%3Cpath d='M4.5 5.6V18.4c0 1.57 3.38 2.80 7.5 2.80s7.5 -1.23 7.5 -2.80V5.6M4.5 12.0c0 1.57 3.38 2.80 7.5 2.80s7.5 -1.23 7.5 -2.80'/%3E%3C/g%3E%3C/svg%3E");
+  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.5 2.6 3.8 5.8 3.8 9.5s-1.3 6.9-3.8 9.5C9.5 18.9 8.2 15.7 8.2 12s1.3-6.9 3.8-9.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --i-table: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2.5'/%3E%3Cpath d='M4 10h16M4 14.5h16M10 10v9'/%3E%3C/g%3E%3C/svg%3E");
+  --i-view: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.2 4.3 19.7 8.8 8.5 20H4v-4.5zM13 6.5l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17M3.5 12h17M3.5 17.5h17' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 5h2v6.5H9zm0 8h2v2H9z'/%3E%3C/svg%3E");
+}
+
+/* poignée des barres de défilement à 3:1 au moins sur le fond (voir base.css) */
+:root[data-theme="tiktok"], :root[data-theme="tiktok"] * { scrollbar-color: var(--field) transparent; }
+/* focus clavier : anneau cyan */
+:root[data-theme="tiktok"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------- Page : fond noir, texte clair, liens cyan ---------- */
+:root[data-theme="tiktok"] body { background: var(--page); color: var(--ink); font: 400 var(--fs)/21px var(--font); }
+:root[data-theme="tiktok"] h3 { margin: 24px 0 8px; font: 700 20px/26px var(--font-heading); }
+:root[data-theme="tiktok"] a:is(:link, :visited) { color: var(--link); font-weight: 400; text-decoration: none; }
+:root[data-theme="tiktok"] a:is(:link, :visited):hover { color: var(--link); text-decoration: underline; }
+:root[data-theme="tiktok"] code { padding: 1px 5px; border-radius: 4px; background: var(--card); color: var(--ink); font-size: 14px; }
+:root[data-theme="tiktok"] pre.jush { padding: 12px 16px; border-radius: 8px; background: var(--card); }
+:root[data-theme="tiktok"] hr { border: 0; border-top: 1px solid var(--line); }
+:root[data-theme="tiktok"] mark { background: var(--red-tint); color: var(--ink); }
+:root[data-theme="tiktok"] .time { color: var(--ink-2); font-size: 13px; }
+
+/* ---------- Écran large : en-tête fixe, navigation à gauche, contenu à droite ---------- */
+@media not all and (max-width: 800px) {
+  /* en-tête : bandeau à filet (dessin), le logo, la recherche et le compte y sont posés */
+  :root[data-theme="tiktok"] body::before {
+    content: ""; position: fixed; z-index: 2; top: 0; left: 0; right: 0; height: var(--hh); box-sizing: border-box;
+    border-bottom: 1px solid var(--line); background: var(--page); pointer-events: none;
+  }
+  :root[data-theme="tiktok"] #menu h1 { position: fixed; z-index: 3; top: 0; left: 0; height: var(--hh); padding: 0 0 0 20px; }
+  /* navigation : sous l'en-tête, à hauteur de son contenu (switcher.js raccourcit la liste des tables au bas de la fenêtre) */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #menu {
+    z-index: 3; top: var(--hh); left: 0; width: var(--nav); margin: 0; padding: 8px 8px 12px;
+  }
+  /* filet à droite de la navigation, sur toute la hauteur */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) body::after {
+    content: ""; position: fixed; z-index: 3; top: var(--hh); bottom: 0; left: calc(var(--nav) - 1px); width: 1px; background: var(--line); pointer-events: none;
+  }
+  /* contenu : à droite de la navigation, sous l'en-tête */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content {
+    min-height: 100vh; box-sizing: border-box; margin: 0 0 0 var(--nav); padding: calc(var(--hh) + 24px) var(--pad) 40px; --content-end: var(--pad);
+  }
+  /* l'en-tête fixe : le focus et les en-têtes de tableau passent dessous */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: calc(var(--hh) + 8px); }
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hh); }
+  /* recherche : au centre de l'espace laissé entre le logo (version comprise) et le compte */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #breadcrumb {
+    --bw: min(360px, calc(100vw - var(--logo-w) - var(--acct-w) - 32px));
+    position: fixed; z-index: 3; top: 10px; left: calc(var(--logo-w) + (100% - var(--logo-w) - var(--acct-w) - var(--bw)) / 2) !important;
+    width: var(--bw); margin: 0;
+  }
+  /* compte : à droite de l'en-tête */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #foot .logout {
+    position: fixed; z-index: 4; top: 0; right: 0; left: auto; height: var(--hh); box-sizing: border-box;
+    margin: 0; padding: 0 20px; background: none; box-shadow: none;
+  }
+}
+
+/* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les onglets ne doivent pas l'élargir,
+   sinon la page déborde ; les tableaux larges défilent dans leur cadre */
+:root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
+
+/* ---------- Logo : la pile en glitch, « Adminer » en gras, la version en gris ---------- */
+:root[data-theme="tiktok"] #menu h1 { display: flex; align-items: center; gap: 8px; margin: 0; border: 0; font-size: 0; }
+:root[data-theme="tiktok"] #h1 {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); font: 800 24px/1 var(--font-heading); letter-spacing: -.02em;
+}
+:root[data-theme="tiktok"] #h1::before { content: ""; flex: none; width: 36px; height: 36px; background: var(--logo) center / 36px no-repeat; }
+:root[data-theme="tiktok"] #h1 img { display: none; }
+:root[data-theme="tiktok"] #menu #h1:hover { background: none; color: var(--ink); text-decoration: none; }
+:root[data-theme="tiktok"] #menu .version { margin: 6px 0 0; color: var(--ink-2); font: 400 13px/16px var(--font); }
+:root[data-theme="tiktok"] #menu .version a:is(:link, :visited) { color: var(--link); font-weight: 700; }
+
+/* ---------- Navigation : actions en grandes entrées à pictogramme, la base, les comptes suivis ---------- */
+:root[data-theme="tiktok"] #menu {
+  display: flex; flex-direction: column; align-items: stretch; box-sizing: border-box;
+  background: var(--page); border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="tiktok"] #menu > * { order: 4; }
+:root[data-theme="tiktok"] #menu > h1 { order: 0; }
+:root[data-theme="tiktok"] #menu > p.links { order: 1; }
+:root[data-theme="tiktok"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="tiktok"] #menu > #tables { order: 3; }
+:root[data-theme="tiktok"] #menu > form:has(#lang) { order: 5; }
+:root[data-theme="tiktok"] #menu :is(p, #dbs, #logins) { border: 0; }
+:root[data-theme="tiktok"] #menu a:hover { background: none; }
+
+:root[data-theme="tiktok"] #menu > p.links { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 0 8px; }
+:root[data-theme="tiktok"] #menu > p.links a {
+  --icon: var(--i-sql);
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 48px; margin: 0; padding: 8px;
+  border: 0; border-radius: 4px; background: none; color: var(--ink); font: 700 18px/24px var(--font); text-align: start; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; transition: background-color .2s;
+}
+:root[data-theme="tiktok"] #menu > p.links a::before { content: ""; flex: none; width: 28px; height: 28px; background-color: currentColor; mask: var(--icon) center / 26px no-repeat; }
+:root[data-theme="tiktok"] #menu > p.links a[href*="&import="] { --icon: var(--i-import); }
+:root[data-theme="tiktok"] #menu > p.links a[href*="&dump="] { --icon: var(--i-export); }
+:root[data-theme="tiktok"] #menu > p.links a:is([href*="&create="], [href*="&database="]) { --icon: var(--i-upload); }
+:root[data-theme="tiktok"] #menu > p.links a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
+/* l'action ouverte en rose (sur fond noir : 5,1:1) */
+:root[data-theme="tiktok"] #menu > p.links a.active { background: none; color: var(--red); }
+:root[data-theme="tiktok"] #menu > p.links a.active:hover { background: var(--hover); color: var(--red); }
+:root[data-theme="tiktok"] #menu > p.links a:focus-visible { outline-offset: -2px; }
+
+/* la base : sous un filet, pictogramme et sélecteur (le texte « DB: » reste lu) */
+:root[data-theme="tiktok"] #menu > form:has(#dbs) { margin: 0; padding: 12px 8px; border-top: 1px solid var(--line); }
+:root[data-theme="tiktok"] #menu #dbs { position: static; margin: 0; padding: 0; overflow: visible; }
+:root[data-theme="tiktok"] #menu :is(#dbs, #lang) label { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 400 0/0 var(--font); }
+:root[data-theme="tiktok"] #menu :is(#dbs, #lang) label::before {
+  content: ""; flex: none; width: 22px; height: 22px; background-color: var(--ink-2); mask: var(--i-db) center / 22px no-repeat;
+}
+:root[data-theme="tiktok"] #menu #lang label::before { mask-image: var(--i-globe); }
+:root[data-theme="tiktok"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; max-width: none; font-size: 15px; line-height: 20px; }
+
+/* tables : « Following accounts », un compte par table (avatar coloré = lien des données, nom en gras, ligne grise) */
+:root[data-theme="tiktok"] #tables { margin: 0; padding: 0 0 4px; border: 0; border-top: 1px solid var(--line); background: none; scrollbar-width: thin; }
+:root[data-theme="tiktok"] #tables::before {
+  content: "Following accounts"; content: "Following accounts" / ""; display: block; margin: 12px 8px 6px; color: var(--ink-2);
+  font: 600 14px/18px var(--font); letter-spacing: 0; text-transform: none;
+}
+:root[data-theme="tiktok"] #tables::after { height: 4px; }
+:root[data-theme="tiktok"] #tables li {
+  --av: #25f4ee;
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; align-items: center; margin: 0; padding: 6px 8px; border-radius: 4px;
+  transition: background-color .2s;
+}
+:root[data-theme="tiktok"] #tables li:nth-child(5n+2) { --av: #fe2c55; }
+:root[data-theme="tiktok"] #tables li:nth-child(5n+3) { --av: #ffb547; }
+:root[data-theme="tiktok"] #tables li:nth-child(5n+4) { --av: #a98bff; }
+:root[data-theme="tiktok"] #tables li:nth-child(5n) { --av: #3ddc84; }
+:root[data-theme="tiktok"] #tables li::after {
+  content: "Table"; content: "Table" / ""; grid-area: 2 / 2; color: var(--ink-2); font: 400 12px/16px var(--font);
+}
+:root[data-theme="tiktok"] #tables li:has(a.view)::after { content: "View"; content: "View" / ""; }
+:root[data-theme="tiktok"] #tables li:hover { background: var(--hover); }
+:root[data-theme="tiktok"] #tables :is(a.structure, a.view) {
+  grid-area: 1 / 2; padding: 2px 0; border-radius: 2px; color: var(--ink); font: 700 15px/20px var(--font);   /* cible de 24 px */
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+:root[data-theme="tiktok"] #tables :is(a.structure, a.view)::before { content: none; }
+:root[data-theme="tiktok"] #menu #tables :is(a.structure, a.view):hover { background: none; color: var(--ink); text-decoration: underline; }
+:root[data-theme="tiktok"] #tables :is(a.structure, a.view):focus-visible { outline-offset: 1px; }
+/* avatar : disque coloré, pictogramme sombre (table ou vue) ; flex et interligne nul : le texte caché « select » ne compte pas */
+:root[data-theme="tiktok"] #tables a.select {
+  grid-area: 1 / 1 / 3 / 2; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0; padding: 0;
+  border-radius: 50%; background: var(--av); opacity: 1; line-height: 0; transition: box-shadow .2s;
+}
+:root[data-theme="tiktok"] #tables a.select::before { content: ""; width: 18px; height: 18px; background-color: #121212; mask: var(--i-table) center / 18px no-repeat; }
+:root[data-theme="tiktok"] #tables li:has(a.view) a.select::before { mask-image: var(--i-view); }
+:root[data-theme="tiktok"] #menu #tables a.select:hover { background: var(--av); box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--av); }
+/* la table ouverte : fond gris, liseré rose à gauche */
+:root[data-theme="tiktok"] #tables li:has(a.active) { background: var(--hover); box-shadow: inset 3px 0 0 var(--red); }
+:root[data-theme="tiktok"] #menu .message { margin: 0; padding: 8px; border: 0; background: none; box-shadow: none; color: var(--ink-2); }
+:root[data-theme="tiktok"] #menu .message::before { content: none; }
+
+/* langue, puis les mentions du pied (décoratives) */
+:root[data-theme="tiktok"] #menu > form:has(#lang) { margin: 0; padding: 12px 8px 0; border-top: 1px solid var(--line); }
+:root[data-theme="tiktok"] #menu #lang { position: static; margin: 0; padding: 0; }
+:root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #menu > form:has(#lang)::after {
+  content: "Company · Program · Terms\A © 2026 Adminer"; content: "Company · Program · Terms\A © 2026 Adminer" / "";
+  display: block; margin: 10px 0 0; color: var(--ink-2); font: 600 12px/18px var(--font); white-space: pre-line;
+}
+
+/* ---------- Compte : le sélecteur, l'avatar et « root », la déconnexion ---------- */
+:root[data-theme="tiktok"] .logout { display: flex; align-items: center; gap: 12px; }
+:root[data-theme="tiktok"] .logout span[title=Username] {
+  order: 1; flex: 0 1 auto; min-width: 0; min-height: 32px; box-sizing: border-box; padding: 0 0 0 42px; background: var(--me) 0 center / 32px no-repeat;
+  color: var(--ink); font: 700 15px/32px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default;
+}
+:root[data-theme="tiktok"] .logout #logout {
+  order: 2; flex: none; min-height: 36px; margin: 0; padding: 0 44px 0 16px; border: 0; border-radius: 4px;
+  background: var(--out) right 14px center / 20px no-repeat, var(--pill-bg); color: var(--ink); font: 600 15px/36px var(--font); box-shadow: none;
+}
+:root[data-theme="tiktok"] .logout #logout:hover { background: var(--out) right 14px center / 20px no-repeat, var(--pill-hover); transform: none; filter: none; }
+
+/* sélecteur de thème : bouton gris ; sans compte (connexion), en haut à droite */
+:root[data-theme="tiktok"] #kawaii-switcher { top: 12px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font-size: 14px; }
+:root[data-theme="tiktok"] #kawaii-switcher.in-bar { order: 0; top: auto; margin: 0; }
+:root[data-theme="tiktok"] #kawaii-switcher button.theme {
+  min-height: 36px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--pill-bg); color: var(--ink); font-weight: 600;
+}
+:root[data-theme="tiktok"] #kawaii-switcher button.theme:hover,
+:root[data-theme="tiktok"] #kawaii-switcher button.theme[aria-expanded="true"] { background: var(--pill-hover); }
+:root[data-theme="tiktok"] #kawaii-themes { border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="tiktok"] #kawaii-themes button.pick { border-radius: 4px; }
+:root[data-theme="tiktok"] #kawaii-themes button.pick:hover { background: var(--hover); }
+:root[data-theme="tiktok"] #kawaii-themes button.pick[aria-current] { border-inline-start-color: var(--red); background: var(--red-tint); }
+
+/* ---------- Recherche : le fil d'Ariane en pilule, la loupe à droite derrière un filet ---------- */
+:root[data-theme="tiktok"] #breadcrumb {
+  position: relative; height: 40px; box-sizing: border-box; padding: 0 64px 0 16px; border: 1px solid transparent; border-radius: 9999px;
+  background: var(--pill-bg); color: var(--ink-2); font: 400 15px/38px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="tiktok"] #breadcrumb::before {
+  content: ""; position: absolute; top: 9px; right: 52px; width: 1px; height: 20px; background: var(--field);
+}
+:root[data-theme="tiktok"] #breadcrumb::after {
+  content: ""; position: absolute; top: 9px; right: 18px; width: 20px; height: 20px; background-color: var(--ink-2); mask: var(--i-search) center / 20px no-repeat;
+}
+:root[data-theme="tiktok"] #breadcrumb:focus-within { border-color: var(--field); }
+:root[data-theme="tiktok"] #breadcrumb a:is(:link, :visited) { color: var(--ink); }
+:root[data-theme="tiktok"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
+:root[data-theme="tiktok"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+
+/* ---------- Contenu : le titre en en-tête de profil, les onglets soulignés de blanc ---------- */
+/* grand avatar à gauche, titre en gras, « Follow » rouge en dessous (décoratif) */
+:root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content > h2 {
+  position: relative; display: block; min-height: 116px; box-sizing: border-box; margin: 4px 0 20px; padding: 14px 0 0 140px; border: 0;
+  background: none; color: var(--ink); font: 700 26px/32px var(--font-heading); overflow-wrap: anywhere;
+}
+:root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content > h2::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 116px; height: 116px; background: var(--profile) center / 116px no-repeat;
+}
+:root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content > h2::after {
+  content: "Follow"; content: "Follow" / ""; display: block; width: fit-content; min-width: 140px; box-sizing: border-box; margin: 14px 0 0; padding: 0 24px;
+  border-radius: 4px; background: var(--red-fill); color: #fff; font: 600 16px/36px var(--font); text-align: center;
+}
+/* liens de la page : boutons gris */
+:root[data-theme="tiktok"] #content .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; color: var(--ink-2); }
+:root[data-theme="tiktok"] #content .links a {
+  display: inline-flex; align-items: center; min-height: 36px; box-sizing: border-box; margin: 0; padding: 0 16px; border: 0;
+  border-radius: 4px; background: var(--pill-bg); color: var(--ink); font: 600 15px/36px var(--font); transition: background-color .2s;
+}
+:root[data-theme="tiktok"] #content .links a:hover { background: var(--pill-hover); color: var(--ink); text-decoration: none; }
+/* liens de la table : onglets « Videos / Reposts / Liked » (le courant en blanc, souligné d'une barre blanche) */
+:root[data-theme="tiktok"] #content .links:has(a.active) {
+  flex-wrap: nowrap; gap: 0; margin: 0 0 16px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+}
+:root[data-theme="tiktok"] #content .links:has(a.active) a {
+  position: relative; flex: none; justify-content: center; min-width: 120px; min-height: 44px; padding: 0 24px; border-radius: 0; background: none;
+  color: var(--ink-2); font: 600 17px/22px var(--font); white-space: nowrap;
+}
+:root[data-theme="tiktok"] #content .links:has(a.active) a:hover { background: none; color: var(--ink); }
+:root[data-theme="tiktok"] #content .links:has(a.active) a:hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--field); }
+:root[data-theme="tiktok"] #content .links:has(a.active) a.active { color: var(--ink); }
+:root[data-theme="tiktok"] #content .links:has(a.active) a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
+:root[data-theme="tiktok"] #content .links a:focus-visible { outline-offset: -3px; }
+
+/* ---------- Tableaux : sombres, filets fins, en-têtes en gris clair ---------- */
+:root[data-theme="tiktok"] table { --table-r: 8px; --table-bw: 1px; border-color: var(--line); background: var(--page); box-shadow: none; }
+:root[data-theme="tiktok"] :is(th, td) { border-color: var(--line); border-bottom: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="tiktok"] thead :is(th, td, td.hover) { border-bottom-color: var(--line); background: var(--card); color: var(--ink); font: 600 14px/20px var(--font); white-space: nowrap; }
+:root[data-theme="tiktok"] thead th .column { border: 0; border-radius: 4px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="tiktok"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--hover); color: var(--ink); }
+:root[data-theme="tiktok"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
+:root[data-theme="tiktok"] .odds tbody tr { background: transparent; }
+:root[data-theme="tiktok"] tbody tr:hover :is(td, th) { background: var(--row); }
+:root[data-theme="tiktok"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="tiktok"] .checkable tbody td { height: 44px; padding-block: 0; }
+:root[data-theme="tiktok"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="tiktok"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--red-tint); }
+:root[data-theme="tiktok"] tbody td.number { font-variant-numeric: tabular-nums; }
+/* case de sélection, puis crayon « edit » (cible de 32 px autour d'un dessin de 17) */
+:root[data-theme="tiktok"] :is(td, th).check { width: 1%; padding-inline: 12px 6px; text-align: start; white-space: nowrap; }
+:root[data-theme="tiktok"] td.check a.edit {
+  position: relative; display: inline-block; width: 32px; height: 32px; margin: -6px 2px -6px 0; border-radius: 50%; font-size: 0; vertical-align: middle;
+  transition: background-color .2s;
+}
+:root[data-theme="tiktok"] td.check a.edit::before { content: ""; position: absolute; inset: 7px; background-color: var(--ink-2); mask: var(--i-pencil) center / 17px no-repeat; }
+:root[data-theme="tiktok"] td.check a.edit:hover { background: var(--hover); }
+:root[data-theme="tiktok"] td.check a.edit:hover::before { background-color: var(--ink); }
+
+/* ---------- Filtres de la page « Sélectionner » ---------- */
+:root[data-theme="tiktok"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+:root[data-theme="tiktok"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="tiktok"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 0; border: 0; background: none; }
+:root[data-theme="tiktok"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0 0 0 4px; background: none; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="tiktok"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5.5em; min-width: 0; }
+:root[data-theme="tiktok"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : fond gris ; repliées, boutons gris ---------- */
+:root[data-theme="tiktok"] fieldset { padding: 8px 16px 14px; border: 0; border-radius: 8px; background: var(--card); box-shadow: none; }
+:root[data-theme="tiktok"] legend { padding: 4px 8px; background: none; border-radius: 0; color: var(--ink); font-weight: 700; }
+:root[data-theme="tiktok"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 10px; height: 6px; margin-left: 8px; vertical-align: 2px; background: var(--chev) center / 10px 6px no-repeat; rotate: 180deg;
+}
+:root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  padding: 0; border: 0; border-radius: 4px; background: var(--pill-bg); box-shadow: none; transition: background-color .2s;
+}
+:root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { display: inline-block; padding: 0 14px; color: var(--ink); font-weight: 600; font-size: 14px; line-height: 34px; }
+:root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--pill-hover); transform: none; }
+:root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); text-decoration: none; }
+:root[data-theme="tiktok"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 4px 8px; background: none; }
+:root[data-theme="tiktok"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="tiktok"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="tiktok"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+/* liens des légendes (Modifier, Importer…) : cible de 24 px */
+:root[data-theme="tiktok"] :is(fieldset > legend a, a.toggle) { display: inline-block; line-height: 24px; }
+
+/* pied collant (actions, pagination) : bandeau noir à filet ; titres à côté des boutons */
+:root[data-theme="tiktok"] .footer { margin-inline: calc(-1 * var(--content-end)); }
+:root[data-theme="tiktok"] .footer, :root[data-theme="tiktok"] .footer > div { background: none; }
+:root[data-theme="tiktok"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px var(--content-end);
+  background: var(--page); border-top: 1px solid var(--line); box-shadow: none;
+}
+:root[data-theme="tiktok"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; }
+:root[data-theme="tiktok"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
+:root[data-theme="tiktok"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- Formulaires : champs gris au contour, anneau cyan ---------- */
+:root[data-theme="tiktok"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="tiktok"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 36px; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--field); border-radius: 4px; background-color: var(--card);
+  color: var(--ink); font: 400 15px/20px var(--font); box-shadow: none;
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) ; contour transparent : il reparaît en couleurs forcées */
+:root[data-theme="tiktok"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--ink); box-shadow: none; outline: 2px solid transparent;
+}
+:root[data-theme="tiktok"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 1px;
+}
+:root[data-theme="tiktok"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--page); color: var(--ink-2); }
+:root[data-theme="tiktok"] input::placeholder { color: var(--ink-2); opacity: 1; }
+:root[data-theme="tiktok"] select:not([multiple]) { appearance: none; padding-right: 32px; background: var(--chev) right 12px center / 10px 6px no-repeat, var(--card); }
+:root[data-theme="tiktok"] select:not([multiple]):hover { border-color: var(--ink-2); }
+:root[data-theme="tiktok"] select option { background: var(--card); color: var(--ink); }
+:root[data-theme="tiktok"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="tiktok"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+/* cases : carrés arrondis au contour gris, rouges pleins une fois cochés ; boutons radio ronds */
+:root[data-theme="tiktok"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 18px; height: 18px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -4px;
+  border: 2px solid var(--field); border-radius: 4px; background: none; cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+:root[data-theme="tiktok"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="tiktok"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="tiktok"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--ink-2); }
+:root[data-theme="tiktok"] input[type=checkbox]:checked { border-color: var(--red); background: var(--check) center / 14px no-repeat, var(--red-fill); }
+:root[data-theme="tiktok"] input[type=checkbox]:indeterminate { border-color: var(--red); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--red-fill); }
+:root[data-theme="tiktok"] input[type=radio]:checked { border-color: var(--red); background: radial-gradient(circle, var(--red) 0 4px, transparent 4.5px); }
+:root[data-theme="tiktok"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs de base.css */
+:root[data-theme="tiktok"] input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 2px; }
+:root[data-theme="tiktok"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+/* cases des lignes : 20 px, dans une cible de 32 (la cellule les centre) */
+:root[data-theme="tiktok"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 20px; height: 20px; margin: 6px; vertical-align: middle; }
+
+/* boutons : rouges pleins (blanc sur #e0123b : 4,9:1), les secondaires gris, suppression au contour rose */
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 36px; padding: 0 16px; border: 0; border-radius: 4px; background: var(--red-fill); color: #fff;
+  font: 600 15px/36px var(--font); box-shadow: none; transition: background-color .2s;
+}
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--red-hover); transform: none; filter: none; }
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: none; box-shadow: none; opacity: .85; }
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+:root[data-theme="tiktok"] input[type=button] { background: var(--pill-bg); color: var(--ink); }
+:root[data-theme="tiktok"] input[type=button]:hover { background: var(--pill-hover); }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="tiktok"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { box-shadow: inset 0 0 0 1px var(--red); background: none; color: var(--red); }
+:root[data-theme="tiktok"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--red-tint); }
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button]):disabled:hover { opacity: .5; cursor: not-allowed; }
+/* boutons-icônes d'Adminer (ajouter, déplacer, supprimer une colonne) : leur image est un carré clair percé du
+   pictogramme ; inversés (comme dans dbhub.css), le carré devient sombre et le pictogramme clair, rose au survol */
+:root[data-theme="tiktok"] button.icon { filter: invert(1); background-color: rgb(from var(--ink) calc(255 - r) calc(255 - g) calc(255 - b)); border-radius: 4px; }
+:root[data-theme="tiktok"] button.icon:hover { background-color: rgb(from var(--red) calc(255 - r) calc(255 - g) calc(255 - b)); }
+
+/* ---------- Messages : le succès en commentaire d'« Adminer », l'erreur sobre ---------- */
+/* avatar et cœur en fond ; « Adminer » (gris, ::before), le texte, « now · Reply » (gris, ::after) */
+:root[data-theme="tiktok"] #content .message {
+  position: relative; min-height: 0; margin: 12px 0; padding: 8px 48px 8px 52px; border: 0; border-radius: 0;
+  background: var(--adminer) 0 8px / 40px no-repeat, var(--heart) right 12px top 14px / 20px no-repeat;
+  color: var(--ink); box-shadow: none; font-size: 16px; line-height: 22px;
+}
+:root[data-theme="tiktok"] #content .message::before {
+  content: "Adminer"; content: "Adminer" / ""; display: block; margin: 0 0 2px; color: var(--ink-2); font: 600 14px/20px var(--font);
+}
+:root[data-theme="tiktok"] #content .message::after {
+  content: "now\2003 Reply"; content: "now\2003 Reply" / ""; display: block; margin: 4px 0 0; color: var(--ink-2); font: 400 14px/20px var(--font);
+}
+:root[data-theme="tiktok"] .error {
+  position: relative; padding: 12px 16px 12px 48px; border: 0; border-radius: 8px; background: var(--red-tint); color: var(--ink); box-shadow: none;
+}
+:root[data-theme="tiktok"] .error::before {
+  content: ""; position: absolute; left: 16px; top: 13px; width: 20px; height: 20px; background-color: var(--red); mask: var(--i-err) center / 20px no-repeat;
+}
+
+/* bulle d'aide (fonctions SQL) */
+:root[data-theme="tiktok"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="tiktok"] [contenteditable].jush { border-radius: 4px; background: var(--card); box-shadow: inset 0 0 0 1px var(--field); }
+:root[data-theme="tiktok"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 1px var(--ink); }
+:root[data-theme="tiktok"] [contenteditable].jush:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------- Schéma de la base : tables en cartes ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="tiktok"] #schema { margin-bottom: 40px; }
+:root[data-theme="tiktok"] #schema .table { padding: 0 8px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); box-shadow: none; line-height: 1.25; }
+:root[data-theme="tiktok"] #schema .table a:first-child { font-weight: 700; }
+
+/* ---------- Page de connexion : « Upload video » de TikTok Studio ---------- */
+/* Repérée par le champ mot de passe. Un en-tête (logo, « Adminer Studio »), puis une carte : « Upload video » (le h2,
+   dont le texte « Login » reste lu), la zone en tirets « Select video to upload » (#content::before, décorative) et son
+   bouton (#content::after, décoratif), puis « Details » (form::before), les champs et le bouton « Login ». La langue
+   sous la carte. */
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(760px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: calc(var(--hh) + 20px) 24px 32px;
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) body::before {
+  content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: var(--hh); box-sizing: border-box;
+  border-bottom: 1px solid var(--line); background: var(--page); pointer-events: none;
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
+  min-height: 0; margin: 0 !important; padding: 24px; border-radius: 8px; background: var(--card);
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > .error { grid-row: 1; margin: 0 0 16px; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > h2 {
+  grid-row: 2; margin: 0 0 4px; padding: 0; border: 0; background: none; font-size: 0; line-height: 0;
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: "Upload video\A"; content: "Upload video\A" / ""; white-space: pre; color: var(--ink); font: 700 24px/30px var(--font-heading);
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "Post a video to your account"; content: "Post a video to your account" / ""; color: var(--ink-2); font: 400 15px/21px var(--font);
+}
+/* zone d'envoi : nuage, « Select video to upload » (blanc), puis l'aide (gris) ; le bouton rouge dessous */
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content::before {
+  content: "Select video to upload\AOr drag and drop a file\A\AMP4 or WebM · 720×1280 or higher · Up to 10 minutes";
+  content: "Select video to upload\AOr drag and drop a file\A\AMP4 or WebM · 720×1280 or higher · Up to 10 minutes" / "";
+  grid-row: 3; grid-column: 1; margin: 16px 0 0; padding: 92px 16px 80px; border: 2px dashed var(--field); border-radius: 8px;
+  background: var(--cloud) center 28px / 56px 42px no-repeat; white-space: pre-line; text-align: center;
+  font: 600 16px/24px var(--font);
+  color: var(--ink-2);
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content::after {
+  content: "Select video"; content: "Select video" / ""; grid-row: 3; grid-column: 1; align-self: end; justify-self: center; margin: 0 0 24px;
+  padding: 0 32px; border-radius: 4px; background: var(--red-fill); color: #fff; font: 600 16px/40px var(--font); pointer-events: none;
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > form { grid-row: 4; display: flex; flex-direction: column; margin: 24px 0 0; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > form::before {
+  content: "Details"; content: "Details" / ""; margin: 0 0 12px; color: var(--ink); font: 700 18px/24px var(--font-heading);
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > #ajaxstatus { grid-row: 5; }
+/* champs : libellé en gras au-dessus, sur toute la largeur (« Caption », « Who can watch »…) */
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0; border: 0; background: none; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout tr { margin: 0 0 14px; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout tr:hover :is(th, td) { background: none; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout :is(th, td) { padding: 0; border: 0; background: none; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout th { margin: 0 0 6px; color: var(--ink); font: 600 15px/20px var(--font); text-transform: none; letter-spacing: 0; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; min-height: 44px; background-color: var(--page); }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) table.layout select:not([multiple]) { background: var(--chev) right 12px center / 10px 6px no-repeat, var(--page); }
+/* « Permanent login » à gauche, « Login » à droite, sous un filet */
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content form > p {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line);
+}
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content form > p label { display: flex; align-items: center; min-height: 24px; color: var(--ink); cursor: pointer; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { order: 2; min-width: 160px; min-height: 40px; font-size: 16px; line-height: 40px; }
+/* en-tête : logo et « Adminer Studio » en haut à gauche ; langue sous la carte */
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #menu { position: static; align-items: center; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 0; left: 0; height: var(--hh); margin: 0; padding: 0 0 0 20px; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #h1::after { content: "Studio"; content: "Studio" / ""; color: var(--ink-2); font-weight: 600; font-size: 20px; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #menu > form:has(#lang) { width: 260px; margin: 20px auto 0; padding: 0; border: 0; }
+:root[data-theme="tiktok"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; }
+
+/* écran large : la zone d'envoi à gauche, les champs à droite (la carte tient sans défiler) */
+@media (min-width: 900px) {
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) body { grid-template-columns: min(980px, 100%); }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; padding: 24px 32px 28px; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > :is(h2, .error, #ajaxstatus) { grid-column: 1 / -1; }
+  /* texte centré dans la zone, le nuage au-dessus, le bouton dessous */
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content::before {
+    display: grid; align-content: center; align-self: stretch; margin: 20px 0 0; padding: 80px 24px; background-position: center calc(50% - 91px);
+  }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content::after { align-self: center; margin: 0; translate: 0 96px; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > form { grid-row: 3; grid-column: 2; margin: 20px 0 0; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content > #ajaxstatus { grid-row: 4; }
+}
+
+/* ---------- Écran moyen : navigation plus étroite, le compte resserré ---------- */
+@media (min-width: 801px) and (max-width: 1099px) {
+  :root[data-theme="tiktok"] { --nav: 208px; --acct-w: 200px; --logo-w: 240px; --pad: 24px; }
+  :root[data-theme="tiktok"] #menu > p.links a { gap: 10px; font-size: 16px; }
+  :root[data-theme="tiktok"] #h1 { font-size: 20px; }
+  :root[data-theme="tiktok"] #kawaii-switcher button.theme .name { display: none; }   /* le bouton garde son nom (aria-label) */
+  :root[data-theme="tiktok"] .logout span[title=Username] { flex: none; width: 32px; padding: 0; font-size: 0; }
+  :root[data-theme="tiktok"] .logout #logout { width: 40px; padding: 0; overflow: hidden; color: transparent; font-size: 0; background-position: center, 0 0; }
+  :root[data-theme="tiktok"] .logout #logout:hover { background-position: center, 0 0; }
+}
+
+/* écran bas (paysage) : en-tête et navigation défilent avec la page, ni en-tête collant ni pied collant */
+@media not all and (max-width: 800px) {
+  @media (max-height: 500px) {
+    :root[data-theme="tiktok"] body::before { position: absolute; }
+    :root[data-theme="tiktok"] #menu h1 { position: absolute; }
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #menu { position: absolute; }
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #menu h1 { top: calc(-1 * var(--hh)); }   /* le menu est son repère */
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) body::after { position: absolute; bottom: auto; height: max(100%, 100vh); }
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: absolute; }
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #foot .logout { position: absolute; }
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
+    :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 8px; }
+    :root[data-theme="tiktok"] .footer { position: static; }
+  }
+}
+
+/* ---------- Mobile : barre du haut (menu, logo), menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="tiktok"] { --hdr: 56px; --pad: 12px; }
+  /* barre à filet (elle défile avec la page), logo au centre ; le menu est dans le volet */
+  :root[data-theme="tiktok"] body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); box-sizing: border-box;
+    border-bottom: 1px solid var(--line); background: var(--page); pointer-events: none;
+  }
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) body::after {
+    content: ""; position: absolute; z-index: 2; top: 10px; left: calc(50% - 18px); width: 36px; height: 36px;
+    background: var(--logo) center / 36px no-repeat; pointer-events: none;
+  }
+  :root[data-theme="tiktok"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 0 12px 24px; --content-end: 12px; }
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
+  :root[data-theme="tiktok"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
+  /* recherche : sous la barre, dans le contenu */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: relative; top: auto; left: auto !important; width: auto; margin: 12px 0 16px; }
+  /* en-tête de profil plus petit */
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content > h2 { min-height: 80px; padding: 4px 0 0 92px; font-size: 20px; line-height: 26px; }
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content > h2::before { width: 80px; height: 80px; background-size: 80px; }
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #content > h2::after { min-width: 120px; margin-top: 8px; font-size: 15px; line-height: 32px; }
+  :root[data-theme="tiktok"] #content .links:has(a.active) { margin-inline: -12px; padding-inline: 4px; }
+  :root[data-theme="tiktok"] #content .links:has(a.active) a { min-width: 0; padding: 0 16px; font-size: 16px; }
+  :root[data-theme="tiktok"] .footer { margin-inline: -12px; }
+  :root[data-theme="tiktok"].js #menuopen { top: 6px; left: 6px; z-index: 3; }
+  :root[data-theme="tiktok"] #menuopen button.icon {
+    position: relative; width: 44px; height: 44px; border-radius: 50%; background: none; font-size: 0; filter: none;
+  }
+  :root[data-theme="tiktok"] #menuopen button.icon::before { content: ""; position: absolute; inset: 11px; background-color: var(--ink); mask: var(--i-menu) center / 22px no-repeat; }
+  :root[data-theme="tiktok"] #menuopen button.icon:hover { background: var(--hover); }
+  /* volet sous la barre ; le compte en tête */
+  :root[data-theme="tiktok"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(320px, calc(100% - 40px)); background: var(--page); border-right: 1px solid var(--line);
+    box-shadow: 8px 0 24px rgb(0 0 0 / .6);
+  }
+  :root[data-theme="tiktok"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 4px 8px 16px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="tiktok"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="tiktok"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--page); box-shadow: none;
+  }
+  :root[data-theme="tiktok"].js #foot .logout span[title=Username] { flex: 1 1 0; text-align: start; }
+  :root[data-theme="tiktok"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; justify-content: flex-start; margin: 0; }
+
+  /* connexion : la carte pleine largeur, le logo dans la barre */
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) body { padding: calc(var(--hdr) + 12px) 12px 24px; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content { margin: 0 !important; padding: 16px; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #menu h1 { top: 0; left: 0; height: var(--hdr); padding-left: 12px; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content::before { padding: 84px 12px 76px; background-position: center 24px; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="tiktok"] #kawaii-switcher { top: 10px; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #h1::after { content: none; }
+  :root[data-theme="tiktok"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { flex: 1 0 100%; }
+}
+
+/* ---------- Au doigt : cibles de 44 px ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="tiktok"] #tables a.select { width: 44px; height: 44px; }
+  :root[data-theme="tiktok"] #tables li { grid-template-columns: 44px minmax(0, 1fr); }
+  :root[data-theme="tiktok"] #tables :is(a.structure, a.view) { padding-block: 4px; }
+  :root[data-theme="tiktok"] :is(#kawaii-switcher button.theme, .logout #logout, #content .links a, fieldset > legend a) { min-height: 44px; }
+  :root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { line-height: 44px; }
+  :root[data-theme="tiktok"] #content .links a { line-height: 44px; }
+  :root[data-theme="tiktok"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; }
+  :root[data-theme="tiktok"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="tiktok"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
+  :root[data-theme="tiktok"] td.check a.edit::before { inset: 13px; }
+  :root[data-theme="tiktok"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 22px; height: 22px; margin: 11px; }
+  :root[data-theme="tiktok"] .checkable tbody td { height: 48px; }
+  :root[data-theme="tiktok"] #kawaii-switcher button.sw { width: 28px; height: 28px; }
+}
+
+/* ---------- Couleurs forcées : contrôles natifs, pictogrammes repeints ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="tiktok"] input:is([type=checkbox], [type=radio]) { appearance: auto; background: none; }
+  :root[data-theme="tiktok"] :is(td.check a.edit, #tables a.select, #menu > p.links a)::before { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="tiktok"] :is(#menu #dbs label, #menu #lang label, .error, #breadcrumb)::before,
+  :root[data-theme="tiktok"] #breadcrumb::after { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-theme="tiktok"] #tables a.select { border: 2px solid LinkText; }
+  :root[data-theme="tiktok"] #content .links:has(a.active) a.active::after { forced-color-adjust: none; background: Highlight; }
+  :root[data-theme="tiktok"] #content .links:has(a.active) a.active { text-decoration: underline; }
+  :root[data-theme="tiktok"] #tables li:has(a.active) { border-left: 4px solid Highlight; }
+  :root[data-theme="tiktok"] #menu > p.links a.active { text-decoration: underline; }
+  :root[data-theme="tiktok"] #menuopen button.icon::before { forced-color-adjust: none; background-color: ButtonText; }
+  /* les boutons sans bordure en gardent une (le bouton décoratif de la zone d'envoi, non : il reste du texte) */
+  :root[data-theme="tiktok"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), #content .links:not(:has(a.active)) a, #kawaii-switcher button.theme),
+  :root[data-theme="tiktok"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border: 1px solid ButtonText; }
+}

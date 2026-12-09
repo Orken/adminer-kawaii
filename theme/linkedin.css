@@ -316,16 +316,10 @@
 :root[data-theme="linkedin"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; }
 :root[data-theme="linkedin"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--ink-2); font-weight: 400; }
 :root[data-theme="linkedin"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-/* le pied colle en bas (Adminer) : le défilement au clavier garde au-dessus de lui l'élément qui prend le focus
-   (marge à la hauteur du pied le plus haut, celui des actions de la page de la base, qui grandit en se repliant) */
-:root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 104px; }
-@media (max-width: 1100px) { :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 200px; } }
-@media (max-width: 800px) { :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 240px; } }
-@media (max-width: 360px) { :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 290px; } }
-/* écran bas (paysage, zoom) : le pied ne colle plus, sinon en-tête et pied mangeraient plus de la moitié de la hauteur */
+/* écran bas (paysage, zoom) : le pied ne colle plus, sinon en-tête et pied mangeraient plus de la moitié de la hauteur
+   (ailleurs, le focus clavier reste au-dessus de lui : base.css, --kawaii-foot) */
 @media (max-height: 560px) {
   :root[data-theme="linkedin"] .footer { position: static; }
-  :root[data-theme="linkedin"]:has(.footer) { scroll-padding-bottom: 0; }
 }
 
 /* ---------- Formulaires : champs à filet gris foncé, anneau bleu au focus, cases vertes ---------- */

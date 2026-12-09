@@ -150,6 +150,38 @@
         '<g fill="none" stroke="#fff" stroke-width="2.2"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
         '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
     },
+    tiktok: {
+      label: '🎵 TikTok',
+      group: 'Réseaux sociaux',
+      // carré noir arrondi marqué d'une pile de base de données en « glitch » (décalée en cyan et en rose), comme le logo
+      // de l'en-tête (pas la note de musique de TikTok)
+      icon: '<rect width="32" height="32" rx="8" fill="#121212"/>' +
+        '<g fill="none" stroke-width="2.4"><g stroke="#25f4ee" transform="translate(-1.2 -1.2)"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>' +
+        '<g stroke="#fe2c55" transform="translate(1.2 1.2)"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>' +
+        '<g stroke="#fff"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g></g>'
+    },
+    twitch: {
+      label: '🎮 Twitch',
+      group: 'Réseaux sociaux',
+      // carré violet arrondi marqué d'une pile de base de données blanche, comme le logo de la barre (pas la bulle « glitch »)
+      icon: '<rect width="32" height="32" rx="8" fill="#9146ff"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
+    },
+    whatsapp: {
+      label: '💬 WhatsApp',
+      group: 'Réseaux sociaux',
+      variants: { clair: '#efeae2', sombre: '#0b141a' },
+      defaultVariant: 'clair',
+      // carré vert arrondi, bulle de discussion blanche marquée d'une pile de base de données verte, comme le logo de la barre (pas le combiné)
+      icon: '<rect width="32" height="32" rx="8" fill="#008069"/>' +
+        '<path d="M16 5.5c5.9 0 10.5 4.5 10.5 10.2S21.9 25.9 16 25.9c-1.8 0-3.5-.4-5-1.2L6 26.3l1.6-4.6A10 10 0 0 1 5.5 15.7C5.5 10 10.1 5.5 16 5.5z" fill="#fff"/>' +
+        '<g fill="none" stroke="#008069" stroke-width="1.8"><ellipse cx="16" cy="11.6" rx="5" ry="1.9"/>' +
+        '<path d="M11 11.6v8.2c0 1 2.2 1.9 5 1.9s5-.9 5-1.9v-8.2M11 15.7c0 1 2.2 1.9 5 1.9s5-.9 5-1.9"/></g>'
+    },
     x: {
       label: '✖️ X',
       group: 'Réseaux sociaux',
@@ -365,8 +397,10 @@
     }
     setIcon();
     refit();
+    refoot();
   }
   var refit = function () {};   // panneau gauche : remplacé une fois la page lue
+  var refoot = function () {};  // barre d'actions collante : idem
 
   // Icône d'un thème, en image SVG (une image garde pour elle les id de ses dégradés et motifs) ; une icône construite
   // prend la couleur courante du thème choisi (accent perso compris), celle de sa variante par défaut pour les autres
@@ -426,6 +460,30 @@
         fits.observe(s);
         Array.prototype.forEach.call(s.children, function (c) { fits.observe(c); });
       });
+    }
+    // Barre d'actions collante d'Adminer (.footer, sous la sélection, la liste des tables…) : elle couvre le bas de la
+    // fenêtre, de 56 à 290 px selon la page, la largeur et le thème. Sa hauteur (et son décalage, comme au-dessus de la
+    // barre des tâches d'AdminerXP), relevée quand elle change, devient --kawaii-foot : la marge de défilement du bas
+    // (base.css), pour que l'élément qui prend le focus au clavier ne finisse pas dessous. 0 quand un thème la décolle.
+    var feet = document.querySelectorAll('.footer');
+    function footGap() {
+      var gap = 0;
+      Array.prototype.forEach.call(feet, function (f) {
+        var cs = getComputedStyle(f);
+        if (cs.position === 'sticky' || cs.position === 'fixed') {
+          gap = Math.max(gap, f.getBoundingClientRect().height + (parseFloat(cs.bottom) || 0));
+        }
+      });
+      root.style.setProperty('--kawaii-foot', gap ? Math.ceil(gap) + 8 + 'px' : '0px');
+    }
+    if (feet.length) {
+      footGap();
+      refoot = footGap;   // changement de thème ou de variante
+      addEventListener('resize', footGap);
+      if (window.ResizeObserver) {
+        var footSize = new ResizeObserver(footGap);
+        Array.prototype.forEach.call(feet, function (f) { footSize.observe(f); });
+      }
     }
     // Panneau gauche (base.css le fixe à l'écran) : la liste des tables est raccourcie de ce qui dépasserait du bas de
     // la fenêtre, et défile seule ; la table ouverte y est recentrée. Le panneau ne bouge pas quand la page défile

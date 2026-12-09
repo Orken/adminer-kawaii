@@ -461,7 +461,7 @@
 
 /* barre d'actions collante : au-dessus de la barre des tâches ; en-tête collant sous rien (la page défile sous le bureau) */
 :root[data-theme="adminerxp"] .footer { bottom: var(--task-h); }
-:root[data-theme="adminerxp"] { scroll-padding-bottom: var(--task-h); }
+:root[data-theme="adminerxp"] { scroll-padding-bottom: max(var(--task-h), var(--kawaii-foot, 0px)); }   /* barre des tâches, ou pied collant posé dessus (mesuré, base.css) */
 
 /* schéma : chaque table en petite fenêtre (interligne de 1,25 : celui sur lequel Adminer place les flèches des clés) */
 :root[data-theme="adminerxp"] #schema .table { padding: 0 2px 2px; border: 1px solid var(--frame); border-radius: 4px 4px 0 0; background: #fff; line-height: 1.25; }
