@@ -1,0 +1,706 @@
+/* ===== Thème Matrix =====
+   Actif quand <html data-theme="matrix">. Adminer sur l'écran d'un opérateur du Nebuchadnezzar (pastiche non officiel
+   du film, sans son titre ni son logo : le logo est « operator_ », une pile de base de données) :
+   - fond noir, vert phosphore et ses nuances, chasse fixe ; une lueur légère sur les titres seulement ;
+   - derrière, la pluie de code : des katakanas en miroir, en colonnes (html::before pour les traînées, html::after pour
+     les têtes, plus claires). Décor pur, en verts trop sombres pour porter du texte : elle ne passe que dans les marges,
+     sous un lavis noir, jamais sous le texte utile (en-tête, menu, tableaux, cadres et pied sont opaques, les titres
+     et les liens posés sur un fond noir). Elle tombe une seule fois au chargement (moins de 5 s), puis se fige ;
+   - en haut, la barre : le logo, le fil d'Ariane en chemin de terminal, le compte ; à gauche le menu en terminal
+     (invite « root@nebuchadnezzar:~$ », actions en lignes « > », tables en liste, la table ouverte en vidéo inverse) ;
+   - en tête de page l'invite et son curseur ; onglets « > », le courant en vidéo inverse ; tableaux sur panneau
+     opaque, en-têtes vert plein, ligne cochée marquée d'un trait et d'une case pleine ; succès préfixés de « There is
+     no spoon. », erreurs de « Déjà vu: a glitch in the Matrix. » ;
+   - la connexion : « Wake up, root… », « The Matrix has you… », « Follow the white rabbit. » (et son lapin blanc),
+     le formulaire dans un terminal « adminer --login », « Login » en pilule rouge ; la pilule bleue « Stay asleep »
+     n'est qu'un décor (::after, ni lien ni bouton).
+   CSS seul : l'invite est un texte fixe (elle ne peut pas reprendre le nom de la table), et un champ de saisie ne peut
+   pas porter de curseur en bloc (pas de pseudo-éléments sur un <input>) : il garde caret-color et un anneau clair.
+   Mobile : barre (bouton du menu, logo), le menu en volet, le compte en tête. Pas de police embarquée.
+   La pluie (chaînes de texte ci-dessous) est produite par un script depuis un gabarit, avec une graine fixe. */
+
+/* ---------- Mouvement : uniquement sans préférence de réduction, et borné (pas de bouton pause requis) ---------- */
+@keyframes mx-rain { from { translate: 0 -40%; opacity: 0; } 30% { opacity: 1; } }
+@keyframes mx-blink { 50% { opacity: 0; } }
+
+/* ---------- Variables ---------- */
+:root[data-theme="matrix"] {
+  --mx-panel: #03140a;     /* panneaux opaques (tableaux, cadres, formulaire de connexion) */
+  --mx-panel-2: #062312;   /* survol */
+  --mx-side: #000803;      /* menu */
+  --mx-ink: #c8ffd4;       /* texte des données : 16,9:1 sur le panneau */
+  --mx-green: #00ff41;     /* phosphore : titres, liens, repères (13,9:1 sur le panneau, 15,4:1 sur noir) */
+  --mx-green-2: #00c832;   /* texte secondaire, en-têtes de tableau (noir dessus : 9,3:1) */
+  --mx-muted: #00a82a;     /* texte discret (6:1 sur le panneau) */
+  --mx-line: #1f7a35;      /* contours des contrôles : 3,5:1 sur le panneau, 3,9:1 sur noir */
+  --mx-line-soft: #0d3318; /* séparateurs, décoratifs */
+  --mx-sel: #0b3a1a;       /* ligne cochée : texte 11,5:1, liens 9,4:1 */
+  --mx-red: #c4111f; --mx-err: #ff5c6c; --mx-err-bg: #1a0508; --mx-err-line: #7a1d26; --mx-blue: #2a4fd0;
+  --mx-focus: #e8fff0;     /* anneau de focus : 20:1 sur noir */
+  --mx-wash: rgb(0 6 2 / .8);   /* lavis du contenu : la pluie n'y passe qu'à 20 % */
+  --mx-rain: #003b00; --mx-rain-head: #0e5c22;   /* 1,6:1 et 2,6:1 sur noir : décor seulement */
+  --mx-mono: "DejaVu Sans Mono", "Noto Mono", "Liberation Mono", "Nimbus Mono PS", Menlo, Consolas, "Cascadia Mono", monospace;
+  --mx-kana: "Droid Sans Fallback", "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "MS Gothic", sans-serif;
+  --mx-glow: 0 0 8px rgb(0 255 65 / .55);
+
+  --bg: #000; --surface: var(--mx-panel); --surface-2: var(--mx-panel-2); --text: var(--mx-ink); --muted: var(--mx-muted); --border: var(--mx-line);
+  --accent: var(--mx-green); --on-accent: #000; --accent-text: var(--mx-green);
+  --ok: var(--mx-green); --err: var(--mx-err); --on-err: #000;
+  --jush-str: #b6ff6b; --jush-num: #7dfcff; --jush-id: #e8fff0;
+  --shadow: none;
+  color-scheme: dark;
+
+  --radius: 0; --radius-sm: 0; --pill: 999px;
+  --fs: 13px; --pad-y: 4px; --pad-x: 8px;
+  --font: var(--mx-mono); --font-heading: var(--mx-mono); --font-mono: var(--mx-mono);
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--mx-green-2); --th-text: #000;
+  --zebra: transparent; --row-hover: var(--mx-panel-2);
+  --lit: #000; --dim: var(--mx-panel-2);
+
+  --hdr: 48px;     /* barre du haut */
+  --side: 248px;   /* menu */
+
+  --mx-i-db: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.75'/%3E%3Cpath d='M5 6v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V6M5 12c0 1.5 3.1 2.75 7 2.75S19 13.5 19 12'/%3E%3C/g%3E%3C/svg%3E");
+  --mx-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%2300ff41' stroke-width='2'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.75'/%3E%3Cpath d='M5 6v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V6M5 12c0 1.5 3.1 2.75 7 2.75S19 13.5 19 12'/%3E%3C/g%3E%3C/svg%3E");
+  --mx-i-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5'/%3E%3C/g%3E%3C/svg%3E");
+  --mx-i-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20l4-1 11-11-3-3L5 16l-1 4z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --mx-i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17M3.5 12h17M3.5 17.5h17' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
+  --mx-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10' fill='none' stroke='%2300ff41' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --mx-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300ff41' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E");
+  --mx-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  --mx-check-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2300ff41' stroke-width='3.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  --mx-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/g%3E%3C/svg%3E");
+  --mx-rabbit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='12' cy='7' rx='2.2' ry='6.5' transform='rotate(-12 12 7)'/%3E%3Cellipse cx='17' cy='6.5' rx='2.2' ry='6.5' transform='rotate(10 17 6.5)'/%3E%3Ccircle cx='14.5' cy='15' r='5'/%3E%3Cellipse cx='18' cy='24' rx='9' ry='6.5'/%3E%3Ccircle cx='27' cy='22' r='2.4'/%3E%3C/g%3E%3Ccircle cx='12.6' cy='14.2' r='1.1' fill='%23c4111f'/%3E%3C/svg%3E");
+}
+
+/* barres de défilement : poignée verte (9,3:1 sur noir) */
+:root[data-theme="matrix"], :root[data-theme="matrix"] * { scrollbar-color: var(--mx-green-2) #000; }
+/* focus clavier : anneau vert très clair, décalé (20:1 sur noir) ; les champs ont le même, voir Formulaires */
+:root[data-theme="matrix"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--mx-focus); outline-offset: 2px; }
+
+/* ---------- Pluie de code ---------- */
+/* Deux grilles de texte figées, en écriture verticale (une ligne de la chaîne = une colonne), en miroir comme dans le
+   film. Le texte est tu aux lecteurs d'écran (« / "" ») ; la déclaration simple qui précède sert aux navigateurs qui
+   ignorent cette syntaxe. La police grandit avec la fenêtre (48 lignes) pour couvrir les écrans hauts. */
+:root[data-theme="matrix"]::before, :root[data-theme="matrix"]::after {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; user-select: none;
+  writing-mode: vertical-rl; text-orientation: upright; white-space: pre; text-align: start;
+  font: max(16px, 100vh / 48 - 1px)/1.19 var(--mx-kana); letter-spacing: 1px; font-synthesis: none;
+  color: var(--mx-rain); transform: scaleX(-1);
+}
+:root[data-theme="matrix"]::before {
+  content: "\A \A   ｲﾘ6ｩｫｯｩｽ<1ﾇｵ                     ｨｩﾄﾓｼｽ>\A                    ﾁ66ｳ+>ﾚ               :ﾐｸｯﾐ+ﾆ\A          3ﾓ5ﾈｬ1ｲﾆｼﾜﾎ*ﾗﾎｦ                   ﾜZｫ+ｶ\A         ｾｦｧﾑ*ﾊﾄｮ             9ｲﾘｹﾀﾋﾗﾓﾏｳﾑﾂ\A \A       ﾅｦｺ9ﾋﾂﾘｲｼ                          ﾙﾍﾝ+ｾｦﾏ\A                  ﾚ>ﾇﾈｦﾇｹﾁﾙｯ                  .ｦｯ\A  ｨﾜｻｼﾅｶﾛｵﾑｺﾛ5ﾄ                        ｲﾓﾄ\A Zﾔﾃｺﾊﾗｪﾎ        ﾀｷｬﾙﾃｳﾒｽﾃﾎ:\A \A                    ｺｴ8ｺ<ｷﾀｬﾓﾒｺｵ           ﾒｱｾﾜｪﾛ\A                ﾕｷ<ﾝｪｵ=ｰｫｭﾕ\A \A    ﾙﾎﾋ6ｵｽﾅ:ﾜﾔｳﾁｬ                    ｼｿｾﾝ6ﾘﾇ\A \A ﾏｾﾌﾜﾅﾗ              ﾆﾈ.ﾖﾌﾄ:ﾅﾇﾇｷ        ｿ5ﾄﾊｲ3ｺｨ8\A  ﾒ>ｱﾝﾙ                    ｻﾖﾑﾇﾚﾚﾄﾂﾎﾊﾗﾘｬｿﾂﾁ\A ﾁZｩ*ｮｻｫ*ﾉ1ﾛｷ                        ｴﾃｼﾄﾑｭﾘﾓﾑ>ﾆ7\A         ﾃ1ｻｶｰ                       ﾂｻｪ=ﾑﾅ0ﾒﾂﾋ\A             ﾎﾃｸﾕ6*ﾑｧｱ                ｹﾉﾆｷｽﾝﾄﾛｱｵｩ\A                   88ｼ9ｿｻﾎｸﾓｲｵｴｷｶ>         ｪｱｰﾇ3ｱ\A \A \A ﾜｱｲ             ﾙｪﾋﾚ9Zﾍﾏﾂﾖ3\A                ﾝｮﾆﾌｰｯｦ+>:ｧﾈﾈｹ4\A                   ﾒﾊ<          ﾅｪﾏｺｩ\A         ｿｨ>ｦ                 :ｹｸ=ﾎｿｽﾀﾌｵ+ｩｸ*\A                 ﾀﾃﾑﾚﾗｨｷｵ                    ｫﾜｰﾆ\A   ﾄｾｾﾙ1ﾇｵｿﾊﾖﾌﾊﾇﾌﾗｦ        ﾖ1ｭﾑﾑｾﾃｭ*         ﾘｶ9ﾊ\A \A \A                  ｦﾋｶｨ          ﾐﾛ7ﾄｽｿ:ﾎｬﾒﾂｧ8\A            ｵﾝｪ7ﾆﾗｿｶﾒｻ               ｵﾑﾎﾅｪｩｶ\A                 ｾ1<ﾊ9ｵﾊﾛ0                    ｵ2ｯ\A                     ﾏｽﾇ5ｦﾁ4ﾛ1ﾐｻｷﾀﾚ7         43ﾖ.\A \A      ﾔｻﾎ6ﾄ2ﾝﾅﾈｶｬﾏ                        >ﾁ1ｭｲ\A \A \A \A      ｻﾒZｷｶﾖｮﾗ          ｱｭﾍ>           ｭｬｴｺ\A \A ｷｩｿ                   ﾃ=**ﾝ<         ｴﾋﾎｲﾘﾉﾕ8ﾔ\A \A                  ｮｹ1ｷｹ3ﾒｧｮﾇｧ*4ｯｾｺ            ｻﾀ>\A     ﾀ8ｵﾐﾕ26ｶｲ4ｹﾜﾚ+ｻ          2ﾄｧﾇｬﾐｵﾌﾔｬｳ\A \A       ｱﾆｽｺﾕ                 ｧｲﾎ2ｲ6ｬﾝ4ﾋｯｨｵ\A       ﾐﾚｩ<ﾛ9ﾐﾆﾖｯﾒ0ﾋ                      ｻｩﾆｳﾜｳｪ\A 2ｼｼﾐｰﾝｹ>          ﾕﾐ28ｪﾉﾉｰ        ﾅｴﾃｫ\A                   ｦｬ2ﾇｻｺｭｱ0ﾝ\A                   ﾕﾄ<ｶﾍ                  ﾘﾉ4ﾛ0:.\A \A                ｽ+ﾌｳ9ｫ8ｯｽ7ﾇ                  ｲｻﾇ+\A             2ｰｨ           8ﾏﾂ>ｧ\A ｪﾆｰ                        ﾉﾘﾘﾈｦ*ｫｿﾑﾅｰ4ﾛ\A                    6ﾋﾊｧ<ｦﾙﾗﾃ\A   ﾀﾗｧ1ﾎ9ﾓﾘｶﾇｯ5ﾈｪｵ            ﾚ0ﾑｧ         2ｽ.ﾎｸﾂ\A ﾗﾈ=ﾇｫｸ        ﾙ=2ﾀｾﾜｶｯ.ｱｬﾍｰ.+                >ﾂ5\A    ｦﾍﾓﾊﾗｽﾗﾚｶｪ7ﾜ             7ﾔｳ=5ﾓﾁｦﾝ\A          ﾑﾍﾊ=ﾜｮｺﾜ                          ｽ:ﾅﾎﾁ\A \A        ﾄﾋ*ｮﾉﾌﾈﾑﾙｿﾇｨZ                         8.ﾇ\A \A             ｾﾕｿﾒﾊﾀ1ﾉﾋ7ｶﾕｾ                     ﾌﾌ\A \A               ｺｽﾚｬﾍﾌZｸ               ｯﾀｰﾗZｴ\A   ﾕﾂﾋﾔ9ﾔﾜ7ﾅﾊﾖ<Zﾃｽ          ﾓﾒﾇ=ﾓｦｱﾎ3ｬｽ\A                     ﾚ8ﾇ               ｬ:ｿﾌｸｱｿｰ9\A                    5ｴｲﾂ         5ﾌｹﾀｻ9ｧ98ｷ>ｿｵｦﾘ\A \A \A \A \A    4<ﾈｾ+ｲﾐﾆﾅﾃｳｻﾄZｭｼ                 ﾒﾔZﾇ\A                    ｵｿｯｧ0ｴﾌｼｲ        ｺ<ﾍｽ\A ﾇﾈﾗ=ﾙ+ﾀ                   ｱｧﾖﾀ7ﾃ9\A                 ｰﾋﾖｺｫ0ｲﾋ<ﾓ                   ｼﾌｴ\A ｷ                   ｸｼ0         ｫｹﾃｮ.ｬﾗﾅｾﾁﾙｲｬ\A \A 3:ﾇｭｰ=7ｹ.           ｽﾄﾇﾕｨｼﾍｻ9ﾕﾖ               ﾚｼ\A \A \A \A             ﾋﾀﾜｦ*ｩﾏｿﾇ2ﾉﾌﾘｵ        ｽﾃｮｨ9ﾛｶ3ｪﾌ\A \A ｫﾙ4ﾝﾅﾀ*ｿｮ                   ｨﾏｸﾀ\A      ﾐｧﾔ4ﾍﾈｷﾃｬﾏｧﾉ2ｼ2                        .388\A                    87ﾎｭ                        ﾝ\A       ﾍ3ﾁ+6.ﾂｫｪｹｼ            ﾀｦﾀ=ﾜﾂ9ｵ24\A \A   ﾓｭﾋﾜ             +ﾗｳﾐﾕ5ﾇﾂｹﾄ*ﾒ         ｪ6ﾍ\A           ﾁｩﾐﾂｫｷ0ﾆﾖ8ﾅ                    Zｯ+ｽﾑﾘｮ\A \A              ｨﾚｼﾊﾖｹ         ｭｫﾁｿｲｳ\A                  :ｼ>ﾇｸﾏｧｮﾜ.                   ﾚｴ\A       ﾇﾗﾎｴ8ﾕﾎﾄﾌﾝ               ｵ1ｲｶﾄ=ｯ>\A ﾒ8+ﾈﾃ5ｫ                 ｵﾙﾄﾎ                   1\A                     ﾛｨﾂﾛﾍｴｳ1ﾐ             8ﾃｪ=ｼﾏ\A \A \A  ｵﾊﾆﾉﾌﾖ2ｻ6=+0                ﾏﾉﾅﾅｸﾑ            ﾓ\A     ﾔﾔﾋｹ                         ﾁｵｵｦｰｱ4ｵ1ﾑﾋ\A \A \A          6ﾋ:ｵﾃﾗｹｾｽｿｫｻ                  ﾂ21ﾐﾒﾛﾌｹ<\A ｴｽｾﾅﾓｽﾖﾏｿｭ             ｷﾘﾃﾛｨ        ｱ>ﾁﾇｦｺﾒﾔﾁﾜﾊﾒ\A        ｼｼﾇﾍ                    8ﾐｷﾌﾁｴ\A      ｱｽﾄﾅﾚｱﾋｮｨ                      ｱｿｶ1ｸｧﾒｨｯｰ9ｽ\A \A ｷｴﾘﾌｽﾀｲﾕｽﾁｹZ             ｾ1ﾎｺｾｨﾐｾ5ｭｷ\A ﾅｼﾖﾁZｬﾋ+                          ｳﾐｧﾖｧｳﾚ:ﾋﾗｬﾑ\A \A \A     ﾈﾍｿﾓ9ﾕﾇ35ｼﾜﾔ                          ﾉﾂｮ1ｼ4\A \A ﾒｩｽﾒ5ﾈ6              ｱｳ5ﾊｻｵﾘﾑｴｸﾜ\A           ｽｻｾｫｸﾙｨﾍﾎﾝｩﾏ                     ｰｭｹｱﾈ\A ｬﾃ3ｹ        ﾈﾙｧﾘﾉｧﾏ        <ﾗﾙ          ﾐﾏﾇﾏﾜﾕｵｷ\A        ﾐｭｳﾎｬｽｰﾁ           ｻ:ﾐｻﾖﾓﾋｬﾕ           >ｵ\A       ﾗﾊﾒｴ*         ﾔﾕ4ｱﾋｺｵﾚｲﾇﾏｶﾕﾐﾘ\A      ﾒﾒﾑ2ﾁｳ         ﾇﾌ1ｧﾒﾎﾂﾔ3ﾏﾅ8             ｼｳ=\A ｴﾁ1ｳﾜｼ0>4ﾅｴ                        0ｺﾀｹ6=ﾗｭｦｴｲﾌｦ\A        ﾂ*ｩﾉﾈﾛｵ            ｺﾐﾗﾊｰｦ5ﾒ=ｦ\A                  :ﾏﾐｲｲ        ﾙ5ｵｬ\A \A \A       ﾒﾗｿﾀｳｴ               ｵｩｪｩﾂｾ\A           9ｶ0ｶｿｽﾑﾒｰﾇｵ>ｩﾊ                     ﾝ7ﾌ\A               ﾗﾘﾇﾓﾑ:ﾛｱ+ﾃｶ3ﾀｮ\A               ｿｫﾄｨﾘﾛﾋｿｴﾆ                      ｫ>\A                     ﾛ1ﾙﾖｾﾊｾ7ﾋﾏ2ﾕｼ\A ﾜ=ﾚﾆﾕ             ﾙｻ.ﾌﾔｴﾁ                ｴﾇﾖﾊﾓｼﾛ\A                   .ﾇｯｸｶ               ﾅﾔｩｺｴﾕﾁﾛﾕｿ";
+  content: "\A \A   ｲﾘ6ｩｫｯｩｽ<1ﾇｵ                     ｨｩﾄﾓｼｽ>\A                    ﾁ66ｳ+>ﾚ               :ﾐｸｯﾐ+ﾆ\A          3ﾓ5ﾈｬ1ｲﾆｼﾜﾎ*ﾗﾎｦ                   ﾜZｫ+ｶ\A         ｾｦｧﾑ*ﾊﾄｮ             9ｲﾘｹﾀﾋﾗﾓﾏｳﾑﾂ\A \A       ﾅｦｺ9ﾋﾂﾘｲｼ                          ﾙﾍﾝ+ｾｦﾏ\A                  ﾚ>ﾇﾈｦﾇｹﾁﾙｯ                  .ｦｯ\A  ｨﾜｻｼﾅｶﾛｵﾑｺﾛ5ﾄ                        ｲﾓﾄ\A Zﾔﾃｺﾊﾗｪﾎ        ﾀｷｬﾙﾃｳﾒｽﾃﾎ:\A \A                    ｺｴ8ｺ<ｷﾀｬﾓﾒｺｵ           ﾒｱｾﾜｪﾛ\A                ﾕｷ<ﾝｪｵ=ｰｫｭﾕ\A \A    ﾙﾎﾋ6ｵｽﾅ:ﾜﾔｳﾁｬ                    ｼｿｾﾝ6ﾘﾇ\A \A ﾏｾﾌﾜﾅﾗ              ﾆﾈ.ﾖﾌﾄ:ﾅﾇﾇｷ        ｿ5ﾄﾊｲ3ｺｨ8\A  ﾒ>ｱﾝﾙ                    ｻﾖﾑﾇﾚﾚﾄﾂﾎﾊﾗﾘｬｿﾂﾁ\A ﾁZｩ*ｮｻｫ*ﾉ1ﾛｷ                        ｴﾃｼﾄﾑｭﾘﾓﾑ>ﾆ7\A         ﾃ1ｻｶｰ                       ﾂｻｪ=ﾑﾅ0ﾒﾂﾋ\A             ﾎﾃｸﾕ6*ﾑｧｱ                ｹﾉﾆｷｽﾝﾄﾛｱｵｩ\A                   88ｼ9ｿｻﾎｸﾓｲｵｴｷｶ>         ｪｱｰﾇ3ｱ\A \A \A ﾜｱｲ             ﾙｪﾋﾚ9Zﾍﾏﾂﾖ3\A                ﾝｮﾆﾌｰｯｦ+>:ｧﾈﾈｹ4\A                   ﾒﾊ<          ﾅｪﾏｺｩ\A         ｿｨ>ｦ                 :ｹｸ=ﾎｿｽﾀﾌｵ+ｩｸ*\A                 ﾀﾃﾑﾚﾗｨｷｵ                    ｫﾜｰﾆ\A   ﾄｾｾﾙ1ﾇｵｿﾊﾖﾌﾊﾇﾌﾗｦ        ﾖ1ｭﾑﾑｾﾃｭ*         ﾘｶ9ﾊ\A \A \A                  ｦﾋｶｨ          ﾐﾛ7ﾄｽｿ:ﾎｬﾒﾂｧ8\A            ｵﾝｪ7ﾆﾗｿｶﾒｻ               ｵﾑﾎﾅｪｩｶ\A                 ｾ1<ﾊ9ｵﾊﾛ0                    ｵ2ｯ\A                     ﾏｽﾇ5ｦﾁ4ﾛ1ﾐｻｷﾀﾚ7         43ﾖ.\A \A      ﾔｻﾎ6ﾄ2ﾝﾅﾈｶｬﾏ                        >ﾁ1ｭｲ\A \A \A \A      ｻﾒZｷｶﾖｮﾗ          ｱｭﾍ>           ｭｬｴｺ\A \A ｷｩｿ                   ﾃ=**ﾝ<         ｴﾋﾎｲﾘﾉﾕ8ﾔ\A \A                  ｮｹ1ｷｹ3ﾒｧｮﾇｧ*4ｯｾｺ            ｻﾀ>\A     ﾀ8ｵﾐﾕ26ｶｲ4ｹﾜﾚ+ｻ          2ﾄｧﾇｬﾐｵﾌﾔｬｳ\A \A       ｱﾆｽｺﾕ                 ｧｲﾎ2ｲ6ｬﾝ4ﾋｯｨｵ\A       ﾐﾚｩ<ﾛ9ﾐﾆﾖｯﾒ0ﾋ                      ｻｩﾆｳﾜｳｪ\A 2ｼｼﾐｰﾝｹ>          ﾕﾐ28ｪﾉﾉｰ        ﾅｴﾃｫ\A                   ｦｬ2ﾇｻｺｭｱ0ﾝ\A                   ﾕﾄ<ｶﾍ                  ﾘﾉ4ﾛ0:.\A \A                ｽ+ﾌｳ9ｫ8ｯｽ7ﾇ                  ｲｻﾇ+\A             2ｰｨ           8ﾏﾂ>ｧ\A ｪﾆｰ                        ﾉﾘﾘﾈｦ*ｫｿﾑﾅｰ4ﾛ\A                    6ﾋﾊｧ<ｦﾙﾗﾃ\A   ﾀﾗｧ1ﾎ9ﾓﾘｶﾇｯ5ﾈｪｵ            ﾚ0ﾑｧ         2ｽ.ﾎｸﾂ\A ﾗﾈ=ﾇｫｸ        ﾙ=2ﾀｾﾜｶｯ.ｱｬﾍｰ.+                >ﾂ5\A    ｦﾍﾓﾊﾗｽﾗﾚｶｪ7ﾜ             7ﾔｳ=5ﾓﾁｦﾝ\A          ﾑﾍﾊ=ﾜｮｺﾜ                          ｽ:ﾅﾎﾁ\A \A        ﾄﾋ*ｮﾉﾌﾈﾑﾙｿﾇｨZ                         8.ﾇ\A \A             ｾﾕｿﾒﾊﾀ1ﾉﾋ7ｶﾕｾ                     ﾌﾌ\A \A               ｺｽﾚｬﾍﾌZｸ               ｯﾀｰﾗZｴ\A   ﾕﾂﾋﾔ9ﾔﾜ7ﾅﾊﾖ<Zﾃｽ          ﾓﾒﾇ=ﾓｦｱﾎ3ｬｽ\A                     ﾚ8ﾇ               ｬ:ｿﾌｸｱｿｰ9\A                    5ｴｲﾂ         5ﾌｹﾀｻ9ｧ98ｷ>ｿｵｦﾘ\A \A \A \A \A    4<ﾈｾ+ｲﾐﾆﾅﾃｳｻﾄZｭｼ                 ﾒﾔZﾇ\A                    ｵｿｯｧ0ｴﾌｼｲ        ｺ<ﾍｽ\A ﾇﾈﾗ=ﾙ+ﾀ                   ｱｧﾖﾀ7ﾃ9\A                 ｰﾋﾖｺｫ0ｲﾋ<ﾓ                   ｼﾌｴ\A ｷ                   ｸｼ0         ｫｹﾃｮ.ｬﾗﾅｾﾁﾙｲｬ\A \A 3:ﾇｭｰ=7ｹ.           ｽﾄﾇﾕｨｼﾍｻ9ﾕﾖ               ﾚｼ\A \A \A \A             ﾋﾀﾜｦ*ｩﾏｿﾇ2ﾉﾌﾘｵ        ｽﾃｮｨ9ﾛｶ3ｪﾌ\A \A ｫﾙ4ﾝﾅﾀ*ｿｮ                   ｨﾏｸﾀ\A      ﾐｧﾔ4ﾍﾈｷﾃｬﾏｧﾉ2ｼ2                        .388\A                    87ﾎｭ                        ﾝ\A       ﾍ3ﾁ+6.ﾂｫｪｹｼ            ﾀｦﾀ=ﾜﾂ9ｵ24\A \A   ﾓｭﾋﾜ             +ﾗｳﾐﾕ5ﾇﾂｹﾄ*ﾒ         ｪ6ﾍ\A           ﾁｩﾐﾂｫｷ0ﾆﾖ8ﾅ                    Zｯ+ｽﾑﾘｮ\A \A              ｨﾚｼﾊﾖｹ         ｭｫﾁｿｲｳ\A                  :ｼ>ﾇｸﾏｧｮﾜ.                   ﾚｴ\A       ﾇﾗﾎｴ8ﾕﾎﾄﾌﾝ               ｵ1ｲｶﾄ=ｯ>\A ﾒ8+ﾈﾃ5ｫ                 ｵﾙﾄﾎ                   1\A                     ﾛｨﾂﾛﾍｴｳ1ﾐ             8ﾃｪ=ｼﾏ\A \A \A  ｵﾊﾆﾉﾌﾖ2ｻ6=+0                ﾏﾉﾅﾅｸﾑ            ﾓ\A     ﾔﾔﾋｹ                         ﾁｵｵｦｰｱ4ｵ1ﾑﾋ\A \A \A          6ﾋ:ｵﾃﾗｹｾｽｿｫｻ                  ﾂ21ﾐﾒﾛﾌｹ<\A ｴｽｾﾅﾓｽﾖﾏｿｭ             ｷﾘﾃﾛｨ        ｱ>ﾁﾇｦｺﾒﾔﾁﾜﾊﾒ\A        ｼｼﾇﾍ                    8ﾐｷﾌﾁｴ\A      ｱｽﾄﾅﾚｱﾋｮｨ                      ｱｿｶ1ｸｧﾒｨｯｰ9ｽ\A \A ｷｴﾘﾌｽﾀｲﾕｽﾁｹZ             ｾ1ﾎｺｾｨﾐｾ5ｭｷ\A ﾅｼﾖﾁZｬﾋ+                          ｳﾐｧﾖｧｳﾚ:ﾋﾗｬﾑ\A \A \A     ﾈﾍｿﾓ9ﾕﾇ35ｼﾜﾔ                          ﾉﾂｮ1ｼ4\A \A ﾒｩｽﾒ5ﾈ6              ｱｳ5ﾊｻｵﾘﾑｴｸﾜ\A           ｽｻｾｫｸﾙｨﾍﾎﾝｩﾏ                     ｰｭｹｱﾈ\A ｬﾃ3ｹ        ﾈﾙｧﾘﾉｧﾏ        <ﾗﾙ          ﾐﾏﾇﾏﾜﾕｵｷ\A        ﾐｭｳﾎｬｽｰﾁ           ｻ:ﾐｻﾖﾓﾋｬﾕ           >ｵ\A       ﾗﾊﾒｴ*         ﾔﾕ4ｱﾋｺｵﾚｲﾇﾏｶﾕﾐﾘ\A      ﾒﾒﾑ2ﾁｳ         ﾇﾌ1ｧﾒﾎﾂﾔ3ﾏﾅ8             ｼｳ=\A ｴﾁ1ｳﾜｼ0>4ﾅｴ                        0ｺﾀｹ6=ﾗｭｦｴｲﾌｦ\A        ﾂ*ｩﾉﾈﾛｵ            ｺﾐﾗﾊｰｦ5ﾒ=ｦ\A                  :ﾏﾐｲｲ        ﾙ5ｵｬ\A \A \A       ﾒﾗｿﾀｳｴ               ｵｩｪｩﾂｾ\A           9ｶ0ｶｿｽﾑﾒｰﾇｵ>ｩﾊ                     ﾝ7ﾌ\A               ﾗﾘﾇﾓﾑ:ﾛｱ+ﾃｶ3ﾀｮ\A               ｿｫﾄｨﾘﾛﾋｿｴﾆ                      ｫ>\A                     ﾛ1ﾙﾖｾﾊｾ7ﾋﾏ2ﾕｼ\A ﾜ=ﾚﾆﾕ             ﾙｻ.ﾌﾔｴﾁ                ｴﾇﾖﾊﾓｼﾛ\A                   .ﾇｯｸｶ               ﾅﾔｩｺｴﾕﾁﾛﾕｿ" / "";
+}
+:root[data-theme="matrix"]::after {
+  content: "\A \A               ﾇ\A                           ｸ\A                         ｷ\A                 ｻ                        ｾ\A \A                6\A                            ｿ\A                                          3\A         ｽ\A \A                                ｪ\A                           ｭ\A \A                 ｱ                          ﾌ\A \A       ｷ                        ﾎ\A       ﾝ                                   ﾘ\A             ﾝ\A              ﾇ                                ｶ\A                      ﾆ\A                                  ﾙ\A \A \A    ｾ                       ﾙ\A                               ﾗ\A                      3              ｩ\A             ｯ                              ｮ\A                         ｻ\A                   ﾌ                ﾍ\A \A \A                      ﾅ                      ﾄ\A                      ﾔ                     ｻ\A                          ﾙ\A                                    ｷ\A \A                  ｲ\A \A \A \A                            0              ｿ\A \A                             ﾈ                 ｨ\A \A \A                    ｸ                    ｳ\A \A            ﾛ                             ｨ\A                    ﾊ\A                           ｸ           ｵ\A                             ﾝ\A                        ｿ\A \A \A                .               ﾛ\A    ﾇ                                    ﾁ\A                             ﾏ\A                                  ｴ\A       5                      ｭ\A                ｱ                     =\A                  ﾐ\A \A                     ﾜ\A \A \A \A                       ﾅ                    ﾛ\A                                       ｰ\A                        1                       ｰ\A                        9                       ｽ\A \A \A \A \A                    3                    ﾏ\A                             ﾗ           ﾈ\A        ﾋ                         ｧ\A                           4\A  <                     ｲ                     ﾁ\A \A          ﾕ                     ﾝ\A \A \A \A                           ﾂ                 ﾛ\A \A          ｺ                      ｷ\A                     ﾔ\A                        Z\A                                        ﾚ\A \A       ｷ                                    *\A                      ｱ\A \A                    ｮ              ﾖ\A                            ｵ\A                 ﾔ                      *\A                             ｺ\A \A \A \A              ﾅ\A         ｺ                                   .\A \A \A \A           ﾓ                 ｸ\A                                      *\A               ｼ\A \A             ｨ                       2\A         3                                     ｫ\A \A \A \A \A        3                        ｴ\A                       ｰ\A     ﾍ              ﾖ          ﾊ\A                                    >\A                                    ﾒ\A            3                    ﾚ\A            1\A               ﾅ\A                       ｵ           ﾘ\A \A \A             *                    ｩ\A                         8\A                             ｸ\A                         ﾚ\A                                  ｳ\A      ﾇ                   ｮ\A                        ﾙ";
+  content: "\A \A               ﾇ\A                           ｸ\A                         ｷ\A                 ｻ                        ｾ\A \A                6\A                            ｿ\A                                          3\A         ｽ\A \A                                ｪ\A                           ｭ\A \A                 ｱ                          ﾌ\A \A       ｷ                        ﾎ\A       ﾝ                                   ﾘ\A             ﾝ\A              ﾇ                                ｶ\A                      ﾆ\A                                  ﾙ\A \A \A    ｾ                       ﾙ\A                               ﾗ\A                      3              ｩ\A             ｯ                              ｮ\A                         ｻ\A                   ﾌ                ﾍ\A \A \A                      ﾅ                      ﾄ\A                      ﾔ                     ｻ\A                          ﾙ\A                                    ｷ\A \A                  ｲ\A \A \A \A                            0              ｿ\A \A                             ﾈ                 ｨ\A \A \A                    ｸ                    ｳ\A \A            ﾛ                             ｨ\A                    ﾊ\A                           ｸ           ｵ\A                             ﾝ\A                        ｿ\A \A \A                .               ﾛ\A    ﾇ                                    ﾁ\A                             ﾏ\A                                  ｴ\A       5                      ｭ\A                ｱ                     =\A                  ﾐ\A \A                     ﾜ\A \A \A \A                       ﾅ                    ﾛ\A                                       ｰ\A                        1                       ｰ\A                        9                       ｽ\A \A \A \A \A                    3                    ﾏ\A                             ﾗ           ﾈ\A        ﾋ                         ｧ\A                           4\A  <                     ｲ                     ﾁ\A \A          ﾕ                     ﾝ\A \A \A \A                           ﾂ                 ﾛ\A \A          ｺ                      ｷ\A                     ﾔ\A                        Z\A                                        ﾚ\A \A       ｷ                                    *\A                      ｱ\A \A                    ｮ              ﾖ\A                            ｵ\A                 ﾔ                      *\A                             ｺ\A \A \A \A              ﾅ\A         ｺ                                   .\A \A \A \A           ﾓ                 ｸ\A                                      *\A               ｼ\A \A             ｨ                       2\A         3                                     ｫ\A \A \A \A \A        3                        ｴ\A                       ｰ\A     ﾍ              ﾖ          ﾊ\A                                    >\A                                    ﾒ\A            3                    ﾚ\A            1\A               ﾅ\A                       ｵ           ﾘ\A \A \A             *                    ｩ\A                         8\A                             ｸ\A                         ﾚ\A                                  ｳ\A      ﾇ                   ｮ\A                        ﾙ" / "";
+  color: var(--mx-rain-head); text-shadow: 0 0 6px rgb(0 255 65 / .35);
+}
+/* une seule averse au chargement (4 s, les têtes un peu plus vite), puis la pluie se fige ; rien en mouvement réduit.
+   Seuls translate et opacity sont animés : le compositeur déplace le calque, sans repeindre le texte */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="matrix"]::before { animation: mx-rain 4s cubic-bezier(.2, .6, .3, 1) 1 both; }
+  :root[data-theme="matrix"]::after { animation: mx-rain 3.4s cubic-bezier(.2, .6, .3, 1) 1 both; }
+}
+
+/* ---------- Page : noir, vert, chasse fixe ---------- */
+:root[data-theme="matrix"] body { color: var(--mx-ink); font: 400 13px/20px var(--mx-mono); }
+:root[data-theme="matrix"] ::selection { background: var(--mx-green); color: #000; }
+:root[data-theme="matrix"] :is(h1, h2, h3) { color: var(--mx-green); }
+:root[data-theme="matrix"] a:is(:link, :visited) {
+  color: var(--mx-green); font-weight: 400; text-decoration: underline; text-decoration-color: rgb(0 255 65 / .5); text-underline-offset: 3px;
+}
+:root[data-theme="matrix"] a:is(:link, :visited):hover { color: var(--mx-focus); text-decoration-color: currentColor; }
+:root[data-theme="matrix"] code { padding: 1px 6px; border: 1px solid var(--mx-line-soft); background: #000; color: var(--mx-ink); }
+:root[data-theme="matrix"] pre.jush { padding: 8px 12px; border: 1px solid var(--mx-line); background: #000; }
+:root[data-theme="matrix"] .jush { --keyword-color: var(--mx-green); --attribute-color: var(--mx-green); }
+:root[data-theme="matrix"] hr { border: 0; border-top: 1px solid var(--mx-line); }
+:root[data-theme="matrix"] mark { background: var(--mx-green); color: #000; }
+:root[data-theme="matrix"] :is(i, .null, .time) { color: var(--mx-muted); }
+:root[data-theme="matrix"] .time { font-size: 12px; }
+/* lien de documentation : [?] à la place de l'emoji livre (le titre « Documentation » reste lu) */
+:root[data-theme="matrix"] a.doc { font-size: 0; text-decoration: none; }
+:root[data-theme="matrix"] a.doc::after { content: "[?]"; content: "[?]" / ""; font-size: 12px; }
+
+/* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les onglets ne doivent pas l'élargir,
+   sinon la page déborde ; les tableaux larges défilent dans leur cadre */
+:root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
+
+/* ---------- Écran large : barre du haut, menu à gauche, contenu sous un lavis ---------- */
+@media not all and (max-width: 800px) {
+  /* barre : peinte par body::before, opaque (le contenu défile dessous) */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); box-sizing: border-box;
+    border-bottom: 1px solid var(--mx-line); background: #000; pointer-events: none;
+  }
+  /* menu : de haut en bas de la fenêtre (le logo dans la barre) ; switcher.js raccourcit la liste des tables */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #menu {
+    top: 0; left: 0; z-index: 3; width: var(--side); min-height: 100vh; margin: 0; border-right: 1px solid var(--mx-line);
+  }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #menu > h1 { height: var(--hdr); border-bottom: 1px solid var(--mx-line); }
+  :root[data-theme="matrix"] #content { margin: var(--hdr) 0 0 var(--side); padding: 14px 28px 0; --content-end: 28px; }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #content { min-height: calc(100vh - var(--hdr)); box-sizing: border-box; background: var(--mx-wash); }
+  /* fil d'Ariane dans la barre, après le menu (switcher.js l'arrête avant le compte) */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #breadcrumb {
+    position: fixed; z-index: 3; top: 0; left: calc(var(--side) + 12px); height: var(--hdr); margin: 0; line-height: var(--hdr);
+  }
+  /* compte à droite de la barre */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #foot .logout {
+    position: fixed; z-index: 4; top: 0; right: 0; height: calc(var(--hdr) - 1px); box-sizing: border-box; margin: 0; padding: 0 18px 0 12px;
+    background: #000;
+  }
+  /* le contenu passe sous la barre : focus et en-têtes de tableau collants s'arrêtent dessous */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: calc(var(--hdr) + 8px); }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hdr); }
+  /* avec un tableau, son en-tête collant (deux lignes au plus) s'ajoute à la barre : en remontant au clavier
+     (Maj+Tab), la cellule focalisée s'arrête dessous, pas derrière */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])):has(#content thead) { scroll-padding-top: calc(var(--hdr) + 60px); }
+  /* de même à gauche dans un tableau qui défile : la colonne collée (cases, ou nom de la table) ne cache pas la cellule
+     focalisée */
+  :root[data-theme="matrix"] #content .scrollable:has(> table > tbody > tr > td.check) { scroll-padding-inline-start: min(80px, 30%); }
+  :root[data-theme="matrix"] #content .scrollable:has(> table > tbody > tr > th.sticky) { scroll-padding-inline-start: min(200px, 50%); }
+}
+
+/* ---------- Barre : fil d'Ariane en chemin de terminal, compte ---------- */
+:root[data-theme="matrix"] #breadcrumb {
+  box-sizing: border-box; padding: 0 8px; border: 0; border-radius: 0; background: none; color: var(--mx-ink); font: 400 13px/24px var(--mx-mono);
+  white-space: nowrap;
+}
+:root[data-theme="matrix"] #breadcrumb a:is(:link, :visited) { display: inline-block; color: var(--mx-green); line-height: 24px; }
+:root[data-theme="matrix"] #breadcrumb a:is(:link, :visited):hover { color: var(--mx-focus); }
+:root[data-theme="matrix"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+
+:root[data-theme="matrix"] .logout { display: flex; align-items: center; gap: 16px; box-shadow: none; }   /* Adminer l'entoure d'une ombre du fond, qui mangerait le filet de la barre */
+:root[data-theme="matrix"] .logout span[title=Username] {
+  order: 2; display: inline-flex; align-items: center; gap: 6px; color: var(--mx-ink); white-space: nowrap; cursor: default;
+}
+:root[data-theme="matrix"] .logout span[title=Username]::before { content: ""; flex: none; width: 16px; height: 16px; background-color: currentColor; mask: var(--mx-i-user) center / 16px no-repeat; }
+:root[data-theme="matrix"] .logout #logout {
+  order: 3; min-height: 30px; margin: 0; padding: 0 8px 0 28px; border: 1px solid transparent; border-radius: 0;
+  background: var(--mx-out) 8px center / 16px no-repeat; color: var(--mx-green); font: 400 13px/28px var(--mx-mono); box-shadow: none;
+}
+:root[data-theme="matrix"] .logout #logout:hover { border-color: var(--mx-line); background-color: var(--mx-panel-2); transform: none; filter: none; }
+:root[data-theme="matrix"] .logout #logout:active { transform: none; }
+
+/* sélecteur de thème : puce au contour vert */
+:root[data-theme="matrix"] #kawaii-switcher { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mx-ink); font: 400 13px var(--mx-mono); }
+:root[data-theme="matrix"] #kawaii-switcher.in-bar { order: 1; margin: 0; }
+:root[data-theme="matrix"] #kawaii-switcher button.theme {
+  min-height: 30px; padding: 0 10px; border: 1px solid var(--mx-line); border-radius: 0; background: var(--mx-panel); color: var(--mx-ink); font: 400 13px/28px var(--mx-mono);
+}
+:root[data-theme="matrix"] #kawaii-switcher button.theme::after { color: var(--mx-green); }
+:root[data-theme="matrix"] #kawaii-switcher button.theme:is(:hover, [aria-expanded="true"]) { border-color: var(--mx-green); background: var(--mx-panel-2); }
+:root[data-theme="matrix"] #kawaii-themes { --col: 210px; border: 1px solid var(--mx-line); border-radius: 0; background: #000; box-shadow: 0 0 0 1px #000, 0 12px 32px rgb(0 0 0 / .8); font: 400 13px/1.3 var(--mx-mono); }
+:root[data-theme="matrix"] #kawaii-themes .gt { color: var(--mx-muted); text-transform: uppercase; letter-spacing: 1px; }
+:root[data-theme="matrix"] #kawaii-themes button.pick { border-radius: 0; font-weight: 400; }
+:root[data-theme="matrix"] #kawaii-themes button.pick:hover { background: var(--mx-panel-2); }
+:root[data-theme="matrix"] #kawaii-themes button.pick[aria-current] { border-inline-start-color: var(--mx-green); background: var(--mx-sel); font-weight: 700; }
+
+/* ---------- Menu : invite, actions « > », base, tables en liste de terminal ---------- */
+:root[data-theme="matrix"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 0 0 12px;
+  background: var(--mx-side); border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="matrix"] #menu > * { order: 4; }
+:root[data-theme="matrix"] #menu > h1 { order: 0; }
+:root[data-theme="matrix"] #menu > p.links { order: 1; }
+:root[data-theme="matrix"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="matrix"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="matrix"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="matrix"] #menu a:hover { background: none; }
+
+/* logo : la pile de base de données et « operator_ » (le texte « Adminer » du lien reste lu), version dessous */
+:root[data-theme="matrix"] #menu h1 {
+  display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; margin: 0; padding: 0 18px; border: 0;
+  background: #000; font: 400 13px var(--mx-mono);
+}
+:root[data-theme="matrix"] #h1 {
+  position: relative; display: block; min-height: 24px; padding-left: 38px; color: var(--mx-green); font: 700 0/22px var(--mx-mono); text-decoration: none;
+}
+:root[data-theme="matrix"] #h1 img { display: none; }
+:root[data-theme="matrix"] #h1::before {
+  content: ""; position: absolute; left: 0; top: 3px; width: 28px; height: 28px; background-color: currentColor; mask: var(--mx-i-db) center / 28px no-repeat;
+}
+:root[data-theme="matrix"] #h1::after { content: "operator_"; content: "operator_" / ""; font-size: 19px; letter-spacing: .5px; }
+:root[data-theme="matrix"] #menu #h1:is(:hover, :focus-visible) { color: var(--mx-focus); text-decoration: none; }
+:root[data-theme="matrix"] #menu .version { display: block; margin: 0; padding-left: 38px; color: var(--mx-muted); font: 400 11px/14px var(--mx-mono); letter-spacing: .5px; white-space: nowrap; }
+:root[data-theme="matrix"] #menu .version::before { content: "ADMINER "; content: "ADMINER " / ""; }
+/* « · ZION » seulement sans avis de mise à jour (le numéro de la nouvelle version prend sa place) */
+:root[data-theme="matrix"] #menu .version:has(> #version:empty)::after { content: " · ZION"; content: " · ZION" / ""; }
+:root[data-theme="matrix"] #menu .version a:is(:link, :visited) { color: var(--mx-err); }
+:root[data-theme="matrix"] #menu h1::after { content: none; }
+
+/* invite, puis les actions en lignes « > » ; l'action de la page ouverte en vidéo inverse */
+:root[data-theme="matrix"] #menu > p.links { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 12px 0 10px; }
+:root[data-theme="matrix"] #menu > p.links::before,
+:root[data-theme="matrix"] #menu:not(:has(> p.links)) > form:has(#dbs)::before {
+  content: "root@nebuchadnezzar:~$"; content: "root@nebuchadnezzar:~$" / ""; display: block; padding: 0 16px 6px; width: fit-content;
+  color: transparent; background: linear-gradient(90deg, var(--mx-green) calc(16px + 19ch), var(--mx-green-2) 0); -webkit-background-clip: text; background-clip: text;
+}
+:root[data-theme="matrix"] #menu > p.links a {
+  display: flex; align-items: center; gap: 8px; min-height: 24px; box-sizing: border-box; margin: 0; padding: 0 16px;
+  border: 0; border-radius: 0; background: none; color: var(--mx-green); font: 400 13px/20px var(--mx-mono); text-align: start; text-decoration: none;
+}
+:root[data-theme="matrix"] #menu > p.links a::before { content: ">"; content: ">" / ""; color: var(--mx-muted); }
+:root[data-theme="matrix"] #menu > p.links a:hover { background: var(--mx-panel-2); color: var(--mx-green); }
+:root[data-theme="matrix"] #menu > p.links a.active { background: var(--mx-green); color: #000; font-weight: 700; }
+:root[data-theme="matrix"] #menu > p.links a.active::before { color: #000; }
+:root[data-theme="matrix"] #menu > p.links a:focus-visible { outline-offset: -2px; }
+:root[data-theme="matrix"] #menu > p.links a.active:focus-visible { outline-color: #000; outline-offset: -4px; }
+
+/* base (le texte « DB: » reste lu) */
+:root[data-theme="matrix"] #menu #dbs { margin: 0 16px 10px; padding: 0; }
+:root[data-theme="matrix"] #menu :is(#dbs, #lang) label { display: flex; flex-direction: column; align-items: stretch; gap: 6px; font-size: 0; line-height: 0; }
+:root[data-theme="matrix"] #menu :is(#dbs, #lang) select { width: 100%; min-width: 0; max-width: none; }
+:root[data-theme="matrix"] #menu #lang label::before {
+  content: "LANGUAGE"; content: "LANGUAGE" / ""; color: var(--mx-muted); font: 700 12px/16px var(--mx-mono); letter-spacing: 1px;
+}
+:root[data-theme="matrix"] #menu #lang { position: static; margin: 12px 16px 0; padding: 10px 0 0; border-top: 1px solid var(--mx-line-soft); }
+
+/* tables : liste de terminal, la courante en vidéo inverse ; le lien « données » à droite (carré, ≡) */
+:root[data-theme="matrix"] #tables { margin: 0; padding: 0; }
+:root[data-theme="matrix"] #tables::before {
+  margin: 0; padding: 4px 16px; border-top: 1px solid var(--mx-line-soft); color: var(--mx-muted); font: 700 12px/16px var(--mx-mono); letter-spacing: 1px;
+}
+:root[data-theme="matrix"] #tables li { min-height: 24px; margin: 0; border-radius: 0; }
+:root[data-theme="matrix"] #tables li:hover { background: var(--mx-panel-2); }
+:root[data-theme="matrix"] #tables :is(a.structure, a.view) {
+  padding: 0 4px 0 16px; border-radius: 0; color: var(--mx-green-2); font: 400 13px/24px var(--mx-mono); text-decoration: none;
+}
+:root[data-theme="matrix"] #tables :is(a.structure, a.view)::before { content: "▸"; content: "▸" / ""; margin-right: 8px; color: var(--mx-line); font-size: 13px; }
+:root[data-theme="matrix"] #menu #tables :is(a.structure, a.view):hover { background: none; color: var(--mx-green); text-decoration: underline; }
+:root[data-theme="matrix"] #tables li:has(a.active) { background: var(--mx-green); box-shadow: none; }
+:root[data-theme="matrix"] #tables li:has(a.active) :is(a.structure, a.view),
+:root[data-theme="matrix"] #menu #tables li:has(a.active) :is(a.structure, a.view):hover { color: #000; font-weight: 700; }
+:root[data-theme="matrix"] #tables li:has(a.active) :is(a.structure, a.view)::before { content: "▶"; content: "▶" / ""; color: #000; }
+:root[data-theme="matrix"] #tables li:has(a.active) a:focus-visible { outline-color: #000; }
+:root[data-theme="matrix"] #tables a.select {
+  width: 24px; height: 24px; margin: 0 8px 0 0; border: 1px solid var(--mx-line); border-radius: 0; box-sizing: border-box;
+  background: #000; line-height: 22px; text-decoration: none;
+}
+:root[data-theme="matrix"] #tables a.select::before { content: "≡"; content: "≡" / ""; color: var(--mx-green); font-size: 14px; }
+:root[data-theme="matrix"] #menu #tables a.select:hover { border-color: var(--mx-green); background: var(--mx-panel-2); }
+:root[data-theme="matrix"] #tables li:has(a.active) a.select { border-color: #000; }
+:root[data-theme="matrix"] #menu .message { margin: 4px 16px 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--mx-muted); }
+:root[data-theme="matrix"] #menu .message::before { content: none; }
+
+/* ---------- Contenu : invite et curseur, titre lumineux ---------- */
+/* titres et textes posés sur un fond noir : la pluie ne passe jamais dessous */
+:root[data-theme="matrix"] #content > h2 {
+  position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 6px 10px;
+  background: #000; color: var(--mx-green); font: 700 22px/1.25 var(--mx-mono); letter-spacing: .5px; text-shadow: var(--mx-glow); overflow-wrap: anywhere;
+}
+/* invite au texte fixe (CSS ne peut pas reprendre le nom de la page) et curseur en bloc au bout */
+:root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #content > h2::before {
+  content: "root@nebuchadnezzar:~$ jack_in"; content: "root@nebuchadnezzar:~$ jack_in" / "";
+  display: block; width: fit-content; margin: 0 0 4px; font: 400 13px/20px var(--mx-mono); letter-spacing: 0; text-shadow: none; white-space: nowrap;
+  color: transparent; background: linear-gradient(90deg, var(--mx-green) 19ch, var(--mx-green-2) 0 23ch, var(--mx-ink) 0); -webkit-background-clip: text; background-clip: text;
+}
+:root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #content > h2::after {
+  content: ""; position: absolute; top: 8px; left: calc(10px + 30.3ch); width: .62em; height: 15px;
+  background: var(--mx-green); box-shadow: 0 0 8px rgb(0 255 65 / .7); font: 400 13px var(--mx-mono);
+}
+/* le curseur clignote quatre fois (une fois par seconde), puis reste fixe */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #content > h2::after { animation: mx-blink 1s steps(1) 4; }
+}
+:root[data-theme="matrix"] #content h3 {
+  width: fit-content; max-width: 100%; box-sizing: border-box; margin: 16px 0 6px; padding: 2px 8px; background: #000;
+  color: var(--mx-green); font: 700 14px/20px var(--mx-mono); text-shadow: var(--mx-glow);
+}
+/* paragraphes du contenu (requête SQL, lignes d'import…) : sur fond noir, à leur largeur (sauf ceux de l'éditeur SQL) */
+:root[data-theme="matrix"] #content p:where(:not(#breadcrumb, .links, .message, .error)) { background-color: #000; }
+:root[data-theme="matrix"] #content :is(ul, ol, dl):not(table *) { width: fit-content; max-width: 100%; box-sizing: border-box; padding-block: 4px; background-color: #000; }
+:root[data-theme="matrix"] #content p:where(:not(#breadcrumb, .links, .message, .error, :has(textarea, .sqlarea, pre, table))) {
+  width: fit-content; max-width: 100%; box-sizing: border-box; padding: 2px 8px;
+}
+
+/* ---------- Onglets et liens : lignes « > », le courant en vidéo inverse ---------- */
+:root[data-theme="matrix"] #content .links { display: flex; flex-wrap: wrap; gap: 6px 4px; margin: 0 0 12px; color: var(--mx-muted); }
+:root[data-theme="matrix"] #content .links a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; box-sizing: border-box; margin: 0; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 0; background: #000; color: var(--mx-green); font: 400 13px/26px var(--mx-mono);
+  text-decoration: none; white-space: nowrap;
+}
+:root[data-theme="matrix"] #content .links a::before { content: ">"; content: ">" / ""; color: var(--mx-muted); }
+:root[data-theme="matrix"] #content .links a:hover { border-color: var(--mx-line); background: #000; color: var(--mx-green); }
+:root[data-theme="matrix"] #content .links a.active { background: var(--mx-green); color: #000; font-weight: 700; }
+:root[data-theme="matrix"] #content .links a.active::before { color: #000; }
+
+/* ---------- Messages : répliques du film devant le texte d'Adminer ---------- */
+:root[data-theme="matrix"] #content .message {
+  margin: 10px 0; padding: 8px 12px; border: 1px solid var(--mx-line); border-left: 4px solid var(--mx-green); border-radius: 0;
+  background: var(--mx-panel-2); color: var(--mx-ink); box-shadow: none;
+}
+:root[data-theme="matrix"] #content .message::before { content: "There is no spoon. "; content: "There is no spoon. " / ""; color: var(--mx-green); font-weight: 700; }
+:root[data-theme="matrix"] #content .message :is(code, .time) { white-space: normal; }
+/* erreur : bord gauche en tranches décalées (« glitch »), le texte reste net ; la réplique légèrement dédoublée */
+:root[data-theme="matrix"] .error:not(td *) {
+  margin: 10px 0; padding: 8px 12px 8px 18px; border: 1px solid var(--mx-err-line); border-left: 0; border-radius: 0; box-shadow: none; color: var(--mx-ink);
+  background:
+    linear-gradient(90deg, var(--mx-err) 0 4px, transparent 0) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 5px, rgb(255 92 108 / .9) 5px 7px, transparent 7px 13px) 5px 0 / 3px 100% no-repeat,
+    var(--mx-err-bg);
+}
+:root[data-theme="matrix"] .error::before {
+  content: "Déjà vu: a glitch in the Matrix. "; content: "Déjà vu: a glitch in the Matrix. " / "";
+  color: var(--mx-err); font-weight: 700; text-shadow: 2px 0 rgb(255 92 108 / .3);
+}
+:root[data-theme="matrix"] .error b { background: none; }
+
+/* ---------- Tableaux : panneau opaque, en-tête vert plein ---------- */
+:root[data-theme="matrix"] table { --table-r: 0px; --table-bw: 1px; border-color: var(--mx-line); background: var(--mx-panel); box-shadow: none; }
+:root[data-theme="matrix"] :is(th, td) { border-color: var(--mx-line-soft); border-bottom: 1px solid var(--mx-line-soft); line-height: 18px; }
+:root[data-theme="matrix"] thead :is(th, td, td.hover) {
+  border-bottom-color: var(--mx-green-2); background: var(--mx-green-2); color: #000; font: 700 12px/18px var(--mx-mono); white-space: nowrap;
+}
+:root[data-theme="matrix"] thead :is(th, td) a:is(:link, :visited) { text-decoration-color: rgb(0 0 0 / .45); }
+:root[data-theme="matrix"] thead :is(th, td) a:focus-visible { outline-color: #000; outline-offset: 1px; }
+:root[data-theme="matrix"] thead th .column { border: 1px solid var(--mx-line); border-radius: 0; background: #000; box-shadow: none; }
+:root[data-theme="matrix"] thead th .column a.text:is(:link, :visited) { color: var(--mx-green); }
+:root[data-theme="matrix"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--mx-green); color: #000; outline-color: var(--mx-focus); }
+:root[data-theme="matrix"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
+:root[data-theme="matrix"] .odds tbody tr { background: transparent; }
+:root[data-theme="matrix"] tbody tr:hover :is(td, th, td.hover) { background: var(--mx-panel-2); }
+:root[data-theme="matrix"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="matrix"] tbody :is(td.number, td.function) { font-variant-numeric: tabular-nums; }
+/* ligne cochée : vert sombre, trait vert à gauche, case pleine (pas la couleur seule) */
+:root[data-theme="matrix"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="matrix"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--mx-sel); }
+:root[data-theme="matrix"].js .checkable .checked > :first-child { box-shadow: inset 3px 0 0 var(--mx-green); }
+/* case de sélection, puis crayon « edit » (cible de 24 px) */
+:root[data-theme="matrix"] :is(td, th).check { width: 1%; padding-inline: 8px 4px; text-align: start; white-space: nowrap; }
+:root[data-theme="matrix"] td.check a.edit {
+  position: relative; display: inline-block; width: 24px; height: 24px; margin: -3px 2px -3px 4px; font-size: 0; vertical-align: middle; text-decoration: none;
+}
+:root[data-theme="matrix"] td.check a.edit::before { content: ""; position: absolute; inset: 4px; background-color: var(--mx-green-2); mask: var(--mx-i-pen) center / 16px no-repeat; }
+:root[data-theme="matrix"] td.check a.edit:hover { background: var(--mx-panel-2); }
+:root[data-theme="matrix"] td.check a.edit:hover::before { background-color: var(--mx-green); }
+
+/* ---------- Filtres de la page « Sélectionner » : boîtes au contour vert ---------- */
+:root[data-theme="matrix"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+:root[data-theme="matrix"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="matrix"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; min-height: 32px; box-sizing: border-box; padding: 0 10px; }
+:root[data-theme="matrix"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--mx-green-2); font-weight: 400; }
+:root[data-theme="matrix"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 6em; min-width: 0; min-height: 22px; padding: 0 6px; }
+:root[data-theme="matrix"] form#form:not([method]) > fieldset:has(input[type=submit]) { padding: 0; border: 0; background: none; }
+:root[data-theme="matrix"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cadres : panneaux opaques au contour vert ; repliés, boîtes à chevron ---------- */
+:root[data-theme="matrix"] fieldset { padding: 6px 10px 8px; border: 1px solid var(--mx-line); border-radius: 0; background: var(--mx-panel); box-shadow: none; }
+:root[data-theme="matrix"] legend { padding: 0 6px; border-radius: 0; background: var(--mx-panel); color: var(--mx-green-2); font-weight: 400; }
+:root[data-theme="matrix"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 10px; height: 6px; margin-left: 8px; vertical-align: 2px; background: var(--mx-chev) center / 10px 6px no-repeat; rotate: 180deg;
+}
+:root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border: 1px solid var(--mx-line); border-radius: 0; background: var(--mx-panel); box-shadow: none; transition: border-color .1s;
+}
+:root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { display: inline-block; padding: 0 10px; color: var(--mx-green); line-height: 30px; text-decoration: none; }
+:root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { border-color: var(--mx-green); background: var(--mx-panel-2); transform: none; }
+:root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--mx-green); }
+:root[data-theme="matrix"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 6px; background: var(--mx-panel); }
+:root[data-theme="matrix"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="matrix"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--mx-green); }
+:root[data-theme="matrix"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+:root[data-theme="matrix"] :is(fieldset > legend a, a.toggle) { display: inline-block; line-height: 24px; }
+
+/* pied collant (actions, pagination) : bandeau noir opaque à filet, d'un bord à l'autre du contenu */
+:root[data-theme="matrix"] .footer { margin-inline: calc(-1 * var(--content-end)); }
+:root[data-theme="matrix"] .footer, :root[data-theme="matrix"] .footer > div { background: none; }
+:root[data-theme="matrix"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 10px var(--content-end);
+  border-top: 1px solid var(--mx-line); background: #000; box-shadow: none;
+}
+:root[data-theme="matrix"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; }
+:root[data-theme="matrix"] .footer fieldset > legend { float: left; margin: 0; padding: 0; background: none; color: var(--mx-ink); }
+:root[data-theme="matrix"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:root[data-theme="matrix"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { float: none; }
+:root[data-theme="matrix"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0; background: none; }
+
+/* ---------- Formulaires : champs noirs au contour vert, curseur vert ---------- */
+:root[data-theme="matrix"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="matrix"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 28px; box-sizing: border-box; padding: 3px 8px; border: 1px solid var(--mx-line); border-radius: 0; background-color: #000;
+  color: var(--mx-ink); font: 400 13px/20px var(--mx-mono); box-shadow: none; caret-color: var(--mx-green);
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) : anneau clair décalé et légère lueur */
+:root[data-theme="matrix"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--mx-focus); outline: 2px solid var(--mx-focus); outline-offset: 2px; box-shadow: 0 0 12px rgb(0 255 65 / .4);
+}
+:root[data-theme="matrix"] :is(input, select, textarea):disabled { border-color: #33463a; background-color: #0a1a10; color: #7f8f83; }
+:root[data-theme="matrix"] input::placeholder { color: var(--mx-muted); opacity: 1; }
+:root[data-theme="matrix"] select:not([multiple]) { appearance: none; padding-right: 28px; background: var(--mx-chev) right 9px center / 10px 6px no-repeat, #000; }
+:root[data-theme="matrix"] select:not([multiple]):hover { border-color: var(--mx-green-2); }
+:root[data-theme="matrix"] select option { background: #000; color: var(--mx-ink); }
+:root[data-theme="matrix"] select.jush-autocomplete { padding: 4px 0; border: 1px solid var(--mx-line); background: #000; }
+:root[data-theme="matrix"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+/* cases : carrés au contour vert, pleins une fois cochés (coche noire) ; boutons radio ronds */
+:root[data-theme="matrix"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 16px; height: 16px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -3px;
+  border: 2px solid var(--mx-green-2); border-radius: 0; background: #000; cursor: pointer;
+}
+:root[data-theme="matrix"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="matrix"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="matrix"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--mx-green); }
+:root[data-theme="matrix"] input[type=checkbox]:checked { border-color: var(--mx-green); background: var(--mx-check) center / 12px no-repeat, var(--mx-green); }
+:root[data-theme="matrix"] input[type=checkbox]:indeterminate { border-color: var(--mx-green); background: linear-gradient(#000, #000) center / 8px 2px no-repeat, var(--mx-green); }
+:root[data-theme="matrix"] input[type=radio]:checked { border-color: var(--mx-green); background: radial-gradient(circle, var(--mx-green) 0 3px, transparent 3.5px), #000; }
+:root[data-theme="matrix"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs */
+:root[data-theme="matrix"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+/* cases des lignes : dans une cible de 24 px */
+:root[data-theme="matrix"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 16px; height: 16px; margin: 4px; vertical-align: middle; }
+:root[data-theme="matrix"] thead input[type=checkbox] { border-color: #000; background-color: transparent; }
+:root[data-theme="matrix"] thead input[type=checkbox]:checked { border-color: #000; background: var(--mx-check-g) center / 12px no-repeat, #000; }
+
+/* boutons : au contour vert ; l'action principale (sans nom, ou « Edit ») vert plein ; suppressions en rouge.
+   Une seule taille : Adminer donne la classe .default au bouton d'un formulaire dont un champ a le focus, elle ne
+   change que la couleur (plus large, il ferait passer la ligne à la ligne et le focus sous le pied collant) */
+:root[data-theme="matrix"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 30px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--mx-green); border-radius: 0; background: #000; color: var(--mx-green);
+  font: 700 13px/28px var(--mx-mono); box-shadow: none; transition: background-color .1s, color .1s;
+}
+:root[data-theme="matrix"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--mx-panel-2); transform: none; filter: none; }
+:root[data-theme="matrix"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--mx-sel); transform: none; box-shadow: none; }
+:root[data-theme="matrix"] input[type=submit]:is(:not([name]), [name=edit], .default) { background: var(--mx-green); color: #000; }
+:root[data-theme="matrix"] input[type=submit]:is(:not([name]), [name=edit], .default):hover { background: var(--mx-focus); }
+:root[data-theme="matrix"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { border-color: var(--mx-err); background: #000; color: var(--mx-err); }
+:root[data-theme="matrix"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--mx-err-bg); }
+:root[data-theme="matrix"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="matrix"] :is(input[type=submit], input[type=button]):disabled:hover { border-color: #33463a; background: #0a1a10; color: #7f8f83; cursor: not-allowed; }
+/* boutons-icônes d'Adminer (ajouter, déplacer, supprimer une colonne) : le carré clair percé du pictogramme est
+   inversé, le pictogramme prend le vert (#ff00be inversé) */
+:root[data-theme="matrix"] button.icon { filter: invert(1); background-color: #ff00be; border-radius: 0; }
+:root[data-theme="matrix"] button.icon:hover { background-color: #17000f; }
+
+/* bulle d'aide (fonctions SQL) */
+:root[data-theme="matrix"] #help { padding: 6px 10px; border: 1px solid var(--mx-line); background: #000; color: var(--mx-ink); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="matrix"] [contenteditable].jush { border: 1px solid var(--mx-line); background: #000; caret-color: var(--mx-green); }
+:root[data-theme="matrix"] [contenteditable].jush:focus { border-color: var(--mx-focus); outline: 2px solid var(--mx-focus); outline-offset: 2px; }
+
+/* ---------- Schéma de la base : tables en panneaux ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="matrix"] #schema .table { padding: 0 8px 4px; border: 1px solid var(--mx-line); background: var(--mx-panel); line-height: 1.25; }
+:root[data-theme="matrix"] #schema .table a:first-child { font-weight: 700; }
+:root[data-theme="matrix"] #schema .references div { border-color: var(--mx-green-2) !important; }
+
+/* ---------- Page de connexion : le réveil de Neo, puis le terminal ---------- */
+/* Repérée par le champ mot de passe. Deux colonnes : à gauche les répliques (body::before et ::after, puis
+   « Knock, knock. » sur #foot::before, et la langue), à droite le formulaire dans un terminal (#content : son en-tête
+   en ::before et ::after). Logo en haut à gauche. Chaque réplique a son fond noir : la pluie ne passe pas dessous. */
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: minmax(0, 1fr) min(470px, 100%); grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: clamp(24px, 4vw, 56px); max-width: 1440px; min-height: 100vh; box-sizing: border-box; margin: 0 auto; padding: 80px clamp(24px, 6vw, 96px) 40px;
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) body::before,
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) body::after,
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #foot::before {
+  display: block; width: fit-content; max-width: 100%; box-sizing: border-box; font-family: var(--mx-mono);
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) body::before {
+  content: "Wake up, root…\A The Matrix has you…"; content: "Wake up, root…\A The Matrix has you…" / "";
+  grid-area: 2 / 1; align-self: end; padding: 0 8px; white-space: pre-line; color: var(--mx-green); font-size: clamp(17px, 2vw, 26px); line-height: 2.1; text-shadow: var(--mx-glow);
+  /* une bande noire derrière chaque ligne (l'interligne laisse voir la pluie entre elles) */
+  background: repeating-linear-gradient(transparent 0 .25em, #000 0 1.85em, transparent 0 2.1em);
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) body::after {
+  content: "Follow the white rabbit."; content: "Follow the white rabbit." / "";
+  grid-area: 3 / 1; margin: 4px 0 14px; padding: 2px calc(1.6em + 16px) 2px 8px; background: var(--mx-rabbit) right 8px center / 1.3em no-repeat, #000;
+  color: #fff; font-size: clamp(17px, 2vw, 26px); line-height: 1.5; text-shadow: 0 0 8px rgb(255 255 255 / .5);
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #foot { grid-area: 4 / 1; position: static; display: block; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #foot::before {
+  content: "Knock, knock."; content: "Knock, knock." / ""; padding: 0 calc(.62em + 12px) 0 8px; color: var(--mx-green-2); font-size: 16px; line-height: 24px;
+  background: linear-gradient(var(--mx-green), var(--mx-green)) right 6px center / .62em 1.15em no-repeat, #000;
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 16px; left: 20px; padding: 6px 12px 6px 10px; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #menu #lang { width: 240px; margin: 28px 0 0; padding: 10px; border: 1px solid var(--mx-line-soft); background: #000; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; top: 16px; right: 20px; }
+
+/* le terminal : panneau opaque au contour vert, en-tête « root@nebuchadnezzar:~$ adminer --login » et port */
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content {
+  grid-area: 1 / 2 / -1 / 3; align-self: center; position: relative; margin: 0 !important; padding: 0 0 20px;
+  border: 1px solid var(--mx-line); background: var(--mx-side); box-shadow: 0 0 0 1px #000, 0 0 40px rgb(0 255 65 / .12);
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content::before {
+  content: "root@nebuchadnezzar:~$ adminer --login"; content: "root@nebuchadnezzar:~$ adminer --login" / "";
+  display: block; padding: 8px 16px; border-bottom: 1px solid var(--mx-line); color: var(--mx-muted); font-size: 12px; line-height: 18px;
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content::after {
+  content: "port 3306"; content: "port 3306" / ""; position: absolute; top: 8px; right: 16px; color: var(--mx-muted); font-size: 12px; line-height: 18px;
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content > h2 { margin: 16px 20px 12px; padding: 0; background: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content > :is(.error, .message) { margin: 0 20px 14px; }
+/* après une déconnexion */
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content .message::before { content: "Free your mind. "; content: "Free your mind. " / ""; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content > form { margin: 0; padding: 0 20px; }
+/* champs : libellé à gauche (110 px), champ à droite */
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0; border: 0; background: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout tbody { display: grid; gap: 10px; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout tr { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; column-gap: 12px; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout :is(th, td) { display: block; padding: 0; border: 0; background: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout tr:hover :is(th, td) { background: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout th { color: var(--mx-green-2); font: 400 13px/20px var(--mx-mono); }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  width: 100%; min-height: 36px; font-size: 14px;
+}
+/* « Login » : la pilule rouge (icône de clé) ; « or » et la pilule bleue « Stay asleep » : décor, ni lien ni bouton */
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 18px 0 0; padding: 0; background: none; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p input[type=submit] {
+  order: 0; min-height: 46px; padding: 0 26px 0 50px; border: 0; border-radius: 999px; color: #fff; font: 700 15px/46px var(--mx-mono);
+  background: var(--mx-key) 20px center / 20px no-repeat, var(--mx-red);
+  box-shadow: inset 0 -6px 10px rgb(0 0 0 / .25), inset 0 6px 8px rgb(255 255 255 / .18), 0 0 18px rgb(196 17 31 / .55);
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:hover { background: var(--mx-key) 20px center / 20px no-repeat, #d8182a; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:active { background: var(--mx-key) 20px center / 20px no-repeat, #a00d19; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:focus-visible { outline-offset: 3px; }
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p::before {
+  content: "or"; content: "or" / ""; order: 1; color: var(--mx-muted); pointer-events: none;
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p::after {
+  content: "Stay asleep"; content: "Stay asleep" / ""; order: 2; padding: 0 14px; border-radius: 999px; background: var(--mx-blue); color: #fff;
+  font-size: 12px; line-height: 30px; pointer-events: none; user-select: none; cursor: default;
+  box-shadow: inset 0 -4px 6px rgb(0 0 0 / .25), inset 0 4px 6px rgb(255 255 255 / .15);
+}
+:root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p label {
+  order: 3; flex: 1 0 100%; display: flex; align-items: center; min-height: 24px; box-sizing: border-box; padding-inline-start: 122px; color: var(--mx-ink); cursor: pointer;
+}
+
+/* ---------- Écran moyen : sélecteur sans son nom ---------- */
+@media (min-width: 801px) and (max-width: 1099px) {
+  :root[data-theme="matrix"] { --side: 228px; }
+  :root[data-theme="matrix"] #kawaii-switcher.in-bar button.theme .name { display: none; }   /* le bouton garde son nom (aria-label) */
+  :root[data-theme="matrix"] #content { padding-inline: 20px; --content-end: 20px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) body { grid-template-columns: minmax(0, 1fr) min(430px, 100%); }
+}
+
+/* ---------- Mobile : barre (menu, logo), fil d'Ariane dans la page, menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); box-sizing: border-box;
+    border-bottom: 1px solid var(--mx-line); background: #000; pointer-events: none;
+  }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) body::after {
+    content: "operator_"; content: "operator_" / ""; position: absolute; z-index: 2; top: 0; left: 56px; padding-left: 34px;
+    background: var(--mx-logo) 0 center / 26px no-repeat; color: var(--mx-green); font: 700 17px/var(--hdr) var(--mx-mono); pointer-events: none;
+  }
+  :root[data-theme="matrix"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 12px 14px 0; --content-end: 14px; }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #content { min-height: calc(100vh - var(--hdr)); box-sizing: border-box; background: var(--mx-wash); }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 8px; }
+  :root[data-theme="matrix"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #breadcrumb {
+    position: relative; top: auto; left: auto !important; width: fit-content; max-width: 100%; height: auto; margin: 0 0 10px; background: #000;
+    overflow-clip-margin: 0px;   /* contre le bord : la marge de rognage ferait déborder la page (l'anneau des liens est intérieur) */
+  }
+  :root[data-theme="matrix"].js #menuopen { top: 2px; left: 4px; z-index: 3; }
+  :root[data-theme="matrix"] #menuopen button.icon {
+    position: relative; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 0; background: none; filter: none; font-size: 0;
+  }
+  :root[data-theme="matrix"] #menuopen button.icon::before { content: ""; position: absolute; inset: 10px; background-color: var(--mx-green); mask: var(--mx-i-menu) center / 22px no-repeat; }
+  :root[data-theme="matrix"] #menuopen button.icon:hover { border-color: var(--mx-line); background: var(--mx-panel-2); }
+  /* volet sous la barre ; le compte en tête */
+  :root[data-theme="matrix"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(320px, calc(100% - 40px)); border-right: 1px solid var(--mx-line); background: var(--mx-side);
+    box-shadow: 4px 0 16px rgb(0 0 0 / .8);
+  }
+  :root[data-theme="matrix"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 0 0 16px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="matrix"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border-bottom: 1px solid var(--mx-line); background: #000; box-shadow: none;
+  }
+  :root[data-theme="matrix"].js #foot .logout span[title=Username] { margin-inline-end: auto; }
+  :root[data-theme="matrix"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; justify-content: flex-start; margin: 0; }
+
+  /* connexion : une colonne (répliques, terminal, « Knock, knock. » et langue) */
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) body { grid-template-columns: 100%; grid-template-rows: none; padding: 72px 14px 24px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) body::before { grid-area: auto; order: 0; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) body::after { grid-area: auto; order: 1; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content { grid-area: auto; order: 2; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #foot { grid-area: auto; order: 3; margin-top: 20px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #menu h1 { top: 10px; left: 10px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #kawaii-switcher { top: 14px; right: 10px; }
+}
+@media (max-width: 480px) {
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content::after { content: none; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content > :is(h2, .error, .message) { margin-inline: 14px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content > form { padding: 0 14px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) table.layout tr { grid-template-columns: 100%; row-gap: 4px; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p label { padding-inline-start: 0; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #menu .version { display: none; }   /* le sélecteur de thème est à côté */
+}
+
+/* ---------- Écran tactile : cibles d'au moins 44 px (le dessin reste le même) ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="matrix"] #menu > p.links a { min-height: 44px; }
+  :root[data-theme="matrix"] #tables li { min-height: 44px; }
+  :root[data-theme="matrix"] #tables :is(a.structure, a.view) { line-height: 44px; }
+  :root[data-theme="matrix"] #tables a.select { width: 44px; height: 44px; margin-right: 0; border-color: transparent; border-left-color: var(--mx-line-soft); line-height: 42px; opacity: 1; }
+  :root[data-theme="matrix"] #breadcrumb a:is(:link, :visited) { line-height: 44px; }
+  :root[data-theme="matrix"] :is(#kawaii-switcher button.theme, .logout #logout, #content .links a, #h1) { min-height: 44px; }
+  :root[data-theme="matrix"] #content .links a { line-height: 42px; }
+  :root[data-theme="matrix"] :is(fieldset > legend a, a.toggle) { line-height: 44px; }
+  :root[data-theme="matrix"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { line-height: 42px; }
+  :root[data-theme="matrix"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; line-height: 42px; }
+  :root[data-theme="matrix"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="matrix"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { min-height: 36px; }
+  :root[data-theme="matrix"] form#form:not([method]) > fieldset:not(:has(> legend a)) { min-height: 44px; }
+  :root[data-theme="matrix"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
+  :root[data-theme="matrix"] td.check a.edit::before { inset: 14px; }
+  :root[data-theme="matrix"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 22px; height: 22px; margin: 11px; }
+  :root[data-theme="matrix"] .checkable tbody td { height: 44px; padding-block: 0; }
+  :root[data-theme="matrix"] label:has(> input:is([type=checkbox], [type=radio])) { display: inline-flex; align-items: center; min-height: 44px; }
+  :root[data-theme="matrix"] #kawaii-switcher button.sw { width: 28px; height: 28px; }
+}
+@media (pointer: coarse) and (min-width: 801px) {
+  :root[data-theme="matrix"] #content .scrollable:has(> table > tbody > tr > td.check) { scroll-padding-inline-start: min(120px, 30%); }
+  :root[data-theme="matrix"] { --hdr: 60px; }   /* le logo (44 px) et la version tiennent dans la barre */
+}
+
+/* écran très bas (téléphone en paysage) : ni barre ni menu ni en-têtes ni pied collants, ils masqueraient le focus */
+@media (max-height: 500px) and (min-width: 801px) {
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) body::before,
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) :is(#breadcrumb, #foot .logout, #menu) { position: absolute; }
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])) #ajaxstatus.sticky { top: 0; }
+  :root[data-theme="matrix"] thead { position: static; }   /* sur trois lignes, il couvrirait le tiers de l'écran */
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])),
+  :root[data-theme="matrix"]:not(:has(input[name="auth[password]"])):has(#content thead) { scroll-padding-top: 8px; }
+}
+@media (max-height: 500px) {
+  :root[data-theme="matrix"] .footer { position: static; }
+}
+
+/* ---------- Impression : ni pluie ni lueurs ---------- */
+@media print {
+  :root[data-theme="matrix"]::before, :root[data-theme="matrix"]::after { display: none; }
+}
+
+/* ---------- Couleurs forcées : sans pluie ni lueurs, pictogrammes repeints, états marqués d'un trait ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="matrix"]::before, :root[data-theme="matrix"]::after { display: none; }
+  :root[data-theme="matrix"] input:is([type=checkbox], [type=radio]) { appearance: auto; background: none; filter: none; }
+  :root[data-theme="matrix"] :is(#h1, td.check a.edit, #menuopen button.icon, .logout span[title=Username])::before { forced-color-adjust: none; background-color: LinkText; }
+  :root[data-theme="matrix"] .logout span[title=Username]::before { background-color: CanvasText; }
+  /* textes dessinés par un dégradé (invites) : couleur système */
+  :root[data-theme="matrix"] :is(#menu > p.links, #menu > form:has(#dbs), #content > h2)::before { background: none; color: CanvasText; }
+  :root[data-theme="matrix"] #content > h2::after { display: none; }   /* curseur */
+  :root[data-theme="matrix"] #tables li:has(a.active) { border-left: 4px solid Highlight; }
+  :root[data-theme="matrix"] :is(#menu > p.links a.active, #content .links a.active) { border: 2px solid Highlight; }
+  :root[data-theme="matrix"] .error { border-left: 4px solid CanvasText; }
+  :root[data-theme="matrix"].js .checkable .checked > :first-child { border-left: 4px solid Highlight; }
+  :root[data-theme="matrix"] button.icon { filter: none; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p::after { display: none; }   /* pilule bleue : rien à cliquer */
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { border: 2px solid ButtonText; }
+  :root[data-theme="matrix"]:has(input[name="auth[password]"]) #foot::before { padding-right: 8px; }   /* curseur dessiné */
+}

@@ -1,0 +1,632 @@
+/* ===== Thème Game Boy =====
+   Actif quand <html data-theme="gameboy">. Adminer affiché sur l'écran d'une console portable des années 1990 (clin
+   d'œil non officiel : ni coque, ni boutons, ni nom ou logo du fabricant ; la page entière est l'écran). Le logo
+   « DATA BOY » est une pile de base de données en pixels :
+   - quatre verts seulement, du plus foncé au plus clair : #0f380f, #306230, #8bac0f, #9bbc0f. Le texte est toujours
+     #0f380f sur l'un des deux verts clairs (6,02:1 et 5,03:1) ou l'inverse (vidéo inverse) ; #306230 (3,29:1 sur le
+     plus clair) ne sert qu'aux contours, aux ombres et aux boutons désactivés ;
+   - police à chasse fixe grasse, fenêtres de jeu de rôle à double bordure et coins en escalier (clip-path, retiré au
+     focus : il couperait l'anneau), icônes en pixels, curseur « ▶ » devant l'élément actif ;
+   - en-tête en vidéo inverse (logo, fil d'Ariane, compte), à gauche le menu de combat (les actions), la base et le
+     sac des tables (« TABLES ×45 », compteur CSS), la langue ;
+   - « ★ LEVEL UP! » devant les messages de succès, « ! BUT IT FAILED! » devant les erreurs ; lignes alternées entre
+     les deux verts clairs, ligne cochée en vidéo inverse avec le curseur ;
+   - la barre d'actions collante en boîte de dialogue : « What will you do? », ou le nombre de lignes cochées (« 1 item
+     wants to be edited! », compteur CSS : le nom de la ligne n'est pas lisible en CSS), flèche ▼ qui clignote ;
+   - la connexion en écran titre : grand logo, « A DATABASE ADVENTURE », la fenêtre « NEW GAME: LOGIN » (curseur et
+     vidéo inverse sur le champ actif), « PRESS START » qui clignote.
+   Clignotements seulement sans préférence de réduction des animations, à 1 Hz et cinq fois au plus.
+   Mobile : barre du haut (bouton du menu, logo), le menu en volet, le compte en tête. Pas de police embarquée. */
+
+/* ---------- Variables ---------- */
+:root[data-theme="gameboy"] {
+  --g0: #0f380f; --g1: #306230; --g2: #8bac0f; --g3: #9bbc0f;
+
+  --bg: var(--g3); --surface: var(--g3); --surface-2: var(--g2); --text: var(--g0); --muted: var(--g0); --border: var(--g0);
+  --accent: var(--g0); --on-accent: var(--g3); --accent-text: var(--g0);
+  --ok: var(--g0); --err: var(--g0); --on-err: var(--g3);
+  --jush-str: var(--g0); --jush-num: var(--g0); --jush-id: var(--g0);
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 0; --radius-sm: 0; --pill: 0;
+  --fs: 13px; --pad-y: 4px; --pad-x: 8px; --gap: 10px;
+  --font: "DejaVu Sans Mono", "Noto Mono", "Nimbus Mono PS", "Cascadia Mono", Consolas, Menlo, monospace;
+  --font-heading: var(--font); --font-mono: var(--font);
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: "▶"; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+  /* trame de l'écran LCD : un quadrillage très léger, au pas de 3 px */
+  --bg-pattern: linear-gradient(90deg, rgb(15 56 15 / .035) 1px, transparent 1px), linear-gradient(rgb(15 56 15 / .035) 1px, transparent 1px);
+  --bg-size: 3px 3px; --bg-pos: 0 0;
+
+  --th-bg: var(--g3); --th-text: var(--g0);
+  --zebra: var(--g2); --row-hover: var(--g2);
+  --fg: var(--g0); --lit: var(--g3); --dim: var(--g2);
+
+  --hdr: 44px;     /* en-tête */
+  --side: 248px;   /* colonne du menu (bordure de 4 px en plus) */
+  /* coins en escalier : un carré retiré à chaque angle (2, 3 ou 4 px) */
+  --notch-2: polygon(0 2px, 2px 2px, 2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
+  --notch-3: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+  --notch-4: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+}
+
+/* poignée des barres de défilement : le vert le plus foncé sur le vert moyen (5,03:1) */
+:root[data-theme="gameboy"], :root[data-theme="gameboy"] * { scrollbar-color: var(--g0) var(--g2); }
+/* focus clavier : anneau foncé à 2 px de l'élément ; clair dans l'en-tête et sur la vidéo inverse (plus bas) */
+:root[data-theme="gameboy"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+
+/* ---------- Page : l'écran vert, texte foncé en chasse fixe grasse ---------- */
+:root[data-theme="gameboy"] body { color: var(--g0); font: 700 var(--fs)/1.4 var(--font); }
+:root[data-theme="gameboy"] :is(h1, h2, h3) { color: var(--g0); }
+:root[data-theme="gameboy"] h3 { margin: 18px 0 6px; font: 700 14px/1.3 var(--font); letter-spacing: 1px; text-transform: uppercase; }
+:root[data-theme="gameboy"] a:is(:link, :visited) { color: var(--g0); font-weight: 700; text-decoration: underline 2px; text-underline-offset: 3px; }
+:root[data-theme="gameboy"] a:is(:link, :visited):hover { color: var(--g0); text-decoration: underline 2px; text-decoration-style: dotted; }
+:root[data-theme="gameboy"] :is(i, .null, .time) { color: var(--g0); }
+:root[data-theme="gameboy"] .time { font-size: 12px; font-weight: 400; }
+:root[data-theme="gameboy"] mark { background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"] ::selection { background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"] ::placeholder { color: var(--g0); opacity: 1; font-weight: 400; font-style: italic; }
+:root[data-theme="gameboy"] hr { border: 0; border-top: 4px solid var(--g0); }
+:root[data-theme="gameboy"] code { padding: 0; background: none; color: var(--g0); font-weight: 400; }
+:root[data-theme="gameboy"] .jush { --text-color: var(--g0); --bg-color: var(--g3); --border-color: var(--g0); --keyword-color: var(--g0); --attribute-color: var(--g0); }
+/* mots-clés SQL en gras (ce sont des liens vers la documentation), chaînes en italique */
+:root[data-theme="gameboy"] .jush a:is(:link, :visited, [target]) { color: var(--g0); font-weight: 700; text-decoration: none; }
+:root[data-theme="gameboy"] .jush a.jush-custom:is(:link, :visited) { text-decoration: underline 2px; }
+:root[data-theme="gameboy"] :is(.jush-sql_apo, .jush-sql_quo, .jush-apo, .jush-quo) { font-style: italic; }
+:root[data-theme="gameboy"] pre.jush { padding: 8px 10px; border: 3px solid var(--g0); background: var(--g3); font-weight: 400; }
+/* liens de documentation : « [?] » à la place de l'emoji livre (le titre « Documentation » reste) */
+:root[data-theme="gameboy"] a.doc { display: inline-block; font-size: 0; line-height: 24px; text-decoration: none; }
+:root[data-theme="gameboy"] a.doc::after { content: "[?]"; content: "[?]" / ""; font-size: 12px; }
+:root[data-theme="gameboy"] thead a.doc::after { content: "?"; content: "?" / ""; }
+
+/* ---------- En-tête : vidéo inverse, peint par body::before ---------- */
+:root[data-theme="gameboy"] body::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: var(--hdr); background: var(--g0); pointer-events: none;
+}
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) body::before { content: none; }
+@media not all and (max-width: 800px) {
+  :root[data-theme="gameboy"] #menu { top: 0; left: 0; width: var(--side); }
+  :root[data-theme="gameboy"] #content { margin: var(--hdr) 0 0 calc(var(--side) + 4px); padding: 14px 18px 0; --content-end: 18px; }
+  :root[data-theme="gameboy"] #breadcrumb { top: 0; left: calc(var(--side) + 4px); margin: 0; }
+  :root[data-theme="gameboy"] .logout {
+    top: 0; right: 0; height: var(--hdr); box-sizing: border-box; margin: 0; padding: 0 14px 0 10px;
+    display: flex; align-items: center; gap: 12px; background: var(--g0); box-shadow: none;
+  }
+  /* une fois connecté : en-tête et colonne fixes ; la colonne (vert moyen, bordure foncée) est peinte sur le fond de la
+     page, elle couvre toute la hauteur quelle que soit la longueur du menu */
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) {
+    --bg-pattern: linear-gradient(90deg, var(--g2) 0 var(--side), var(--g0) 0 calc(var(--side) + 4px), transparent 0),
+      linear-gradient(90deg, rgb(15 56 15 / .035) 1px, transparent 1px), linear-gradient(rgb(15 56 15 / .035) 1px, transparent 1px);
+    --bg-size: auto, 3px 3px, 3px 3px;
+    scroll-padding-top: calc(var(--hdr) + 40px);   /* sous l'en-tête et l'en-tête de tableau collé */
+  }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) body::before { position: fixed; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: fixed; z-index: 3; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #foot .logout { position: fixed; z-index: 4; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #menu { z-index: 3; padding-top: 0; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: var(--hdr); }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #menu > h1 { height: var(--hdr); }
+}
+/* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les onglets ne doivent pas l'élargir */
+:root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
+
+/* logo : pile de base de données en pixels et « DATA BOY » (le texte « Adminer » du lien reste lu), version à côté */
+:root[data-theme="gameboy"] #menu h1 { display: flex; align-items: center; gap: 8px; box-sizing: border-box; margin: 0; padding: 0 4px; border: 0; }
+:root[data-theme="gameboy"] #h1 { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; color: var(--g3); font: 700 0/1 var(--font); font-style: normal; text-decoration: none; }
+:root[data-theme="gameboy"] #h1 img { display: none; }
+:root[data-theme="gameboy"] #h1::before { content: ""; flex: none; width: 24px; height: 24px; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M2 0h8v1h1v2h-1v1h-8v-1h-1v-2h1zM3 1v2h6v-2z M1 5h10v2h-1v1h-8v-1h-1zM1 9h10v2h-1v1h-8v-1h-1z'/%3E%3C/svg%3E") center / 24px no-repeat; }
+:root[data-theme="gameboy"] #h1::after { content: "DATA BOY"; content: "DATA BOY" / ""; font-size: 18px; letter-spacing: 2px; white-space: nowrap; }
+:root[data-theme="gameboy"] #menu #h1:hover { background: none; text-decoration: underline 2px; }
+:root[data-theme="gameboy"] #menu h1::after { content: none; }
+:root[data-theme="gameboy"] #menu .version { color: var(--g2); font: 700 12px/1 var(--font); white-space: nowrap; }
+:root[data-theme="gameboy"] #menu .version a:is(:link, :visited) { color: var(--g3); }
+:root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #menu h1 a:focus-visible { outline-color: var(--g3); }
+:root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #menu .version a { display: inline-block; padding-block: 6px; }   /* cible de 24 px */
+
+/* fil d'Ariane : sur l'en-tête, séparateurs en vert moyen (5,03:1), liens clairs soulignés */
+:root[data-theme="gameboy"] #breadcrumb {
+  height: var(--hdr); box-sizing: border-box; padding: 0 12px; border-radius: 0; background: none; color: var(--g2);
+  font: 700 13px/var(--hdr) var(--font); white-space: nowrap;
+}
+:root[data-theme="gameboy"] #breadcrumb a:is(:link, :visited) { color: var(--g3); }
+:root[data-theme="gameboy"] #breadcrumb a:is(:link, :visited):hover { color: var(--g3); }
+:root[data-theme="gameboy"] #breadcrumb a:focus-visible { outline-color: var(--g3); }
+
+/* compte : le sélecteur de thème en étiquette, l'utilisateur, la déconnexion en bouton clair */
+:root[data-theme="gameboy"] .logout span[title=Username] { display: inline-flex; align-items: center; gap: 6px; color: var(--g3); white-space: nowrap; }
+:root[data-theme="gameboy"] .logout span[title=Username]::before { content: ""; flex: none; width: 14px; height: 14px; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M3 0h2v1h1v2h-1v1h-2v-1h-1v-2h1z M1 5h6v1h1v2h-8v-2h1z'/%3E%3C/svg%3E") center / 14px no-repeat; }
+:root[data-theme="gameboy"] .logout #logout {
+  min-height: 30px; margin: 0; padding: 0 10px 0 28px; border-color: var(--g3);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%230f380f' d='M0 0h4v2h-1v-1h-2v6h2v-1h1v2h-4z M3 3h3v-1h1v1h1v2h-1v1h-1v-1h-3z'/%3E%3C/svg%3E") 9px center / 12px no-repeat, var(--g3);
+}
+:root[data-theme="gameboy"] .logout #logout:hover { background-color: var(--g2); }
+:root[data-theme="gameboy"] .logout #logout:focus-visible { outline-color: var(--g3); }
+
+/* sélecteur de thème : étiquette à bord clair dans l'en-tête, à bord foncé sur l'écran (connexion) */
+:root[data-theme="gameboy"] #kawaii-switcher { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--g0); font: 700 13px var(--font); }
+:root[data-theme="gameboy"] #kawaii-switcher.in-bar { margin: 0; color: var(--g3); }
+:root[data-theme="gameboy"] #kawaii-switcher button.theme {
+  min-height: 28px; padding: 0 8px; border: 2px solid currentColor; border-radius: 0; background: none; color: inherit;
+  font: 700 13px var(--font); clip-path: var(--notch-2);
+}
+:root[data-theme="gameboy"] #kawaii-switcher button.theme:is(:hover, [aria-expanded="true"]) { background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"] #kawaii-switcher.in-bar button.theme:is(:hover, [aria-expanded="true"]) { background: var(--g3); color: var(--g0); }
+:root[data-theme="gameboy"] #kawaii-switcher button.theme:focus-visible { clip-path: none; }
+:root[data-theme="gameboy"] #kawaii-switcher.in-bar button.theme:focus-visible { outline-color: var(--g3); }
+:root[data-theme="gameboy"] #kawaii-switcher button.theme::after {
+  content: ""; width: 10px; height: 10px; margin: 0; border: 0; transform: none; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M0 2h8v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+:root[data-theme="gameboy"] #kawaii-switcher button.theme[aria-expanded="true"]::after { transform: scaleY(-1); }
+
+/* panneau des thèmes : fenêtre à double bordure, ombre dure, thème courant en vidéo inverse */
+:root[data-theme="gameboy"] #kawaii-themes {
+  --col: 214px;   /* chasse fixe : « Adminer classic » en entier */
+  border: 6px double var(--g0); border-radius: 0; background: var(--g3); color: var(--g0); box-shadow: 4px 4px 0 var(--g0);
+  font: 700 13px/1.3 var(--font);
+}
+:root[data-theme="gameboy"] #kawaii-themes .count { border-bottom: 2px solid var(--g0); color: var(--g0); }
+:root[data-theme="gameboy"] #kawaii-themes .gt { color: var(--g0); letter-spacing: 1px; text-transform: uppercase; }
+:root[data-theme="gameboy"] #kawaii-themes button { color: var(--g0); }
+:root[data-theme="gameboy"] #kawaii-themes button.pick { border-radius: 0; font-weight: 700; }
+:root[data-theme="gameboy"] #kawaii-themes button.pick:hover { background: var(--g2); }
+:root[data-theme="gameboy"] #kawaii-themes button.pick[aria-current] { border-inline-start-color: var(--g0); background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"] #kawaii-themes button.v::before { box-shadow: 0 0 0 1px var(--g0); }
+:root[data-theme="gameboy"] #kawaii-themes button.v:hover::before { box-shadow: 0 0 0 2px var(--g0); }
+:root[data-theme="gameboy"] #kawaii-themes button.v[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--g3), 0 0 0 4px var(--g0); }
+
+/* ---------- Colonne de gauche : menu de combat, base, sac des tables, langue ---------- */
+:root[data-theme="gameboy"] #menu {
+  display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; margin: 0; padding: 0 10px 10px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="gameboy"] #menu > * { order: 4; margin: 0; }
+:root[data-theme="gameboy"] #menu > h1 { order: 0; }
+:root[data-theme="gameboy"] #menu > p.links { order: 1; }
+:root[data-theme="gameboy"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="gameboy"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="gameboy"] #menu :is(#dbs, #logins) { border: 0; }
+/* (ids : passe devant la bordure basse qu'Adminer pose sur ces blocs) */
+:root[data-theme="gameboy"] #menu > p.links, :root[data-theme="gameboy"] #menu #tables { border: 6px double var(--g0); }
+:root[data-theme="gameboy"] #menu a:hover { background: none; }
+
+/* fenêtres de jeu de rôle : double bordure, coins en escalier */
+:root[data-theme="gameboy"] :where(#menu > p.links, #tables, #content .message, #content .error, fieldset, #content table, #schema .table, #help, .footer > div) {
+  border: 6px double var(--g0); border-radius: 0; background-color: var(--g3); box-shadow: none; clip-path: var(--notch-3);
+}
+
+/* menu de combat : les actions en deux colonnes, curseur ▶ au survol, l'action ouverte en vidéo inverse */
+:root[data-theme="gameboy"] #menu > p.links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; padding: 4px 6px; }
+:root[data-theme="gameboy"] #menu > p.links a {
+  display: flex; align-items: center; min-height: 26px; box-sizing: border-box; margin: 0; padding: 0 4px 0 0; border: 0; border-radius: 0;
+  background: none; color: var(--g0); font: 700 12px/1.1 var(--font); text-align: start; text-decoration: none;
+}
+:root[data-theme="gameboy"] #menu > p.links a::before { content: "▶"; content: "▶" / ""; flex: none; width: 12px; font-size: 10px; visibility: hidden; }
+:root[data-theme="gameboy"] #menu > p.links a:is(:hover, :focus-visible, .active)::before { visibility: visible; }
+:root[data-theme="gameboy"] #menu > p.links a:hover { background: none; color: var(--g0); text-decoration: underline 2px; }
+:root[data-theme="gameboy"] #menu > p.links a.active { background: var(--g0); color: var(--g3); }
+
+/* base : « DB » puis la liste */
+:root[data-theme="gameboy"] #menu #dbs { padding: 0; }
+:root[data-theme="gameboy"] #menu #dbs label { display: flex; align-items: center; gap: 8px; }
+:root[data-theme="gameboy"] #menu #dbs select { flex: 1; min-width: 0; }
+:root[data-theme="gameboy"] #menu #lang { position: static; padding: 0; }
+:root[data-theme="gameboy"] #menu #lang label { display: flex; align-items: center; gap: 8px; }
+:root[data-theme="gameboy"] #menu #lang select { flex: 1; min-width: 0; }
+
+/* sac des tables : titre « TABLES » et compteur « ×N » collés en haut de la liste qui défile ; le compteur, dernier
+   dans l'ordre du document (il compte toutes les lignes), est remonté sur la première rangée de la grille */
+:root[data-theme="gameboy"] #tables { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; padding: 0 4px 6px; counter-reset: gb-t; scroll-padding-top: 36px; }
+:root[data-theme="gameboy"] #tables::before, :root[data-theme="gameboy"] #tables::after {
+  grid-row: 1; position: sticky; top: 0; z-index: 1; display: block; height: auto; margin: 0 -4px 4px; padding: 6px 8px 4px;
+  border-bottom: 2px solid var(--g0); background: var(--g3); color: var(--g0); font: 700 13px/18px var(--font); letter-spacing: 1px;
+}
+:root[data-theme="gameboy"] #tables::before { content: "Tables"; grid-column: 1; margin-right: 0; text-transform: uppercase; }
+:root[data-theme="gameboy"] #tables::after { content: "×" counter(gb-t); content: "×" counter(gb-t) / ""; grid-column: 2; margin-left: 0; }
+:root[data-theme="gameboy"] #tables li { grid-column: 1 / -1; display: flex; align-items: center; min-height: 24px; margin: 0; counter-increment: gb-t; }
+:root[data-theme="gameboy"] #tables li:hover { background: none; }
+:root[data-theme="gameboy"] #tables :is(a.structure, a.view) { padding: 0 4px; color: var(--g0); font: 700 13px/24px var(--font); text-decoration: none; }
+:root[data-theme="gameboy"] #tables :is(a.structure, a.view)::before { content: "▶"; content: "▶" / ""; display: inline-block; width: 12px; margin: 0; color: inherit; font-size: 10px; visibility: hidden; }
+:root[data-theme="gameboy"] #tables a.view { font-style: italic; }
+:root[data-theme="gameboy"] #tables li:is(:hover, :focus-within) :is(a.structure, a.view)::before { visibility: visible; }
+:root[data-theme="gameboy"] #menu #tables :is(a.structure, a.view):hover { background: none; text-decoration: underline 2px; }
+:root[data-theme="gameboy"] #tables :is(a.structure, a.view):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+/* la table ouverte : vidéo inverse et curseur */
+:root[data-theme="gameboy"] #tables li:has(a.active) { background: var(--g0); box-shadow: none; }
+:root[data-theme="gameboy"] #tables li:has(a.active) :is(a.structure, a.view) { color: var(--g3); font-weight: 700; }
+:root[data-theme="gameboy"] #tables li:has(a.active) :is(a.structure, a.view)::before { visibility: visible; }
+/* bouton « données » : petite grille en pixels, visible au survol, au focus et sur la table ouverte */
+:root[data-theme="gameboy"] #tables a.select {
+  display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0; padding: 0; border-radius: 0;
+  background: none; color: var(--g0); line-height: 0;
+}
+:root[data-theme="gameboy"] #tables a.select::before { content: ""; width: 12px; height: 12px; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M0 0h8v8h-8z M1 2h2v2h-2z M4 2h3v2h-3z M1 5h2v2h-2z M4 5h3v2h-3z'/%3E%3C/svg%3E") center / 12px no-repeat; }
+:root[data-theme="gameboy"] #tables li:has(a.active) a.select { color: var(--g3); }
+/* sur la vidéo inverse, l'anneau clair rentre de 2 px : au bord, il se confondrait avec le fond de la fenêtre */
+:root[data-theme="gameboy"] #tables li:has(a.active) a:focus-visible { outline-offset: -4px; }
+:root[data-theme="gameboy"] #menu #tables a.select:hover { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+:root[data-theme="gameboy"] #tables a.select:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+:root[data-theme="gameboy"] #menu .message { padding: 0 4px; border: 0; background: none; box-shadow: none; clip-path: none; }
+:root[data-theme="gameboy"] #menu .message::before { content: none; }
+
+/* ---------- Contenu ---------- */
+:root[data-theme="gameboy"] #content h2 {
+  margin: 0 0 10px; margin-inline-start: 0; padding: 0; border: 0; background: none; color: var(--g0);
+  font: 700 20px/1.25 var(--font); letter-spacing: 1px; text-transform: uppercase; overflow-wrap: anywhere;
+}
+/* liens de la page : soulignés ; liens de la table : onglets en capitales, curseur ▶, l'onglet ouvert en vidéo inverse */
+:root[data-theme="gameboy"] #content .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; color: var(--g0); }
+:root[data-theme="gameboy"] #content .links a { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+:root[data-theme="gameboy"] #content .links a:hover { background: none; color: var(--g0); }
+:root[data-theme="gameboy"] #content .links:has(a.active) { gap: 6px; padding: 0 0 8px; border-bottom: 4px solid var(--g0); }
+:root[data-theme="gameboy"] #content .links:has(a.active) a {
+  display: inline-flex; align-items: center; min-height: 28px; box-sizing: border-box; padding: 0 10px 0 2px;
+  text-decoration: none; text-transform: uppercase; clip-path: var(--notch-2);
+}
+:root[data-theme="gameboy"] #content .links:has(a.active) a::before { content: "▶"; content: "▶" / ""; width: 12px; font-size: 10px; text-align: center; visibility: hidden; }
+:root[data-theme="gameboy"] #content .links:has(a.active) a:is(:hover, :focus-visible, .active)::before { visibility: visible; }
+:root[data-theme="gameboy"] #content .links:has(a.active) a:hover { text-decoration: underline 2px; }
+:root[data-theme="gameboy"] #content .links:has(a.active) a.active { background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"] #content .links:has(a.active) a:focus-visible { clip-path: none; }
+
+/* messages : fenêtre, « ★ LEVEL UP! » ou « ! BUT IT FAILED! » en vidéo inverse devant le texte (décoratifs) */
+:root[data-theme="gameboy"] #content :is(.message, .error) { margin: 0 0 12px; padding: 6px 12px 6px 8px; color: var(--g0); font: 700 13px/24px var(--font); }
+:root[data-theme="gameboy"] #content :is(.message, .error)::before {
+  display: inline-block; margin: 0 12px 0 0; padding: 0 8px; background: var(--g0); color: var(--g3);
+  font: 700 14px/26px var(--font); letter-spacing: 1px; clip-path: var(--notch-2);
+}
+:root[data-theme="gameboy"] #content .message::before { content: "★ LEVEL UP!"; content: "★ LEVEL UP!" / ""; }
+:root[data-theme="gameboy"] #content .error::before { content: "! BUT IT FAILED!"; content: "! BUT IT FAILED!" / ""; }
+:root[data-theme="gameboy"] #content :is(.message, .error) :is(code, .time) { white-space: normal; }
+
+/* bulle d'aide (fonctions SQL) et liste d'autocomplétion */
+:root[data-theme="gameboy"] #help { padding: 6px 10px; border: 6px double var(--g0); background: var(--g3); color: var(--g0); }
+:root[data-theme="gameboy"] select.jush-autocomplete { border: 3px solid var(--g0); border-radius: 0; background: var(--g3); box-shadow: 4px 4px 0 var(--g0); }
+
+/* ---------- Tableaux : fenêtre, en-têtes en capitales sur un double trait, lignes alternées ---------- */
+:root[data-theme="gameboy"] table { --table-r: 0px; --table-bw: 6px; border: 6px double var(--g0); background: var(--g3); box-shadow: none; }
+:root[data-theme="gameboy"] :is(th, td) { padding: 4px 8px; border-bottom: 0; font-size: 12px; line-height: 18px; }
+/* Adminer grise une ligne sur deux (le tr, sous les cellules) */
+:root[data-theme="gameboy"] .odds tbody tr:nth-child(2n) { background: var(--g2); }
+:root[data-theme="gameboy"] thead :is(th, td, td.hover) {
+  border-bottom: 6px double var(--g0); background: var(--g3); color: var(--g0); font: 700 12px/18px var(--font);
+  letter-spacing: .5px; text-transform: uppercase; white-space: nowrap;
+}
+:root[data-theme="gameboy"] :is(thead, tbody) td.hover { border-bottom-width: 0; }
+:root[data-theme="gameboy"] thead td.hover { border-bottom-width: 6px; }
+:root[data-theme="gameboy"] thead th .column { border: 2px solid var(--g0); border-radius: 0; background: var(--g3); box-shadow: 3px 3px 0 var(--g0); }
+:root[data-theme="gameboy"] thead th .column a.text:is(:link, :visited) { color: var(--g0); }
+:root[data-theme="gameboy"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"] tbody tr:hover :is(td, th, td.hover) { background: var(--g3); box-shadow: inset 0 2px 0 var(--g0), inset 0 -2px 0 var(--g0); }
+:root[data-theme="gameboy"] tbody tr:nth-child(even):hover :is(td, th, td.hover) { background: var(--g2); }
+:root[data-theme="gameboy"] #content .scrollable > .checkable { min-width: 100%; }
+:root[data-theme="gameboy"] tbody td.number { font-variant-numeric: tabular-nums; }
+/* ligne cochée : vidéo inverse, curseur ▶ devant la case */
+:root[data-theme="gameboy"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="gameboy"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--g0); color: var(--g3); box-shadow: none; }
+:root[data-theme="gameboy"].js .checkable .checked :is(a:is(:link, :visited), i, .null, .time, code, .jush a) { color: var(--g3); }
+:root[data-theme="gameboy"].js .checkable .checked :focus-visible { outline-color: var(--g3); }
+:root[data-theme="gameboy"] .checkable tbody > tr > :first-child::before { content: "▶"; content: "▶" / ""; display: inline-block; width: 12px; font-size: 10px; vertical-align: middle; visibility: hidden; }
+:root[data-theme="gameboy"].js .checkable .checked > :first-child::before { visibility: visible; }
+/* crayon « edit » en pixels (cible de 24 px, le mot reste lu) */
+:root[data-theme="gameboy"] td.check a.edit {
+  position: relative; display: inline-block; width: 24px; height: 24px; margin: -3px 2px -3px 0; font-size: 0; vertical-align: middle; text-decoration: none;
+}
+:root[data-theme="gameboy"] td.check a.edit::before { content: ""; position: absolute; inset: 5px; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z'/%3E%3C/svg%3E") center / 12px no-repeat; }
+:root[data-theme="gameboy"] td.check a.edit:hover { box-shadow: inset 0 0 0 2px currentColor; }
+:root[data-theme="gameboy"] :is(td, th).check { width: 1%; padding-inline: 4px 6px; white-space: nowrap; }
+
+/* ---------- Cadres : fenêtres, titre en vidéo inverse ; repliés : étiquettes à chevron ---------- */
+:root[data-theme="gameboy"] fieldset { margin: 4px 0; padding: 4px 10px 8px; }
+:root[data-theme="gameboy"] legend { padding: 0 8px; border-radius: 0; background: var(--g0); color: var(--g3); font: 700 13px/22px var(--font); text-transform: uppercase; letter-spacing: .5px; }
+:root[data-theme="gameboy"] legend a:is(:link, :visited), :root[data-theme="gameboy"] legend a:is(:link, :visited):hover { color: var(--g3); text-decoration: none; }
+:root[data-theme="gameboy"] fieldset > legend a:focus-visible { outline-offset: 3px; box-shadow: 0 0 0 3px var(--g3); }
+:root[data-theme="gameboy"] fieldset > legend:not(:has(a)) { padding: 0 8px; }
+/* replié : seul le titre, en étiquette claire à chevron */
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { margin: 0 6px 6px 0; border: 0; background: none; clip-path: none; }
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  padding: 0; border: 3px solid var(--g0); background: var(--g3); box-shadow: inset -3px -3px 0 var(--g2); clip-path: var(--notch-2); transition: none;
+}
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:has(:focus-visible) { clip-path: none; }
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a {
+  display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 0 10px; color: var(--g0); text-transform: none; letter-spacing: 0;
+}
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--g2); transform: none; }
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a,
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a:is(:link, :visited):hover { color: var(--g0); }
+:root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a:focus-visible { box-shadow: none; }
+:root[data-theme="gameboy"] fieldset > legend a.toggle::after { content: ""; flex: none; width: 10px; height: 10px; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M0 2h8v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 10px no-repeat; }
+/* ouvert : titre en vidéo inverse, chevron retourné */
+:root[data-theme="gameboy"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 8px; background: var(--g0); }
+:root[data-theme="gameboy"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a { display: inline-flex; align-items: center; gap: 8px; }
+:root[data-theme="gameboy"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="gameboy"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--g3); }
+:root[data-theme="gameboy"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+:root[data-theme="gameboy"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a.toggle::after { transform: scaleY(-1); }
+
+/* filtres de la page « Sélectionner » : étiquettes et champs sur une ligne */
+:root[data-theme="gameboy"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; }
+:root[data-theme="gameboy"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="gameboy"] form#form:not([method]) > fieldset:not(:has(> legend a)) { display: flex; align-items: center; gap: 6px; padding: 0 4px 0 0; border: 0; background: none; clip-path: none; }
+:root[data-theme="gameboy"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0 0 0 4px; background: none; color: var(--g0); text-transform: none; letter-spacing: 0; }
+:root[data-theme="gameboy"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5.5em; min-width: 0; }
+:root[data-theme="gameboy"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Barre d'actions collante : la boîte de dialogue ---------- */
+/* « What will you do? », ou le nombre de lignes cochées : compteur remis à zéro par le formulaire, incrémenté par
+   chaque ligne cochée, lu par la boîte de dialogue qui suit le tableau */
+:root[data-theme="gameboy"] form:has(> .footer) { counter-reset: gb-sel; }
+:root[data-theme="gameboy"].js .checkable tbody > tr.checked { counter-increment: gb-sel; }
+:root[data-theme="gameboy"] .footer { margin: 16px 0 0; padding: 0 0 10px; background: var(--g3); }
+:root[data-theme="gameboy"] .footer > div { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px 10px; }
+:root[data-theme="gameboy"] .footer > div::before {
+  content: "What will you do?"; content: "What will you do?" / ""; flex: 1 0 100%; padding-right: 24px; font: 700 15px/1.3 var(--font); letter-spacing: .3px;
+}
+:root[data-theme="gameboy"] form:has(input[name="check[]"]):has(.checkable .checked) .footer > div::before { content: counter(gb-sel) " item wants to be edited!"; content: counter(gb-sel) " item wants to be edited!" / ""; }
+:root[data-theme="gameboy"] form:has(input[name="check[]"]):has(.checkable .checked ~ .checked) .footer > div::before { content: counter(gb-sel) " items want to be edited!"; content: counter(gb-sel) " items want to be edited!" / ""; }
+:root[data-theme="gameboy"] form:has(:is(input[name="tables[]"], input[name="views[]"])):has(.checkable .checked) .footer > div::before { content: counter(gb-sel) " table awaits your command!"; content: counter(gb-sel) " table awaits your command!" / ""; }
+:root[data-theme="gameboy"] form:has(:is(input[name="tables[]"], input[name="views[]"])):has(.checkable .checked ~ .checked) .footer > div::before { content: counter(gb-sel) " tables await your command!"; content: counter(gb-sel) " tables await your command!" / ""; }
+:root[data-theme="gameboy"] form:has(input[name="db[]"]):has(.checkable .checked) .footer > div::before { content: counter(gb-sel) " database awaits your command!"; content: counter(gb-sel) " database awaits your command!" / ""; }
+:root[data-theme="gameboy"] form:has(input[name="db[]"]):has(.checkable .checked ~ .checked) .footer > div::before { content: counter(gb-sel) " databases await your command!"; content: counter(gb-sel) " databases await your command!" / ""; }
+/* flèche ▼ de la boîte de dialogue (elle clignote, voir Mouvement) */
+:root[data-theme="gameboy"] .footer > div::after { content: "▼"; content: "▼" / ""; position: absolute; top: 8px; right: 12px; font: 700 14px/1 var(--font); pointer-events: none; }
+:root[data-theme="gameboy"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; background: none; clip-path: none; }
+:root[data-theme="gameboy"] .footer fieldset:not(:first-of-type) { padding-inline-start: 10px; border-inline-start: 4px solid var(--g0); }
+:root[data-theme="gameboy"] .footer fieldset > legend { float: left; margin: 0; padding: 0; background: none; color: var(--g0); text-transform: none; letter-spacing: 0; }
+/* titre à lien ouvert (« Modify ») : lien souligné, pas d'étiquette */
+:root[data-theme="gameboy"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0; background: none; }
+:root[data-theme="gameboy"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited) { min-height: 24px; color: var(--g0); text-decoration: underline 2px; }
+:root[data-theme="gameboy"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:focus-visible { box-shadow: none; }
+:root[data-theme="gameboy"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+:root[data-theme="gameboy"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { margin: 0; }
+:root[data-theme="gameboy"] .footer label { display: inline-flex; align-items: center; }
+
+/* ---------- Formulaires : champs à bord épais, coins en escalier (retirés au focus) ---------- */
+:root[data-theme="gameboy"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="gameboy"] select {   /* hors du :is() : sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 28px; box-sizing: border-box; padding: 2px 6px; border: 3px solid var(--g0); border-radius: 0; background-color: var(--g3);
+  color: var(--g0); font: 700 13px/18px var(--font); box-shadow: none; clip-path: var(--notch-2);
+}
+:root[data-theme="gameboy"] textarea, :root[data-theme="gameboy"] [contenteditable].jush { font-weight: 400; clip-path: none; }
+/* (mêmes :not() que la règle générale, pour passer devant elle) ; anneau en vrai contour : visible en couleurs forcées */
+:root[data-theme="gameboy"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--g0); box-shadow: none; clip-path: none;
+}
+:root[data-theme="gameboy"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+:root[data-theme="gameboy"] :is(input, select, textarea):disabled { border-style: dashed; border-color: var(--g1); }
+:root[data-theme="gameboy"] select:not([multiple]) { appearance: none; padding-right: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%230f380f' d='M0 2h8v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") right 8px center / 10px no-repeat, var(--g3); }
+:root[data-theme="gameboy"] select option, :root[data-theme="gameboy"] select optgroup { background: var(--g3); color: var(--g0); }
+:root[data-theme="gameboy"] [contenteditable].jush { border: 3px solid var(--g0); background: var(--g3); }
+:root[data-theme="gameboy"] [contenteditable].jush:focus { outline: 3px solid var(--g0); outline-offset: 2px; box-shadow: none; }
+/* case et libellé ne se séparent pas d'une ligne à l'autre */
+:root[data-theme="gameboy"] label:has(> input:is([type=checkbox], [type=radio])) { display: inline-flex; align-items: center; vertical-align: middle; }
+:root[data-theme="gameboy"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+:root[data-theme="gameboy"] label { cursor: pointer; }
+
+/* cases à cocher : carrés à bord épais, coche en pixels ; boutons radio octogonaux, point carré */
+:root[data-theme="gameboy"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 20px; height: 20px; box-sizing: border-box; margin: 2px 6px 2px 2px; vertical-align: middle;
+  border: 3px solid var(--g0); border-radius: 0; background: var(--g3); color: var(--g0); cursor: pointer;
+}
+:root[data-theme="gameboy"] input[type=radio] { clip-path: polygon(0 5px, 5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px)); }
+:root[data-theme="gameboy"] input[type=radio]:focus-visible { clip-path: none; }
+:root[data-theme="gameboy"] input:is([type=checkbox], [type=radio]):hover { background-color: var(--g2); }
+:root[data-theme="gameboy"] input[type=checkbox]:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%239bbc0f' d='M6 1h2v2h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-2h2v1h1v1h1v-1h1v-1h1z'/%3E%3C/svg%3E") center / 10px no-repeat, var(--g0); }
+:root[data-theme="gameboy"] input[type=checkbox]:indeterminate { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%239bbc0f' d='M1 3h6v2h-6z'/%3E%3C/svg%3E") center / 10px no-repeat, var(--g0); }
+:root[data-theme="gameboy"] input[type=radio]:checked { background: linear-gradient(var(--g0) 0 0) center / 6px 6px no-repeat, var(--g3); }
+:root[data-theme="gameboy"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }
+:root[data-theme="gameboy"] input:is([type=checkbox], [type=radio]):disabled { border-style: dashed; border-color: var(--g1); background: var(--g3); cursor: not-allowed; }
+/* dans une ligne cochée (vidéo inverse) : case claire, coche foncée */
+:root[data-theme="gameboy"].js .checkable .checked input[type=checkbox] { border-color: var(--g3); background-color: var(--g3); }
+:root[data-theme="gameboy"].js .checkable .checked input[type=checkbox]:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%230f380f' d='M6 1h2v2h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-2h2v1h1v1h1v-1h1v-1h1z'/%3E%3C/svg%3E") center / 10px no-repeat, var(--g3); }
+:root[data-theme="gameboy"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 2px 2px 2px 6px; }
+
+/* boutons : bord épais, relief en ombre dure intérieure ; le bouton par défaut en vidéo inverse (couleur seulement :
+   Adminer pose .default au focus d'un champ, il ne doit pas changer de taille) ; désactivés en pointillés */
+:root[data-theme="gameboy"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 28px; box-sizing: border-box; padding: 0 10px; border: 3px solid var(--g0); border-radius: 0; background-color: var(--g3); color: var(--g0);
+  font: 700 13px/22px var(--font); text-transform: none; box-shadow: inset -3px -3px 0 var(--g2); clip-path: var(--notch-3); cursor: pointer; transition: none;
+}
+:root[data-theme="gameboy"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background-color: var(--g2); box-shadow: inset -3px -3px 0 var(--g3); transform: none; filter: none; }
+:root[data-theme="gameboy"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: inset 3px 3px 0 var(--g2); transform: none; }
+:root[data-theme="gameboy"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button):focus-visible { clip-path: none; outline: 3px solid var(--g0); outline-offset: 2px; }
+:root[data-theme="gameboy"] input[type=submit].default, :root[data-theme="gameboy"] input[type=submit].default:hover { background-color: var(--g0); color: var(--g3); box-shadow: inset -3px -3px 0 var(--g1); }
+/* suppressions : « ! » en pixels devant le libellé (le bouton est un <input>, sans pseudo-élément) */
+:root[data-theme="gameboy"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) {
+  padding-left: 24px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%230f380f' d='M3 0h2v5h-2z M3 6h2v2h-2z'/%3E%3C/svg%3E"); background-position: 8px center; background-size: 10px; background-repeat: no-repeat;
+}
+:root[data-theme="gameboy"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="gameboy"] :is(input[type=submit], input[type=button]):disabled:hover {
+  border-style: dashed; border-color: var(--g1); background-color: var(--g3); color: var(--g1); box-shadow: none; cursor: not-allowed;
+}
+:root[data-theme="gameboy"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):disabled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23306230' d='M3 0h2v5h-2z M3 6h2v2h-2z'/%3E%3C/svg%3E"); }
+/* boutons-icônes d'Adminer (ajouter, supprimer, déplacer une colonne) : pictogrammes en pixels à la place des images */
+:root[data-theme="gameboy"] button.icon {
+  position: relative; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--g0); border-radius: 0;
+  background: var(--g3) none; color: var(--g0); vertical-align: middle; cursor: pointer;
+}
+:root[data-theme="gameboy"] button.icon::before { content: ""; position: absolute; inset: 0; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M3 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z'/%3E%3C/svg%3E") center / 10px no-repeat; }
+:root[data-theme="gameboy"] button.icon-cross::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M0 0h2v1h1v1h2v-1h1v-1h2v2h-1v1h-1v2h1v1h1v2h-2v-1h-1v-1h-2v1h-1v1h-2v-2h1v-1h1v-2h-1v-1h-1z'/%3E%3C/svg%3E"); }
+:root[data-theme="gameboy"] button.icon-move::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M3 0h2v1h1v1h1v1h-2v2h2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2v-2h-2v-1h1v-1h1z'/%3E%3C/svg%3E"); }
+:root[data-theme="gameboy"] button.icon:hover { background-color: var(--g2); }
+
+/* ---------- Schéma de la base : tables en fenêtres ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="gameboy"] #schema .table { padding: 0 8px 4px; border: 6px double var(--g0); background: var(--g3); line-height: 1.25; }
+:root[data-theme="gameboy"] #schema .references div { border-color: var(--g0) !important; }
+
+/* ---------- Page de connexion : l'écran titre ---------- */
+/* Repérée par le champ mot de passe. Une colonne centrée : le grand logo et « A DATABASE ADVENTURE » (le titre du
+   menu), la fenêtre « NEW GAME: LOGIN » (le contenu), « PRESS START » (body::after), puis la langue et les licences.
+   #foot et #menu s'effacent (display: contents) pour que leurs enfants prennent place dans la colonne. */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(560px, 100%); justify-content: center; align-content: start; row-gap: 18px;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 32px 16px 32px;
+}
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) :is(#foot, #menu) { display: contents; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu > h1 { order: -1; flex-wrap: wrap; justify-content: center; gap: 10px 12px; padding: 0; text-align: center; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #h1 { flex: 1 0 100%; justify-content: center; gap: clamp(8px, 3vw, 16px); color: var(--g0); }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #h1::before { width: clamp(36px, 11.5vw, 64px); height: clamp(36px, 11.5vw, 64px); mask-size: contain; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #h1::after { font-size: clamp(34px, 11vw, 62px); letter-spacing: .1em; text-shadow: 4px 4px 0 var(--g1); }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu .version { padding: 3px 10px; background: var(--g0); color: var(--g3); font: 700 14px/1.3 var(--font); letter-spacing: 4px; }
+/* sur l'étiquette foncée : anneau clair, dans la marge de l'étiquette */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu .version a { display: inline-block; padding-block: 5px; }   /* cible de 24 px */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu .version a:focus-visible { outline: 2px solid var(--g3); outline-offset: 1px; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu .version::before { content: "ADMINER "; content: "ADMINER " / ""; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu h1::after {
+  content: "· A DATABASE ADVENTURE"; content: "· A DATABASE ADVENTURE" / ""; display: inline; margin: 0; padding: 0; background: none;
+  color: var(--g0); font: 700 14px/1.3 var(--font); letter-spacing: 4px; text-align: center;
+}
+/* la fenêtre : le titre « Login » (lu tel quel) précédé de « NEW GAME: », « 1P » à droite */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content {
+  order: 0; margin: 0 !important; padding: 0; border: 6px double var(--g0); background: var(--g3); clip-path: var(--notch-3);
+}
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > h2 {
+  display: flex; justify-content: space-between; margin: 0; padding: 6px 14px; border-bottom: 2px solid var(--g0);
+  font: 700 14px/1.4 var(--font); letter-spacing: 1px;
+}
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > h2::before { content: "New game: "; content: "New game: " / ""; white-space: pre; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > h2::after { content: "1P"; content: "1P" / ""; margin-left: auto; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > form { margin: 0; padding: 10px 18px 14px; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > :is(.error, .message) { margin: 10px 14px 0; padding: 4px 6px; border-width: 0 0 2px; border-style: solid; clip-path: none; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > .message::before { content: "★ GAME SAVED!"; content: "★ GAME SAVED!" / ""; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+/* les champs : libellé à gauche, curseur ▶ et vidéo inverse sur le libellé du champ actif */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; display: block; margin: 0; border: 0; background: none; clip-path: none; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout tbody { display: grid; gap: 8px; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout tr { display: grid; grid-template-columns: 136px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout :is(th, td), :root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout tr:hover :is(th, td) { display: block; padding: 0; border: 0; background: none; box-shadow: none; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout th { display: flex; align-items: center; min-height: 30px; padding: 0 4px; color: var(--g0); font: 700 14px/1.2 var(--font); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout th::before { content: "▶"; content: "▶" / ""; flex: none; width: 14px; font-size: 11px; visibility: hidden; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout tr:focus-within th { background: var(--g0); color: var(--g3); }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout tr:focus-within th::before { visibility: visible; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; min-height: 34px; }
+/* « Login » = START, « Permanent login » à côté */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content form > p {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; row-gap: 4px; margin: 14px 0 0; padding-left: 152px;
+}
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { grid-area: 1 / 1; min-height: 36px; padding: 0 26px; font-size: 15px; letter-spacing: 1px; clip-path: var(--notch-4); }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:focus-visible { clip-path: none; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content form > p::after { content: "= START"; content: "= START" / ""; grid-area: 2 / 1; justify-self: center; font: 700 12px/1 var(--font); letter-spacing: 2px; pointer-events: none; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content form > p label { grid-area: 1 / 2; display: inline-flex; align-items: center; }
+/* « PRESS START », la langue et les licences sous la fenêtre */
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) body::after { content: "PRESS START"; content: "PRESS START" / ""; order: 1; justify-self: center; font: 700 18px/1.3 var(--font); letter-spacing: 4px; pointer-events: none; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu > form:has(#lang) { order: 2; display: grid; justify-items: center; gap: 12px; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu > form:has(#lang)::after { content: "ADMINER · APACHE 2.0 / GPL 2"; content: "ADMINER · APACHE 2.0 / GPL 2" / ""; font: 700 12px/1.3 var(--font); letter-spacing: 1px; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #lang { position: static; padding: 0; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #lang label { display: flex; align-items: center; gap: 8px; }
+:root[data-theme="gameboy"]:has(input[name="auth[password]"]) #kawaii-switcher { z-index: 3; background: var(--g3); }
+
+/* ---------- Écran moyen : sélecteur sans son nom ---------- */
+@media (min-width: 801px) and (max-width: 1099px) {
+  :root[data-theme="gameboy"] #kawaii-switcher.in-bar button.theme .name { display: none; }   /* le bouton garde son nom (aria-label) */
+  :root[data-theme="gameboy"] .logout { gap: 10px; }
+}
+
+/* ---------- Mobile : barre du haut (menu, logo), menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="gameboy"] { --hdr: 48px; }
+  /* logo dans la barre, à droite du bouton du menu */
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) body::after {
+    content: "DATA BOY"; content: "DATA BOY" / ""; position: absolute; z-index: 2; top: 0; left: 56px; padding-left: 28px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%239bbc0f' d='M2 0h8v1h1v2h-1v1h-8v-1h-1v-2h1zM3 1v2h6v-2z M1 5h10v2h-1v1h-8v-1h-1zM1 9h10v2h-1v1h-8v-1h-1z'/%3E%3C/svg%3E") 0 center / 20px no-repeat; color: var(--g3); font: 700 16px/var(--hdr) var(--font); letter-spacing: 2px; pointer-events: none;
+  }
+  :root[data-theme="gameboy"] #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 12px 12px 0; --content-end: 12px; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 40px; }
+  :root[data-theme="gameboy"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case */
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #breadcrumb {
+    position: relative; top: auto; left: auto !important; height: auto; margin: 0 0 12px; padding: 0; color: var(--g0); line-height: 1.6;
+    white-space: normal; overflow-clip-margin: 0px;
+  }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #breadcrumb a:is(:link, :visited) { color: var(--g0); }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #breadcrumb a:focus-visible { outline-color: var(--g0); outline-offset: 0; }
+  :root[data-theme="gameboy"].js #menuopen { top: 2px; left: 4px; z-index: 3; }
+  :root[data-theme="gameboy"] #menuopen button.icon { width: 44px; height: 44px; border: 0; background: none; color: var(--g3); }
+  :root[data-theme="gameboy"] #menuopen button.icon::before { inset: 0; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%23000' d='M0 1h10v2h-10z M0 4h10v2h-10z M0 7h10v2h-10z'/%3E%3C/svg%3E") center / 20px no-repeat; }
+  :root[data-theme="gameboy"] #menuopen button.icon:hover { background: none; box-shadow: inset 0 0 0 2px var(--g3); }
+  :root[data-theme="gameboy"] #menuopen button.icon:focus-visible { outline-color: var(--g3); outline-offset: -4px; }
+  /* volet sous la barre : le compte en tête (bande foncée, comme l'en-tête), puis le menu */
+  :root[data-theme="gameboy"].js #foot:not(.foot) {
+    top: var(--hdr); z-index: 5; width: min(320px, calc(100% - 40px)); box-sizing: border-box; background: var(--g2);
+    border: 4px solid var(--g0); border-left: 0; box-shadow: 4px 4px 0 var(--g0);
+  }
+  :root[data-theme="gameboy"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 10px 10px 12px; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="gameboy"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding: 10px 10px; background: var(--g0); box-shadow: none;
+  }
+  :root[data-theme="gameboy"].js #foot .logout span[title=Username] { order: 2; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  :root[data-theme="gameboy"].js #foot .logout #logout { order: 3; }
+  :root[data-theme="gameboy"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; justify-content: flex-start; margin: 0; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) table.layout tr { grid-template-columns: 100%; row-gap: 4px; }
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content form > p { padding-left: 0; }
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > form { padding: 10px 12px 14px; }
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) #content > h2 { padding-inline: 12px; }
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu .version, :root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu h1::after { font-size: 12px; letter-spacing: 2px; }
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) body { padding-top: 56px; }   /* sous le sélecteur de thème */
+}
+
+/* ---------- Au doigt : cibles de 44 px (le dessin reste le même) ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="gameboy"] #menu > p.links a { min-height: 44px; }
+  :root[data-theme="gameboy"] #tables li { min-height: 44px; }
+  :root[data-theme="gameboy"] #tables a.select { width: 44px; height: 44px; }
+  :root[data-theme="gameboy"] #tables :is(a.structure, a.view) { line-height: 44px; }
+  :root[data-theme="gameboy"] :is(#kawaii-switcher button.theme, .logout #logout, #h1) { min-height: 44px; }
+  :root[data-theme="gameboy"] #content .links a { min-height: 44px; display: inline-flex; align-items: center; }
+  :root[data-theme="gameboy"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { min-height: 44px; }
+  :root[data-theme="gameboy"] fieldset > legend a { min-height: 44px; }
+  :root[data-theme="gameboy"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; }
+  :root[data-theme="gameboy"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="gameboy"] input:is([type=checkbox], [type=radio]) { width: 24px; height: 24px; margin: 10px; }
+  :root[data-theme="gameboy"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
+  :root[data-theme="gameboy"] td.check a.edit::before { inset: 15px; }
+  :root[data-theme="gameboy"] button.icon { width: 44px; height: 44px; }
+  :root[data-theme="gameboy"] :is(#lang, #dbs) label, :root[data-theme="gameboy"] label:has(> input:is([type=checkbox], [type=radio])) { min-height: 44px; }
+  :root[data-theme="gameboy"] #kawaii-switcher button.sw { width: 44px; height: 44px; }
+}
+@media (pointer: coarse) and (min-width: 801px) {
+  :root[data-theme="gameboy"] { --hdr: 56px; }
+}
+
+/* écran bas (téléphone en paysage) : ni en-tête ni colonne ni pied collants, ils masqueraient l'élément focalisé */
+@media (max-height: 500px) and (min-width: 801px) {
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) body::before, :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) :is(#breadcrumb, #foot .logout, #menu) { position: absolute; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
+  :root[data-theme="gameboy"]:not(:has(input[name="auth[password]"])) { scroll-padding-top: 8px; }
+}
+@media (max-height: 500px) {
+  :root[data-theme="gameboy"] .footer { position: static; }
+}
+
+/* ---------- Mouvement : seulement sans préférence de réduction ---------- */
+/* clignotement à 1 Hz (allumé une demi-seconde, éteint une demi-seconde), arrêté au bout de cinq fois, allumé */
+@keyframes gb-blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="gameboy"] .footer > div::after { animation: gb-blink 1s step-end 5; }
+  :root[data-theme="gameboy"]:has(input[name="auth[password]"]) body::after { animation: gb-blink 1s step-end 5; }
+}
+
+/* ---------- Couleurs forcées : contrôles natifs, pictogrammes repeints, états marqués ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="gameboy"] input:is([type=checkbox], [type=radio]) { appearance: auto; background: none; clip-path: none; }
+  :root[data-theme="gameboy"] select:not([multiple]) { appearance: auto; padding-right: 6px; background-image: none; }
+  :root[data-theme="gameboy"] :is(#h1, #tables a.select, td.check a.edit, .logout span[title=Username])::before { forced-color-adjust: none; background-color: CanvasText; }
+  :root[data-theme="gameboy"] :is(td.check a.edit, #tables a.select)::before { background-color: LinkText; }
+  :root[data-theme="gameboy"] :is(button.icon, #menuopen button.icon)::before, :root[data-theme="gameboy"] #kawaii-switcher button.theme::after,
+  :root[data-theme="gameboy"] fieldset > legend a.toggle::after { forced-color-adjust: none; background-color: ButtonText; }
+  :root[data-theme="gameboy"] fieldset > legend a.toggle::after { background-color: LinkText; }
+  :root[data-theme="gameboy"] :is(.logout #logout, input[type=submit]:is([name*=delete], [name=drop], [name=truncate])) { padding-left: 10px; background-image: none; }
+  :root[data-theme="gameboy"] :is(#content .message, #content .error)::before, :root[data-theme="gameboy"] #content .links a.active, :root[data-theme="gameboy"] #menu > p.links a.active, :root[data-theme="gameboy"]:has(input[name="auth[password]"]) #menu .version { border: 2px solid CanvasText; }
+  :root[data-theme="gameboy"] #tables li:has(a.active) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :root[data-theme="gameboy"].js .checkable .checked :is(td, th, td.hover) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  :root[data-theme="gameboy"].js .checkable .checked :is(a:is(:link, :visited), i, .null) { forced-color-adjust: none; color: HighlightText; }
+  :root[data-theme="gameboy"] #kawaii-themes button.pick[aria-current] { border: 2px solid Highlight; }
+  :root[data-theme="gameboy"] body::before { border-bottom: 2px solid CanvasText; }
+}

@@ -116,6 +116,40 @@
           '<path d="M5.5 18.5h21v9h-21zM5.5 21.5h21M5.5 24.5h21M12.5 18.5v9M19.5 18.5v9" fill="none" stroke="' + line + '"/>';
       }
     },
+    ikea: {
+      label: '🪑 IKEA',
+      group: 'Sites et applis',
+      // pile de base de données bleue dans un carré jaune cerné de bleu, comme le logo DATABÅS de l'en-tête (pas le logo d'IKEA)
+      icon: '<rect x="1" y="1" width="30" height="30" rx="5" fill="#ffdb00" stroke="#0058a3" stroke-width="2"/>' +
+        '<g fill="none" stroke="#0058a3" stroke-width="2.4"><ellipse cx="16" cy="9.5" rx="7.5" ry="2.9"/>' +
+        '<path d="M8.5 9.5v13c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9v-13M8.5 16c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9"/></g>'
+    },
+    trello: {
+      label: '📋 Trello',
+      group: 'Sites et applis',
+      // carré au dégradé du tableau marqué d'une pile de base de données blanche, comme le logo tabello (pas le logo de Trello)
+      icon: '<defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="#1d5fd0"/><stop offset=".5" stop-color="#5b4fd6"/>' +
+        '<stop offset="1" stop-color="#8e44c9"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="url(#g)"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
+    },
+    matrix: {
+      label: '💊 Matrix',
+      group: 'Styles',
+      // carré noir, pile de base de données vert phosphore sous des traînées de pluie, comme le logo operator_ (pas le titre du film)
+      icon: '<rect width="32" height="32" rx="6" fill="#000"/>' +
+        '<path d="M5 3v8M27 5v13M5.5 19v8M24 22v6" stroke="#0e5c22" stroke-width="2" stroke-dasharray="2 1.5"/>' +
+        '<g fill="none" stroke="#00ff41" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
+        '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
+    },
+    gameboy: {
+      label: '👾 Game Boy',
+      group: 'Rétro',
+      // pile de base de données en pixels, vert foncé sur le vert clair de l'écran, comme le logo DATA BOY (pas le graphisme de Nintendo)
+      icon: '<rect width="32" height="32" rx="3" fill="#9bbc0f"/>' +
+        '<path transform="translate(4 4) scale(2)" fill="#0f380f" fill-rule="evenodd" shape-rendering="crispEdges" ' +
+        'd="M2 0h8v1h1v2h-1v1h-8v-1h-1v-2h1zM3 1v2h6v-2zM1 5h10v2h-1v1h-8v-1h-1zM1 9h10v2h-1v1h-8v-1h-1z"/>'
+    },
     amazon: {
       label: '📦 Amazon',
       group: 'Sites et applis',

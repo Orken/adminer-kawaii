@@ -19,7 +19,9 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 🐙 GitHub | `github.css` | Adminer présenté comme un dépôt : en-tête gris aux onglets soulignés de corail, tables en arborescence de fichiers, boîtes à filet, bouton principal vert ; connexion en fichier YAML dans la vue de code (numéros de ligne, ligne active surlignée) |
 | 🦊 GitLab | `gitlab.css` | inspiré du design system Pajamas |
 | ✉️ Gmail | `gmail.css` | « GAdminer » : chaque table rangée comme une boîte de réception Gmail, en densité condensée (lignes qui se soulèvent au survol et bleuissent une fois cochées, onglets, puces de filtre) ; connexion dans une fenêtre « Nouveau message » |
+| 🪑 IKEA | `ikea.css` | Adminer présenté comme un magasin de meubles en kit : en-tête blanc avec le logo « DATABÅS » (pile de base de données dans un carré jaune cerné de bleu), fil d'Ariane en barre de recherche, compte et bouton de déconnexion en pilule noire ; bande bleue des actions du menu avec « Self-serve database area », tables du menu avec leur code d'emplacement (« 12-01 ») ; page de la base en libre-service : chaque table devient une étiquette de prix (nom, « Table, InnoDB », nombre de lignes en prix, « Aisle 12 · Bin 01 », code-barres), rangées par allées de quatre casiers sous un panneau jaune, étiquettes cochées en jaune, barre d'actions en sac de courses ; succès « Assembled! » avec un bonhomme content, erreurs avec un bonhomme perplexe, boutons en pilules bleues ; connexion en notice de montage sur double page (liste des pièces, à faire / à éviter, étapes 1 « Fit the parts », 2 « Tighten », 3 « Enjoy ») |
 | 🎧 Spotify | `spotify.css` | Adminer présenté comme un lecteur de musique : panneaux sombres sur fond noir, recherche en pilule, bibliothèque où chaque table a sa pochette et où la table ouverte s'anime d'un égaliseur vert, pages en playlists (grand titre gras sur un en-tête coloré), lignes en liste de morceaux numérotés, boutons en pilules ; 3 variantes de couleur (violet, rose, sarcelle) ; connexion en playlist, avec le bouton vert de lecture |
+| 📋 Trello | `trello.css` | Adminer présenté comme un tableau Trello, sur fond en dégradé bleu-violet : barre du haut sombre (logo « tabello » en pile de base de données, fil d'Ariane, avatar à l'initiale), barre du tableau (titre de la page, liens en boutons de vue, actions du menu en pastilles, « Create table » en blanc), à gauche les tables en « Your tables » (vignette colorée) ; page de la base en listes grises de cinq cartes blanches (étiquette du moteur, badges lignes, taille, commentaire et « #n », case ronde qui devient une pastille verte), tris en pastilles ; les autres pages dans un grand panneau-carte, la barre d'actions en pastille sombre flottante ; connexion en fenêtre de détail de la carte « Login » de la liste « To do » (couverture, étiquettes, description, checklist, champs en « Custom fields ») |
 | **Réseaux sociaux** | | |
 | 🍀 4dminer | `4dminer.css` | Adminer présenté comme un imageboard des années 2000 : fond crème dégradé de pêche, texte bordeaux, tables en boards « /nom/ » dans une boîte à bandeau, pages en board (bannière, titre « /db/ - … »), en-têtes en étiquettes saumon, lignes en messages numérotés « No. », messages de succès en texte vert, contrôles natifs ; 2 variantes (saumon, bleu) ; connexion en formulaire de publication |
 | 👽 Adminit | `adminit.css` | Adminer présenté comme Reddit : en-tête à recherche en pilule, menu de navigation où chaque table devient une communauté « r/ » à icône ronde, pages en communautés (bannière orange, icône ronde, grand titre), onglets en pilules, cases de sélection en flèches de vote orange, messages de succès signés AutoModerator ; 2 variantes (clair, sombre) ; connexion en page « Créer une publication » |
@@ -34,11 +36,13 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 🗄️ Adminer classic | `classic.css` | L'allure d'origine d'Adminer, reprise au propre : Verdana, bandeau gris du titre en italique, bandeau lavande des pages, tableaux à grille fine, liens bleus qui rougissent au survol ; variantes clair (d'après default.css) et nuit (le marine de dark.css) ; connexion en boîte de dialogue |
 | 🪟 AdminerXP | `adminerxp.css` | Adminer en bureau de Windows XP : fond d'écran de collines vertes sous un ciel bleu, barre des tâches et bouton « démarrer », menu d'Adminer en menu Démarrer ouvert (tables à gauche, actions dans la colonne bleue), pages dans des fenêtres Luna (barre de titre, barre d'adresse, barre d'outils, barre d'état), boutons arrondis, coches vertes, messages en bulles jaunes ; 3 variantes (bleu, olive, argent) ; connexion dans une boîte de dialogue posée sur le bureau |
 | 📞 BBS | `bbs.css` | BBS des années 1990 en mode texte : palette CGA, police VGA, cadres doubles, ligne d'état du terminal ; connexion par modem et écran d'accueil ANSI |
+| 👾 Game Boy | `gameboy.css` | Adminer sur l'écran d'une console portable des années 1990 (l'écran seul, toute la page) : quatre verts, police à chasse fixe grasse, fenêtres de jeu de rôle à double bordure et coins en escalier, en-tête en vidéo inverse avec le logo « DATA BOY » en pile de base de données pixelisée, menu de combat, sac des tables (« TABLES ×47 »), curseur ▶ devant l'élément actif, lignes cochées en vidéo inverse, « ★ LEVEL UP! » pour les succès, barre d'actions en boîte de dialogue (« What will you do? », « 2 items want to be edited! ») ; connexion en écran titre (« A DATABASE ADVENTURE », « NEW GAME: LOGIN », « PRESS START ») |
 | 📠 Minitel | `minitel.css` | 3615 des années 1980 : couleurs du Vidéotex, double hauteur, mosaïques, compteur en francs ; 2 variantes (couleur, monochrome) ; connexion sur le Minitel entier |
 | 🌐 Netscape | `netscape.css` | fenêtre Windows 98 et portail web des années 1990 |
 | **Styles** | | |
 | 📐 Blueprint | `blueprint.css` | plan technique au trait sur papier millimétré ; 2 variantes (calque, cyanotype) ; connexion sur une feuille avec cartouche |
 | 🎀 Kawaii | `kawaii.css` | pastel ; 4 variantes (lavande, bonbon, menthe, nuit) et couleur d'accent au choix |
+| 💊 Matrix | `matrix.css` | écran d'opérateur façon Matrix : noir et vert phosphore en chasse fixe, pluie de katakanas qui tombe une fois puis se fige, menu en terminal « root@nebuchadnezzar:~$ », table ouverte et onglet courant en vidéo inverse, « There is no spoon. » aux succès ; connexion « Wake up, root… » avec le lapin blanc et Login en pilule rouge |
 | 📒 Skeuomorphic | `skeuomorphic.css` | cuir, papier et boutons de verre |
 | 🌌 Verre | `verre.css` | verre dépoli façon visionOS : fenêtres translucides et floues aux arêtes lumineuses, sur une aurore boréale violet-turquoise qui ondule lentement ; 2 variantes (nuit, jour) ; connexion dans une fenêtre de verre |
 | **Fêtes** | | |
@@ -72,7 +76,11 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-select.webp"><img src="docs/screenshots/gmail-select.webp" width="380" alt="Thème Gmail : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-select.webp"><img src="docs/screenshots/ikea-select.webp" width="380" alt="Thème IKEA : données d'une table"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Thème Spotify : données d'une table"></a></td>
+</tr>
+<tr>
+<td><b>📋 Trello</b><br><a href="docs/screenshots/trello-select.webp"><img src="docs/screenshots/trello-select.webp" width="380" alt="Thème Trello : données d'une table"></a></td>
 <td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-select.webp"><img src="docs/screenshots/4dminer-select.webp" width="380" alt="Thème 4dminer : données d'une table"></a></td>
 </tr>
 <tr>
@@ -97,14 +105,18 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 </tr>
 <tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="Thème BBS : données d'une table"></a></td>
+<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-select.webp"><img src="docs/screenshots/gameboy-select.webp" width="380" alt="Thème Game Boy : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Thème Minitel : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Thème Netscape : données d'une table"></a></td>
-<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Thème Kawaii : données d'une table"></a></td>
+</tr>
+<tr>
+<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-select.webp"><img src="docs/screenshots/matrix-select.webp" width="380" alt="Thème Matrix : données d'une table"></a></td>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Thème Skeuomorphic : données d'une table"></a></td>
 </tr>
 <tr>
@@ -128,27 +140,32 @@ Et les pages de connexion mises en scène :
 <tr>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="Thème GitLab : page de connexion"></a></td>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Thème Gmail : page de connexion"></a></td>
-<td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Thème Spotify : page de connexion"></a></td>
+<td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-login.webp"><img src="docs/screenshots/ikea-login.webp" width="245" alt="Thème IKEA : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Thème Spotify : page de connexion"></a></td>
+<td><b>📋 Trello</b><br><a href="docs/screenshots/trello-login.webp"><img src="docs/screenshots/trello-login.webp" width="245" alt="Thème Trello : page de connexion"></a></td>
 <td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-login.webp"><img src="docs/screenshots/4dminer-login.webp" width="245" alt="Thème 4dminer : page de connexion"></a></td>
+</tr>
+<tr>
 <td><b>👽 Adminit</b><br><a href="docs/screenshots/adminit-login.webp"><img src="docs/screenshots/adminit-login.webp" width="245" alt="Thème Adminit : page de connexion"></a></td>
 <td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-login.webp"><img src="docs/screenshots/facebook-login.webp" width="245" alt="Thème Facebook : page de connexion"></a></td>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Thème Instagram : page de connexion"></a></td>
 </tr>
 <tr>
-<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Thème Instagram : page de connexion"></a></td>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="Thème LinkedIn : page de connexion"></a></td>
 <td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-login.webp"><img src="docs/screenshots/tiktok-login.webp" width="245" alt="Thème TikTok : page de connexion"></a></td>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Thème Twitch : page de connexion"></a></td>
 </tr>
 <tr>
-<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Thème Twitch : page de connexion"></a></td>
 <td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-login.webp"><img src="docs/screenshots/whatsapp-login.webp" width="245" alt="Thème WhatsApp : page de connexion"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-login.webp"><img src="docs/screenshots/x-login.webp" width="245" alt="Thème X : page de connexion"></a></td>
+<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Thème Adminer classic : page de connexion"></a></td>
 </tr>
 <tr>
-<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Thème Adminer classic : page de connexion"></a></td>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="Thème AdminerXP : page de connexion"></a></td>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-login.webp"><img src="docs/screenshots/bbs-login.webp" width="245" alt="Thème BBS : page de connexion"></a></td>
+<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-login.webp"><img src="docs/screenshots/gameboy-login.webp" width="245" alt="Thème Game Boy : page de connexion"></a></td>
 </tr>
 <tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-login.webp"><img src="docs/screenshots/minitel-login.webp" width="245" alt="Thème Minitel : page de connexion"></a></td>
@@ -156,6 +173,7 @@ Et les pages de connexion mises en scène :
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Thème Blueprint : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Thème Matrix : page de connexion"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Thème Verre : page de connexion"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 </tr>
@@ -390,7 +408,9 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 🐙 GitHub | `github.css` | Adminer dressed as a repository: grey header with coral-underlined tabs, tables as a file tree, bordered boxes, green primary button; login as a YAML file in the code view (line numbers, highlighted active line) |
 | 🦊 GitLab | `gitlab.css` | inspired by the Pajamas design system |
 | ✉️ Gmail | `gmail.css` | “GAdminer”: every table laid out like a Gmail inbox in compact density (rows that lift on hover and turn blue when checked, category tabs, filter chips); login in a “New message” window |
+| 🪑 IKEA | `ikea.css` | Adminer dressed as a flat-pack furniture store: white header with a “DATABÅS” logo (database stack in a blue-edged yellow square), the breadcrumb as a search bar, the account and a black pill logout; a blue band for the menu actions with “Self-serve database area”, menu tables with their location code (“12-01”); the database page as the self-serve area: each table becomes a price tag (name, “Table, InnoDB”, row count as the price, “Aisle 12 · Bin 01”, barcode), shelved in aisles of four bins under a yellow sign, checked tags turn yellow, the action bar as a shopping bag; “Assembled!” success messages with a happy stick figure, errors with a puzzled one, blue pill buttons; login as a two-page assembly manual (parts list, do / don't, steps 1 “Fit the parts”, 2 “Tighten”, 3 “Enjoy”) |
 | 🎧 Spotify | `spotify.css` | Adminer dressed as a music player: dark panels on black, pill-shaped search, a library where each table gets its cover art and the open one shows a green equaliser, pages as playlists (big bold title over a coloured header), rows as numbered track lists, pill buttons; 3 colour variants (violet, pink, teal); login as a playlist with the green play button |
+| 📋 Trello | `trello.css` | Adminer dressed as a Trello board, on a blue-violet gradient: dark top bar (“tabello” database-stack logo, breadcrumb, initial avatar), board bar (page title, links as view buttons, menu actions as chips, “Create table” in white), the tables on the left as “Your tables” (coloured thumbnail); the database page as grey lists of five white cards (engine label, rows, size, comment and “#n” badges, round checkbox that turns into a green tick), sort options as chips; other pages in a large card panel, the action bar as a floating dark pill; login as the detail window of the “Login” card in the “To do” list (cover, labels, description, checklist, fields as “Custom fields”) |
 | **Social networks** | | |
 | 🍀 4dminer | `4dminer.css` | Adminer dressed as a 2000s imageboard: cream background with a peach gradient, maroon text, tables as “/name/” boards in a box with a title bar, pages as boards (banner, “/db/ - …” title), salmon label headers, rows as numbered “No.” posts, success messages in green quote text, native controls; 2 variants (salmon, blue); login as the posting form |
 | 👽 Adminit | `adminit.css` | Adminer dressed as Reddit: header with a pill-shaped search, a navigation menu where every table becomes an “r/” community with a round icon, pages as communities (orange banner, round icon, big title), pill tabs, row checkboxes as orange upvote arrows, success messages signed by AutoModerator; 2 variants (light, dark); login as a “Create post” page |
@@ -405,11 +425,13 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 🗄️ Adminer classic | `classic.css` | Adminer's original look, tidied up: Verdana, grey italic title bar, lavender page headings, fine-grid tables, blue links that turn red on hover; light (after default.css) and night (dark.css navy) variants; login as a dialog box |
 | 🪟 AdminerXP | `adminerxp.css` | Adminer as a Windows XP desktop: a green hills wallpaper under a blue sky, a taskbar with a “start” button, Adminer's menu as an open Start menu (tables on the left, actions in the blue column), pages in Luna windows (title bar, address bar, toolbar, status bar), rounded buttons, green checkmarks, yellow balloon messages; 3 variants (blue, olive, silver); login in a dialog box on the desktop |
 | 📞 BBS | `bbs.css` | 1990s text-mode BBS: CGA palette, VGA font, double-line frames, terminal status line; login through a modem dial-up and an ANSI welcome screen |
+| 👾 Game Boy | `gameboy.css` | Adminer on the screen of a 1990s handheld console (just the screen, filling the page): four greens, bold monospace font, double-bordered RPG windows with stepped corners, an inverse-video header with a pixelated database-stack “DATA BOY” logo, a battle menu, a table bag (“TABLES ×47”), a ▶ cursor before the active item, checked rows in inverse video, “★ LEVEL UP!” for successes, the action bar as a dialog box (“What will you do?”, “2 items want to be edited!”); login as a title screen (“A DATABASE ADVENTURE”, “NEW GAME: LOGIN”, “PRESS START”) |
 | 📠 Minitel | `minitel.css` | the 1980s French videotex terminal: Videotex colors, double-height text, mosaic graphics, a cost meter in francs; 2 variants (color, monochrome); login on the whole Minitel |
 | 🌐 Netscape | `netscape.css` | Windows 98 window and 1990s web portal |
 | **Styles** | | |
 | 📐 Blueprint | `blueprint.css` | line drawing on graph paper; 2 variants (tracing paper, cyanotype); login on a drawing sheet with a title block |
 | 🎀 Kawaii | `kawaii.css` | pastel; 4 variants (lavender, candy, mint, night) and a custom accent color |
+| 💊 Matrix | `matrix.css` | Matrix-style operator screen: black and phosphor green in a monospace font, katakana code rain that falls once then freezes, terminal menu “root@nebuchadnezzar:~$”, open table and current tab in inverse video, “There is no spoon.” on success; “Wake up, root…” login with the white rabbit and a red-pill Login button |
 | 📒 Skeuomorphic | `skeuomorphic.css` | leather, paper and glass buttons |
 | 🌌 Verre | `verre.css` | French for “glass”: visionOS-style frosted glass, translucent blurred windows with glowing edges over a slowly drifting purple and teal aurora; 2 variants (night, day); login in a single glass window |
 | **Holidays** | | |
@@ -444,7 +466,11 @@ A table's data with each theme (click an image to enlarge it):
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-select.webp"><img src="docs/screenshots/gmail-select.webp" width="380" alt="Gmail theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-select.webp"><img src="docs/screenshots/ikea-select.webp" width="380" alt="IKEA theme: table data"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Spotify theme: table data"></a></td>
+</tr>
+<tr>
+<td><b>📋 Trello</b><br><a href="docs/screenshots/trello-select.webp"><img src="docs/screenshots/trello-select.webp" width="380" alt="Trello theme: table data"></a></td>
 <td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-select.webp"><img src="docs/screenshots/4dminer-select.webp" width="380" alt="4dminer theme: table data"></a></td>
 </tr>
 <tr>
@@ -469,14 +495,18 @@ A table's data with each theme (click an image to enlarge it):
 </tr>
 <tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="BBS theme: table data"></a></td>
+<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-select.webp"><img src="docs/screenshots/gameboy-select.webp" width="380" alt="Game Boy theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Minitel theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Netscape theme: table data"></a></td>
-<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Kawaii theme: table data"></a></td>
+</tr>
+<tr>
+<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-select.webp"><img src="docs/screenshots/matrix-select.webp" width="380" alt="Matrix theme: table data"></a></td>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Skeuomorphic theme: table data"></a></td>
 </tr>
 <tr>
@@ -500,27 +530,32 @@ And the themes with a staged login page:
 <tr>
 <td><b>🦊 GitLab</b><br><a href="docs/screenshots/gitlab-login.webp"><img src="docs/screenshots/gitlab-login.webp" width="245" alt="GitLab theme: login page"></a></td>
 <td><b>✉️ Gmail</b><br><a href="docs/screenshots/gmail-login.webp"><img src="docs/screenshots/gmail-login.webp" width="245" alt="Gmail theme: login page"></a></td>
-<td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Spotify theme: login page"></a></td>
+<td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-login.webp"><img src="docs/screenshots/ikea-login.webp" width="245" alt="IKEA theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Spotify theme: login page"></a></td>
+<td><b>📋 Trello</b><br><a href="docs/screenshots/trello-login.webp"><img src="docs/screenshots/trello-login.webp" width="245" alt="Trello theme: login page"></a></td>
 <td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-login.webp"><img src="docs/screenshots/4dminer-login.webp" width="245" alt="4dminer theme: login page"></a></td>
+</tr>
+<tr>
 <td><b>👽 Adminit</b><br><a href="docs/screenshots/adminit-login.webp"><img src="docs/screenshots/adminit-login.webp" width="245" alt="Adminit theme: login page"></a></td>
 <td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-login.webp"><img src="docs/screenshots/facebook-login.webp" width="245" alt="Facebook theme: login page"></a></td>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Instagram theme: login page"></a></td>
 </tr>
 <tr>
-<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Instagram theme: login page"></a></td>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="LinkedIn theme: login page"></a></td>
 <td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-login.webp"><img src="docs/screenshots/tiktok-login.webp" width="245" alt="TikTok theme: login page"></a></td>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Twitch theme: login page"></a></td>
 </tr>
 <tr>
-<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Twitch theme: login page"></a></td>
 <td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-login.webp"><img src="docs/screenshots/whatsapp-login.webp" width="245" alt="WhatsApp theme: login page"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-login.webp"><img src="docs/screenshots/x-login.webp" width="245" alt="X theme: login page"></a></td>
+<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Adminer classic theme: login page"></a></td>
 </tr>
 <tr>
-<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Adminer classic theme: login page"></a></td>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="AdminerXP theme: login page"></a></td>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-login.webp"><img src="docs/screenshots/bbs-login.webp" width="245" alt="BBS theme: login page"></a></td>
+<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-login.webp"><img src="docs/screenshots/gameboy-login.webp" width="245" alt="Game Boy theme: login page"></a></td>
 </tr>
 <tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-login.webp"><img src="docs/screenshots/minitel-login.webp" width="245" alt="Minitel theme: login page"></a></td>
@@ -528,6 +563,7 @@ And the themes with a staged login page:
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Blueprint theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Matrix theme: login page"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Verre theme: login page"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 </tr>

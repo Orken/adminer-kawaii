@@ -1,0 +1,942 @@
+/* ===== Thème Trello =====
+   Actif quand <html data-theme="trello">. Adminer présenté à la manière d'un tableau Trello (clin d'œil non officiel,
+   sans le carré à deux barres ni le mot-symbole de Trello : le logo « tabello » est une pile de base de données) :
+   - fond de tableau en dégradé bleu-violet ; barre du haut sombre (logo, fil d'Ariane, sélecteur de thème, avatar à
+     l'initiale, déconnexion), puis la barre du tableau : le titre de la page, les liens de la page en boutons de vue
+     (la vue courante en clair), les actions du menu en pastilles à droite (« Create table » en blanc) ;
+   - à gauche une colonne translucide : la base, les tables en « Your tables » (vignette colorée qui ouvre les données,
+     la table ouverte éclairée), la langue ;
+   - page de la base : les tables en cartes blanches, réparties en listes grises de cinq (« Tables 1 – 5 »…) qui
+     défilent à l'horizontale : étiquette du moteur, nom, badges (lignes, taille des données, commentaire, prochain
+     auto-incrément « #n »), case ronde qui devient une pastille verte cochée ; les tris en pastilles au-dessus ;
+   - les autres pages dans un grand panneau-carte blanc ; la barre d'actions collante en pastille sombre flottante ;
+   - la connexion en fenêtre de détail de la carte « Login » de la liste « To do » (couverture, étiquettes,
+     description, checklist et activité décoratives, les champs en « Custom fields ») ; elle n'imite pas la page de
+     connexion de Trello ni d'Atlassian.
+   Mobile : barre du haut (bouton du menu, logo), le menu en volet, le compte en tête. Pas de police embarquée. */
+
+:root[data-theme="trello"] {
+  /* palette */
+  --board: linear-gradient(135deg, #1d5fd0 0%, #5b4fd6 50%, #8e44c9 100%);
+  --veil-top: rgb(0 0 0 / .40); --veil-bar: rgb(0 0 0 / .24); --veil-side: rgb(0 0 0 / .32);
+  --chip: rgb(255 255 255 / .20); --chip-h: rgb(255 255 255 / .24); --chip-side: rgb(255 255 255 / .16);
+  --list: #f1f2f4; --card: #ffffff; --ink: #172b4d; --ink-2: #44546f; --icon: #626f86; --line: #dcdfe4; --field: #758195;
+  --head: #f7f8f9; --view-on: #dfe1e6;
+  --blue: #0c66e4; --blue-h: #0055cc; --blue-a: #09326c; --blue-50: #e9f2ff;
+  --btn: #f1f2f4; --btn-h: #dcdfe4; --btn-a: #c4c9d1; --btn-line: #c5cbd3;
+  --green-ico: #1f845a; --red: #c9372c; --red-h: #ae2e24; --red-50: #ffeceb; --ok-50: #dcfff1;
+  --l-green: #4bce97; --t-green: #164b35; --l-purple: #9f8fef; --t-purple: #352c63; --l-sky: #6cc3e0; --t-sky: #164555;
+  --dark: #1d2125; --dark-2: #2c333a; --dark-3: #22272b; --dark-ink: #dee4ea; --dark-ink-2: #b6c2cf; --dark-line: #738496;
+  --dark-blue: #579dff; --dark-link: #85b8ff; --dark-red: #fd9891; --dark-dis-bg: #2b2e32; --dark-dis: #8c9bab;
+  --card-shadow: 0 1px 1px rgb(9 30 66 / .25), 0 0 1px rgb(9 30 66 / .31);
+  --pop-shadow: 0 8px 12px rgb(9 30 66 / .15), 0 0 1px rgb(9 30 66 / .31);
+
+  /* variables de base.css : le contexte « blanc » (panneau, fieldsets, champs, panneau des thèmes) */
+  --bg: #5b4fd6; --bg-pattern: var(--board); --bg-size: auto; --bg-pos: 0 0;
+  --surface: var(--card); --surface-2: var(--list); --text: var(--ink); --muted: var(--ink-2); --border: var(--line);
+  --accent: var(--blue); --on-accent: #ffffff; --accent-text: var(--blue);
+  --ok: var(--green-ico); --err: var(--red); --on-err: #ffffff;
+  --jush-str: #216e4e; --jush-num: #a54800; --jush-id: #5e4db2;
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 8px; --radius-sm: 4px; --pill: 9999px;
+  --fs: 14px; --pad-y: 6px; --pad-x: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Lato, "DejaVu Sans", sans-serif;
+  --font-heading: var(--font);
+  --font-logo: "Century Gothic", "Avenir Next", "TeX Gyre Adventor", "URW Gothic", Lato, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+  --th-bg: var(--head); --th-text: var(--ink-2);
+  --zebra: transparent; --row-hover: var(--head);
+  --lit: var(--head); --dim: var(--list);
+
+  /* mise en page : barre du haut, barre du tableau, colonne de gauche, pastilles des actions (largeur réservée) */
+  --hdr: 48px; --bar: 52px; --side: 260px; --acts: 500px; --crumb: 40px; --links: 48px;
+
+  --i-db: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.75'/%3E%3Cpath d='M5 6V18c0 1.54 3.15 2.75 7 2.75s7 -1.21 7 -2.75V6M5 12.0c0 1.54 3.15 2.75 7 2.75s7 -1.21 7 -2.75'/%3E%3C/g%3E%3C/svg%3E");
+  --i-sql: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5M4 20h16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-export: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v12M7 11l5 5 5-5M4 20h16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-rows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-clip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 7.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8-8a4 4 0 0 0-5.7-5.7l-8.2 8.2a6 6 0 0 0 8.5 8.5L20 15' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-cmt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 4z' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M3 15h18M9 4v16'/%3E%3C/g%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20l4-1 11-11-3-3L5 16l-1 4z' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 5h2v6.5H9zm0 8h2v2H9z'/%3E%3C/svg%3E");
+  --i-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm4.3 5.3-5.6 5.6-2.9-2.9-1.4 1.4 4.3 4.3 7-7z'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m3 7.3 2.6 2.6L11 4.4' fill='none' stroke='%231d2125' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2344546f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chev-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23dee4ea' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --logo-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.75'/%3E%3Cpath d='M5 6V18c0 1.54 3.15 2.75 7 2.75s7 -1.21 7 -2.75V6M5 12.0c0 1.54 3.15 2.75 7 2.75s7 -1.21 7 -2.75'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* poignée des barres de défilement à 3:1 au moins sur le blanc ; sur le tableau, blanche sur rail sombre */
+:root[data-theme="trello"], :root[data-theme="trello"] * { scrollbar-color: var(--field) transparent; }
+/* focus clavier : anneau bleu sur le blanc et le gris (5,2:1 et 4,6:1), blanc sur le dégradé et les barres (voir plus bas) */
+:root[data-theme="trello"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Page : texte bleu nuit, liens bleus ---------- */
+:root[data-theme="trello"] body { color: var(--ink); font: 400 var(--fs)/20px var(--font); }
+:root[data-theme="trello"] h3 { margin: 20px 0 8px; color: var(--ink); font: 600 16px/24px var(--font-heading); }
+:root[data-theme="trello"] a:is(:link, :visited) { color: var(--blue); font-weight: 400; }
+:root[data-theme="trello"] a:is(:link, :visited):hover { color: var(--blue-h); text-decoration: underline; }
+:root[data-theme="trello"] code { padding: 1px 4px; border-radius: 3px; background: var(--list); color: var(--ink); font-size: 13px; }
+:root[data-theme="trello"] pre.jush { padding: 10px 12px; border-radius: 6px; background: var(--head); }
+:root[data-theme="trello"] hr { border: 0; border-top: 1px solid var(--line); }
+:root[data-theme="trello"] mark { background: #f8e6a0; color: var(--ink); }
+:root[data-theme="trello"] :is(i, .null) { color: var(--ink-2); }
+:root[data-theme="trello"] .time { color: var(--ink-2); font-size: 12px; }
+
+/* body d'Adminer prend la largeur min-content de la page : la barre du tableau et le fil d'Ariane (sur une ligne,
+   tronqués ou défilants) ne doivent pas l'élargir ; les tableaux larges défilent dans leur cadre */
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
+
+/* ---------- Mise en page, une fois connecté ----------
+   #content en grille : le titre (h2) et les liens de la page (le premier p.links) sur la première rangée, la barre du
+   tableau ; tout le reste dessous, sur toute la largeur (messages compris, qu'Adminer insère entre les deux). Le
+   panneau-carte blanc est peint par #content::after, sous la barre (pas sur la page de la base : le tableau de listes
+   est posé sur le dégradé). */
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 12px;
+  box-sizing: border-box; padding: 0 28px 28px; --content-end: 0px;
+}
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > * { grid-column: 1 / -1; min-width: 0; }
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > h2 {
+  grid-row: 1; grid-column: 1; box-sizing: border-box; height: var(--bar); max-width: min(36vw, 420px); margin: 0 0 28px -8px; padding: 0 4px 0 0;
+  border: 0; background: none; color: #fff; font: 700 18px/var(--bar) var(--font-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > p.links:not(.links ~ .links) {
+  grid-row: 1; grid-column: 2; display: flex; align-items: center; gap: 4px; box-sizing: border-box; height: var(--bar);
+  margin: 0 var(--acts) 0 0; padding: 0 4px; scroll-padding-inline: 4px; overflow: auto hidden; scrollbar-width: none; white-space: nowrap; color: #fff;
+}
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content::after {
+  content: ""; position: absolute; z-index: -1; top: calc(var(--bar) + 12px); left: 12px; right: 12px; bottom: 12px;
+  border-radius: 12px; background: var(--card); box-shadow: var(--pop-shadow);
+}
+:root[data-theme="trello"]:has(#tables-views) #content::after { content: none; }
+
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > h2 a:is(:link, :visited) { color: #fff; }
+:root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > h2 a:focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+/* liens de la page : boutons de vue de la barre du tableau (la vue courante en clair, avec son pictogramme) */
+:root[data-theme="trello"] #content > p.links:not(.links ~ .links) a {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; box-sizing: border-box; height: 32px; margin: 0; padding: 0 10px;
+  border: 0; border-radius: 4px; background: none; color: #fff; font: 500 14px/32px var(--font); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="trello"] #content > p.links:not(.links ~ .links) a:hover { background: var(--chip); color: #fff; text-decoration: none; }
+:root[data-theme="trello"] #content > p.links:not(.links ~ .links) a.active { background: var(--view-on); color: var(--ink); font-weight: 500; }
+:root[data-theme="trello"] #content > p.links:not(.links ~ .links) a:is(.active, [href*="&edit="])::before {
+  content: ""; flex: none; width: 16px; height: 16px; background-color: currentColor; mask: var(--i-grid) center / 16px no-repeat;
+}
+:root[data-theme="trello"] #content > p.links:not(.links ~ .links) a[href*="&edit="]:not(.active)::before { mask-image: var(--i-plus); }
+:root[data-theme="trello"] #content > p.links:not(.links ~ .links) a:focus-visible { outline-color: #fff; }
+
+/* ---------- Écran large : barres fixes, colonne de gauche ---------- */
+@media not all and (max-width: 800px) {
+  /* colonne de gauche peinte sur le fond de la page (motif de html, fixe) : elle couvre toute la hauteur */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) {
+    --bg-pattern: linear-gradient(90deg, var(--veil-side) 0 var(--side), transparent 0), var(--board);
+    scroll-padding-top: calc(var(--hdr) + var(--bar) + 8px);
+  }
+  /* barre du haut et barre du tableau : opaques (le voile posé sur une copie fixe du dégradé), le contenu passe dessous */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: fixed; z-index: 2; top: 0; left: 0; right: 0; height: var(--hdr); pointer-events: none;
+    background: linear-gradient(var(--veil-top), var(--veil-top)) fixed, var(--board) fixed;
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::after {
+    content: ""; position: fixed; z-index: 2; top: var(--hdr); left: var(--side); right: 0; height: var(--bar); pointer-events: none;
+    background: linear-gradient(var(--veil-bar), var(--veil-bar)) fixed, var(--board) fixed;
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content { min-height: calc(100vh - var(--hdr)); margin: var(--hdr) 0 0 var(--side); }
+  /* titre et liens de la page collés sur la barre du tableau */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > :is(h2, p.links:not(.links ~ .links)) { position: sticky; top: var(--hdr); z-index: 3; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: calc(var(--hdr) + var(--bar)); }
+
+  /* fil d'Ariane, dans la barre du haut (switcher.js l'arrête avant le compte) */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #breadcrumb { position: fixed; z-index: 4; top: 8px; left: var(--side); }
+  /* compte, à droite de la barre du haut */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #foot .logout {
+    position: fixed; z-index: 4; top: 0; right: 0; height: var(--hdr); box-sizing: border-box; margin: 0; padding: 0 12px 0 8px;
+    display: flex; align-items: center; gap: 8px; background: none; box-shadow: none;
+  }
+  /* le menu : le logo dans la barre du haut, les actions en pastilles à droite de la barre du tableau, le reste dans
+     la colonne */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu { top: 0; left: 0; z-index: 3; width: var(--side); }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > h1 { height: var(--hdr); margin-bottom: 4px; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > p.links {
+    position: fixed; z-index: 4; top: calc(var(--hdr) + (var(--bar) - 32px) / 2); right: 12px; display: flex; gap: 6px; margin: 0; padding: 0;
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > p.links a:is([href*="&create="], [href*="&database="]) { margin-inline-start: 10px; }
+}
+
+/* ---------- Barre du haut : fil d'Ariane, compte, sélecteur de thème ---------- */
+:root[data-theme="trello"] #breadcrumb {
+  box-sizing: border-box; height: 32px; margin: 0; padding: 0 4px; border: 0; border-radius: 0; background: none;
+  color: #fff; font: 400 14px/32px var(--font); white-space: nowrap; overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="trello"] #breadcrumb a:is(:link, :visited) {
+  display: inline-block; padding: 0 6px; border-radius: 4px; color: #fff; font-weight: 600; transition: background-color .1s;
+}
+:root[data-theme="trello"] #breadcrumb a:is(:link, :visited):hover { background: var(--chip); color: #fff; text-decoration: none; }
+:root[data-theme="trello"] #breadcrumb a:focus-visible { outline-color: #fff; outline-offset: -2px; }
+/* avatar : la première lettre du nom (« root » reste lu en entier) */
+:root[data-theme="trello"] .logout span[title=Username] {
+  order: 2; display: inline-block; flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #c9372c, #ae2e24);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / .9); color: #fff; font: 700 0/28px var(--font); text-align: center; overflow: hidden; white-space: nowrap; cursor: default;
+}
+:root[data-theme="trello"] .logout span[title=Username]::first-letter { font-size: 12px; text-transform: uppercase; }
+:root[data-theme="trello"] .logout #logout {
+  order: 3; min-height: 32px; margin: 0; padding: 0 12px; border: 0; border-radius: 4px; background: var(--chip); color: #fff;
+  font: 500 14px/32px var(--font); box-shadow: none;
+}
+:root[data-theme="trello"] .logout #logout:hover { background: var(--chip-h); transform: none; filter: none; }
+:root[data-theme="trello"] .logout #logout:active { background: rgb(255 255 255 / .3); transform: none; }
+:root[data-theme="trello"] .logout :focus-visible { outline-color: #fff; }
+
+/* sélecteur de thème : pastille translucide de la barre */
+:root[data-theme="trello"] #kawaii-switcher { top: 8px; right: 12px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff; font-size: 14px; }
+:root[data-theme="trello"] #kawaii-switcher.in-bar { order: 1; top: auto; right: auto; margin: 0; }
+:root[data-theme="trello"] #kawaii-switcher button.theme {
+  min-height: 32px; padding: 0 10px; border: 0; border-radius: 4px; background: var(--chip); color: #fff; font: 500 14px/20px var(--font);
+}
+:root[data-theme="trello"] #kawaii-switcher button.theme:is(:hover, [aria-expanded="true"]) { background: var(--chip-h); }
+:root[data-theme="trello"] #kawaii-switcher button:focus-visible { outline-color: #fff; }
+:root[data-theme="trello"] #kawaii-themes { border: 0; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
+:root[data-theme="trello"] #kawaii-themes button.pick { border-radius: 4px; color: var(--ink); }
+:root[data-theme="trello"] #kawaii-themes button.pick:hover { background: var(--list); }
+:root[data-theme="trello"] #kawaii-themes button.pick[aria-current] { border-inline-start-color: var(--blue); background: var(--blue-50); color: var(--ink); }
+
+/* ---------- Le menu : logo, actions, la base, les tables, la langue ---------- */
+:root[data-theme="trello"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 0 0 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff;
+}
+:root[data-theme="trello"] #menu > * { order: 4; }
+:root[data-theme="trello"] #menu > h1 { order: 0; }
+:root[data-theme="trello"] #menu > p.links { order: 1; }
+:root[data-theme="trello"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="trello"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="trello"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="trello"] #menu a:hover { background: none; }
+:root[data-theme="trello"] #menu :focus-visible { outline-color: #fff; }
+
+/* logo : la pile de base de données et « tabello » (le texte « Adminer » reste lu), la version à côté */
+:root[data-theme="trello"] #menu h1 { display: flex; align-items: center; gap: 6px; box-sizing: border-box; margin: 0; padding: 0 12px; border: 0; background: none; }
+:root[data-theme="trello"] #h1 {
+  display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 32px; padding: 0 8px; border-radius: 4px;
+  color: #fff; font: 700 0/1 var(--font-logo); text-decoration: none; white-space: nowrap;
+}
+:root[data-theme="trello"] #h1::before { content: ""; flex: none; width: 22px; height: 22px; background-color: currentColor; mask: var(--i-db) center / 22px no-repeat; }
+:root[data-theme="trello"] #h1::after { content: "tabello"; content: "tabello" / ""; font-size: 21px; letter-spacing: -.3px; }
+:root[data-theme="trello"] #h1 img { display: none; }
+:root[data-theme="trello"] #menu #h1:hover { background: var(--chip); color: #fff; text-decoration: none; }
+:root[data-theme="trello"] #menu .version { margin: 0; color: rgb(255 255 255 / .8); font: 400 12px/16px var(--font); }
+:root[data-theme="trello"] #menu .version a:is(:link, :visited) { color: #fff; font-weight: 600; }
+
+/* actions du menu : pastilles translucides à pictogramme, « Create table » (ou « Create database ») en blanc */
+:root[data-theme="trello"] #menu > p.links a {
+  --i: var(--i-sql);
+  display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 32px; margin: 0; padding: 0 12px; border: 0; border-radius: 4px;
+  background: var(--chip); color: #fff; font: 500 14px/32px var(--font); text-align: start; white-space: nowrap; transition: background-color .1s;
+}
+:root[data-theme="trello"] #menu > p.links a::before { content: ""; flex: none; width: 16px; height: 16px; background-color: currentColor; mask: var(--i) center / 16px no-repeat; }
+:root[data-theme="trello"] #menu > p.links a[href*="&import="] { --i: var(--i-import); }
+:root[data-theme="trello"] #menu > p.links a[href*="&dump="] { --i: var(--i-export); }
+:root[data-theme="trello"] #menu > p.links a:is([href*="&create="], [href*="&database="]) { --i: var(--i-plus); background: #fff; color: var(--ink); }
+:root[data-theme="trello"] #menu > p.links a:hover { background: var(--chip-h); color: #fff; text-decoration: none; }
+:root[data-theme="trello"] #menu > p.links a:is([href*="&create="], [href*="&database="]):hover { background: var(--list); color: var(--ink); }
+:root[data-theme="trello"] #menu > p.links a.active { background: var(--view-on); color: var(--ink); }
+
+/* la base : en-tête de la colonne */
+:root[data-theme="trello"] #menu > form:has(#dbs) { margin: 0; padding: 8px 12px 4px; }
+:root[data-theme="trello"] #menu :is(#dbs, #lang) { margin: 0; padding: 0; }
+:root[data-theme="trello"] #menu :is(#dbs, #lang) label { display: flex; flex-direction: column; gap: 4px; color: #fff; font: 600 12px/16px var(--font); }
+:root[data-theme="trello"] #menu :is(#dbs, #lang) select { width: 100%; min-width: 0; max-width: none; }
+
+/* tables : « Your tables », vignette colorée (le lien « données ») et nom ; la table ouverte éclairée */
+:root[data-theme="trello"] #tables { margin: 8px 0 0; padding: 0 8px; }
+:root[data-theme="trello"] #tables::before {
+  content: "Your tables"; content: "Your tables" / ""; margin: 4px 4px 6px; color: #fff; font: 600 14px/20px var(--font); letter-spacing: 0; text-transform: none;
+}
+:root[data-theme="trello"] #tables li {
+  --av: #579dff;
+  display: flex; align-items: center; gap: 8px; min-height: 32px; box-sizing: border-box; margin: 0 0 2px; padding: 0 4px; border-radius: 4px; transition: background-color .1s;
+}
+:root[data-theme="trello"] #tables li:nth-child(6n+2) { --av: #4bce97; }
+:root[data-theme="trello"] #tables li:nth-child(6n+3) { --av: #fea362; }
+:root[data-theme="trello"] #tables li:nth-child(6n+4) { --av: #9f8fef; }
+:root[data-theme="trello"] #tables li:nth-child(6n+5) { --av: #6cc3e0; }
+:root[data-theme="trello"] #tables li:nth-child(6n) { --av: #f87168; }
+:root[data-theme="trello"] #tables li:hover { background: var(--chip-side); }
+:root[data-theme="trello"] #tables :is(a.structure, a.view) {
+  flex: 1; min-width: 0; padding: 4px 0; border-radius: 3px; color: #fff; font: 400 14px/20px var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+:root[data-theme="trello"] #tables :is(a.structure, a.view)::before { content: none; }
+:root[data-theme="trello"] #menu #tables :is(a.structure, a.view):hover { background: none; color: #fff; text-decoration: underline; }
+:root[data-theme="trello"] #tables :is(a.structure, a.view):focus-visible { outline-offset: 0; }
+/* vignette : flex et interligne nul, le texte caché « select » ne fait pas de seconde ligne sous le pictogramme */
+:root[data-theme="trello"] #tables a.select {
+  order: 0; display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; margin: 0; padding: 0;
+  border-radius: 3px; background-color: var(--av); opacity: 1; line-height: 0; font-size: 0;
+}
+:root[data-theme="trello"] #tables a.select::before { content: ""; width: 14px; height: 14px; background-color: var(--ink); mask: var(--i-grid) center / 14px no-repeat; }
+:root[data-theme="trello"] #menu #tables a.select:hover { background-color: var(--av); box-shadow: 0 0 0 2px #fff; }
+:root[data-theme="trello"] #tables a.select:focus-visible { outline-offset: 2px; }
+:root[data-theme="trello"] #tables li:has(a.active) { background: var(--chip-h); box-shadow: none; }
+:root[data-theme="trello"] #tables li:has(a.active) :is(a.structure, a.view) { font-weight: 600; }
+:root[data-theme="trello"] #menu .message { margin: 8px 12px 0; padding: 0; border: 0; background: none; box-shadow: none; color: #fff; }
+:root[data-theme="trello"] #menu .message::before { content: none; }
+
+/* langue : en bas de la colonne */
+:root[data-theme="trello"] #menu > form:has(#lang) { margin: 12px 0 0; padding: 12px 12px 0; border-top: 1px solid rgb(255 255 255 / .25); }
+:root[data-theme="trello"] #menu #lang { position: static; }
+
+/* ---------- Page de la base : les tables en cartes, réparties en listes de cinq ----------
+   Le tableau des tables : l'en-tête devient une rangée de pastilles de tri, le corps une grille de colonnes (cinq
+   lignes par colonne, grid-auto-flow: column), chaque ligne un emplacement de liste gris (arrondi en haut de la liste,
+   avec son titre, et en bas) portant sa carte blanche (::before). Le nom de la table est étiré sur la carte (::after
+   du lien) ; la case, l'étiquette et les badges-liens passent au-dessus. Les colonnes masquées (interclassement,
+   index, espace libre) le sont en display: none, liens compris. */
+:root[data-theme="trello"]:has(#tables-views) #content > div > h3 { color: #fff; }
+:root[data-theme="trello"] #tables-views { margin-top: 0; }
+:root[data-theme="trello"] #tables-views ~ form > fieldset {
+  display: inline-block; margin: 0 0 12px; padding: 6px 12px 10px; border: 0; border-radius: 12px; background: var(--list); box-shadow: var(--card-shadow);
+}
+:root[data-theme="trello"] #tables-views ~ form > fieldset > legend { float: left; margin: 0; padding: 6px 0 4px; width: 100%; background: none; color: var(--ink); font-weight: 600; }
+:root[data-theme="trello"] #tables-views ~ form > fieldset > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; clear: both; }
+:root[data-theme="trello"] #content #tables-views ~ form .scrollable {
+  margin: 0 -6px; padding: 4px 6px 14px; scroll-padding-inline: 48px; scroll-snap-type: x proximity; scrollbar-color: rgb(255 255 255 / .7) rgb(0 0 0 / .25);
+}
+:root[data-theme="trello"] #content #tables-views ~ form table.checkable {
+  --table-r: 0px; --table-bw: 0px; display: block; width: max-content; max-width: none; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+/* tris : pastilles sombres sur le dégradé (le tri courant en clair), la case « tout cocher » en tête */
+:root[data-theme="trello"] #content #tables-views ~ form thead { position: static; display: block; margin: 0 0 12px; }
+/* (les tris restent à gauche quand les listes défilent, et passent à la ligne dans la largeur visible) */
+:root[data-theme="trello"] #content #tables-views ~ form .scrollable { container-type: inline-size; }
+@supports (width: 1cqi) {
+  :root[data-theme="trello"] #content #tables-views ~ form thead { position: sticky; top: auto; left: 0; z-index: 2; width: 100cqi; }
+}
+:root[data-theme="trello"] #content #tables-views ~ form thead tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+:root[data-theme="trello"] #content #tables-views ~ form thead tr::after { content: "Sort by"; content: "Sort by" / ""; order: -1; margin: 0 4px 0 6px; color: #fff; font: 600 14px/32px var(--font); }
+:root[data-theme="trello"] #content #tables-views ~ form thead :is(th, td, td.hover) {
+  display: block; position: static; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; white-space: nowrap;
+}
+:root[data-theme="trello"] #content #tables-views ~ form thead th a:not(.doc) {
+  display: inline-flex; align-items: center; box-sizing: border-box; height: 32px; padding: 0 10px; border-radius: 4px;
+  background: var(--veil-bar); color: #fff; font: 500 14px/32px var(--font); transition: background-color .1s;
+}
+:root[data-theme="trello"] #content #tables-views ~ form thead th a:not(.doc):hover { background: rgb(0 0 0 / .32); color: #fff; text-decoration: none; }
+:root[data-theme="trello"] #content #tables-views ~ form thead th[aria-sort] a:not(.doc) { background: var(--view-on); color: var(--ink); }
+:root[data-theme="trello"] #content #tables-views ~ form thead a:focus-visible { outline-color: #fff; }
+:root[data-theme="trello"] #content #tables-views ~ form thead .doc { display: none; }
+:root[data-theme="trello"] #content #tables-views ~ form thead td.hover { order: -2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: var(--veil-bar); }
+:root[data-theme="trello"] #content #tables-views ~ form thead td.hover input[type=checkbox] { margin: 0; border-color: #fff; }
+:root[data-theme="trello"] #content #tables-views ~ form thead td.hover input[type=checkbox]:focus-visible { outline-color: #fff; }
+
+/* listes : grille de colonnes de 248 px (et la marge grise), cinq emplacements par colonne */
+:root[data-theme="trello"] #content #tables-views ~ form tbody {
+  display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: 264px; column-gap: 12px;
+  counter-reset: trello-c0 0 trello-c1 1 trello-c2 2 trello-c3 3 trello-c4 4;
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr {
+  counter-increment: trello-c0 trello-c1 trello-c2 trello-c3 trello-c4;
+  position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 0 8px;
+  box-sizing: border-box; padding: 12px 20px 10px; background: var(--list);
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr::before {
+  content: ""; position: absolute; z-index: -1; inset: 4px 8px; border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow); transition: box-shadow .1s;
+}
+/* haut de liste : arrondi, place du titre ; bas de liste : arrondi, marge */
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1) { padding-top: 56px; border-radius: 12px 12px 0 0; scroll-snap-align: start; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1)::before { top: 48px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:is(:nth-child(5n), :last-child) { padding-bottom: 18px; border-radius: 0 0 12px 12px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:is(:nth-child(5n), :last-child)::before { bottom: 12px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1):last-child { border-radius: 12px; }
+/* titre de la liste (décoratif) : « Tables 1 – 5 », la dernière liste s'arrête à la dernière table, avant le total */
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1):not(.short-row)::after {
+  content: "Tables " counter(trello-c0) " – " counter(trello-c4); content: "Tables " counter(trello-c0) " – " counter(trello-c4) / "";
+  position: absolute; top: 0; left: 0; right: 0; box-sizing: border-box; height: 48px; padding: 0 16px; color: var(--ink); font: 600 14px/48px var(--font); pointer-events: none;
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1):nth-last-child(2):has(+ .short-row)::after { content: "Tables " counter(trello-c0); content: "Tables " counter(trello-c0) / ""; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1):nth-last-child(3):has(~ .short-row:last-child)::after { content: "Tables " counter(trello-c0) " – " counter(trello-c1); content: "Tables " counter(trello-c0) " – " counter(trello-c1) / ""; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1):nth-last-child(4):has(~ .short-row:last-child)::after { content: "Tables " counter(trello-c0) " – " counter(trello-c2); content: "Tables " counter(trello-c0) " – " counter(trello-c2) / ""; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1):nth-last-child(5):has(~ .short-row:last-child)::after { content: "Tables " counter(trello-c0) " – " counter(trello-c3); content: "Tables " counter(trello-c0) " – " counter(trello-c3) / ""; }
+
+/* cellules : rien de la ligne de tableau (fond, filet, collage) */
+:root[data-theme="trello"] #content #tables-views ~ form tbody :is(td, th, td.hover) {
+  position: static; display: block; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); text-align: start; white-space: normal;
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody :is(td[id^="Collation-"], td:has(> a[id^="Index_length-"]), td:has(> a[id^="Data_free-"])) { display: none; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody :is(td[id^="Engine-"], td[id^="Comment-"]):empty,
+:root[data-theme="trello"] #content #tables-views ~ form tbody td:has(> a[id^="Auto_increment-"]:empty),
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:has(> td[colspan]) > td:last-child { display: none; }
+/* étiquette : le moteur (une seule couleur : CSS ne lit pas la valeur) ; « View » (lien vers la vue) en violet */
+:root[data-theme="trello"] #content #tables-views ~ form tbody td[id^="Engine-"] {
+  order: 0; flex: none; max-width: 100%; box-sizing: border-box; height: 18px; margin: 0 0 6px; padding: 0 8px; border-radius: 4px;
+  background: var(--l-green); color: var(--t-green); font: 600 12px/18px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* l'interclassement, masqué, sert de retour à la ligne après l'étiquette (élément de largeur pleine, sans hauteur) */
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:has(> td[id^="Engine-"]:not(:empty)) > td[id^="Collation-"] { order: 1; display: block; flex: 0 0 100%; height: 0; overflow: hidden; font-size: 0; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td[colspan] { order: 0; flex: 0 0 100%; margin: 0 0 6px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td[colspan] a {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; box-sizing: border-box; min-height: 24px; padding: 0 8px; border-radius: 4px;
+  background: var(--l-purple); color: var(--t-purple); font: 600 12px/18px var(--font);
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody td[colspan] a:hover { background: #b8acf6; color: var(--t-purple); }
+/* case : rond vide, pastille verte cochée une fois la table sélectionnée (cible de 24 px) */
+:root[data-theme="trello"] #content #tables-views ~ form tbody td.hover { order: 2; position: relative; z-index: 1; flex: none; line-height: 0; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td.hover input[type=checkbox] {
+  width: 24px; height: 24px; margin: -2px 0; border: 0; border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 6px, var(--field) 6.5px 8px, transparent 8.5px);
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody td.hover input[type=checkbox]:hover { background: radial-gradient(circle, transparent 0 6px, var(--ink-2) 6.5px 8px, transparent 8.5px); }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td.hover input[type=checkbox]:checked {
+  background: var(--check) center / 10px no-repeat, radial-gradient(circle, var(--green-ico) 0 8px, transparent 8.5px);
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody td.hover input[type=checkbox]:focus-visible { outline-offset: 0; }
+/* nom : étiré sur la carte (cible : toute la carte), anneau de focus autour de la carte */
+:root[data-theme="trello"] #content #tables-views ~ form tbody th { order: 3; flex: 1 1 calc(100% - 44px); min-width: 0; font: 400 14px/20px var(--font); overflow-wrap: anywhere; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody th a { color: var(--ink); font-weight: 400; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody th a:hover { color: var(--ink); text-decoration: none; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody th a::after { content: ""; position: absolute; inset: 4px 8px; border-radius: 8px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:nth-child(5n+1) th a::after { top: 48px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:is(:nth-child(5n), :last-child) th a::after { bottom: 12px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody th a:focus-visible { outline: 2px solid transparent; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody th a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 2px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr:has(th a:hover)::before { box-shadow: inset 0 0 0 2px var(--blue), var(--card-shadow); }
+/* table sélectionnée : contour bleu (et la pastille verte cochée) */
+:root[data-theme="trello"].js #content #tables-views ~ form tbody tr.checked::before { box-shadow: inset 0 0 0 2px var(--blue), var(--card-shadow); }
+/* badges : lignes (ouvre les données), taille des données (modifie la table), commentaire, prochain auto-incrément */
+:root[data-theme="trello"] #content #tables-views ~ form tbody :is(td:has(> a[href*="&select="]), td:has(> a[id^="Data_length-"]), td[id^="Comment-"], td:has(> a[id^="Auto_increment-"])) {
+  margin-top: 6px; color: var(--ink-2); font: 400 12px/24px var(--font);
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody td:has(> a[href*="&select="]) { order: 4; --i: var(--i-rows); }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td:has(> a[id^="Data_length-"]) { order: 5; --i: var(--i-clip); }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td[id^="Comment-"] { order: 6; --i: var(--i-cmt); display: flex; align-items: center; gap: 4px; min-width: 0; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td:has(> a[id^="Auto_increment-"]) { order: 7; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td > a:is([href*="&select="], [id^="Data_length-"], [id^="Auto_increment-"]) {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; min-height: 24px; padding: 0 3px; border-radius: 3px;
+  color: var(--ink-2); font-weight: 400; font-variant-numeric: tabular-nums;
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody td > a:is([href*="&select="], [id^="Data_length-"]):not(:empty)::before,
+:root[data-theme="trello"] #content #tables-views ~ form tbody td[id^="Comment-"]::before {
+  content: ""; flex: none; width: 14px; height: 14px; background-color: var(--icon); mask: var(--i) center / 14px no-repeat;
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody td > a[id^="Auto_increment-"]::before { content: "#"; content: "#" / ""; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody td > a:is([href*="&select="], [id^="Data_length-"], [id^="Auto_increment-"]):hover { background: var(--list); color: var(--ink); text-decoration: none; }
+/* total (dernière ligne) : texte de pied de liste, sans carte */
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row { padding: 8px 20px 14px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row:nth-child(5n+1) { padding-top: 14px; border-radius: 12px; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row::before { content: none; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row > td:not(#sum-Data_length) { display: none; }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row > th { order: 0; flex: none; color: var(--ink-2); font: 600 12px/24px var(--font); }
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row > #sum-Data_length {
+  order: 1; display: flex; align-items: center; gap: 4px; margin-inline-start: auto; color: var(--ink-2); font: 400 12px/24px var(--font); --i: var(--i-clip);
+}
+:root[data-theme="trello"] #content #tables-views ~ form tbody tr.short-row > #sum-Data_length::before { content: ""; width: 14px; height: 14px; background-color: var(--icon); mask: var(--i) center / 14px no-repeat; }
+/* sous le tableau : « Create table / Create view » et les autres sections, en pastilles blanches */
+:root[data-theme="trello"]:has(#tables-views) #content > div > p.links a { background: #fff; color: var(--ink); box-shadow: none; }
+:root[data-theme="trello"]:has(#tables-views) #content > div > p.links a:hover { background: var(--list); }
+:root[data-theme="trello"]:has(#tables-views) #content > div > p.links a:focus-visible { outline-color: #fff; }
+:root[data-theme="trello"]:has(#tables-views) #content > div > :is(p:not(.links), .message) { color: #fff; }
+:root[data-theme="trello"]:has(#tables-views) #content > div > .message { color: var(--ink); }
+
+/* fondu « d'autres listes plus loin » piloté par le défilement (amélioration progressive, et seulement sans réduction
+   des animations ; sans lui, la barre de défilement suffit) */
+@property --trello-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --trello-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes trello-fade-start { to { --trello-fade-start: 40px; } }
+@keyframes trello-fade-end { from { --trello-fade-end: 40px; } }
+@supports (animation-timeline: scroll()) {
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="trello"] #content #tables-views ~ form .scrollable:not(.fits) {
+    mask: linear-gradient(#000, #000) no-clip subtract,
+      linear-gradient(to right, #000, transparent) 0 0 / var(--trello-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, #000) 100% 0 / var(--trello-fade-end) 100% no-repeat no-clip;
+    animation: trello-fade-start linear both, trello-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 40px, calc(100% - 40px) 100%;
+  }
+}
+}
+
+/* ---------- Tableaux du panneau : en-têtes gris clair, lignes de 44 px ---------- */
+:root[data-theme="trello"] table { --table-r: 8px; --table-bw: 1px; border: 1px solid var(--line); background: var(--card); box-shadow: none; }
+:root[data-theme="trello"] :is(th, td) { border-color: var(--line); border-bottom: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="trello"] thead :is(th, td, td.hover) { border-bottom-color: var(--line); background: var(--head); color: var(--ink-2); font: 600 12px/20px var(--font); white-space: nowrap; }
+:root[data-theme="trello"] thead th .column { border: 0; border-radius: 6px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="trello"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--list); color: var(--ink); }
+:root[data-theme="trello"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
+:root[data-theme="trello"] .odds tbody tr { background: transparent; }
+:root[data-theme="trello"] tbody tr:hover :is(td, th) { background: var(--head); }
+:root[data-theme="trello"] #content .scrollable > .checkable { width: 100%; }
+:root[data-theme="trello"] .checkable tbody td { height: 44px; padding-block: 0; }
+:root[data-theme="trello"] tbody td.number { font-variant-numeric: tabular-nums; }
+/* ligne cochée : case cochée, fond bleu pâle, liseré bleu */
+:root[data-theme="trello"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="trello"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--blue-50); }
+:root[data-theme="trello"].js .checkable .checked > :first-child { box-shadow: inset 3px 0 0 var(--blue); }
+/* case de sélection, puis crayon « edit » (cible de 28 px) */
+:root[data-theme="trello"] :is(td, th).check { width: 1%; padding-inline: 12px 6px; text-align: start; white-space: nowrap; }
+:root[data-theme="trello"] td.check a.edit {
+  position: relative; display: inline-block; width: 28px; height: 28px; margin: -4px 2px -4px 8px; border-radius: 6px; font-size: 0; vertical-align: middle;
+}
+:root[data-theme="trello"] td.check a.edit::before { content: ""; position: absolute; inset: 6px; background-color: var(--icon); mask: var(--i-pencil) center / 16px no-repeat; }
+:root[data-theme="trello"] td.check a.edit:hover { background: var(--list); }
+:root[data-theme="trello"] td.check a.edit:hover::before { background-color: var(--ink); }
+/* clés étrangères : petites étiquettes bleu ciel */
+:root[data-theme="trello"] #table tbody td:not(.check) > a[href*="&select="] {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 24px; min-height: 24px; padding: 0 6px; border-radius: 4px;
+  background: var(--l-sky); color: var(--t-sky); font: 600 12px/20px var(--font);
+}
+:root[data-theme="trello"] #table tbody td:not(.check) > a[href*="&select="]:hover { background: #9dd9ee; color: var(--t-sky); text-decoration: none; }
+
+:root[data-theme="trello"] #content .scrollable:has(> #table) { scroll-padding-inline-start: 120px; }
+
+/* ---------- Liens de page hors barre (structure, index…) : boutons gris ---------- */
+:root[data-theme="trello"] #content .links { color: var(--ink-2); }
+:root[data-theme="trello"] #content .links a {
+  display: inline-flex; align-items: center; box-sizing: border-box; min-height: 32px; margin: 0 6px 6px 0; padding: 0 12px; border: 0; border-radius: 4px;
+  background: var(--btn); color: var(--ink); font: 500 14px/20px var(--font); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="trello"] #content .links a:hover { background: var(--btn-h); color: var(--ink); text-decoration: none; }
+:root[data-theme="trello"] #content .links a:active { background: var(--btn-a); }
+
+/* ---------- Filtres de la page « Select » : boutons gris à chevron, petits champs, bouton bleu ---------- */
+:root[data-theme="trello"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0 0 10px; }
+:root[data-theme="trello"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="trello"] form#form:not([method]) > fieldset:not(:has(> legend a)) {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 36px; padding: 0 4px 0 10px; border: 0; border-radius: 4px;
+  background: var(--btn); box-shadow: inset 0 0 0 1px var(--btn-line);
+}
+:root[data-theme="trello"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--ink); font-weight: 400; }
+:root[data-theme="trello"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5em; min-width: 0; min-height: 28px; padding-block: 2px; }
+:root[data-theme="trello"] form#form:not([method]) > fieldset:has(input[type=submit]) { padding: 0; background: none; box-shadow: none; }
+:root[data-theme="trello"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+:root[data-theme="trello"] form#form:not([method]) input[type=submit] { min-height: 36px; }
+/* requête affichée : bande grise à police fixe, « Edit » à droite */
+:root[data-theme="trello"] #content > p:has(> code[class*="jush-"]) {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 10px; padding: 6px 10px; border-radius: 6px; background: var(--head); color: var(--ink-2);
+}
+:root[data-theme="trello"] #content > p:has(> code[class*="jush-"]) > code { padding: 0; background: none; font-size: 12.5px; }
+:root[data-theme="trello"] #content > p:has(> code[class*="jush-"]) > a:last-child { margin-inline-start: auto; font-weight: 600; font-size: 13px; }
+
+/* résultat de la commande SQL : la requête dans la même bande grise */
+:root[data-theme="trello"] #content > pre[id^="sql-"] { margin: 0 0 10px; padding: 8px 12px; border-radius: 6px; background: var(--head); white-space: pre-wrap; }
+:root[data-theme="trello"] #content > pre[id^="sql-"] > code { padding: 0; background: none; }
+
+/* ---------- Cartes : fieldsets blancs ; repliés, boutons gris à chevron ---------- */
+:root[data-theme="trello"] fieldset { padding: 8px 14px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); box-shadow: none; }
+:root[data-theme="trello"] legend { padding: 0 6px; background: none; border-radius: 0; color: var(--ink); font-weight: 600; }
+:root[data-theme="trello"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 10px; height: 6px; margin-left: 8px; vertical-align: 2px; background: var(--chev) center / 10px 6px no-repeat; rotate: 180deg;
+}
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { padding: 0; border: 0; background: none; }
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border: 0; border-radius: 4px; background: var(--btn); box-shadow: inset 0 0 0 1px var(--btn-line); transition: background-color .1s;
+}
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { display: inline-block; padding: 0 12px; color: var(--ink); font-weight: 500; font-size: 14px; line-height: 36px; }
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { rotate: none; }
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--btn-h); transform: none; }
+:root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); text-decoration: none; }
+:root[data-theme="trello"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 6px; background: none; }
+:root[data-theme="trello"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="trello"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); }
+:root[data-theme="trello"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+:root[data-theme="trello"] :is(fieldset > legend a, a.toggle) { display: inline-block; line-height: 24px; }
+
+/* ---------- Barre d'actions collante : pastille sombre flottante ----------
+   La bande du pied reste collante et transparente, sans intercepter les clics de part et d'autre de la pastille. */
+:root[data-theme="trello"] .footer { bottom: 12px; margin-inline: 0; margin-bottom: 12px; background: none; box-shadow: none; pointer-events: none; }
+:root[data-theme="trello"] .footer > div {
+  pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; box-sizing: border-box; width: fit-content; max-width: 100%;
+  margin-inline: auto; padding: 8px 12px; border-radius: 12px; background: var(--dark); color: var(--dark-ink); box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+}
+:root[data-theme="trello"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; color: var(--dark-ink); }
+:root[data-theme="trello"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--dark-ink); font-weight: 400; }
+:root[data-theme="trello"] .footer fieldset > legend a { color: var(--dark-ink); }
+:root[data-theme="trello"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:root[data-theme="trello"] .footer label { color: var(--dark-ink); }
+:root[data-theme="trello"] .footer a:is(:link, :visited) { color: var(--dark-link); }
+:root[data-theme="trello"] .footer :focus-visible { outline-color: #fff; }
+:root[data-theme="trello"] .footer .time, :root[data-theme="trello"] .footer i { color: var(--dark-ink-2); }
+/* (fieldsets repliés du pied : la légende-bouton en version sombre) */
+:root[data-theme="trello"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { background: var(--dark-2); box-shadow: inset 0 0 0 1px var(--dark-line); }
+:root[data-theme="trello"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: #38414a; }
+:root[data-theme="trello"] .footer fieldset:has(> legend a) > legend a:is(:link, :visited),
+:root[data-theme="trello"] .footer fieldset:has(> legend a) > legend:hover a { color: var(--dark-ink); }
+:root[data-theme="trello"] .footer fieldset > legend a.toggle::after { background-image: var(--chev-dark); }
+/* boutons du pied : secondaires sombres cerclés, « Edit » et le bouton principal en bleu clair, suppressions en rouge cerclé */
+:root[data-theme="trello"] .footer :is(input[type=submit], input[type=button]):not(.icon):not(.link) {
+  min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--dark-2); color: var(--dark-ink); box-shadow: inset 0 0 0 1px var(--dark-line); font: 500 14px/32px var(--font);
+}
+:root[data-theme="trello"] .footer :is(input[type=submit], input[type=button]):not(.icon):not(.link):hover { background: #38414a; }
+:root[data-theme="trello"] .footer :is(input[name=edit], input.default)[type=submit]:not(.icon):not(.link) { background: var(--dark-blue); color: var(--dark); box-shadow: none; }
+:root[data-theme="trello"] .footer :is(input[name=edit], input.default)[type=submit]:not(.icon):not(.link):hover { background: var(--dark-link); }
+:root[data-theme="trello"] .footer input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):not(.icon):not(.link) { background: transparent; color: var(--dark-red); box-shadow: inset 0 0 0 1px var(--dark-red); }
+:root[data-theme="trello"] .footer input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):not(.icon):not(.link):hover { background: rgb(253 152 145 / .14); }
+:root[data-theme="trello"] .footer :is(input[type=submit], input[type=button]):disabled:not(.icon):not(.link),
+:root[data-theme="trello"] .footer :is(input[type=submit], input[type=button]):disabled:not(.icon):not(.link):hover { background: var(--dark-dis-bg); color: var(--dark-dis); box-shadow: none; cursor: not-allowed; }
+:root[data-theme="trello"] .footer :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]), select) {
+  border-color: var(--dark-line); background-color: var(--dark-3); color: var(--dark-ink);
+}
+:root[data-theme="trello"] .footer select:not([multiple]) { background: var(--chev-dark) right 9px center / 10px 6px no-repeat, var(--dark-3); }
+:root[data-theme="trello"] .footer select option { background: var(--dark-3); color: var(--dark-ink); }
+:root[data-theme="trello"] .footer :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select):focus { border-color: var(--dark-blue); box-shadow: inset 0 0 0 1px var(--dark-blue); }
+:root[data-theme="trello"] .footer input[type=checkbox] { border-color: var(--dark-ink-2); }
+:root[data-theme="trello"] .footer input[type=checkbox]:checked { border-color: var(--dark-blue); background: var(--check-dark) center / 12px no-repeat, var(--dark-blue); }
+
+/* ---------- Formulaires : champs blancs à contour gris, bleus au focus ---------- */
+:root[data-theme="trello"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="trello"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 32px; box-sizing: border-box; padding: 5px 8px; border: 1px solid var(--field); border-radius: 3px; background-color: var(--card);
+  color: var(--ink); font: 400 14px/20px var(--font); box-shadow: none;
+}
+/* (mêmes :not() que la règle générale, pour passer devant elle) ; contour transparent : visible en couleurs forcées */
+:root[data-theme="trello"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
+  border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); outline: 2px solid transparent;
+}
+:root[data-theme="trello"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--head); color: var(--ink-2); }
+:root[data-theme="trello"] input::placeholder { color: var(--ink-2); opacity: 1; }
+:root[data-theme="trello"] select:not([multiple]) { appearance: none; padding-right: 28px; background: var(--chev) right 9px center / 10px 6px no-repeat, var(--card); }
+:root[data-theme="trello"] select:not([multiple]):hover { border-color: var(--ink-2); }
+:root[data-theme="trello"] select option { background: var(--card); color: var(--ink); }
+:root[data-theme="trello"] select.jush-autocomplete { padding: 4px 0; border: 0; border-radius: 6px; background: var(--card); box-shadow: var(--pop-shadow); }
+:root[data-theme="trello"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
+:root[data-theme="trello"] select + label:has(> input:is([type=checkbox], [type=radio])) { margin-inline-start: 10px; }
+/* cases : carrés à contour gris, bleus pleins une fois cochés ; boutons radio ronds */
+:root[data-theme="trello"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 16px; height: 16px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -3px;
+  border: 2px solid var(--field); border-radius: 3px; background: none; cursor: pointer;
+}
+:root[data-theme="trello"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="trello"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
+:root[data-theme="trello"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--ink-2); }
+:root[data-theme="trello"] input[type=checkbox]:checked { border-color: var(--blue); background: var(--check) center / 12px no-repeat, var(--blue); }
+:root[data-theme="trello"] input[type=checkbox]:indeterminate { border-color: var(--blue); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--blue); }
+:root[data-theme="trello"] input[type=radio]:checked { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 0 3px, transparent 3.5px); }
+:root[data-theme="trello"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs de base.css */
+:root[data-theme="trello"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
+/* cases des lignes : 18 px, dans une cible de 28 */
+:root[data-theme="trello"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 18px; height: 18px; margin: 5px; vertical-align: middle; }
+
+/* boutons : bleus pleins ; secondaires gris ; suppressions rouges. .default (posé par Adminer au focus d'un champ) ne
+   change que la couleur : sa taille reste celle des autres */
+:root[data-theme="trello"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 32px; padding: 0 12px; border: 0; border-radius: 3px; background: var(--blue); color: #fff;
+  font: 500 14px/32px var(--font); box-shadow: none; transition: background-color .1s;
+}
+:root[data-theme="trello"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--blue-h); transform: none; filter: none; }
+:root[data-theme="trello"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--blue-a); transform: none; box-shadow: none; }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="trello"] input[type=button]:not(.icon):not(.link) { background: var(--btn); color: var(--ink); }
+:root[data-theme="trello"] input[type=button]:not(.icon):not(.link):hover { background: var(--btn-h); }
+:root[data-theme="trello"] input[type=button]:not(.icon):not(.link):active { background: var(--btn-a); }
+:root[data-theme="trello"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--red); color: #fff; }
+:root[data-theme="trello"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--red-h); }
+:root[data-theme="trello"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="trello"] :is(input[type=submit], input[type=button]):disabled:hover { background: var(--btn); color: #7a8599; cursor: not-allowed; }
+/* boutons-icônes d'Adminer (ajouter, déplacer, supprimer une colonne) : pictogramme bleu nuit, bleu au survol */
+:root[data-theme="trello"] button.icon { background-color: var(--ink); border-radius: 3px; }
+:root[data-theme="trello"] button.icon:hover { background-color: var(--blue); }
+
+/* ---------- Messages : bandeaux vert pâle et rouge pâle à pictogramme ---------- */
+:root[data-theme="trello"] .message, :root[data-theme="trello"] .error {
+  position: relative; margin: 0 0 12px; padding: 10px 14px 10px 42px; border: 0; border-radius: 8px; color: var(--ink); box-shadow: none; font-size: 14px;
+}
+:root[data-theme="trello"] .message { background: var(--ok-50); box-shadow: inset 4px 0 0 var(--green-ico); }
+:root[data-theme="trello"] .error { background: var(--red-50); box-shadow: inset 4px 0 0 var(--red); }
+:root[data-theme="trello"] :is(.message, .error)::before {
+  content: ""; position: absolute; left: 14px; top: 11px; width: 18px; height: 18px; background-color: var(--green-ico); mask: var(--i-ok) center / 18px no-repeat;
+}
+:root[data-theme="trello"] .error::before { background-color: var(--red); mask-image: var(--i-err); }
+:root[data-theme="trello"] :is(.message, .error) :is(code, .time) { white-space: normal; }
+:root[data-theme="trello"] #content > :is(.message, .error) { margin-top: 0; }
+
+/* bulle d'aide (fonctions SQL) */
+:root[data-theme="trello"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
+
+/* éditeur SQL : champ comme les autres */
+:root[data-theme="trello"] [contenteditable].jush { border-radius: 3px; background: var(--card); box-shadow: inset 0 0 0 1px var(--field); }
+:root[data-theme="trello"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue); outline: 2px solid transparent; }
+
+/* ---------- Schéma de la base : tables en cartes ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="trello"] #schema { margin-bottom: 40px; }
+:root[data-theme="trello"] #schema .table { padding: 0 8px 4px; border: 0; border-radius: 8px; background: var(--card); box-shadow: var(--card-shadow); line-height: 1.25; }
+:root[data-theme="trello"] #schema .table a:first-child { font-weight: 600; }
+
+/* ---------- Page de connexion : la fenêtre de détail de la carte « Login » ----------
+   Repérée par le champ mot de passe. Derrière, un tableau voilé (barre du haut, bande « Adminer », cinq listes) peint
+   sur le fond de la page ; devant, la fenêtre : couverture bleu ciel (#content::before), titre de la carte (le h2, dont
+   le texte « Login » reste lu) et « in list To do », puis les étiquettes (form::before), la description (le div caché
+   du jeton), les champs en « Custom fields » (le tableau, deux par rangée), le bouton « Login » ; à droite la
+   checklist et l'activité (#content::after). Tout le décor est tu aux lecteurs d'écran. */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) {
+  --bg-pattern: linear-gradient(rgb(0 0 0 / .6), rgb(0 0 0 / .6)), linear-gradient(var(--veil-top), var(--veil-top)),
+    linear-gradient(var(--veil-bar), var(--veil-bar)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1300' height='620' viewBox='0 0 1300 620'%3E%3Ctext x='20' y='33' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='18' font-weight='700' fill='%23fff'%3EAdminer%3C/text%3E%3Crect x='12' y='64' width='248' height='148' rx='12' fill='%23f1f2f4'/%3E%3Ctext x='28' y='89' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23172b4d'%3ETo do%3C/text%3E%3Crect x='20' y='104' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='20' y='152' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='268' y='64' width='248' height='100' rx='12' fill='%23f1f2f4'/%3E%3Ctext x='284' y='89' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23172b4d'%3EDoing%3C/text%3E%3Crect x='276' y='104' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='524' y='64' width='248' height='196' rx='12' fill='%23f1f2f4'/%3E%3Ctext x='540' y='89' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23172b4d'%3EDone%3C/text%3E%3Crect x='532' y='104' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='532' y='152' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='532' y='200' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='780' y='64' width='248' height='100' rx='12' fill='%23f1f2f4'/%3E%3Ctext x='796' y='89' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23172b4d'%3ELater%3C/text%3E%3Crect x='788' y='104' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='1036' y='64' width='248' height='148' rx='12' fill='%23f1f2f4'/%3E%3Ctext x='1052' y='89' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23172b4d'%3EIdeas%3C/text%3E%3Crect x='1044' y='104' width='232' height='40' rx='8' fill='%23fff'/%3E%3Crect x='1044' y='152' width='232' height='40' rx='8' fill='%23fff'/%3E%3C/svg%3E"), var(--board);
+  --bg-size: 100% 100%, 100% 48px, 100% 52px, 1300px 620px, 100% 100%;
+  --bg-pos: 0 0, 0 0, 0 48px, 0 48px, 0 0;
+  background-repeat: no-repeat;
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) body { min-height: 100vh; box-sizing: border-box; margin: 0; padding: 64px 16px 32px; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 200px; column-gap: 24px; align-items: start;
+  box-sizing: border-box; width: min(768px, 100%); margin: 0 auto !important; padding: 0 24px 28px 56px;
+  border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 8px 12px rgb(9 30 66 / .15), 0 0 1px rgb(9 30 66 / .31);
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > * { grid-column: 1; min-width: 0; }
+/* couverture */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content::before {
+  content: ""; grid-column: 1 / -1; grid-row: 1; height: 92px; margin: 0 -24px 0 -56px; border-radius: 12px 12px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23164555' stroke-width='1.8'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.75'/%3E%3Cpath d='M5 6V18c0 1.54 3.15 2.75 7 2.75s7 -1.21 7 -2.75V6M5 12.0c0 1.54 3.15 2.75 7 2.75s7 -1.21 7 -2.75'/%3E%3C/g%3E%3C/svg%3E") center / 52px no-repeat, var(--l-sky);
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+/* titre de la carte, pictogramme de carte à gauche, « in list To do » dessous */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > h2 {
+  grid-column: 1 / -1; grid-row: 2; position: relative; margin: 18px 0 0; padding: 0; border: 0; background: none; color: var(--ink); font: 600 20px/28px var(--font-heading);
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: ""; position: absolute; left: -36px; top: 4px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%2344546f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 9h10M7 13h6'/%3E%3C/g%3E%3C/svg%3E") center / 20px no-repeat;
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "in list To do"; content: "in list To do" / ""; display: block; color: var(--ink-2); font: 400 14px/20px var(--font);
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > .error { grid-row: 3; margin: 16px 0 0; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > form { grid-row: 4; display: flex; flex-direction: column; margin: 16px 0 0; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > #ajaxstatus { grid-column: 1 / -1; grid-row: 5; }
+/* checklist et activité (image décorative) */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content::after {
+  content: ""; grid-column: 2; grid-row: 3 / 5; height: 236px; margin-top: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='236' viewBox='0 0 200 236'%3E%3Ctext x='0' y='14' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='12' font-weight='600' fill='%2344546f'%3EChecklist%3C/text%3E%3Ctext x='0' y='40' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='12' fill='%2344546f'%3E66%25%3C/text%3E%3Crect x='42' y='32' width='158' height='8' rx='4' fill='%23dcdfe4'/%3E%3Crect x='42' y='32' width='104' height='8' rx='4' fill='%230c66e4'/%3E%3Crect x='0' y='60' width='16' height='16' rx='3' fill='%230c66e4'/%3E%3Cpath d='M4 68.5l3 3 5.5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='24' y='73' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' fill='%2344546f' text-decoration='line-through'%3EPick a system%3C/text%3E%3Cpath d='M24 68.5h84' stroke='%2344546f' stroke-width='1'/%3E%3Crect x='0' y='94' width='16' height='16' rx='3' fill='%230c66e4'/%3E%3Cpath d='M4 102.5l3 3 5.5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='24' y='107' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' fill='%2344546f' text-decoration='line-through'%3EEnter the server%3C/text%3E%3Cpath d='M24 102.5h102' stroke='%2344546f' stroke-width='1'/%3E%3Crect x='1' y='129' width='14' height='14' rx='2' fill='none' stroke='%23758195' stroke-width='2'/%3E%3Ctext x='24' y='141' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' fill='%23172b4d'%3ELog in%3C/text%3E%3Ccircle cx='14' cy='184' r='14' fill='%235e4db2'/%3E%3Ctext x='14' y='188.5' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='12' font-weight='700' fill='%23fff'%3EA%3C/text%3E%3Ctext x='36' y='182' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='13' fill='%2344546f'%3E%3Ctspan font-weight='700' fill='%23172b4d'%3EAdminer%3C/tspan%3E added this%3C/text%3E%3Ctext x='36' y='200' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='13' fill='%2344546f'%3Ecard to %3Ctspan font-weight='700' fill='%23172b4d'%3ETo do%3C/tspan%3E%3C/text%3E%3C/svg%3E") 0 0 / 200px 236px no-repeat;
+}
+/* étiquettes */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > form::before {
+  content: "Labels"; content: "Labels" / ""; order: -2; display: block; margin: 0 0 18px; padding: 0 0 38px;
+  color: var(--ink-2); font: 600 12px/16px var(--font); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='32' viewBox='0 0 190 32'%3E%3Crect x='0' width='100' height='32' rx='4' fill='%23fea362'/%3E%3Ctext x='50.0' y='21' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23702e00'%3ELogged out%3C/text%3E%3Crect x='104' width='84' height='32' rx='4' fill='%239f8fef'/%3E%3Ctext x='146.0' y='21' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Lato,DejaVu Sans,sans-serif' font-size='14' font-weight='600' fill='%23352c63'%3EAdminer%3C/text%3E%3C/svg%3E") 0 22px / 190px 32px no-repeat;
+}
+/* description : le div du jeton (champ caché) porte l'intertitre et le texte */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > form > div:first-child { order: -1; display: block; margin: 0 0 18px; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > form > div:first-child::before,
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout::before {
+  content: "Description"; content: "Description" / ""; display: block; margin: 0 0 6px -32px; padding: 0 0 0 32px; grid-column: 1 / -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16M4 10h16M4 14h16M4 18h10' fill='none' stroke='%2344546f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 2px / 20px no-repeat; color: var(--ink); font: 600 16px/24px var(--font-heading);
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content > form > div:first-child::after {
+  content: "Log in to open the board of your database."; content: "Log in to open the board of your database." / ""; display: block; color: var(--ink); font: 400 14px/20px var(--font);
+}
+/* champs : « Custom fields », deux par rangée (la base sur toute la largeur), libellé au-dessus */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout {
+  --table-r: 0px; --table-bw: 0px; order: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0; border: 0; background: none; box-shadow: none;
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout::before { content: "Custom fields"; content: "Custom fields" / ""; margin-bottom: -4px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%2344546f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='5' rx='1.5'/%3E%3Crect x='3' y='14' width='18' height='5' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"); }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout tbody { display: contents; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout tr { display: grid; gap: 4px; align-content: start; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout tr:has([name="auth[db]"]) { grid-column: 1 / -1; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout tr:hover :is(th, td) { background: none; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout :is(th, td) { display: block; padding: 0; border: 0; border-radius: 0; background: none; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout th { color: var(--ink-2); font: 600 12px/16px var(--font); text-transform: none; letter-spacing: 0; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  width: 100%; min-height: 40px; padding-inline: 10px; border-width: 2px; border-radius: 4px;
+}
+:root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout select:not([multiple]) { padding-right: 32px; }
+/* « Login » et « Permanent login » */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content form > p { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0 0; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { min-height: 40px; padding: 0 22px; line-height: 40px; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #content form > p label { display: flex; align-items: center; min-height: 24px; cursor: pointer; }
+/* logo dans la barre du haut, langue sous la fenêtre (sur le voile) */
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #foot { position: static; display: block; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; z-index: 3; top: 0; left: 0; height: var(--hdr); }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #menu > form:has(#lang) { width: min(240px, 100%); margin: 24px auto 0; padding: 0; border: 0; }
+:root[data-theme="trello"]:has(input[name="auth[password]"]) #kawaii-switcher { position: fixed; z-index: 3; }
+
+/* ---------- Écran moyen : colonne plus étroite, pastilles des actions réduites au pictogramme ---------- */
+@media (min-width: 801px) and (max-width: 1439px) {
+  :root[data-theme="trello"] { --acts: 170px; }
+  /* libellés masqués (ils restent lus : nom de chaque lien) */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > p.links a { justify-content: center; width: 32px; padding: 0; font-size: 0; }
+}
+@media (min-width: 801px) and (max-width: 1279px) {
+  :root[data-theme="trello"] { --side: 220px; }
+}
+@media (min-width: 801px) and (max-width: 1023px) {
+  :root[data-theme="trello"] #kawaii-switcher.in-bar button.theme .name { display: none; }   /* le bouton garde son nom (aria-label) */
+}
+
+/* ---------- Mobile : barre du haut (menu, logo), fil d'Ariane et barre du tableau dans la page, menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::before {
+    content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: var(--hdr); background: var(--veil-top); pointer-events: none;
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::after {
+    content: "tabello"; content: "tabello" / ""; position: absolute; z-index: 2; top: 0; left: 52px; height: var(--hdr); padding-left: 28px;
+    background: var(--logo-w) 0 center / 22px no-repeat; color: #fff; font: 700 21px/48px var(--font-logo); letter-spacing: -.3px; pointer-events: none;
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content { margin: var(--hdr) 0 0; margin-inline-start: 0 !important; padding: 0 12px 24px; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > #breadcrumb {
+    grid-row: 1; position: relative; top: auto; left: auto !important; box-sizing: border-box; height: var(--crumb); margin: 0 -12px; padding: 4px 8px; background: var(--veil-top);
+    overflow-clip-margin: 0px;   /* d'un bord à l'autre : la marge de rognage ferait déborder la page (l'anneau des liens est intérieur) */
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > h2 {
+    grid-row: 2; grid-column: 1 / -1; max-width: none; margin: 0 -12px 28px; padding: 0 12px; background: var(--veil-bar);
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content:has(> p.links:not(.links ~ .links)) > h2 { margin-bottom: 0; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > p.links:not(.links ~ .links) {
+    grid-row: 3; grid-column: 1 / -1; height: var(--links); margin: 0 -12px 28px; padding: 0 12px 8px; scroll-padding-inline: 12px; background: var(--veil-bar);
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content::after { top: calc(var(--crumb) + var(--bar) + 12px); left: 4px; right: 4px; bottom: 8px; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content:has(> p.links:not(.links ~ .links))::after { top: calc(var(--crumb) + var(--bar) + var(--links) + 12px); }
+  :root[data-theme="trello"] td.check:has(a.edit) { position: relative; }
+  /* pastille d'actions : une rangée par groupe, qui défile à l'horizontale, au lieu de couvrir le tiers de l'écran */
+  :root[data-theme="trello"] .footer > div { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 6px; width: auto; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--dark-line) transparent; }
+  :root[data-theme="trello"] .footer :is(fieldset, fieldset > div:not(.hidden)) { flex-wrap: nowrap; white-space: nowrap; }
+  :root[data-theme="trello"] .footer fieldset > legend { white-space: nowrap; }
+  /* édition d'une ligne : les champs prennent la largeur restante au lieu de déborder du panneau */
+  :root[data-theme="trello"] #form > .scrollable > table.layout { width: 100%; }
+  :root[data-theme="trello"] #form > .scrollable > table.layout td:not(.function) { width: 100%; }
+  :root[data-theme="trello"] #form > .scrollable > table.layout td:not(.function) > :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea, select) { width: 100%; min-width: 6em; max-width: 100%; }   /* Adminer n'y colle plus la case */
+  :root[data-theme="trello"] #content #tables-views ~ form tbody { grid-auto-columns: min(264px, calc(100vw - 72px)); }
+  /* bouton du menu, à gauche de la barre */
+  /* (#content est positionné, sous la barre : on remonte d'autant) */
+  :root[data-theme="trello"].js #menuopen { top: calc((var(--hdr) - 44px) / 2 - var(--hdr)); left: 4px; z-index: 3; }
+  :root[data-theme="trello"] #menuopen button.icon { position: relative; width: 44px; height: 44px; border-radius: 4px; background: none; font-size: 0; }
+  :root[data-theme="trello"] #menuopen button.icon::before { content: ""; position: absolute; inset: 10px; background-color: #fff; mask: var(--i-menu) center / 24px no-repeat; }
+  :root[data-theme="trello"] #menuopen button.icon:hover { background: var(--chip); }
+  :root[data-theme="trello"] #menuopen button.icon:focus-visible { outline-color: #fff; outline-offset: -2px; }
+  /* volet sous la barre : le compte en tête, puis les actions en liste, la base, les tables, la langue */
+  :root[data-theme="trello"].js #foot:not(.foot) {
+    top: var(--hdr); bottom: 0; z-index: 5; width: min(320px, calc(100% - 48px)); box-sizing: border-box; overflow: hidden auto; overscroll-behavior: contain;
+    background: linear-gradient(var(--veil-side), var(--veil-side)) fixed, var(--board) fixed; box-shadow: 4px 0 16px rgb(0 0 0 / .35);
+  }
+  :root[data-theme="trello"] #menu { position: static; min-width: 0; width: auto; margin: 0; padding: 4px 0 16px; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu h1 { display: none; }
+  :root[data-theme="trello"].js #foot .logout {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 12px; border-bottom: 1px solid rgb(255 255 255 / .25); background: none; box-shadow: none;
+  }
+  :root[data-theme="trello"].js #foot #kawaii-switcher.in-bar { order: 0; flex: 1 0 100%; justify-content: flex-start; margin: 0; }
+  :root[data-theme="trello"].js #foot .logout span[title=Username] { margin-inline-end: auto; }
+  :root[data-theme="trello"] #menu > p.links { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 8px; border-bottom: 1px solid rgb(255 255 255 / .25); }
+  :root[data-theme="trello"] #menu > p.links a { height: auto; min-height: 40px; background: none; }
+  :root[data-theme="trello"] #menu > p.links a:is([href*="&create="], [href*="&database="]) { background: none; color: #fff; }
+  :root[data-theme="trello"] #menu > p.links a:is(:hover, [href*="&create="]:hover, [href*="&database="]:hover) { background: var(--chip-side); color: #fff; }
+  :root[data-theme="trello"] #menu > p.links a.active { background: var(--chip-h); color: #fff; }
+
+  /* connexion : la fenêtre sur toute la largeur, sur une colonne (la checklist sous les champs) */
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) body { padding: 56px 8px 24px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content { grid-template-columns: minmax(0, 1fr); padding: 0 16px 24px 48px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content::before { height: 72px; margin: 0 -16px 0 -48px; background-size: 44px, auto; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content::after { grid-column: 1; grid-row: 6; margin-top: 24px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content > h2::before { left: -32px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) :is(#content > form > div:first-child, table.layout)::before { margin-left: -30px; padding-left: 30px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #foot { position: static; }
+}
+@media (max-width: 480px) {
+  /* connexion : un champ par rangée */
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout { grid-template-columns: minmax(0, 1fr); }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content { padding-left: 16px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content::before { margin-left: -16px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content > h2 { padding-left: 30px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content > h2::before { left: 0; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) :is(#content > form > div:first-child, table.layout)::before { margin-left: 0; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #menu .version { display: none; }   /* place pour le sélecteur de thème */
+}
+
+/* ---------- Au doigt : cibles de 44 px (le dessin reste le même) ---------- */
+@media (pointer: coarse) {
+  :root[data-theme="trello"] { --hdr: 56px; --bar: 60px; }
+  :root[data-theme="trello"] :is(#kawaii-switcher button.theme, .logout #logout, #h1, #content .links a, #menu > p.links a, #breadcrumb a) { min-height: 44px; }
+  :root[data-theme="trello"] :is(#content .links a, #breadcrumb a, .logout #logout) { line-height: 44px; }
+  :root[data-theme="trello"] #content > p.links:not(.links ~ .links) a { height: 44px; }
+  :root[data-theme="trello"] #breadcrumb { height: 44px; line-height: 44px; }
+  :root[data-theme="trello"] #h1 { height: 44px; }
+  :root[data-theme="trello"] .logout span[title=Username] { width: 32px; height: 32px; line-height: 32px; }
+  :root[data-theme="trello"] #menu :is(#dbs, #lang) select { min-height: 44px; }
+  :root[data-theme="trello"] #tables li { min-height: 44px; }
+  :root[data-theme="trello"] #tables a.select { width: 32px; height: 32px; }
+  :root[data-theme="trello"] #tables :is(a.structure, a.view) { padding-block: 12px; }
+  :root[data-theme="trello"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { line-height: 44px; }
+  :root[data-theme="trello"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; line-height: 44px; }
+  :root[data-theme="trello"] .footer :is(input[type=submit], input[type=button]):not(.icon):not(.link) { min-height: 44px; line-height: 44px; }
+  :root[data-theme="trello"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="trello"] form#form:not([method]) > fieldset:not(:has(> legend a)) { min-height: 44px; }
+  :root[data-theme="trello"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { min-height: 36px; }
+  :root[data-theme="trello"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
+  :root[data-theme="trello"] td.check a.edit::before { inset: 14px; }
+  :root[data-theme="trello"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 22px; height: 22px; margin: 11px; }
+  :root[data-theme="trello"] .checkable tbody td { height: 48px; }
+  :root[data-theme="trello"] #table tbody td:not(.check) > a[href*="&select="] { min-width: 44px; min-height: 44px; }
+  :root[data-theme="trello"] label:has(> input:is([type=checkbox], [type=radio])) { display: inline-flex; align-items: center; min-height: 44px; }
+  /* page de la base : pastilles de tri, case, badges et étiquette-lien à 44 px */
+  :root[data-theme="trello"] #content #tables-views ~ form thead th a:not(.doc) { height: 44px; line-height: 44px; }
+  :root[data-theme="trello"] #content #tables-views ~ form thead tr::after { line-height: 44px; }
+  :root[data-theme="trello"] #content #tables-views ~ form thead td.hover { width: 44px; height: 44px; }
+  :root[data-theme="trello"] #content #tables-views ~ form tbody td.hover input[type=checkbox] { width: 44px; height: 44px; margin: -12px -10px -12px -10px; }
+  :root[data-theme="trello"] #content #tables-views ~ form tbody td > a:is([href*="&select="], [id^="Data_length-"], [id^="Auto_increment-"]),
+  :root[data-theme="trello"] #content #tables-views ~ form tbody td[colspan] a { min-height: 44px; }
+  :root[data-theme="trello"] #content #tables-views ~ form tbody :is(td:has(> a[href*="&select="]), td:has(> a[id^="Data_length-"]), td[id^="Comment-"], td:has(> a[id^="Auto_increment-"])) { margin-top: 0; line-height: 44px; }
+  /* connexion */
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { min-height: 44px; line-height: 44px; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content form > p label { min-height: 44px; }
+}
+@media (pointer: coarse) and (max-width: 800px) {
+  :root[data-theme="trello"] { --hdr: 48px; --bar: 56px; --crumb: 52px; --links: 56px; }
+  :root[data-theme="trello"] #menu > p.links a { min-height: 44px; }
+}
+
+/* ---------- Écran bas (téléphone en paysage) : ni barres fixes ni en-têtes ni pied collants, ils masqueraient
+   l'élément focalisé ; les actions du menu passent dans la colonne ---------- */
+@media (max-height: 500px) and (min-width: 801px) {
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) { --acts: 0px; scroll-padding-top: 8px; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::before,
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::after { position: absolute; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) :is(#breadcrumb, #foot .logout) { position: absolute; }
+  /* (le fil d'Ariane se place alors dans #content, positionné, sous la barre du haut) */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #breadcrumb { top: calc((var(--hdr) - 32px) / 2 - var(--hdr)); left: 0; }
+  :root[data-theme="trello"].js:not(:has(input[name="auth[password]"])) #menu { position: absolute; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #content > :is(h2, p.links:not(.links ~ .links)) { position: relative; top: auto; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) :is(thead, #ajaxstatus.sticky) { top: 0; }
+  :root[data-theme="trello"] .footer { position: static; }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > p.links {
+    position: static; flex-direction: column; gap: 2px; margin: 0; padding: 0 8px 8px; border-bottom: 1px solid rgb(255 255 255 / .25);
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > p.links a {
+    justify-content: flex-start; width: auto; min-height: 32px; margin: 0; padding: 0 8px; background: none; color: #fff; font-size: 14px;
+  }
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) #menu > p.links a:hover { background: var(--chip-side); color: #fff; }
+}
+
+/* ---------- Couleurs forcées : contrôles natifs, pictogrammes repeints, états marqués ---------- */
+@media (forced-colors: active) {
+  :root[data-theme="trello"] input:is([type=checkbox], [type=radio]),
+  :root[data-theme="trello"] #content #tables-views ~ form tbody td.hover input[type=checkbox] { appearance: auto; width: 16px; height: 16px; margin: 4px; background: none; }
+  :root[data-theme="trello"] :is(#h1, #menu > p.links a, #content > p.links a, td.check a.edit, #tables a.select, #menuopen button.icon)::before,
+  :root[data-theme="trello"] #content #tables-views ~ form tbody :is(td > a:is([href*="&select="], [id^="Data_length-"]), td[id^="Comment-"], #sum-Data_length)::before { forced-color-adjust: none; background-color: CanvasText; }
+  /* boutons et pastilles : un cadre (tous les boutons en ont un, .default compris : même taille) */
+  :root[data-theme="trello"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), #content .links a, #menu > p.links a, #content #tables-views ~ form thead th a:not(.doc)) { border: 1px solid ButtonText; }
+  :root[data-theme="trello"] :is(.message, .error)::before { forced-color-adjust: none; background-color: CanvasText; }
+  /* barres fixes : fond opaque et filet */
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::before,
+  :root[data-theme="trello"]:not(:has(input[name="auth[password]"])) body::after { background: Canvas; border-bottom: 1px solid CanvasText; }
+  :root[data-theme="trello"] .footer > div { border: 1px solid CanvasText; }
+  /* cartes, listes, étiquettes */
+  :root[data-theme="trello"] #content #tables-views ~ form tbody tr { border: 1px solid CanvasText; }
+  :root[data-theme="trello"] #content #tables-views ~ form tbody tr::before { border: 1px solid CanvasText; }
+  :root[data-theme="trello"].js #content #tables-views ~ form tbody tr.checked::before { border: 3px solid Highlight; }
+  :root[data-theme="trello"] #content #tables-views ~ form tbody :is(td[id^="Engine-"], td[colspan] a) { border: 1px solid CanvasText; }
+  /* courants : vue, tri, table ouverte */
+  :root[data-theme="trello"] :is(#content > p.links a.active, #menu > p.links a.active, #content #tables-views ~ form thead th[aria-sort] a) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :root[data-theme="trello"] #tables li:has(a.active) { border-left: 4px solid Highlight; }
+  :root[data-theme="trello"] .logout span[title=Username] { border: 1px solid CanvasText; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) #content { border: 1px solid CanvasText; }
+  :root[data-theme="trello"]:has(input[name="auth[password]"]) { --bg-pattern: none; }   /* le tableau voilé derrière la fenêtre : décor seulement */
+}
