@@ -1,0 +1,490 @@
+/* ===== Thème Marmotte =====
+   Actif quand <html data-theme="marmotte">. Adminer présenté dans l'esprit d'une appli de santé joyeuse et sans salle
+   d'attente, qui s'inspire fortement du site d'Alan (clin d'œil non officiel : le logo est une marmotte, pas celui d'Alan) :
+   - fond crème, texte presque noir, bleu nuit pour les titres, indigo pour les actions, menthe pour ce qui va bien,
+     pastels (orange, rose, bleu, vert) pour varier les étiquettes ; tout est très arrondi, boutons en pilules ;
+   - barre du haut : logo « adminer » en minuscules gras avec sa marmotte, fil d'Ariane en pilule blanche, sélecteur de
+     thème, déconnexion et utilisateur en pastille menthe à son initiale ;
+   - à gauche, « SQL command » en grande pilule indigo, les autres actions et les tables en pilules (la courante en
+     indigo clair), chaque table avec une étiquette d'une couleur pastel qui tourne ;
+   - au centre, une grande carte blanche aux coins à 24 px : onglets soulignés d'indigo, filtres en puces, lignes serrées
+     qui se soulèvent au survol et bleuissent une fois cochées, dernière colonne de date calée à droite ;
+   - succès en bulle menthe, erreurs en rose pâle ; connexion en carte d'accueil : la marmotte, la promesse « Sans salle
+     d'attente. Promis. » et les champs en lignes.
+   Aucune marque reproduite et pas de police embarquée : AlanSans n'étant pas libre, on prend Plus Jakarta Sans, DM Sans
+   ou Nunito Sans si elles sont installées, sinon la police du système. */
+
+:root[data-theme="marmotte"] {
+  --bg: #fffcf5; --surface: #ffffff; --surface-2: #f5f8fe; --text: #282830; --muted: #5a5c70; --border: #dbe2f4;
+  --accent: #5c59f3; --on-accent: #ffffff; --accent-text: #3f3bd0;
+  --ok: #0b7a52; --err: #c4122f; --on-err: #ffffff;
+  --jush-str: #0b7a52; --jush-num: #b0470a; --jush-id: #3f3bd0;
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 24px; --radius-sm: 12px; --pill: 999px;
+  --fs: 14px; --pad-y: 6px; --pad-x: 10px;
+  --font: "Alan Sans", AlanSans, "Plus Jakarta Sans", "DM Sans", "Nunito Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+  /* deux halos pastel dans les coins de la fenêtre, derrière le menu */
+  --bg-pattern: radial-gradient(520px 420px at 100% 0, rgb(214 219 255 / .75), transparent), radial-gradient(480px 380px at 0 100%, rgb(255 225 197 / .6), transparent);
+
+  --th-bg: #ffffff; --th-text: var(--muted);
+  --zebra: #ffffff;
+  --row-hover: #f0f3ff;
+  --lit: #f5f8fe;
+  --dim: #ecf1fc;
+
+  /* palette (celle du site d'Alan, nuancée pour tenir le contraste) */
+  --ink: #0c0a66;                                /* bleu nuit : titres, texte sur indigo clair */
+  --soft: #d6dbff;                               /* boutons tonals */
+  --nav-on: #d6dbff;                             /* action ou table courante */
+  --nav-hover: rgb(92 89 243 / .09);
+  --search: #ffffff;                             /* fil d'Ariane */
+  --checked: #d6dbff;                            /* ligne cochée */
+  --line: #e4e9f6;                               /* filet entre deux lignes */
+  --outline: #7f84a0; --outline-v: #dbe2f4;
+  --err-box: #ffe8e9; --on-err-box: #820a2a;
+  --ok-box: #dbfff2; --on-ok-box: #013d27; --ok-edge: #22e39e;
+  --mint: #22e39e;
+  --lift: 0 1px 2px rgb(12 10 102 / .08), 0 2px 8px rgb(12 10 102 / .08);
+  --lift-2: 0 2px 4px rgb(12 10 102 / .08), 0 8px 20px rgb(12 10 102 / .14);
+  --dialog: 0 12px 40px rgb(12 10 102 / .22);
+  --bar-h: 64px;                                 /* barre du haut */
+  --side: 256px;                                 /* colonne de gauche */
+  /* étiquettes pastel des tables : indigo, orange, rose, vert, bleu (3:1 au moins sur le blanc et le crème) */
+  --tag-1: #5c59f3; --tag-2: #d55a01; --tag-3: #c2255c; --tag-4: #0b8556; --tag-5: #0a70ff;
+
+
+  /* pictogrammes (masques, peints dans la couleur du texte) */
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'/%3E%3C/svg%3E");
+  --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14v6h16v-6M12 4v11M7.5 10.5 12 15l4.5-4.5'/%3E%3C/svg%3E");
+  --i-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3.5 20 21 12 3.5 4l2.2 8zM5.7 12H12'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --i-label: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h11.5l5 5.5-5 5.5H4z'/%3E%3C/svg%3E");
+  --i-inbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Cpath d='M4 14h4.5l1.5 2.5h4l1.5-2.5H20'/%3E%3C/svg%3E");
+  --i-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5.5M12 7.6v.1'/%3E%3C/svg%3E");
+  --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  --i-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 14 5-5 5 5'/%3E%3C/svg%3E");
+  /* logo : une marmotte */
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='6.4' cy='11.6' r='3' fill='%238a5a3b'/%3E%3Ccircle cx='25.6' cy='11.6' r='3' fill='%238a5a3b'/%3E%3Ccircle cx='6.4' cy='11.8' r='1.3' fill='%23f0c7a8'/%3E%3Ccircle cx='25.6' cy='11.8' r='1.3' fill='%23f0c7a8'/%3E%3Cellipse cx='16' cy='17.6' rx='12' ry='10' fill='%23b07a52'/%3E%3Cellipse cx='16' cy='13.2' rx='7' ry='3.2' fill='%23c99468'/%3E%3Cellipse cx='16' cy='22' rx='7.4' ry='5' fill='%23f6e3cf'/%3E%3Ccircle cx='10.4' cy='15.4' r='1.5' fill='%232a1a12'/%3E%3Ccircle cx='21.6' cy='15.4' r='1.5' fill='%232a1a12'/%3E%3Ccircle cx='10.9' cy='14.9' r='.5' fill='%23fff'/%3E%3Ccircle cx='22.1' cy='14.9' r='.5' fill='%23fff'/%3E%3Cellipse cx='16' cy='19.4' rx='2.4' ry='1.6' fill='%233a2418'/%3E%3Cpath d='M16 21v1.4' stroke='%233a2418' stroke-width='.9' stroke-linecap='round'/%3E%3Crect x='14.3' y='22.2' width='1.7' height='3.4' rx='.6' fill='%23fff' stroke='%238a5a3b' stroke-width='.5'/%3E%3Crect x='16' y='22.2' width='1.7' height='3.4' rx='.6' fill='%23fff' stroke='%238a5a3b' stroke-width='.5'/%3E%3C/svg%3E");
+  --i-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14'/%3E%3C/svg%3E");
+}
+:root[data-theme="marmotte"], :root[data-theme="marmotte"] * { scrollbar-color: color-mix(in srgb, #c4c7c5, var(--text) 35%) transparent; }   /* poignée à 3:1 sur les fonds (voir base.css) */
+:root[data-theme="marmotte"] body { line-height: 20px; }
+/* focus clavier : anneau indigo */
+:root[data-theme="marmotte"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Page : titres bleu nuit, liens indigo ---------- */
+:root[data-theme="marmotte"] h2 { margin: 8px 0 12px; padding: 0; color: var(--ink); font: 800 24px/30px var(--font-heading); letter-spacing: -.01em; }
+:root[data-theme="marmotte"] h3 { color: var(--ink); font: 700 16px/24px var(--font-heading); }
+:root[data-theme="marmotte"] a:is(:link, :visited) { color: var(--accent-text); font-weight: 500; }
+:root[data-theme="marmotte"] a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
+:root[data-theme="marmotte"] code { padding: 1px 6px; border-radius: 8px; font-size: 12.5px; }
+:root[data-theme="marmotte"] .time { color: var(--muted); font-size: 12px; }
+
+/* ---------- Barre du haut (écran large) : logo, recherche, puis thème, déconnexion et utilisateur ---------- */
+@media not all and (max-width: 800px) {
+  :root[data-theme="marmotte"] #menu { top: 0; width: var(--side); }
+  /* (margin, pas margin-inline-start : les deux règlent la même marge, la plus spécifique l'emporte) */
+  :root[data-theme="marmotte"] #content { margin: var(--bar-h) 16px 16px var(--side); min-height: calc(100vh - var(--bar-h) - 16px); }
+  /* fil d'Ariane en barre de recherche : jusqu'à 720px, sans déborder sur le bloc utilisateur à droite */
+  :root[data-theme="marmotte"] #breadcrumb { top: 8px; left: var(--side); right: 380px; max-width: 720px; }
+  :root[data-theme="marmotte"] .logout {
+    top: 0; height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 16px 0 8px;
+    display: flex; align-items: center; gap: 10px; background: none; box-shadow: none;
+  }
+}
+:root[data-theme="marmotte"] #breadcrumb {
+  height: 48px; box-sizing: border-box; margin: 0; padding: 0 20px 0 56px; border: 1px solid var(--border); border-radius: 24px;
+  background: var(--search); color: var(--muted); font: 400 16px/46px var(--font);
+  overflow: clip; text-overflow: ellipsis;
+}
+/* loupe : un pseudo-élément peint au masque, dans la couleur du texte */
+:root[data-theme="marmotte"] #breadcrumb::before {
+  content: ""; position: absolute; left: 16px; top: 12px; width: 24px; height: 24px;
+  background-color: var(--muted); mask: var(--i-search) center / 24px no-repeat;
+}
+:root[data-theme="marmotte"] #breadcrumb a:is(:link, :visited) { color: var(--text); }
+:root[data-theme="marmotte"] #breadcrumb a:is(:link, :visited):hover { color: var(--text); }
+
+/* utilisateur : pastille ronde à l'initiale (le nom complet reste dans le texte, lu par les lecteurs d'écran) */
+:root[data-theme="marmotte"] .logout span[title=Username] {
+  order: 3; display: inline-block; flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; white-space: nowrap;
+  background: var(--mint); color: var(--ink); font: 800 0/32px var(--font-heading); text-align: center; cursor: default;
+}
+:root[data-theme="marmotte"] .logout span[title=Username]::first-letter { font-size: 15px; text-transform: uppercase; }
+:root[data-theme="marmotte"] .logout #logout {
+  order: 2; min-height: 32px; padding: 0 15px; border: 1px solid var(--outline); border-radius: 16px; background: none;
+  color: var(--accent-text); font: 700 14px/30px var(--font-heading); box-shadow: none;
+}
+:root[data-theme="marmotte"] .logout #logout:hover { background: rgb(92 89 243 / .09); box-shadow: none; }
+
+/* sélecteur de thème : liste à contour, sans cadre autour */
+:root[data-theme="marmotte"] #kawaii-switcher { top: 14px; padding: 0; font-size: 14px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-theme="marmotte"] #kawaii-switcher.in-bar { top: auto; margin: 0; }
+:root[data-theme="marmotte"] #kawaii-switcher button.theme { font-weight: 500; }
+
+/* ---------- Colonne de gauche : logo, grande pilule « SQL command », actions, base, tables, langue ---------- */
+/* p.links s'efface (display: contents) : ses liens se rangent un à un, la base de données s'intercale après le premier */
+:root[data-theme="marmotte"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 0 0 16px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="marmotte"] #menu > * { order: 4; }
+:root[data-theme="marmotte"] #menu > h1 { order: 0; }
+:root[data-theme="marmotte"] #menu p.links { display: contents; }
+:root[data-theme="marmotte"] #menu p.links a[href*="sql="] { order: 1; }
+:root[data-theme="marmotte"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="marmotte"] #menu p.links a:not([href*="sql="]) { order: 3; }
+:root[data-theme="marmotte"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="marmotte"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="marmotte"] #menu a:hover { background: none; text-decoration: none; }
+
+/* logo : la marmotte et « adminer » en minuscules gras, comme un mot-symbole, version discrète */
+:root[data-theme="marmotte"] #menu h1 { display: flex; align-items: center; gap: 8px; height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 0 0 20px; border: 0; }
+:root[data-theme="marmotte"] #h1 { display: inline-flex; align-items: center; color: var(--ink); font: 800 24px/1 var(--font-heading); font-style: normal; letter-spacing: -.02em; text-transform: lowercase; }
+:root[data-theme="marmotte"] #h1 img { display: none; }
+:root[data-theme="marmotte"] #h1::before { content: ""; width: 36px; height: 36px; margin-right: 8px; background: var(--logo) center / 36px no-repeat; }
+:root[data-theme="marmotte"] #menu #h1:hover { color: var(--accent-text); text-decoration: none; }
+:root[data-theme="marmotte"] #menu .version { margin-top: 4px; color: var(--muted); font: 400 11px/1 var(--font); }
+
+/* « SQL command » : la grande pilule indigo */
+:root[data-theme="marmotte"] #menu p.links a[href*="sql="] {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 56px; box-sizing: border-box;
+  margin: 4px 0 16px 12px; padding: 0 28px 0 20px; border: 0; border-radius: var(--pill);
+  background: var(--accent); color: #fff; font: 700 15px/20px var(--font-heading); text-align: left; transition: box-shadow .15s, background-color .15s;
+}
+:root[data-theme="marmotte"] #menu p.links a[href*="sql="]::before {
+  content: ""; flex: none; width: 24px; height: 24px; background-color: currentColor; mask: var(--i-code) center / 24px no-repeat;
+}
+:root[data-theme="marmotte"] #menu p.links a[href*="sql="]:is(:hover, .active) { background: #4b48e0; color: #fff; box-shadow: var(--lift-2); }
+
+/* actions (import, export, création) et tables : pilules, indigo clair pour l'élément courant */
+:root[data-theme="marmotte"] #menu p.links a:not([href*="sql="]),
+:root[data-theme="marmotte"] #tables li {
+  display: flex; align-items: center; height: 32px; box-sizing: border-box; margin: 2px 12px; border: 0;
+  border-radius: var(--pill); background: none; color: var(--text); font: 500 14px/20px var(--font); text-align: left;
+}
+:root[data-theme="marmotte"] #menu p.links a:not([href*="sql="]) { gap: 14px; padding: 0 14px; }
+:root[data-theme="marmotte"] #menu p.links a:not([href*="sql="])::before {
+  content: ""; flex: none; width: 20px; height: 20px; background-color: var(--muted); mask: var(--icon, var(--i-plus)) center / 20px no-repeat;
+}
+:root[data-theme="marmotte"] #menu p.links a[href*="import="] { --icon: var(--i-import); }
+:root[data-theme="marmotte"] #menu p.links a[href*="dump="] { --icon: var(--i-send); }
+:root[data-theme="marmotte"] #menu p.links a:not([href*="sql="]):hover,
+:root[data-theme="marmotte"] #tables li:hover { background: var(--nav-hover); color: var(--text); }
+:root[data-theme="marmotte"] #menu p.links a:not([href*="sql="]).active,
+:root[data-theme="marmotte"] #tables li:has(a.active) { background: var(--nav-on); color: var(--ink); font-weight: 800; box-shadow: none; }
+:root[data-theme="marmotte"] #menu p.links a.active::before { background-color: var(--ink); }
+
+/* base de données : libellé discret, liste pleine largeur */
+:root[data-theme="marmotte"] #menu :is(#dbs, #lang) { margin: 0 16px 8px 26px; padding: 0; }
+:root[data-theme="marmotte"] #menu :is(#dbs, #lang) label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+:root[data-theme="marmotte"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; font-size: 14px; }
+:root[data-theme="marmotte"] #menu #lang { position: static; margin: 16px 16px 0 26px; }
+
+/* tables : en-tête « Tables », étiquette de couleur pastel qui tourne, bouton « données » au survol */
+:root[data-theme="marmotte"] #tables { margin: 8px 0 0; padding: 0; }
+:root[data-theme="marmotte"] #tables::before {
+  margin: 0 16px 4px 26px; color: var(--ink); font: 800 16px/40px var(--font-heading); letter-spacing: 0; text-transform: none;
+}
+:root[data-theme="marmotte"] #tables li { padding: 0 6px 0 14px; }
+:root[data-theme="marmotte"] #tables :is(a.structure, a.view) { padding: 0; color: inherit; font-weight: inherit; }
+:root[data-theme="marmotte"] #menu #tables :is(a.structure, a.view):hover { background: none; color: inherit; }
+:root[data-theme="marmotte"] #tables :is(a.structure, a.view)::before {
+  content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 18px; vertical-align: -5px;
+  background-color: var(--muted); mask: var(--i-label) center / 20px no-repeat;
+}
+:root[data-theme="marmotte"] #tables li:has(a.active) :is(a.structure, a.view) { font-weight: 800; }
+:root[data-theme="marmotte"] #tables li:nth-child(5n+1) :is(a.structure, a.view)::before { background-color: var(--tag-1); }
+:root[data-theme="marmotte"] #tables li:nth-child(5n+2) :is(a.structure, a.view)::before { background-color: var(--tag-2); }
+:root[data-theme="marmotte"] #tables li:nth-child(5n+3) :is(a.structure, a.view)::before { background-color: var(--tag-3); }
+:root[data-theme="marmotte"] #tables li:nth-child(5n+4) :is(a.structure, a.view)::before { background-color: var(--tag-4); }
+:root[data-theme="marmotte"] #tables li:nth-child(5n+5) :is(a.structure, a.view)::before { background-color: var(--tag-5); }
+:root[data-theme="marmotte"] #tables li:has(a.active) :is(a.structure, a.view)::before { background-color: var(--ink); }
+:root[data-theme="marmotte"] #tables a.select { width: 24px; height: 24px; margin: 0; line-height: 24px; border-radius: 50%; background-color: transparent; }
+:root[data-theme="marmotte"] #tables a.select::before {
+  content: ""; display: inline-block; width: 18px; height: 18px; vertical-align: middle;
+  background-color: var(--muted); mask: var(--i-list) center / 18px no-repeat;
+}
+:root[data-theme="marmotte"] #menu #tables a.select:hover { background-color: rgb(12 10 102 / .1); }
+:root[data-theme="marmotte"] #menu .message { margin: 4px 16px 0 26px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); }
+
+/* ---------- Panneau central ---------- */
+:root[data-theme="marmotte"] #content { box-sizing: border-box; padding: 8px 16px 20px; background: var(--surface); border-radius: 24px; box-shadow: var(--lift); --content-end: 16px; }
+
+/* liens d'action : onglets soulignés d'indigo quand l'un est la page courante, sinon boutons en pilules */
+:root[data-theme="marmotte"] #content .links { display: flex; flex-wrap: wrap; gap: 8px; }
+:root[data-theme="marmotte"] #content .links a {
+  margin: 0; padding: 0 16px; border: 1px solid var(--outline); border-radius: var(--pill); background: none;
+  color: var(--accent-text); font: 700 14px/30px var(--font-heading);
+}
+:root[data-theme="marmotte"] #content .links a:hover { background: rgb(92 89 243 / .09); color: var(--accent-text); text-decoration: none; }
+:root[data-theme="marmotte"] #content .links:has(a.active) {
+  flex-wrap: nowrap; gap: 0; margin: 0 -16px 4px; padding: 0 8px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none;
+  contain: inline-size;   /* les onglets défilent dans la barre : sans quoi la page (min-width: fit-content chez Adminer) s'élargit à leur mesure */
+}
+:root[data-theme="marmotte"] #content .links:has(a.active) a {
+  position: relative; display: flex; align-items: center; gap: 14px; flex: 0 1 220px; min-width: max-content; height: 48px; box-sizing: border-box;
+  padding: 0 16px; border: 0; border-radius: 0; color: var(--muted); line-height: 20px;
+}
+:root[data-theme="marmotte"] #content .links:has(a.active) a::before {
+  content: ""; flex: none; width: 20px; height: 20px; background-color: currentColor; mask: var(--icon, none) center / 20px no-repeat;
+}
+:root[data-theme="marmotte"] #content .links:has(a.active) a:not([href*="select="], [href*="table="], [href*="create="], [href*="edit="])::before { content: none; }
+:root[data-theme="marmotte"] #content .links a[href*="select="] { --icon: var(--i-inbox); }
+:root[data-theme="marmotte"] #content .links a[href*="table="] { --icon: var(--i-info); }
+:root[data-theme="marmotte"] #content .links a[href*="create="] { --icon: var(--i-pencil); }
+:root[data-theme="marmotte"] #content .links a[href*="edit="] { --icon: var(--i-plus); }
+:root[data-theme="marmotte"] #content .links:has(a.active) a:hover { background: rgb(12 10 102 / .05); color: var(--text); }
+:root[data-theme="marmotte"] #content .links:has(a.active) a:focus-visible { outline-offset: -2px; }   /* la barre défile et rognerait l'anneau */
+:root[data-theme="marmotte"] #content .links:has(a.active) a.active { color: var(--accent-text); }
+:root[data-theme="marmotte"] #content .links a.active::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--accent);
+}
+
+/* ---------- Tableaux : lignes serrées, filet bleu-gris, sans cadre ---------- */
+:root[data-theme="marmotte"] table { --table-r: 0px; --table-bw: 0px; background: var(--surface); box-shadow: none; }
+:root[data-theme="marmotte"] :is(th, td) { border-bottom: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="marmotte"] thead { z-index: 3; }   /* au-dessus de la ligne survolée, qui passe au premier plan */
+:root[data-theme="marmotte"] thead :is(th, td, td.hover) { height: 38px; color: var(--muted); font: 700 13px/20px var(--font); white-space: nowrap; }
+:root[data-theme="marmotte"] thead th .column { border-color: var(--outline-v); border-radius: 12px; box-shadow: var(--lift); }
+:root[data-theme="marmotte"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--nav-on); color: var(--ink); }
+:root[data-theme="marmotte"] .odds tbody tr { background: transparent; }   /* Adminer zèbre les lignes en #f5f5f5 */
+
+/* listes à cocher (données d'une table, tables d'une base) : la ligne se soulève au survol, bleuit une fois cochée */
+:root[data-theme="marmotte"] .checkable tbody td { height: 32px; padding-block: 0; }
+:root[data-theme="marmotte"] .checkable tbody tr:hover { position: relative; z-index: 2; box-shadow: inset 1px 0 0 var(--outline-v), inset -1px 0 0 var(--outline-v), var(--lift); }
+:root[data-theme="marmotte"] .checkable tbody tr:hover :is(td, th, td.hover) { background: var(--surface); }
+:root[data-theme="marmotte"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="marmotte"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--checked); }
+/* listes pleine largeur, d'un bord à l'autre du panneau, comme une liste de rendez-vous */
+:root[data-theme="marmotte"] #content .scrollable:has(> .checkable) { margin-inline: -16px; --content-end: 0px; }   /* déjà au bord : rien à mordre */
+:root[data-theme="marmotte"] #content .scrollable > .checkable { width: 100%; }
+/* case à cocher en tête de ligne, crayon « edit » à sa droite (à la place de l'étoile) */
+:root[data-theme="marmotte"] :is(td, th).check { width: 1%; padding-inline: 12px 8px; text-align: start; }
+:root[data-theme="marmotte"] td.check:has(a.edit) { padding-inline-end: 36px; }
+:root[data-theme="marmotte"] td.check a.edit {
+  position: absolute; top: 50%; right: 6px; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; font-size: 0;
+}
+:root[data-theme="marmotte"] td.check a.edit::before {
+  content: ""; position: absolute; inset: 3px; background-color: var(--outline); mask: var(--i-pencil) center / 18px no-repeat;
+}
+:root[data-theme="marmotte"] .checkable tr:hover td.check a.edit::before { background-color: var(--text); }
+:root[data-theme="marmotte"] td.check a.edit:hover { background: rgb(12 10 102 / .08); }
+/* dernière colonne de date (datetime, timestamp…) : calée à droite, en petit gras, comme la date d'un message */
+:root[data-theme="marmotte"] #table:has(thead th:last-child span:is([title^="date"], [title^="timestamp"])) :is(thead th, tbody td):last-child { padding-inline-end: 16px; text-align: right; }
+:root[data-theme="marmotte"] #table:has(thead th:last-child span:is([title^="date"], [title^="timestamp"])) tbody td:last-child { font-size: 12px; font-weight: 700; }
+
+/* ---------- Filtres de la page « Sélectionner » : puces à contour ---------- */
+/* (seul #form est envoyé en GET, d'où :not([method])) */
+:root[data-theme="marmotte"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 6px; }
+:root[data-theme="marmotte"] form#form:not([method]) > fieldset { margin: 0; }
+/* puce avec un champ : « Limit [50] » ; le titre flotte pour passer dans la puce, à côté du champ */
+:root[data-theme="marmotte"] form#form:not([method]) > fieldset:not(:has(> legend a)) {
+  display: flex; align-items: center; gap: 8px; height: 32px; box-sizing: border-box; padding: 0 4px 0 12px;
+  border: 1px solid var(--outline); border-radius: var(--pill); background: none;
+}
+:root[data-theme="marmotte"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--muted); font: 500 14px/20px var(--font-heading); }
+:root[data-theme="marmotte"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5em; min-width: 0; min-height: 24px; padding: 0 6px; border: 0; background: var(--surface-2); }
+/* fieldset « Action » : le bouton seul (titre lu par les lecteurs d'écran) */
+:root[data-theme="marmotte"] form#form:not([method]) > fieldset:has(input[type=submit]) { padding: 0; border: 0; }
+:root[data-theme="marmotte"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : cadre arrondi ; repliées, puces à contour et chevron ; ouvertes, titre indigo ---------- */
+:root[data-theme="marmotte"] fieldset { padding: 6px 14px 10px; border: 1px solid var(--outline-v); border-radius: 16px; background: var(--surface); box-shadow: none; }
+:root[data-theme="marmotte"] legend { padding: 0 4px; background: none; border-radius: 0; color: var(--ink); font: 700 14px/20px var(--font-heading); }
+:root[data-theme="marmotte"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 4px; vertical-align: -4px;
+  background-color: currentColor; mask: var(--i-up) center / 18px no-repeat;
+}
+:root[data-theme="marmotte"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border: 1px solid var(--outline); border-radius: var(--pill); background: none; box-shadow: none; transition: none;
+}
+:root[data-theme="marmotte"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a {
+  padding: 0 8px 0 12px; color: var(--muted); font-weight: 500; line-height: 30px;
+}
+:root[data-theme="marmotte"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="marmotte"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { mask-image: var(--i-down); }
+:root[data-theme="marmotte"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: rgb(68 71 70 / .08); border-color: var(--outline); transform: none; }
+:root[data-theme="marmotte"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--text); text-decoration: none; }
+:root[data-theme="marmotte"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 4px; background: none; }
+:root[data-theme="marmotte"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="marmotte"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--accent); }
+:root[data-theme="marmotte"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* pied collant (actions, pagination) : barre blanche à filet, groupes séparés par un trait ; titres à côté des boutons */
+:root[data-theme="marmotte"] .footer { margin: 12px -16px 0; }
+:root[data-theme="marmotte"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; padding: 8px 4px; background: var(--surface); border-top: 1px solid var(--border);
+}
+:root[data-theme="marmotte"] .footer fieldset {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0 12px;
+  border: 0; border-inline-start: 1px solid var(--border); border-radius: 0; background: none;
+}
+:root[data-theme="marmotte"] .footer fieldset:first-child { border-inline-start: 0; }
+:root[data-theme="marmotte"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--muted); font-weight: 400; }
+:root[data-theme="marmotte"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:root[data-theme="marmotte"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { border-inline-start: 1px solid var(--border); }
+:root[data-theme="marmotte"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border: 0; }
+:root[data-theme="marmotte"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 8px; border-radius: 16px; color: var(--accent); }
+:root[data-theme="marmotte"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend a { line-height: 30px; }
+
+/* ---------- Formulaires : champs arrondis à contour, cases indigo ---------- */
+:root[data-theme="marmotte"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="marmotte"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 32px; padding: 4px 12px; border: 1px solid var(--outline); border-radius: 12px; background-color: var(--surface);
+  color: var(--text); line-height: 20px; box-shadow: none;
+}
+:root[data-theme="marmotte"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):hover { border-color: var(--text); }
+:root[data-theme="marmotte"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):focus {
+  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 4px rgb(92 89 243 / .16);
+}
+:root[data-theme="marmotte"] :is(input, select, textarea):disabled { border-color: rgb(12 10 102 / .12); color: #5a5c70; background-color: #f0f1f5; }
+:root[data-theme="marmotte"] select:not([multiple]) {
+  appearance: none; padding-right: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%235a5c70'/%3E%3C/svg%3E") right 4px center / 20px no-repeat, var(--surface);
+}
+/* autocomplétion de l'éditeur SQL (liste ouverte) : menu flottant, sans chevron */
+:root[data-theme="marmotte"] select.jush-autocomplete { padding: 8px 0; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--lift-2); }
+:root[data-theme="marmotte"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 18px; height: 18px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -4px;
+  border: 2px solid var(--outline); border-radius: 6px; background: var(--surface); cursor: pointer; transition: box-shadow .12s;
+}
+:root[data-theme="marmotte"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="marmotte"] input:is([type=checkbox], [type=radio]):hover { box-shadow: 0 0 0 7px rgb(12 10 102 / .08); }
+:root[data-theme="marmotte"] input[type=checkbox]:checked {
+  border-color: var(--accent); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat, var(--accent);
+}
+:root[data-theme="marmotte"] input[type=checkbox]:indeterminate { border-color: var(--accent); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--accent); }
+:root[data-theme="marmotte"] input[type=radio]:checked { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 4px, var(--surface) 4.5px); }
+:root[data-theme="marmotte"] input:is([type=checkbox], [type=radio]):disabled { border-color: rgb(12 10 102 / .3); background-color: transparent; box-shadow: none; cursor: default; }
+
+/* boutons : pilules bleu pâle ; action principale en bleu plein, suppressions en rouge pâle */
+:root[data-theme="marmotte"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 34px; padding: 0 18px; border: 0; border-radius: var(--pill); background: var(--soft); color: var(--ink);
+  font: 700 14px/34px var(--font-heading); box-shadow: none; transition: box-shadow .15s, background-color .15s;
+}
+:root[data-theme="marmotte"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover {
+  background: #c4cbff; box-shadow: var(--lift); transform: none; filter: none;
+}
+:root[data-theme="marmotte"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: #b4bdff; box-shadow: none; transform: none; }
+:root[data-theme="marmotte"] input.default[type=submit] { background: var(--accent); color: #fff; }
+:root[data-theme="marmotte"] input.default[type=submit]:hover { background: #4b48e0; }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="marmotte"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--err-box); color: var(--on-err-box); }
+:root[data-theme="marmotte"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: #ffd3d6; }
+:root[data-theme="marmotte"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="marmotte"] :is(input[type=submit], input[type=button]):disabled:hover {
+  background: rgb(12 10 102 / .08); color: #5a5c70; box-shadow: none; cursor: default;
+}
+
+/* ---------- Messages : succès en bulle menthe, erreurs en rose pâle ---------- */
+:root[data-theme="marmotte"] #content .message {
+  width: fit-content; max-width: 100%; box-sizing: border-box; padding: 12px 20px; border: 0; border-radius: 20px 20px 20px 6px;
+  background: var(--ok-box); color: var(--on-ok-box); font-weight: 500; box-shadow: inset 0 0 0 1.5px var(--ok-edge), var(--lift);
+}
+:root[data-theme="marmotte"] #content .message a:is(:link, :visited) { color: var(--ink); font-weight: 700; text-decoration: underline; }
+:root[data-theme="marmotte"] #content .message a:is(:link, :visited):hover { color: var(--accent-text); }
+:root[data-theme="marmotte"] #content .message :is(code, .time) { background: rgb(1 61 39 / .08); color: inherit; }
+:root[data-theme="marmotte"] .error { padding: 12px 18px; border: 0; border-radius: 20px 20px 20px 6px; background: var(--err-box); color: var(--on-err-box); }
+
+/* bulle d'aide (fonctions SQL) : carte blanche ombrée */
+:root[data-theme="marmotte"] #help { padding: 10px 14px; border: 0; border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: var(--lift-2); }
+
+/* éditeur SQL : zone à contour, comme le corps d'un message */
+:root[data-theme="marmotte"] pre.jush { padding: 10px 14px; border-radius: 16px; }
+:root[data-theme="marmotte"] [contenteditable].jush { background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); }
+:root[data-theme="marmotte"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--accent); outline: none; }   /* le contour bleu fait office d'anneau */
+
+/* ---------- Schéma de la base : tables en cartes ombrées ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="marmotte"] #schema { margin-bottom: 24px; }
+:root[data-theme="marmotte"] #schema .table { padding: 2px 8px 6px; border: 0; border-radius: 16px; background: var(--surface); box-shadow: var(--lift); line-height: 1.25; }
+:root[data-theme="marmotte"] #schema .table a:first-child { font-weight: 700; }
+
+/* ---------- Page de connexion : une carte d'accueil avec la marmotte ----------
+   Repérée par le champ mot de passe. Une pastille menthe (« Sans salle d'attente. Promis. »), le titre en gros, la
+   marmotte dans le coin, puis chaque champ sur une ligne ; le bouton est une grande pilule indigo. Logo en haut à gauche
+   comme dans la barre de l'application ; la langue sous la carte. */
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(520px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 104px 16px 32px;
+}
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; min-height: 0; margin: 0 !important; padding: 0; overflow: hidden; border-radius: 28px; box-shadow: var(--dialog);
+  background: var(--logo) right 24px top 24px / 84px no-repeat, var(--surface);
+}
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content::before {
+  content: "✓ Sans salle d'attente. Promis."; display: block; width: fit-content; margin: 24px 24px 0; padding: 6px 14px;
+  border-radius: var(--pill); background: var(--ok-box); color: var(--on-ok-box); font: 700 13px/20px var(--font-heading);
+}
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content > h2 { margin: 16px 24px 8px; padding-right: 96px; color: var(--ink); font: 800 32px/38px var(--font-heading); letter-spacing: -.02em; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content > h2::before { content: none; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content .error { margin: 12px 24px 0; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout { width: 100%; margin: 0; border-collapse: collapse; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout :is(th, td) { height: 56px; padding: 0; border: 0; background: none; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout th { width: 1%; padding: 0 8px 0 24px; color: var(--muted); font: 700 14px/20px var(--font-heading); white-space: nowrap; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout td { padding-right: 24px; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout { margin-top: 4px; }
+/* champs en boîtes arrondies, comme les formulaires du site (même :is() que la règle générale, pour passer devant) */
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  width: 100%; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 14px; background-color: var(--surface-2); box-shadow: none; font-size: 15px;
+}
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout select:not([multiple]) { width: auto; min-width: 11em; padding-right: 32px; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout :is(input, select):is(:hover) { border-color: var(--outline); }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) table.layout :is(input, select):focus { border-color: var(--accent); background-color: var(--surface); box-shadow: 0 0 0 4px rgb(92 89 243 / .18); }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 0; padding: 20px 24px 24px; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { min-height: 46px; padding: 0 32px; border-radius: var(--pill); font-size: 16px; line-height: 46px; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content form > p label { color: var(--muted); cursor: pointer; }
+/* logo en haut à gauche, langue sous la carte */
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; top: 0; left: 0; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #menu #lang { margin: 20px 0 0; justify-content: center; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #menu #lang label { justify-content: center; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #menu #lang select { flex: none; }
+:root[data-theme="marmotte"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : barre de recherche en haut, menu en tiroir, comme l'application ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="marmotte"] #content { margin: var(--bar-h) 8px 8px; margin-inline-start: 8px !important; padding: 4px 12px 12px; --content-end: 12px; }
+  :root[data-theme="marmotte"] #content .scrollable:has(> .checkable) { margin-inline: -12px; }
+  :root[data-theme="marmotte"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
+  :root[data-theme="marmotte"] #breadcrumb { top: 8px; left: 8px !important; right: 8px; padding-left: 56px; }
+  :root[data-theme="marmotte"] #breadcrumb::before { content: none; }   /* le bouton du menu prend la place de la loupe */
+  :root[data-theme="marmotte"].js #menuopen { top: 12px; left: 12px; z-index: 3; }
+  :root[data-theme="marmotte"] #menuopen button.icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a5c70' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center / 24px no-repeat transparent;
+  }
+  :root[data-theme="marmotte"] #menuopen button.icon:hover { background-color: rgb(12 10 102 / .08); }
+  :root[data-theme="marmotte"] .footer { margin-inline: -12px; }
+  /* tiroir blanc arrondi à droite, sous la barre (le bouton du menu reste à portée pour le refermer) */
+  :root[data-theme="marmotte"].js #foot:not(.foot) {
+    top: var(--bar-h); z-index: 5; width: min(320px, calc(100% - 40px)); padding-bottom: 8px;   /* devant l'en-tête collant des tableaux */
+    background: var(--surface); border-radius: 0 16px 16px 0; box-shadow: var(--dialog);
+  }
+  :root[data-theme="marmotte"] #menu { position: static; min-width: 0; width: auto; margin: 0; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="marmotte"].js #foot .logout {
+    display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border);
+    background: none; box-shadow: none;
+  }
+  :root[data-theme="marmotte"]:has(input[name="auth[password]"]) body { padding: 80px 8px 24px; }
+  :root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content { background-size: 60px; background-position: right 16px top 20px; }
+  :root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content::before { max-width: calc(100% - 120px); }
+  :root[data-theme="marmotte"]:has(input[name="auth[password]"]) #content > h2 { padding-right: 88px; }
+  :root[data-theme="marmotte"]:has(input[name="auth[password]"]) #foot { position: static; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="marmotte"] #kawaii-switcher { top: 14px; }
+}

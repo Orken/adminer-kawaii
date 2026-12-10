@@ -133,6 +133,17 @@
         '<g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
         '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
     },
+    marmotte: {
+      label: '🐹 Marmotte',
+      group: 'Sites et applis',
+      // carré indigo marqué d'une tête de marmotte, comme le logo de l'en-tête (pas le logo d'Alan)
+      icon: '<rect width="32" height="32" rx="8" fill="#5c59f3"/>' +
+        '<circle cx="9" cy="10" r="3.2" fill="#8a5a3b"/><circle cx="23" cy="10" r="3.2" fill="#8a5a3b"/>' +
+        '<ellipse cx="16" cy="18" rx="10" ry="9" fill="#b07a52"/><ellipse cx="16" cy="21.6" rx="5.4" ry="4" fill="#f6e3cf"/>' +
+        '<circle cx="11.9" cy="16" r="1.3" fill="#2a1a12"/><circle cx="20.1" cy="16" r="1.3" fill="#2a1a12"/>' +
+        '<ellipse cx="16" cy="19.6" rx="1.9" ry="1.3" fill="#3a2418"/>' +
+        '<rect x="14.7" y="22" width="1.3" height="2.5" rx=".4" fill="#fff"/><rect x="16" y="22" width="1.3" height="2.5" rx=".4" fill="#fff"/>'
+    },
     matrix: {
       label: '💊 Matrix',
       group: 'Styles',

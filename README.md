@@ -20,6 +20,7 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 🦊 GitLab | `gitlab.css` | inspiré du design system Pajamas |
 | ✉️ Gmail | `gmail.css` | « GAdminer » : chaque table rangée comme une boîte de réception Gmail, en densité condensée (lignes qui se soulèvent au survol et bleuissent une fois cochées, onglets, puces de filtre) ; connexion dans une fenêtre « Nouveau message » |
 | 🪑 IKEA | `ikea.css` | Adminer présenté comme un magasin de meubles en kit : en-tête blanc avec le logo « DATABÅS » (pile de base de données dans un carré jaune cerné de bleu), fil d'Ariane en barre de recherche, compte et bouton de déconnexion en pilule noire ; bande bleue des actions du menu avec « Self-serve database area », tables du menu avec leur code d'emplacement (« 12-01 ») ; page de la base en libre-service : chaque table devient une étiquette de prix (nom, « Table, InnoDB », nombre de lignes en prix, « Aisle 12 · Bin 01 », code-barres), rangées par allées de quatre casiers sous un panneau jaune, étiquettes cochées en jaune, barre d'actions en sac de courses ; succès « Assembled! » avec un bonhomme content, erreurs avec un bonhomme perplexe, boutons en pilules bleues ; connexion en notice de montage sur double page (liste des pièces, à faire / à éviter, étapes 1 « Fit the parts », 2 « Tighten », 3 « Enjoy ») |
+| 🐹 Marmotte | `marmotte.css` | Adminer dans l'esprit d'Alan, l'assurance santé sans salle d'attente (clin d'œil non officiel, logo en marmotte) : fond crème aux halos pastel, titres bleu nuit, actions en pilules indigo, utilisateur en pastille menthe ; logo « adminer » en minuscules gras, fil d'Ariane en pilule blanche, « SQL command » en grande pilule indigo, tables en pilules à étiquette pastel qui tourne ; grande carte blanche aux coins à 24 px (onglets soulignés d'indigo, filtres en puces, lignes cochées en indigo clair), succès en bulle menthe, erreurs en bulle rose ; connexion en carte d'accueil avec la marmotte et « Sans salle d'attente. Promis. » |
 | 🎧 Spotify | `spotify.css` | Adminer présenté comme un lecteur de musique : panneaux sombres sur fond noir, recherche en pilule, bibliothèque où chaque table a sa pochette et où la table ouverte s'anime d'un égaliseur vert, pages en playlists (grand titre gras sur un en-tête coloré), lignes en liste de morceaux numérotés, boutons en pilules ; 3 variantes de couleur (violet, rose, sarcelle) ; connexion en playlist, avec le bouton vert de lecture |
 | 📋 Trello | `trello.css` | Adminer présenté comme un tableau Trello, sur fond en dégradé bleu-violet : barre du haut sombre (logo « tabello » en pile de base de données, fil d'Ariane, avatar à l'initiale), barre du tableau (titre de la page, liens en boutons de vue, actions du menu en pastilles, « Create table » en blanc), à gauche les tables en « Your tables » (vignette colorée) ; page de la base en listes grises de cinq cartes blanches (étiquette du moteur, badges lignes, taille, commentaire et « #n », case ronde qui devient une pastille verte), tris en pastilles ; les autres pages dans un grand panneau-carte, la barre d'actions en pastille sombre flottante ; connexion en fenêtre de détail de la carte « Login » de la liste « To do » (couverture, étiquettes, description, checklist, champs en « Custom fields ») |
 | **Réseaux sociaux** | | |
@@ -77,54 +78,57 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 </tr>
 <tr>
 <td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-select.webp"><img src="docs/screenshots/ikea-select.webp" width="380" alt="Thème IKEA : données d'une table"></a></td>
+<td><b>🐹 Marmotte</b><br><a href="docs/screenshots/marmotte-select.webp"><img src="docs/screenshots/marmotte-select.webp" width="380" alt="Thème Marmotte : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Thème Spotify : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📋 Trello</b><br><a href="docs/screenshots/trello-select.webp"><img src="docs/screenshots/trello-select.webp" width="380" alt="Thème Trello : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-select.webp"><img src="docs/screenshots/4dminer-select.webp" width="380" alt="Thème 4dminer : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>👽 Adminit</b><br><a href="docs/screenshots/adminit-select.webp"><img src="docs/screenshots/adminit-select.webp" width="380" alt="Thème Adminit : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-select.webp"><img src="docs/screenshots/facebook-select.webp" width="380" alt="Thème Facebook : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-select.webp"><img src="docs/screenshots/instagram-select.webp" width="380" alt="Thème Instagram : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-select.webp"><img src="docs/screenshots/linkedin-select.webp" width="380" alt="Thème LinkedIn : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-select.webp"><img src="docs/screenshots/tiktok-select.webp" width="380" alt="Thème TikTok : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-select.webp"><img src="docs/screenshots/twitch-select.webp" width="380" alt="Thème Twitch : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-select.webp"><img src="docs/screenshots/whatsapp-select.webp" width="380" alt="Thème WhatsApp : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-select.webp"><img src="docs/screenshots/x-select.webp" width="380" alt="Thème X : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Thème Adminer classic : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="Thème AdminerXP : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="Thème BBS : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-select.webp"><img src="docs/screenshots/gameboy-select.webp" width="380" alt="Thème Game Boy : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Thème Minitel : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Thème Netscape : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Thème Kawaii : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-select.webp"><img src="docs/screenshots/matrix-select.webp" width="380" alt="Thème Matrix : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Thème Skeuomorphic : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Thème Verre : données d'une table"></a></td>
-<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
 </tr>
 </table>
@@ -143,38 +147,41 @@ Et les pages de connexion mises en scène :
 <td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-login.webp"><img src="docs/screenshots/ikea-login.webp" width="245" alt="Thème IKEA : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🐹 Marmotte</b><br><a href="docs/screenshots/marmotte-login.webp"><img src="docs/screenshots/marmotte-login.webp" width="245" alt="Thème Marmotte : page de connexion"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Thème Spotify : page de connexion"></a></td>
 <td><b>📋 Trello</b><br><a href="docs/screenshots/trello-login.webp"><img src="docs/screenshots/trello-login.webp" width="245" alt="Thème Trello : page de connexion"></a></td>
-<td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-login.webp"><img src="docs/screenshots/4dminer-login.webp" width="245" alt="Thème 4dminer : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-login.webp"><img src="docs/screenshots/4dminer-login.webp" width="245" alt="Thème 4dminer : page de connexion"></a></td>
 <td><b>👽 Adminit</b><br><a href="docs/screenshots/adminit-login.webp"><img src="docs/screenshots/adminit-login.webp" width="245" alt="Thème Adminit : page de connexion"></a></td>
 <td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-login.webp"><img src="docs/screenshots/facebook-login.webp" width="245" alt="Thème Facebook : page de connexion"></a></td>
-<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Thème Instagram : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Thème Instagram : page de connexion"></a></td>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="Thème LinkedIn : page de connexion"></a></td>
 <td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-login.webp"><img src="docs/screenshots/tiktok-login.webp" width="245" alt="Thème TikTok : page de connexion"></a></td>
-<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Thème Twitch : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Thème Twitch : page de connexion"></a></td>
 <td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-login.webp"><img src="docs/screenshots/whatsapp-login.webp" width="245" alt="Thème WhatsApp : page de connexion"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-login.webp"><img src="docs/screenshots/x-login.webp" width="245" alt="Thème X : page de connexion"></a></td>
-<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Thème Adminer classic : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Thème Adminer classic : page de connexion"></a></td>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="Thème AdminerXP : page de connexion"></a></td>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-login.webp"><img src="docs/screenshots/bbs-login.webp" width="245" alt="Thème BBS : page de connexion"></a></td>
-<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-login.webp"><img src="docs/screenshots/gameboy-login.webp" width="245" alt="Thème Game Boy : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-login.webp"><img src="docs/screenshots/gameboy-login.webp" width="245" alt="Thème Game Boy : page de connexion"></a></td>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-login.webp"><img src="docs/screenshots/minitel-login.webp" width="245" alt="Thème Minitel : page de connexion"></a></td>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Thème Netscape : page de connexion"></a></td>
-<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Thème Blueprint : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Thème Blueprint : page de connexion"></a></td>
 <td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Thème Matrix : page de connexion"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Thème Verre : page de connexion"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 </tr>
 </table>
@@ -409,6 +416,7 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 🦊 GitLab | `gitlab.css` | inspired by the Pajamas design system |
 | ✉️ Gmail | `gmail.css` | “GAdminer”: every table laid out like a Gmail inbox in compact density (rows that lift on hover and turn blue when checked, category tabs, filter chips); login in a “New message” window |
 | 🪑 IKEA | `ikea.css` | Adminer dressed as a flat-pack furniture store: white header with a “DATABÅS” logo (database stack in a blue-edged yellow square), the breadcrumb as a search bar, the account and a black pill logout; a blue band for the menu actions with “Self-serve database area”, menu tables with their location code (“12-01”); the database page as the self-serve area: each table becomes a price tag (name, “Table, InnoDB”, row count as the price, “Aisle 12 · Bin 01”, barcode), shelved in aisles of four bins under a yellow sign, checked tags turn yellow, the action bar as a shopping bag; “Assembled!” success messages with a happy stick figure, errors with a puzzled one, blue pill buttons; login as a two-page assembly manual (parts list, do / don't, steps 1 “Fit the parts”, 2 “Tighten”, 3 “Enjoy”) |
+| 🐹 Marmotte | `marmotte.css` | Adminer in the spirit of Alan, the health insurer with no waiting room (unofficial nod, marmot logo): cream background with pastel glows, navy titles, indigo pill actions, mint user badge; lowercase bold “adminer” logo, white pill breadcrumb, “SQL command” as a big indigo pill, tables as pills with a rotating pastel tag; large white card with 24 px corners (indigo-underlined tabs, filter chips, checked rows in light indigo), success as a mint bubble, errors as a pink bubble; login as a welcome card with the marmot and “Sans salle d'attente. Promis.” |
 | 🎧 Spotify | `spotify.css` | Adminer dressed as a music player: dark panels on black, pill-shaped search, a library where each table gets its cover art and the open one shows a green equaliser, pages as playlists (big bold title over a coloured header), rows as numbered track lists, pill buttons; 3 colour variants (violet, pink, teal); login as a playlist with the green play button |
 | 📋 Trello | `trello.css` | Adminer dressed as a Trello board, on a blue-violet gradient: dark top bar (“tabello” database-stack logo, breadcrumb, initial avatar), board bar (page title, links as view buttons, menu actions as chips, “Create table” in white), the tables on the left as “Your tables” (coloured thumbnail); the database page as grey lists of five white cards (engine label, rows, size, comment and “#n” badges, round checkbox that turns into a green tick), sort options as chips; other pages in a large card panel, the action bar as a floating dark pill; login as the detail window of the “Login” card in the “To do” list (cover, labels, description, checklist, fields as “Custom fields”) |
 | **Social networks** | | |
@@ -467,54 +475,57 @@ A table's data with each theme (click an image to enlarge it):
 </tr>
 <tr>
 <td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-select.webp"><img src="docs/screenshots/ikea-select.webp" width="380" alt="IKEA theme: table data"></a></td>
+<td><b>🐹 Marmotte</b><br><a href="docs/screenshots/marmotte-select.webp"><img src="docs/screenshots/marmotte-select.webp" width="380" alt="Marmotte theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-select.webp"><img src="docs/screenshots/spotify-select.webp" width="380" alt="Spotify theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📋 Trello</b><br><a href="docs/screenshots/trello-select.webp"><img src="docs/screenshots/trello-select.webp" width="380" alt="Trello theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-select.webp"><img src="docs/screenshots/4dminer-select.webp" width="380" alt="4dminer theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>👽 Adminit</b><br><a href="docs/screenshots/adminit-select.webp"><img src="docs/screenshots/adminit-select.webp" width="380" alt="Adminit theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-select.webp"><img src="docs/screenshots/facebook-select.webp" width="380" alt="Facebook theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-select.webp"><img src="docs/screenshots/instagram-select.webp" width="380" alt="Instagram theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-select.webp"><img src="docs/screenshots/linkedin-select.webp" width="380" alt="LinkedIn theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-select.webp"><img src="docs/screenshots/tiktok-select.webp" width="380" alt="TikTok theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-select.webp"><img src="docs/screenshots/twitch-select.webp" width="380" alt="Twitch theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-select.webp"><img src="docs/screenshots/whatsapp-select.webp" width="380" alt="WhatsApp theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-select.webp"><img src="docs/screenshots/x-select.webp" width="380" alt="X theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-select.webp"><img src="docs/screenshots/classic-select.webp" width="380" alt="Adminer classic theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-select.webp"><img src="docs/screenshots/adminerxp-select.webp" width="380" alt="AdminerXP theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-select.webp"><img src="docs/screenshots/bbs-select.webp" width="380" alt="BBS theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-select.webp"><img src="docs/screenshots/gameboy-select.webp" width="380" alt="Game Boy theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-select.webp"><img src="docs/screenshots/minitel-select.webp" width="380" alt="Minitel theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Netscape theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Kawaii theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-select.webp"><img src="docs/screenshots/matrix-select.webp" width="380" alt="Matrix theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📒 Skeuomorphic</b><br><a href="docs/screenshots/skeuomorphic-select.webp"><img src="docs/screenshots/skeuomorphic-select.webp" width="380" alt="Skeuomorphic theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Verre theme: table data"></a></td>
-<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
 </tr>
 </table>
@@ -533,38 +544,41 @@ And the themes with a staged login page:
 <td><b>🪑 IKEA</b><br><a href="docs/screenshots/ikea-login.webp"><img src="docs/screenshots/ikea-login.webp" width="245" alt="IKEA theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🐹 Marmotte</b><br><a href="docs/screenshots/marmotte-login.webp"><img src="docs/screenshots/marmotte-login.webp" width="245" alt="Marmotte theme: login page"></a></td>
 <td><b>🎧 Spotify</b><br><a href="docs/screenshots/spotify-login.webp"><img src="docs/screenshots/spotify-login.webp" width="245" alt="Spotify theme: login page"></a></td>
 <td><b>📋 Trello</b><br><a href="docs/screenshots/trello-login.webp"><img src="docs/screenshots/trello-login.webp" width="245" alt="Trello theme: login page"></a></td>
-<td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-login.webp"><img src="docs/screenshots/4dminer-login.webp" width="245" alt="4dminer theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🍀 4dminer</b><br><a href="docs/screenshots/4dminer-login.webp"><img src="docs/screenshots/4dminer-login.webp" width="245" alt="4dminer theme: login page"></a></td>
 <td><b>👽 Adminit</b><br><a href="docs/screenshots/adminit-login.webp"><img src="docs/screenshots/adminit-login.webp" width="245" alt="Adminit theme: login page"></a></td>
 <td><b>👍 Facebook</b><br><a href="docs/screenshots/facebook-login.webp"><img src="docs/screenshots/facebook-login.webp" width="245" alt="Facebook theme: login page"></a></td>
-<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Instagram theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>📷 Instagram</b><br><a href="docs/screenshots/instagram-login.webp"><img src="docs/screenshots/instagram-login.webp" width="245" alt="Instagram theme: login page"></a></td>
 <td><b>💼 LinkedIn</b><br><a href="docs/screenshots/linkedin-login.webp"><img src="docs/screenshots/linkedin-login.webp" width="245" alt="LinkedIn theme: login page"></a></td>
 <td><b>🎵 TikTok</b><br><a href="docs/screenshots/tiktok-login.webp"><img src="docs/screenshots/tiktok-login.webp" width="245" alt="TikTok theme: login page"></a></td>
-<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Twitch theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🎮 Twitch</b><br><a href="docs/screenshots/twitch-login.webp"><img src="docs/screenshots/twitch-login.webp" width="245" alt="Twitch theme: login page"></a></td>
 <td><b>💬 WhatsApp</b><br><a href="docs/screenshots/whatsapp-login.webp"><img src="docs/screenshots/whatsapp-login.webp" width="245" alt="WhatsApp theme: login page"></a></td>
 <td><b>✖️ X</b><br><a href="docs/screenshots/x-login.webp"><img src="docs/screenshots/x-login.webp" width="245" alt="X theme: login page"></a></td>
-<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Adminer classic theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🗄️ Adminer classic</b><br><a href="docs/screenshots/classic-login.webp"><img src="docs/screenshots/classic-login.webp" width="245" alt="Adminer classic theme: login page"></a></td>
 <td><b>🪟 AdminerXP</b><br><a href="docs/screenshots/adminerxp-login.webp"><img src="docs/screenshots/adminerxp-login.webp" width="245" alt="AdminerXP theme: login page"></a></td>
 <td><b>📞 BBS</b><br><a href="docs/screenshots/bbs-login.webp"><img src="docs/screenshots/bbs-login.webp" width="245" alt="BBS theme: login page"></a></td>
-<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-login.webp"><img src="docs/screenshots/gameboy-login.webp" width="245" alt="Game Boy theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>👾 Game Boy</b><br><a href="docs/screenshots/gameboy-login.webp"><img src="docs/screenshots/gameboy-login.webp" width="245" alt="Game Boy theme: login page"></a></td>
 <td><b>📠 Minitel</b><br><a href="docs/screenshots/minitel-login.webp"><img src="docs/screenshots/minitel-login.webp" width="245" alt="Minitel theme: login page"></a></td>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Netscape theme: login page"></a></td>
-<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Blueprint theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Blueprint theme: login page"></a></td>
 <td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Matrix theme: login page"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Verre theme: login page"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 </tr>
 </table>
