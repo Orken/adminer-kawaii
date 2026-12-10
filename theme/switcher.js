@@ -136,13 +136,16 @@
     marmotte: {
       label: '🐹 Marmotte',
       group: 'Sites et applis',
-      // carré indigo marqué d'une tête de marmotte, comme le logo de l'en-tête (pas le logo d'Alan)
-      icon: '<rect width="32" height="32" rx="8" fill="#5c59f3"/>' +
-        '<circle cx="9" cy="10" r="3.2" fill="#8a5a3b"/><circle cx="23" cy="10" r="3.2" fill="#8a5a3b"/>' +
-        '<ellipse cx="16" cy="18" rx="10" ry="9" fill="#b07a52"/><ellipse cx="16" cy="21.6" rx="5.4" ry="4" fill="#f6e3cf"/>' +
-        '<circle cx="11.9" cy="16" r="1.3" fill="#2a1a12"/><circle cx="20.1" cy="16" r="1.3" fill="#2a1a12"/>' +
-        '<ellipse cx="16" cy="19.6" rx="1.9" ry="1.3" fill="#3a2418"/>' +
-        '<rect x="14.7" y="22" width="1.3" height="2.5" rx=".4" fill="#fff"/><rect x="16" y="22" width="1.3" height="2.5" rx=".4" fill="#fff"/>'
+      // marmotte violette (celle du logo de l'en-tête) sur un carré indigo clair, pas le logo d'Alan
+      icon: '<defs><clipPath id="mc"><rect width="32" height="32" rx="8"/></clipPath></defs><rect width="32" height="32" rx="8" fill="#d6dbff"/>' +
+        '<g clip-path="url(#mc)">' +
+        '<path d="M5 32c0-6 4-9.5 11-9.5S27 26 27 32z" fill="#4339c9"/><ellipse cx="5.6" cy="13.4" rx="2.3" ry="2.7" fill="#4339c9"/><ellipse cx="26.4" cy="13.4" rx="2.3" ry="2.7" fill="#4339c9"/>' +
+        '<ellipse cx="5.8" cy="13.6" rx="1" ry="1.4" fill="#c7c9ff"/><ellipse cx="26.2" cy="13.6" rx="1" ry="1.4" fill="#c7c9ff"/><path d="M16 3.6c6.4 0 10.4 4.6 10.4 10.6 0 3.6-1.4 6.6-3.6 8.6-1.8 1.6-4 2.4-6.8 2.4s-5-.8-6.8-2.4c-2.2-2-3.6-5-3.6-8.6C5.6 8.2 9.6 3.6 16 3.6z" fill="#5c59f3"/>' +
+        '<path d="M16 3.6c6.4 0 10.4 4.6 10.4 10.6-2.6-3-6.2-4.4-10.4-4.4S8.2 11.2 5.6 14.2C5.6 8.2 9.6 3.6 16 3.6z" fill="#4d49e6"/><path d="M16 15.6c3.8 0 6.6 2.2 6.6 5 0 2.6-2.6 4.4-6.6 4.4s-6.6-1.8-6.6-4.4c0-2.8 2.8-5 6.6-5z" fill="#e1e3ff"/><circle cx="11" cy="13.4" r="1.4" fill="#0c0a66"/>' +
+        '<circle cx="21" cy="13.4" r="1.4" fill="#0c0a66"/><circle cx="11.5" cy="12.9" r=".5" fill="#fff"/><circle cx="21.5" cy="12.9" r=".5" fill="#fff"/>' +
+        '<path d="M14.6 16.7h2.8l-.8 1.6h-1.2z" fill="#0c0a66"/><path d="M16 18.3v1.7" stroke="#0c0a66" stroke-width=".7" stroke-linecap="round"/><path d="M9.2 20.2 4.4 19.4M9.4 21.6 4.8 22.4M22.8 20.2l4.8-.8M22.6 21.6l4.6.8" stroke="#0c0a66" stroke-width=".6" stroke-linecap="round" opacity=".55"/>' +
+        '<rect x="14.2" y="20" width="1.8" height="4.8" rx=".7" fill="#fff" stroke="#8f8df0" stroke-width=".5"/><rect x="16" y="20" width="1.8" height="4.8" rx=".7" fill="#fff" stroke="#8f8df0" stroke-width=".5"/>' +
+        '</g>'
     },
     matrix: {
       label: '💊 Matrix',
