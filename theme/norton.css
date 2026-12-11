@@ -1,0 +1,393 @@
+/* ===== Thème Norton Commander =====
+   Actif quand <html data-theme="norton">. Adminer présenté comme un gestionnaire de fichiers en mode texte à deux
+   panneaux (clin d'œil non officiel : aucun logo, le nom du menu est du simple texte) :
+   - écran bleu, police à chasse fixe, barre de menu cyan en haut : le fil d'Ariane, puis le sélecteur de thème, la
+     déconnexion et l'utilisateur, en noir sur cyan ;
+   - à gauche le panneau des tables, à cadre double cyan : « SQL command » et les actions en lignes, la base, puis les
+     tables en liste de fichiers (en-tête « Name » jaune), le curseur noir sur cyan sur la table ouverte ;
+   - à droite le panneau de la page, même cadre : le titre en jaune, les liens de la table en touches (la courante en
+     curseur), des tableaux à colonnes séparées d'un filet cyan, le curseur au survol, les lignes cochées en jaune ;
+   - en bas, comme sous Norton : la ligne de commande noire et la barre des touches F1–F10 (décor), au-dessus d'elles
+     la barre d'actions collante d'Adminer ;
+   - messages en boîtes grises à ombre portée noire (erreurs en rouge), connexion en boîte de dialogue grise : titre
+     rouge sur le cadre double, champs sur fond bleu, bouton cyan à ombre ; elle n'imite pas une page de connexion réelle.
+   Mobile : barre de menu (bouton du menu, fil d'Ariane), le menu en volet à cadre double ; ni ligne de commande ni
+   barre des touches. Pas de police embarquée : les polices DOS si elles sont installées, sinon la chasse fixe du système. */
+
+:root[data-theme="norton"] {
+  /* palette EGA des 16 couleurs, celles qu'emploie le thème */
+  --blue: #0000aa; --teal: #00aaaa; --cyan: #55ffff; --grey: #aaaaaa; --white: #ffffff; --yellow: #ffff55;
+  --red: #aa0000; --dark-red: #7f0000; --black: #000000; --green: #55ff55; --pink: #ff7777;
+
+  --bg: var(--blue); --surface: var(--blue); --surface-2: var(--black); --text: var(--white); --muted: var(--grey); --border: var(--cyan);
+  --accent: var(--cyan); --on-accent: var(--blue); --accent-text: var(--cyan);
+  --ok: var(--green); --err: var(--pink); --on-err: var(--black);
+  --jush-str: var(--green); --jush-num: var(--yellow); --jush-id: var(--cyan);
+  --shadow: none;
+  color-scheme: dark;
+
+  --radius: 0; --radius-sm: 0; --pill: 0;
+  --fs: 16px; --pad-y: 0; --pad-x: 6px;
+  --font: "Perfect DOS VGA 437", "Px437 IBM VGA8", "DejaVu Sans Mono", Consolas, monospace;
+  --font-heading: var(--font); --font-mono: var(--font);
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--bg); --th-text: var(--yellow);
+  --zebra: var(--bg);
+  --row-hover: var(--teal);
+  --lit: var(--bg);
+  --dim: var(--bg);
+
+  --bar-h: 24px;                                 /* barre de menu */
+  --bot-h: 48px;                                 /* ligne de commande et barre des touches */
+  --side: 320px;                                 /* panneau des tables */
+  --pop: 8px 8px 0 var(--black);                 /* ombre portée des boîtes */
+  --ring: 0 0 0 2px var(--black);                /* filet noir contre l'élément : l'anneau jaune reste lisible sur toute couleur */
+
+  /* pictogrammes (masques, peints dans la couleur du texte) */
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'/%3E%3C/svg%3E");
+  --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  --i-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 14 5-5 5 5'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 7 6-7z' fill='%23fff'/%3E%3C/svg%3E");
+  --menu-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E");
+}
+:root[data-theme="norton"], :root[data-theme="norton"] * { scrollbar-color: var(--cyan) var(--blue); }
+:root[data-theme="norton"] body { font: 400 16px/22px var(--font); }
+/* l'élément qui prend le focus s'arrête sous la barre de menu et l'en-tête collé du tableau */
+:root[data-theme="norton"] { scroll-padding-top: calc(var(--bar-h) + 32px); }
+/* focus clavier : anneau jaune doublé d'un filet noir (lisible sur le bleu, le cyan, le gris et le rouge) */
+:root[data-theme="norton"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; box-shadow: var(--ring); }
+
+/* ---------- Page : titre jaune, liens cyan ---------- */
+:root[data-theme="norton"] h2 { margin: 6px 0 8px; padding: 0 0 2px; border-bottom: 1px solid var(--cyan); color: var(--yellow); font: 700 16px/22px var(--font); }
+:root[data-theme="norton"] h3 { margin: 14px 0 6px; color: var(--yellow); font: 700 16px/22px var(--font); }
+:root[data-theme="norton"] a:is(:link, :visited) { color: var(--cyan); font-weight: 400; }
+:root[data-theme="norton"] a:is(:link, :visited):hover { color: var(--white); text-decoration: underline; }
+:root[data-theme="norton"] code { padding: 0 4px; background: var(--black); color: var(--cyan); font-size: inherit; }
+:root[data-theme="norton"] .time { color: var(--grey); font-size: inherit; }
+:root[data-theme="norton"] hr { border-top: 1px solid var(--cyan); }
+:root[data-theme="norton"] mark { background: var(--yellow); color: var(--black); }
+
+/* ---------- Barre de menu (cyan, en haut) et barres du bas (commande, touches) ---------- */
+:root[data-theme="norton"]::before { content: ""; position: fixed; z-index: 4; top: 0; left: 0; right: 0; height: var(--bar-h); background: var(--teal); }
+:root[data-theme="norton"] body::before, :root[data-theme="norton"] body::after {
+  position: fixed; z-index: 4; left: 0; right: 0; height: 24px; box-sizing: border-box; padding: 0 8px; overflow: hidden; white-space: nowrap; font: 400 16px/24px var(--font);
+}
+:root[data-theme="norton"] body::before { content: "C:\\ADMINER>SELECT * FROM tables_"; bottom: 24px; background: var(--black); color: var(--grey); }
+:root[data-theme="norton"] body::after {
+  content: "1Help 2Menu 3Struct 4Edit 5Clone 6Move 7Create 8Delete 9SQL 10Quit"; bottom: 0; background: var(--teal); color: var(--black);
+  text-align: justify; text-align-last: justify; word-spacing: 0;
+}
+@media not all and (max-width: 800px) {
+  :root[data-theme="norton"] #menu { top: var(--bar-h); bottom: var(--bot-h); width: var(--side); }
+  :root[data-theme="norton"] #content { margin: calc(var(--bar-h) + 2px) 2px calc(var(--bot-h) + 2px) calc(var(--side) + 4px); min-height: calc(100vh - var(--bar-h) - var(--bot-h) - 4px); }
+  :root[data-theme="norton"] #breadcrumb { top: 0; left: 8px; right: 360px; max-width: none; z-index: 5; }
+  :root[data-theme="norton"] .logout { top: 0; height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 8px; z-index: 5; display: flex; align-items: center; gap: 10px; background: none; box-shadow: none; }
+}
+/* fil d'Ariane : du texte noir sur la barre cyan */
+:root[data-theme="norton"] #breadcrumb {
+  height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; background: none;
+  color: var(--black); font: 400 16px/var(--bar-h) var(--font); overflow: clip; text-overflow: ellipsis; white-space: nowrap;
+}
+:root[data-theme="norton"] #breadcrumb a:is(:link, :visited) { color: var(--black); font-weight: 400; }
+:root[data-theme="norton"] #breadcrumb a:is(:link, :visited):hover { background: var(--black); color: var(--teal); text-decoration: none; }
+:root[data-theme="norton"] #breadcrumb input { min-height: 20px; width: 11em; margin-right: 8px; padding: 0 6px; border: 0; border-radius: 0; background: var(--blue); color: var(--white); line-height: 20px; vertical-align: 1px; }
+:root[data-theme="norton"] #breadcrumb input::placeholder { color: var(--grey); opacity: 1; }
+:root[data-theme="norton"] :is(#breadcrumb, .logout, #kawaii-switcher) :where(a, button, input, select):focus-visible { outline-color: var(--black); box-shadow: none; }   /* sur le cyan : anneau noir */
+
+/* utilisateur : l'initiale en cyan sur noir ; déconnexion : du texte noir qui s'inverse au survol */
+:root[data-theme="norton"] .logout span[title=Username] {
+  order: 3; display: inline-block; flex: none; width: 22px; height: 22px; overflow: hidden; white-space: nowrap;
+  background: var(--black); color: var(--cyan); font: 700 0/22px var(--font); text-align: center; cursor: default;
+}
+:root[data-theme="norton"] .logout span[title=Username]::first-letter { font-size: 16px; text-transform: uppercase; }
+:root[data-theme="norton"] .logout #logout { order: 2; min-height: 22px; padding: 0 6px; border: 0; background: none; color: var(--black); font: 400 16px/22px var(--font); box-shadow: none; }
+:root[data-theme="norton"] .logout #logout:hover { background: var(--black); color: var(--teal); box-shadow: none; }
+
+/* sélecteur de thème : sans cadre, noir sur la barre */
+:root[data-theme="norton"] #kawaii-switcher { top: 0; z-index: 5; padding: 0; color: var(--black); font-size: 16px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-theme="norton"] #kawaii-switcher.in-bar { top: auto; margin: 0; }
+:root[data-theme="norton"] #kawaii-switcher button.theme { color: var(--black); font-weight: 400; }
+
+/* ---------- Panneau gauche : titre, actions, base, tables, langue ---------- */
+/* p.links s'efface (display: contents) : ses liens se rangent un à un, la base de données s'intercale après le premier */
+:root[data-theme="norton"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 2px; padding: 0; overflow: hidden;
+  background: var(--bg); border: 4px double var(--cyan); border-radius: 0; box-shadow: none;
+}
+:root[data-theme="norton"] #menu > * { order: 4; }
+:root[data-theme="norton"] #menu > h1 { order: 0; }
+:root[data-theme="norton"] #menu p.links { display: contents; }
+:root[data-theme="norton"] #menu p.links a[href*="sql="] { order: 1; }
+:root[data-theme="norton"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="norton"] #menu p.links a:not([href*="sql="]) { order: 3; }
+:root[data-theme="norton"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="norton"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="norton"] #menu a:hover { background: none; text-decoration: none; }
+
+/* titre du panneau : le nom en capitales, la version discrète */
+:root[data-theme="norton"] #menu h1 { display: flex; align-items: center; gap: 8px; box-sizing: border-box; margin: 0; padding: 0 6px; border: 0; border-bottom: 1px solid var(--cyan); }
+:root[data-theme="norton"] #h1 { display: inline-flex; align-items: center; color: var(--yellow); font: 700 16px/22px var(--font); font-style: normal; text-transform: uppercase; }
+:root[data-theme="norton"] #h1 img { display: none; }
+:root[data-theme="norton"] #menu #h1:hover { color: var(--white); text-decoration: none; }
+:root[data-theme="norton"] #menu .version { color: var(--grey); font: 400 16px/22px var(--font); }
+
+/* actions (SQL command, import, export, création) et tables : des lignes, le curseur noir sur cyan au survol et sur la courante */
+:root[data-theme="norton"] #menu p.links a,
+:root[data-theme="norton"] #tables li {
+  display: flex; align-items: center; height: 22px; box-sizing: border-box; margin: 0; padding: 0 6px; border: 0;
+  border-radius: 0; background: none; color: var(--white); font: 400 16px/22px var(--font); text-align: left; box-shadow: none;
+}
+:root[data-theme="norton"] #menu p.links a::before { content: "►"; flex: none; width: 2ch; margin-right: 6px; color: var(--cyan); }
+:root[data-theme="norton"] #menu p.links a:hover,
+:root[data-theme="norton"] #tables li:hover,
+:root[data-theme="norton"] #menu p.links a.active,
+:root[data-theme="norton"] #tables li:has(a.active) { background: var(--teal); color: var(--black); font-weight: 400; box-shadow: none; }
+:root[data-theme="norton"] #menu p.links :is(a:hover, a.active)::before { color: var(--black); }
+
+/* base de données et langue : libellé gris, liste sur fond noir */
+:root[data-theme="norton"] #menu :is(#dbs, #lang) { margin: 4px 6px; padding: 0; }
+:root[data-theme="norton"] #menu :is(#dbs, #lang) label { display: flex; align-items: center; gap: 8px; color: var(--grey); font-size: 16px; }
+:root[data-theme="norton"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; font-size: 16px; }
+:root[data-theme="norton"] #menu #lang { position: static; margin: 4px 6px 4px; }
+
+/* tables : en-tête « Name » jaune sous un filet cyan, noms en liste de fichiers */
+:root[data-theme="norton"] #tables { flex: 1 1 auto; min-height: 0; margin: 6px 0 0; padding: 0; overflow: auto; }
+:root[data-theme="norton"] #tables::before {
+  position: sticky; top: 0; z-index: 1; margin: 0; padding: 0 6px; background: var(--bg); border-top: 1px solid var(--cyan); border-bottom: 1px solid var(--cyan); color: var(--yellow); font: 400 16px/22px var(--font); letter-spacing: 0; text-transform: none; content: "Name";
+}
+:root[data-theme="norton"] #tables :is(a.structure, a.view) { padding: 0; color: inherit; font-weight: inherit; }
+:root[data-theme="norton"] #menu #tables :is(a.structure, a.view):hover { background: none; color: inherit; }
+:root[data-theme="norton"] #tables :is(a.structure, a.view)::before { content: none; }
+:root[data-theme="norton"] #tables a.select { width: 22px; height: 22px; margin: 0; line-height: 22px; border-radius: 0; background-color: transparent; }
+:root[data-theme="norton"] #tables a.select::before {
+  content: ""; display: inline-block; width: 16px; height: 16px; vertical-align: middle;
+  background-color: var(--cyan); mask: var(--i-list) center / 16px no-repeat;
+}
+:root[data-theme="norton"] #tables :is(li:hover, li:has(a.active)) a.select::before { background-color: var(--black); }
+:root[data-theme="norton"] #menu #tables a.select:hover { background-color: var(--black); }
+:root[data-theme="norton"] #menu #tables li:hover a.select:hover::before { background-color: var(--teal); }
+:root[data-theme="norton"] #menu .message { margin: 4px 6px 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--grey); }
+
+/* ---------- Panneau droit : la page ---------- */
+:root[data-theme="norton"] #content { box-sizing: border-box; padding: 0 16px 12px; background: var(--bg); border: 4px double var(--cyan); --content-end: 16px; }
+
+/* liens d'action : boîtes-boutons cyan à ombre ; quand l'un est la page courante, une rangée de touches, la courante en curseur */
+:root[data-theme="norton"] #content .links { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 6px 0; }
+:root[data-theme="norton"] #content .links a {
+  margin: 0; padding: 0 10px; border: 0; border-radius: 0; background: var(--teal);
+  color: var(--black); font: 400 16px/22px var(--font); box-shadow: 3px 3px 0 var(--black);
+}
+:root[data-theme="norton"] #content .links a:hover { background: var(--white); color: var(--black); text-decoration: none; }
+:root[data-theme="norton"] #content .links:has(a.active) {
+  flex-wrap: nowrap; gap: 0; margin: 4px 0 6px; padding: 0; border-bottom: 1px solid var(--cyan); overflow-x: auto; scrollbar-width: none;
+  contain: inline-size;   /* les touches défilent dans la barre : sans quoi la page (min-width: fit-content chez Adminer) s'élargit à leur mesure */
+}
+:root[data-theme="norton"] #content .links:has(a.active) a { flex: none; padding: 0 12px; background: none; color: var(--cyan); box-shadow: none; }
+:root[data-theme="norton"] #content .links:has(a.active) a:hover { background: var(--white); color: var(--black); }
+:root[data-theme="norton"] #content .links:has(a.active) a.active { background: var(--teal); color: var(--black); }
+:root[data-theme="norton"] #content .links:has(a.active) a:focus-visible { outline-offset: -4px; box-shadow: none; }   /* la barre défile et rognerait l'anneau */
+
+/* ---------- Tableaux : colonnes séparées d'un filet cyan, comme une liste de fichiers ---------- */
+:root[data-theme="norton"] table { --table-r: 0px; --table-bw: 0px; background: var(--bg); box-shadow: none; }
+:root[data-theme="norton"] :is(th, td) { padding: 0 6px; border: 0; border-inline-end: 1px solid var(--cyan); line-height: 22px; }
+:root[data-theme="norton"] :is(th, td):last-child { border-inline-end: 0; }
+:root[data-theme="norton"] thead { top: var(--bar-h); z-index: 3; }   /* collé sous la barre de menu, au-dessus de la ligne survolée */
+:root[data-theme="norton"] thead :is(th, td, td.hover) { height: 24px; border-bottom: 1px solid var(--cyan); color: var(--yellow); font: 400 16px/22px var(--font); white-space: nowrap; }
+:root[data-theme="norton"] thead th .column { border: 1px solid var(--cyan); border-radius: 0; background: var(--black); box-shadow: var(--pop); }
+:root[data-theme="norton"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--teal); color: var(--black); }
+:root[data-theme="norton"] .odds tbody tr { background: transparent; }   /* Adminer zèbre les lignes en #f5f5f5 */
+:root[data-theme="norton"] .checkable tbody td { height: 22px; padding-block: 0; }
+/* ligne cochée : jaune (comme un fichier marqué par Inser) ; curseur au survol : noir sur cyan, liens et textes grisés compris */
+:root[data-theme="norton"].js .checkable .checked :is(td, th, td.hover) { background: var(--bg); color: var(--yellow); }
+:root[data-theme="norton"].js .checkable .checked :is(td, th, td.hover) a:is(:link, :visited) { color: var(--yellow); }
+:root[data-theme="norton"] .checkable tbody tr:hover :is(td, th, td.hover),
+:root[data-theme="norton"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--teal); color: var(--black); }
+:root[data-theme="norton"] .checkable tbody tr:hover :is(a:link, a:visited, i, .null, .time),
+:root[data-theme="norton"].js .checkable .checked:hover a:is(:link, :visited) { color: var(--black); }
+/* case à cocher en tête de ligne, crayon « edit » à sa droite */
+:root[data-theme="norton"] :is(td, th).check { width: 1%; padding-inline: 6px 4px; text-align: start; }
+:root[data-theme="norton"] td.check:has(a.edit) { padding-inline-end: 30px; }
+:root[data-theme="norton"] td.check a.edit { position: absolute; top: 50%; right: 4px; width: 22px; height: 22px; margin-top: -11px; font-size: 0; }
+:root[data-theme="norton"] td.check a.edit::before { content: ""; position: absolute; inset: 3px; background-color: var(--cyan); mask: var(--i-pencil) center / 16px no-repeat; }
+:root[data-theme="norton"] .checkable tr:hover td.check a.edit::before { background-color: var(--black); }
+
+/* ---------- Filtres de la page « Sélectionner » : boîtes à filet cyan ---------- */
+/* (seul #form est envoyé en GET, d'où :not([method])) */
+:root[data-theme="norton"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 6px; }
+:root[data-theme="norton"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="norton"] form#form:not([method]) > fieldset:not(:has(> legend a)) {
+  display: flex; align-items: center; gap: 8px; height: 26px; box-sizing: border-box; padding: 0 3px 0 8px;
+  border: 1px solid var(--cyan); background: none;
+}
+:root[data-theme="norton"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--white); font: 400 16px/22px var(--font); }
+:root[data-theme="norton"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5em; min-width: 0; min-height: 20px; padding: 0 6px; border: 0; background: var(--black); }
+/* fieldset « Action » : le bouton seul (titre lu par les lecteurs d'écran) */
+:root[data-theme="norton"] form#form:not([method]) > fieldset:has(input[type=submit]) { padding: 0; border: 0; }
+:root[data-theme="norton"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : filet cyan simple ; repliées, une boîte-bouton ; ouvertes, titre jaune ---------- */
+:root[data-theme="norton"] fieldset { padding: 4px 10px 8px; border: 1px solid var(--cyan); border-radius: 0; background: var(--bg); box-shadow: none; }
+:root[data-theme="norton"] legend { padding: 0 6px; background: var(--bg); border-radius: 0; color: var(--yellow); font: 400 16px/22px var(--font); }
+:root[data-theme="norton"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 4px; vertical-align: -3px;
+  background-color: currentColor; mask: var(--i-up) center / 16px no-repeat;
+}
+:root[data-theme="norton"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border: 0; background: var(--teal); box-shadow: 3px 3px 0 var(--black); transition: none; }
+:root[data-theme="norton"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 8px; color: var(--black); font-weight: 400; line-height: 22px; }
+:root[data-theme="norton"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="norton"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { mask-image: var(--i-down); }
+:root[data-theme="norton"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--white); transform: none; }
+:root[data-theme="norton"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--black); text-decoration: none; }
+:root[data-theme="norton"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 6px; background: var(--bg); }
+:root[data-theme="norton"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="norton"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--yellow); }
+:root[data-theme="norton"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* pied collant (actions, pagination) : bandeau bleu à filet cyan, au-dessus des barres du bas ; groupes séparés par un trait */
+:root[data-theme="norton"] .footer { bottom: var(--bot-h); margin: 12px -16px 0; }
+:root[data-theme="norton"] .footer > div { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--cyan); }
+:root[data-theme="norton"] .footer fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0 12px; border: 0; border-inline-start: 1px solid var(--cyan); background: none; }
+:root[data-theme="norton"] .footer fieldset:first-child { border-inline-start: 0; padding-inline-start: 0; }
+:root[data-theme="norton"] .footer fieldset > legend { float: left; margin: 0; padding: 0; background: none; color: var(--grey); font-weight: 400; }
+:root[data-theme="norton"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:root[data-theme="norton"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { border-inline-start: 1px solid var(--cyan); }
+:root[data-theme="norton"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { background: none; box-shadow: none; }
+:root[data-theme="norton"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 8px; background: var(--teal); color: var(--black); }
+:root[data-theme="norton"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend a { line-height: 22px; }
+
+/* ---------- Formulaires : champs noirs à filet cyan, cases cyan ---------- */
+:root[data-theme="norton"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="norton"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 24px; padding: 0 6px; border: 1px solid var(--cyan); border-radius: 0; background-color: var(--black);
+  color: var(--white); line-height: 22px; box-shadow: none;
+}
+:root[data-theme="norton"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):hover { border-color: var(--white); }
+:root[data-theme="norton"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):focus { border-color: var(--yellow); box-shadow: none; }
+:root[data-theme="norton"] :is(input, select, textarea):disabled { border-color: var(--grey); color: var(--grey); background-color: var(--bg); }
+:root[data-theme="norton"] select:not([multiple]) { appearance: none; padding-right: 26px; background: var(--chev) right 2px center / 20px no-repeat, var(--black); }
+/* autocomplétion de l'éditeur SQL (liste ouverte) : boîte grise à ombre, sans chevron */
+:root[data-theme="norton"] select.jush-autocomplete { padding: 2px 0; border: 0; background: var(--grey); color: var(--black); box-shadow: var(--pop); }
+:root[data-theme="norton"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 16px; height: 16px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -3px;
+  border: 2px solid var(--cyan); border-radius: 0; background: var(--bg); cursor: pointer;
+}
+:root[data-theme="norton"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="norton"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--white); }
+:root[data-theme="norton"] input[type=checkbox]:checked { background: var(--check) center / 12px no-repeat, var(--cyan); }
+:root[data-theme="norton"] input[type=checkbox]:indeterminate { background: linear-gradient(var(--blue), var(--blue)) center / 8px 2px no-repeat, var(--cyan); }
+:root[data-theme="norton"] input[type=radio]:checked { background: radial-gradient(circle, var(--cyan) 0 3px, var(--bg) 3.5px); }
+:root[data-theme="norton"] input:is([type=checkbox], [type=radio]):disabled { border-color: var(--grey); background-color: transparent; cursor: default; }
+
+/* boutons : boîtes cyan à ombre noire ; action principale en jaune, suppressions en rouge */
+:root[data-theme="norton"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 24px; padding: 0 12px; border: 0; border-radius: 0; background: var(--teal); color: var(--black);
+  font: 400 16px/24px var(--font); box-shadow: 3px 3px 0 var(--black);
+}
+:root[data-theme="norton"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--white); box-shadow: 3px 3px 0 var(--black); transform: none; filter: none; }
+:root[data-theme="norton"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--cyan); box-shadow: none; transform: translate(3px, 3px); }
+:root[data-theme="norton"] input.default[type=submit] { background: var(--yellow); }
+:root[data-theme="norton"] input.default[type=submit]:hover { background: var(--white); }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="norton"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--red); color: var(--white); }
+:root[data-theme="norton"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--white); color: var(--red); }
+:root[data-theme="norton"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="norton"] :is(input[type=submit], input[type=button]):disabled:hover { background: var(--bg); color: var(--grey); box-shadow: inset 0 0 0 1px var(--grey); cursor: default; transform: none; }
+
+/* ---------- Messages : boîtes grises à cadre double blanc et ombre noire (erreurs en rouge) ---------- */
+:root[data-theme="norton"] :is(#content .message, .error) {
+  width: fit-content; max-width: calc(100% - 12px); box-sizing: border-box; margin: 10px 12px 16px 0; padding: 6px 16px;
+  border: 4px double var(--white); border-radius: 0; box-shadow: var(--pop); font-weight: 400;
+}
+:root[data-theme="norton"] #content .message { background: var(--grey); color: var(--black); }
+:root[data-theme="norton"] .error { background: var(--red); color: var(--white); }
+:root[data-theme="norton"] #content .message a:is(:link, :visited) { color: var(--black); text-decoration: underline; }
+:root[data-theme="norton"] #content .message a:is(:link, :visited):hover { background: var(--black); color: var(--grey); }
+:root[data-theme="norton"] .error a:is(:link, :visited) { color: var(--white); text-decoration: underline; }
+:root[data-theme="norton"] #content .message :is(code, .time) { background: none; color: var(--black); }
+:root[data-theme="norton"] :is(#content .message, .error) :where(a):focus-visible { outline-color: var(--black); box-shadow: none; }   /* sur le gris et le rouge : anneau noir */
+
+/* bulle d'aide (fonctions SQL) : boîte grise à ombre */
+:root[data-theme="norton"] #help { padding: 4px 10px; border: 2px solid var(--white); border-radius: 0; background: var(--grey); color: var(--black); box-shadow: var(--pop); }
+
+/* éditeur SQL : zone noire à filet cyan */
+:root[data-theme="norton"] pre.jush { padding: 4px 8px; border-radius: 0; background: var(--black); }
+:root[data-theme="norton"] [contenteditable].jush { background: var(--black); box-shadow: inset 0 0 0 1px var(--cyan); }
+:root[data-theme="norton"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--yellow); outline: none; }   /* le filet jaune fait office d'anneau */
+
+/* ---------- Schéma de la base : tables en fenêtres à filet cyan ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="norton"] #schema { margin-bottom: 24px; }
+:root[data-theme="norton"] #schema .table { padding: 0 6px 4px; border: 1px solid var(--cyan); border-radius: 0; background: var(--bg); box-shadow: 3px 3px 0 var(--black); line-height: 1.25; }
+:root[data-theme="norton"] #schema .table a:first-child { color: var(--yellow); font-weight: 400; }
+
+/* ---------- Page de connexion : une boîte de dialogue grise ---------- */
+/* Repérée par le champ mot de passe. Sur le fond bleu, entre la barre de menu et les barres du bas, une boîte grise à
+   cadre double blanc et ombre noire : le titre rouge posé sur le cadre, les champs sur fond bleu, le bouton cyan à
+   ombre. Le nom du menu va dans la barre cyan, en haut à gauche ; la langue sous la boîte. */
+:root[data-theme="norton"]:has(input[name="auth[password]"]) body { display: grid; grid-template-columns: min(560px, 100%); justify-content: center; align-content: start; min-height: 100vh; box-sizing: border-box; margin: 0; padding: 96px 16px 80px; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; min-height: 0; margin: 0 12px 12px 0 !important; padding: 26px 30px 24px;
+  background: var(--grey); color: var(--black); border: 4px double var(--white); box-shadow: var(--pop);
+}
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content > h2 {
+  position: absolute; top: -17px; left: 50%; transform: translateX(-50%); margin: 0; padding: 0 10px; border: 0;
+  background: var(--grey); color: var(--dark-red); font: 700 16px/26px var(--font);
+}
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content > h2::before { content: none; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content::before { content: "Which database do you want to open?"; display: block; margin-bottom: 12px; text-align: center; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content .error { margin: 0 8px 14px 0; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) table.layout { width: 100%; margin: 0; border-collapse: collapse; background: none; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) table.layout :is(th, td) { height: 36px; padding: 0; border: 0; background: none; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) table.layout th { width: 1%; padding-right: 16px; color: var(--black); font: 400 16px/22px var(--font); text-align: left; white-space: nowrap; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  width: 100%; min-height: 26px; padding: 0 8px; border: 0; background-color: var(--blue); color: var(--white); font-size: 16px;
+}
+:root[data-theme="norton"]:has(input[name="auth[password]"]) table.layout select:not([multiple]) { width: 100%; background: var(--chev) right 2px center / 20px no-repeat, var(--blue); }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) table.layout :is(input, select):focus { background-color: var(--black); }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) :where(a, button, summary, input, select, textarea):focus-visible { outline-color: var(--black); box-shadow: none; }   /* sur le gris : anneau noir */
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; margin: 18px 0 0; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content form > p label { color: var(--black); cursor: pointer; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content form > p input[type=checkbox] { border-color: var(--black); background: var(--grey); }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #content form > p input[type=checkbox]:checked { border-color: var(--black); background: var(--check) center / 12px no-repeat, var(--black); }
+/* nom du menu dans la barre cyan, langue sous la boîte */
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; overflow: visible; background: none; border: 0; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menu h1 { position: fixed; z-index: 5; top: 0; left: 0; height: var(--bar-h); padding: 0 8px; border: 0; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #h1, :root[data-theme="norton"]:has(input[name="auth[password]"]) #menu #h1:hover { color: var(--black); }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menu .version { color: var(--black); }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menu #lang { margin: 20px 0 0; justify-content: center; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menu #lang label { justify-content: center; color: var(--white); }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menu #lang select { flex: none; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : barre de menu, menu en volet ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="norton"] body::before, :root[data-theme="norton"] body::after { display: none; }
+  :root[data-theme="norton"] { --bot-h: 0px; }
+  :root[data-theme="norton"] #content { margin: calc(var(--bar-h) + 2px) 2px 2px; margin-inline-start: 2px !important; padding: 0 10px 12px; --content-end: 10px; }
+  :root[data-theme="norton"] .footer { margin-inline: -10px; }
+  :root[data-theme="norton"] .footer > div { padding-inline: 10px; }
+  :root[data-theme="norton"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
+  :root[data-theme="norton"] #breadcrumb { top: 0; left: 40px !important; right: 4px; z-index: 5; }
+  :root[data-theme="norton"].js #menuopen { top: 0; left: 4px; z-index: 5; }
+  :root[data-theme="norton"] #menuopen button.icon { width: 32px; height: 24px; border-radius: 0; background: var(--menu-img) center / 20px no-repeat transparent; }
+  :root[data-theme="norton"] #menuopen button.icon:hover { background-color: var(--white); }
+  /* volet à cadre double sous la barre (le bouton du menu reste à portée pour le refermer) */
+  :root[data-theme="norton"].js #foot:not(.foot) {
+    top: calc(var(--bar-h) + 2px); z-index: 6; width: min(320px, calc(100% - 40px)); padding: 0 0 6px;   /* devant l'en-tête collant des tableaux */
+    background: var(--bg); border: 4px double var(--cyan); box-shadow: var(--pop);
+  }
+  :root[data-theme="norton"] #menu { position: static; min-width: 0; width: auto; margin: 0; border: 0; overflow: visible; }
+  :root[data-theme="norton"].js #foot .logout { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 2px 6px; background: var(--teal); box-shadow: none; }
+  :root[data-theme="norton"]:has(input[name="auth[password]"]) body { padding: 64px 12px 24px; }
+  :root[data-theme="norton"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="norton"]:has(input[name="auth[password]"]) #content { margin: 0 8px 12px 0 !important; padding: 26px 16px 20px; }
+  :root[data-theme="norton"]:has(input[name="auth[password]"]) #menu h1 { left: 0; }
+}

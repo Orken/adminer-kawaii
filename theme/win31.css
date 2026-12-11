@@ -1,0 +1,423 @@
+/* ===== Thème Windows 3.1 =====
+   Actif quand <html data-theme="win31">. Adminer présenté comme le Gestionnaire de fichiers de Windows 3.1 (clin d'œil non
+   officiel : ni drapeau ni logo de Microsoft, le « logo » est un lecteur de disque) :
+   - bureau gris ; en haut une barre de menu blanche (File, Database…, décor) avec la déconnexion et l'utilisateur à droite,
+     puis une barre de lecteurs : le fil d'Ariane dans un champ en creux ;
+   - à gauche une fenêtre « Tables » à barre de titre bleu marine (case du menu système, bouton ▲) : le logo, les actions
+     en boutons à relief, la base, puis les tables en dossiers jaunes dans un volet blanc en creux (la table ouverte en
+     dossier ouvert, sur fond marine) ;
+   - à droite la fenêtre « Adminer », cadre gris biseauté, client blanc : liens de la page en boutons à relief (le courant
+     enfoncé), tableaux en liste de Gestionnaire (en-têtes en boutons, ligne cochée marine), groupes à filet gravé, champs
+     en creux, cases à croix, boutons à relief dont le bouton par défaut au cadre épais, pied collant en barre d'état ;
+   - succès et erreurs en boîtes de dialogue grises (pastille « i » ou « ! ») ; connexion en boîte de dialogue « Login »
+     centrée sur le bureau (pastille « ? », champs en creux, bouton Login par défaut) ; elle n'imite aucune page réelle.
+   Mobile : barre du haut (bouton du menu, fil d'Ariane), le menu en tiroir, la page en fenêtre pleine largeur.
+   Pas de police embarquée : MS Sans Serif ou Arial si elles sont installées. */
+
+:root[data-theme="win31"] {
+  /* palette Windows 3.1 */
+  --face: #c0c0c0; --hi: #ffffff; --shade: #808080; --ink: #000000; --navy: #000080; --yellow: #ffff00;
+  --bg: #c0c0c0; --surface: #ffffff; --surface-2: #c0c0c0; --text: #000000; --muted: #404040; --border: #808080;
+  --accent: #000080; --on-accent: #ffffff; --accent-text: #000080;
+  --ok: #006400; --err: #a00000; --on-err: #ffffff;
+  --jush-str: #006400; --jush-num: #800000; --jush-id: #000080;
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 0px; --radius-sm: 0px; --pill: 0px;
+  --fs: 12px; --pad-y: 2px; --pad-x: 6px;
+  --font: "MS Sans Serif", "Microsoft Sans Serif", Arial, "Liberation Sans", Helvetica, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: "Courier New", "Liberation Mono", Courier, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--face); --th-text: var(--ink);
+  --zebra: var(--surface);
+  --row-hover: var(--surface);
+  --lit: var(--surface);
+  --dim: var(--face);
+
+  /* relief : un bouton (filet noir autour), un champ en creux */
+  --raise: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--shade);
+  --press: inset 1px 1px 0 var(--shade);
+  --sunk: inset 1px 1px 0 var(--ink);
+  --top: 60px;                                   /* haut des fenêtres (menu + lecteurs) */
+  --side: 244px;                                 /* fenêtre des tables */
+  --gut: 17px; --pt: 36px;                       /* marges de la page : cadre (5px) + 12px ; haut : barre de titre comprise */
+  --content-end: 12px;
+
+  /* pictogrammes dessinés (couleurs fixes, comme les icônes de l'époque) */
+  --sys-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='.5' y='.5' width='19' height='19' fill='%23c0c0c0' stroke='%23000'/%3E%3Cpath d='M1.5 18.5V1.5H18.5' fill='none' stroke='%23fff'/%3E%3Cpath d='M18.5 2V18.5H2' fill='none' stroke='%23808080'/%3E%3Crect x='4.5' y='8.5' width='11' height='3' fill='%23c0c0c0' stroke='%23000'/%3E%3C/svg%3E");
+  --up-btn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='.5' y='.5' width='19' height='19' fill='%23c0c0c0' stroke='%23000'/%3E%3Cpath d='M1.5 18.5V1.5H18.5' fill='none' stroke='%23fff'/%3E%3Cpath d='M18.5 2V18.5H2' fill='none' stroke='%23808080'/%3E%3Cpath d='M10 6.5 15 12.5H5z' fill='%23000'/%3E%3C/svg%3E");
+  --folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M.5 2.5h5.5l1.5 1.5h8v9.5H.5z' fill='%23ffff00' stroke='%23000'/%3E%3C/svg%3E");
+  --folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M.5 2.5h5.5l1.5 1.5h8v9.5H.5z' fill='%23808000' stroke='%23000'/%3E%3Cpath d='M3.5 6.5h12l-2 7H1.5z' fill='%23ffff00' stroke='%23000'/%3E%3C/svg%3E");
+  --drive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Crect x='.5' y='4.5' width='17' height='9' fill='%23c0c0c0' stroke='%23000'/%3E%3Cpath d='M1.5 12.5v-7h15' fill='none' stroke='%23fff'/%3E%3Crect x='3' y='9' width='6' height='2' fill='%23000'/%3E%3Ccircle cx='14' cy='10' r='1' fill='%23008000'/%3E%3C/svg%3E");
+  --combo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 18'%3E%3Crect x='.5' y='.5' width='16' height='17' fill='%23c0c0c0' stroke='%23000'/%3E%3Cpath d='M1.5 16.5V1.5H15.5' fill='none' stroke='%23fff'/%3E%3Cpath d='M15.5 2V16.5H2' fill='none' stroke='%23808080'/%3E%3Cpath d='M4.5 7.5h8l-4 4.5z' fill='%23000'/%3E%3C/svg%3E");
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M3 3l7 7M10 3l-7 7' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
+  --burger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E");
+  /* pictogrammes (masques, peints dans la couleur du texte) */
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'/%3E%3C/svg%3E");
+  --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1'/%3E%3C/svg%3E");
+  --i-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 14 5-5 5 5'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+
+/* ---------- Bureau, texte, poignées de défilement ---------- */
+:root[data-theme="win31"], :root[data-theme="win31"] * { scrollbar-color: #6b6b6b #e4e4e4; scrollbar-width: auto; }
+:root[data-theme="win31"] body { font: 400 12px/16px var(--font); }
+/* focus clavier : rectangle pointillé noir comme à l'époque (blanc sur le marine) */
+:root[data-theme="win31"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 1px dotted var(--ink); outline-offset: 1px; }
+:root[data-theme="win31"] :where(.checked, #tables li:has(a.active)) :where(a, input):focus-visible { outline-color: var(--hi); }
+
+:root[data-theme="win31"] h2 { margin: 4px 0 10px; padding: 0; color: var(--ink); font: 700 14px/18px var(--font-heading); }
+:root[data-theme="win31"] h3 { margin: 14px 0 6px; color: var(--ink); font: 700 12px/16px var(--font-heading); }
+:root[data-theme="win31"] a:is(:link, :visited) { color: var(--accent-text); font-weight: 400; text-decoration: underline; }
+:root[data-theme="win31"] a:is(:link, :visited):hover { color: var(--accent-text); text-decoration: underline; }
+:root[data-theme="win31"] code { padding: 0 2px; background: none; color: var(--ink); font-size: 12px; }
+:root[data-theme="win31"] .time { color: var(--muted); font-size: 11px; }
+:root[data-theme="win31"] hr { border: 0; border-top: 1px solid var(--shade); box-shadow: 0 1px 0 var(--hi); }
+:root[data-theme="win31"] mark { background: var(--yellow); color: var(--ink); }
+
+/* ---------- Barre du haut (écran large) : menu et lecteurs ---------- */
+:root[data-theme="win31"] body::before {
+  content: "File      Database      Table      View      Options      Help"; white-space: pre;
+  position: absolute; top: 0; left: 0; right: 0; height: var(--top); box-sizing: border-box; padding: 0 12px; z-index: 0;
+  background: linear-gradient(var(--hi), var(--hi)) 0 0 / 100% 23px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 23px / 100% 1px no-repeat, var(--face);
+  color: var(--ink); font: 400 12px/23px var(--font);
+}
+@media not all and (max-width: 800px) {
+  :root[data-theme="win31"] #menu { top: var(--top); left: 8px; bottom: 8px; width: var(--side); height: auto; }
+  :root[data-theme="win31"] #content { margin: var(--top) 8px 8px calc(var(--side) + 16px); min-height: calc(100vh - var(--top) - 8px); }
+  :root[data-theme="win31"] #breadcrumb { top: 29px; left: 8px; right: 8px; }
+  :root[data-theme="win31"] .logout {
+    top: 0; height: 23px; box-sizing: border-box; margin: 0; padding: 0 10px 0 8px; z-index: 1;
+    display: flex; align-items: center; gap: 12px; background: none; box-shadow: none;
+  }
+}
+/* fil d'Ariane : champ en creux dans la barre des lecteurs */
+:root[data-theme="win31"] #breadcrumb {
+  height: 24px; box-sizing: border-box; margin: 0; padding: 0 6px; z-index: 1; border: 1px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); border-radius: 0;
+  background: var(--surface); box-shadow: var(--sunk); color: var(--ink); font: 400 12px/22px var(--font); overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="win31"] #breadcrumb a:is(:link, :visited) { color: var(--accent-text); }
+:root[data-theme="win31"] #breadcrumb :is(input, button) { line-height: 16px; }
+:root[data-theme="win31"] .logout span[title=Username] { order: 3; color: var(--ink); font: 400 12px/16px var(--font); }
+:root[data-theme="win31"] .logout #logout {
+  order: 2; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink); font: 400 12px/16px var(--font);
+}
+:root[data-theme="win31"] .logout #logout:hover { background: var(--navy); color: var(--hi); box-shadow: none; }
+/* sélecteur de thème : sans cadre, dans la barre de menu */
+:root[data-theme="win31"] #kawaii-switcher { top: 1px; padding: 0; font-size: 12px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-theme="win31"] #kawaii-switcher.in-bar { top: auto; margin: 0; }
+:root[data-theme="win31"] #kawaii-switcher button.theme { font-weight: 400; }
+
+/* ---------- Fenêtres : cadre biseauté, barre de titre marine (décor : case système à gauche, ▲ à droite) ---------- */
+/* la barre de la fenêtre des tables est posée en haut du cadre (#menu est fixe) ; celle de la page est un bloc en tête
+   du contenu, tiré sur les bords du cadre (#content ne peut pas être positionné : le fil d'Ariane s'y accrocherait) */
+:root[data-theme="win31"] :is(#menu, #content)::before {
+  content: "Adminer"; z-index: 1; height: 20px; box-sizing: border-box; padding: 0 24px;
+  background: var(--sys-box) left center / 20px 20px no-repeat, var(--up-btn) right center / 20px 20px no-repeat, var(--navy);
+  color: var(--hi); font: 700 12px/20px var(--font); text-align: center; white-space: nowrap; overflow: hidden;
+}
+:root[data-theme="win31"] #menu::before { content: "Tables"; position: absolute; left: 4px; right: 4px; top: 4px; }
+:root[data-theme="win31"] #content::before { display: block; margin: calc(4px - var(--pt)) calc(4px - var(--gut)) 12px; }
+:root[data-theme="win31"] :is(#menu, #content) {
+  box-sizing: border-box; border: 1px solid var(--ink); border-radius: 0; box-shadow: var(--raise); background-color: var(--face);
+}
+
+/* ---------- Fenêtre des tables ---------- */
+/* p.links s'efface (display: contents) : ses liens se rangent un à un, la base de données s'intercale après le premier */
+:root[data-theme="win31"] #menu { position: fixed; display: flex; flex-direction: column; margin: 0; padding: 28px 0 8px; }
+:root[data-theme="win31"] #menu > * { order: 4; }
+:root[data-theme="win31"] #menu > h1 { order: 0; }
+:root[data-theme="win31"] #menu p.links { display: contents; }
+:root[data-theme="win31"] #menu p.links a[href*="sql="] { order: 1; }
+:root[data-theme="win31"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="win31"] #menu p.links a:not([href*="sql="]) { order: 3; }
+:root[data-theme="win31"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="win31"] #menu :is(p, #dbs, #logins) { border: 0; }
+:root[data-theme="win31"] #menu a:hover { background: none; text-decoration: none; }
+
+/* logo : un lecteur de disque et le nom, en gras */
+:root[data-theme="win31"] #menu h1 { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 8px 6px; border: 0; }
+:root[data-theme="win31"] #h1 { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font: 700 12px/16px var(--font-heading); font-style: normal; text-decoration: none; }
+:root[data-theme="win31"] #h1 img { display: none; }
+:root[data-theme="win31"] #h1::before { content: ""; width: 18px; height: 16px; background: var(--drive) center / 18px 16px no-repeat; }
+:root[data-theme="win31"] #menu #h1:hover { color: var(--ink); }
+:root[data-theme="win31"] #menu .version { margin-left: 2px; color: var(--muted); font: 400 11px/16px var(--font); }
+
+/* actions (SQL command, import, export, création) : boutons à relief ; la page courante est enfoncée */
+:root[data-theme="win31"] #menu p.links a {
+  display: block; height: 24px; box-sizing: border-box; margin: 2px 8px; padding: 0 8px; border: 1px solid var(--ink); border-radius: 0;
+  background: var(--face); box-shadow: var(--raise); color: var(--ink); font: 400 12px/22px var(--font); text-align: center; text-decoration: none;
+}
+:root[data-theme="win31"] #menu p.links a:active,
+:root[data-theme="win31"] #menu p.links a.active { background: var(--face); box-shadow: var(--press); }
+:root[data-theme="win31"] #menu p.links a.active { font-weight: 700; }
+:root[data-theme="win31"] #menu p.links a:focus-visible { outline-offset: -5px; }
+
+/* base de données : libellé et liste déroulante */
+:root[data-theme="win31"] #menu :is(#dbs, #lang) { margin: 6px 8px; padding: 0; }
+:root[data-theme="win31"] #menu :is(#dbs, #lang) label { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: 12px; }
+:root[data-theme="win31"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; }
+:root[data-theme="win31"] #menu #lang { position: static; margin: 6px 8px 0; }
+
+/* tables : un volet blanc en creux, un dossier jaune par table, le dossier ouvert sur fond marine */
+:root[data-theme="win31"] #tables {
+  margin: 6px 8px; padding: 2px 0; border: 1px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); background: var(--surface); box-shadow: var(--sunk);
+}
+:root[data-theme="win31"] #tables::before { content: none; }
+:root[data-theme="win31"] #tables li { margin: 0; padding: 0 2px 0 4px; height: 20px; border: 0; border-radius: 0; background: none; color: var(--ink); font: 400 12px/20px var(--font); box-shadow: none; }
+:root[data-theme="win31"] #tables li:hover { background: none; }
+:root[data-theme="win31"] #tables li:has(a.active) { background: var(--navy); color: var(--hi); box-shadow: none; }
+:root[data-theme="win31"] #tables :is(a.structure, a.view) { padding: 0; background: none; color: inherit; font-weight: 400; text-decoration: none; }
+:root[data-theme="win31"] #menu #tables :is(a.structure, a.view):hover { background: none; color: inherit; }
+:root[data-theme="win31"] #tables :is(a.structure, a.view)::before {
+  content: ""; display: inline-block; width: 16px; height: 14px; margin-right: 6px; vertical-align: -3px; color: inherit;
+  background: var(--folder) center / 16px 14px no-repeat;
+}
+:root[data-theme="win31"] #tables li:has(a.active) :is(a.structure, a.view)::before { background-image: var(--folder-open); }
+:root[data-theme="win31"] #tables a.view { font-style: italic; }
+:root[data-theme="win31"] #tables a.select { width: 18px; height: 18px; margin: 0; line-height: 18px; border-radius: 0; background-color: transparent; }
+:root[data-theme="win31"] #tables a.select::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; vertical-align: middle;
+  background-color: currentColor; mask: var(--i-list) center / 12px no-repeat;
+}
+:root[data-theme="win31"] #menu #tables a.select:hover { background-color: var(--shade); color: var(--hi); }
+:root[data-theme="win31"] #menu .message { margin: 4px 8px 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink); }
+
+/* ---------- Fenêtre de la page : cadre gris biseauté, client blanc ---------- */
+:root[data-theme="win31"] #content {
+  padding: var(--pt) var(--gut) 17px; --content-end: 12px;
+  background:
+    linear-gradient(var(--navy), var(--navy)) 4px 4px / calc(100% - 8px) 20px no-repeat,
+    linear-gradient(var(--surface), var(--surface)) 5px 25px / calc(100% - 10px) calc(100% - 30px) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 4px 24px / calc(100% - 8px) calc(100% - 28px) no-repeat,
+    var(--face);
+}
+
+/* liens d'action : boutons à relief ; quand l'un est la page courante, il est enfoncé */
+:root[data-theme="win31"] #content .links { display: flex; flex-wrap: wrap; gap: 6px; }
+:root[data-theme="win31"] #content .links a {
+  margin: 0; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--face); box-shadow: var(--raise);
+  color: var(--ink); font: 400 12px/22px var(--font); text-decoration: none;
+}
+:root[data-theme="win31"] #content .links a:hover { background: var(--face); color: var(--ink); }
+:root[data-theme="win31"] #content .links a:active,
+:root[data-theme="win31"] #content .links a.active { box-shadow: var(--press); font-weight: 700; }
+:root[data-theme="win31"] #content .links:has(a.active) { flex-wrap: nowrap; margin: 0 0 8px; overflow-x: auto; scrollbar-width: none; contain: inline-size; padding: 0 2px 2px 0; }   /* les boutons défilent dans leur rangée : sans quoi la page s'élargit à leur mesure */
+:root[data-theme="win31"] #content .links:has(a.active) a { flex: none; }
+:root[data-theme="win31"] #content .links a:focus-visible { outline-offset: -5px; }
+
+/* ---------- Tableaux : liste de Gestionnaire, en-têtes en boutons ---------- */
+:root[data-theme="win31"] table { --table-r: 0px; --table-bw: 0px; background: var(--surface); box-shadow: none; }
+:root[data-theme="win31"] :is(th, td) { border: 0; border-bottom: 0; line-height: 16px; }
+:root[data-theme="win31"] thead { z-index: 3; }
+:root[data-theme="win31"] thead :is(th, td, td.hover) {
+  height: 22px; border: 1px solid var(--ink); border-top-width: 1px; background: var(--face); box-shadow: var(--raise);
+  color: var(--ink); font: 400 12px/18px var(--font); white-space: nowrap;
+}
+:root[data-theme="win31"] thead th .column { border: 1px solid var(--ink); border-radius: 0; box-shadow: var(--raise); background: var(--face); }
+:root[data-theme="win31"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--navy); color: var(--hi); }
+:root[data-theme="win31"] .odds tbody tr { background: transparent; }   /* Adminer zèbre les lignes en #f5f5f5 */
+:root[data-theme="win31"] .checkable tbody td { height: 20px; padding-block: 1px; }
+:root[data-theme="win31"] .checkable tbody tr:hover :is(td, th, td.hover) { background: var(--surface); }
+:root[data-theme="win31"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="win31"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--navy); color: var(--hi); }
+:root[data-theme="win31"] .checkable .checked a:is(:link, :visited) { color: var(--hi); }
+/* case à cocher en tête de ligne, crayon « edit » à sa droite */
+:root[data-theme="win31"] :is(td, th).check { width: 1%; padding-inline: 6px 4px; text-align: start; }
+:root[data-theme="win31"] td.check:has(a.edit) { padding-inline-end: 30px; }
+:root[data-theme="win31"] td.check a.edit { position: absolute; top: 50%; right: 6px; width: 20px; height: 20px; margin-top: -10px; font-size: 0; }
+:root[data-theme="win31"] td.check a.edit::before {
+  content: ""; position: absolute; inset: 3px; background-color: var(--muted); mask: var(--i-pencil) center / 14px no-repeat;
+}
+:root[data-theme="win31"] .checkable .checked td.check a.edit::before { background-color: var(--hi); }
+:root[data-theme="win31"] .checkable tr:hover td.check a.edit::before { background-color: var(--ink); }
+:root[data-theme="win31"] .checkable .checked:hover td.check a.edit::before { background-color: var(--hi); }
+
+/* ---------- Filtres de la page « Sélectionner » : petits groupes à relief ---------- */
+/* (seul #form est envoyé en GET, d'où :not([method])) */
+:root[data-theme="win31"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 6px; }
+:root[data-theme="win31"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="win31"] form#form:not([method]) > fieldset:not(:has(> legend a)) {
+  display: flex; align-items: center; gap: 6px; box-sizing: border-box; padding: 3px 6px; border: 1px solid var(--shade); box-shadow: 1px 1px 0 var(--hi), inset 1px 1px 0 var(--hi); background: none;
+}
+:root[data-theme="win31"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--ink); font: 400 12px/18px var(--font); }
+:root[data-theme="win31"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5em; min-width: 0; }
+/* fieldset « Action » : le bouton seul (titre lu par les lecteurs d'écran) */
+:root[data-theme="win31"] form#form:not([method]) > fieldset:has(input[type=submit]) { padding: 0; border: 0; box-shadow: none; }
+:root[data-theme="win31"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Groupes : filet gravé ; repliés, un bouton à relief avec sa flèche ---------- */
+:root[data-theme="win31"] fieldset { padding: 4px 10px 8px; border: 1px solid var(--shade); border-radius: 0; background: var(--surface); box-shadow: 1px 1px 0 var(--hi), inset 1px 1px 0 var(--hi); }
+:root[data-theme="win31"] legend { padding: 0 4px; background: var(--surface); border-radius: 0; color: var(--ink); font: 400 12px/16px var(--font); }
+:root[data-theme="win31"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 4px; vertical-align: -2px;
+  background-color: currentColor; mask: var(--i-up) center / 12px no-repeat;
+}
+:root[data-theme="win31"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border: 1px solid var(--ink); border-radius: 0; background: var(--face); box-shadow: var(--raise); transition: none;
+}
+:root[data-theme="win31"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 8px; color: var(--ink); font-weight: 400; line-height: 20px; text-decoration: none; }
+:root[data-theme="win31"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="win31"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { mask-image: var(--i-down); }
+:root[data-theme="win31"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--face); border-color: var(--ink); transform: none; }
+:root[data-theme="win31"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--ink); }
+:root[data-theme="win31"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 4px; background: var(--surface); }
+:root[data-theme="win31"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="win31"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--ink); text-decoration: none; }
+:root[data-theme="win31"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* pied collant (actions, pagination) : barre d'état grise, groupes séparés par un filet gravé ; titres à côté des boutons */
+:root[data-theme="win31"] .footer { margin: 12px calc(-1 * (var(--gut) - 5px)) 0; }
+:root[data-theme="win31"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; padding: 6px calc(var(--gut) - 5px); background: var(--face); border-top: 1px solid var(--ink); box-shadow: inset 0 1px 0 var(--hi);
+}
+:root[data-theme="win31"] .footer fieldset {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0 10px;
+  border: 0; border-inline-start: 1px solid var(--shade); border-radius: 0; background: none; box-shadow: 1px 0 0 var(--hi) inset;
+}
+:root[data-theme="win31"] .footer fieldset:first-child { border-inline-start: 0; padding-inline-start: 0; box-shadow: none; }
+:root[data-theme="win31"] .footer fieldset > legend { float: left; margin: 0; padding: 0; background: none; color: var(--ink); }
+:root[data-theme="win31"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+:root[data-theme="win31"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { border-inline-start: 1px solid var(--shade); }
+:root[data-theme="win31"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border: 0; background: none; box-shadow: none; }
+:root[data-theme="win31"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 8px; color: var(--accent-text); text-decoration: underline; }
+:root[data-theme="win31"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend a { line-height: 20px; }
+:root[data-theme="win31"] .footer :is(a:is(:link, :visited)) { color: var(--accent-text); }
+
+/* ---------- Formulaires : champs en creux, cases à croix, boutons à relief ---------- */
+:root[data-theme="win31"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="win31"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge de la flèche ci-dessous */
+  min-height: 22px; box-sizing: border-box; padding: 1px 4px; border: 1px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); border-radius: 0;
+  background-color: var(--surface); color: var(--ink); font: 400 12px/18px var(--font); box-shadow: var(--sunk);
+}
+:root[data-theme="win31"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):is(:hover, :focus) { border-color: var(--shade) var(--hi) var(--hi) var(--shade); box-shadow: var(--sunk); }
+:root[data-theme="win31"] :is(input, select, textarea):disabled { color: var(--muted); background-color: var(--face); }
+:root[data-theme="win31"] select:not([multiple]) {
+  appearance: none; padding-right: 22px;
+  background: var(--combo) right 1px center / 17px 18px no-repeat, var(--surface);
+}
+/* autocomplétion de l'éditeur SQL (liste ouverte) : liste à cadre noir, sans flèche */
+:root[data-theme="win31"] select.jush-autocomplete { padding: 0; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); box-shadow: none; }
+:root[data-theme="win31"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 13px; height: 13px; box-sizing: border-box; margin: 0 6px 0 0; vertical-align: -2px;
+  border: 1px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); background: var(--surface); box-shadow: var(--sunk); cursor: pointer;
+}
+:root[data-theme="win31"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="win31"] input[type=checkbox]:checked { background: var(--cross) center / 11px no-repeat var(--surface); }
+:root[data-theme="win31"] input[type=checkbox]:indeterminate { background: linear-gradient(var(--shade), var(--shade)) center / 7px 7px no-repeat var(--surface); }
+:root[data-theme="win31"] input[type=radio]:checked { background: radial-gradient(circle, var(--ink) 0 2.5px, var(--surface) 3px); }
+:root[data-theme="win31"] input:is([type=checkbox], [type=radio]):disabled { background-color: var(--face); cursor: default; }
+
+/* boutons : relief, filet noir ; le bouton par défaut a un second filet (ombre, sans changer sa taille) */
+:root[data-theme="win31"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 24px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--face); color: var(--ink);
+  font: 400 12px/22px var(--font); box-shadow: var(--raise); transition: none;
+}
+:root[data-theme="win31"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--face); box-shadow: var(--raise); transform: none; filter: none; }
+:root[data-theme="win31"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--face); box-shadow: var(--press); transform: none; }
+:root[data-theme="win31"] input.default[type=submit] { box-shadow: 0 0 0 1px var(--ink), var(--raise); font-weight: 700; }
+:root[data-theme="win31"] input.default[type=submit]:active { box-shadow: 0 0 0 1px var(--ink), var(--press); }
+:root[data-theme="win31"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):focus-visible { outline-offset: -5px; }
+:root[data-theme="win31"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="win31"] :is(input[type=submit], input[type=button]):disabled:hover { border-color: var(--shade); background: var(--face); color: var(--shade); text-shadow: 1px 1px 0 var(--hi); box-shadow: none; cursor: default; }
+
+/* ---------- Messages : boîtes de dialogue grises à pastille ---------- */
+:root[data-theme="win31"] :is(#content .message, .error) {
+  position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px 14px 10px 54px; min-height: 44px;
+  border: 1px solid var(--ink); border-radius: 0; background: var(--face); box-shadow: var(--raise); color: var(--ink); font-weight: 400;
+}
+:root[data-theme="win31"] :is(#content .message, .error)::before {
+  content: "i"; position: absolute; left: 12px; top: 8px; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid var(--navy); border-radius: 50%;
+  background: var(--surface); color: var(--navy); font: 700 18px/24px Georgia, "Times New Roman", serif; text-align: center;
+}
+:root[data-theme="win31"] :is(#content .error, .error)::before { content: "!"; border-color: var(--ink); background: var(--yellow); color: var(--ink); font-family: var(--font); }
+:root[data-theme="win31"] #content .message a:is(:link, :visited) { color: var(--accent-text); }
+:root[data-theme="win31"] #content .message :is(code, .time) { background: none; color: inherit; }
+
+/* bulle d'aide (fonctions SQL) : infobulle jaune pâle à filet noir */
+:root[data-theme="win31"] #help { padding: 2px 6px; border: 1px solid var(--ink); border-radius: 0; background: #ffffe1; color: var(--ink); box-shadow: none; }
+
+/* éditeur SQL et requêtes : champ en creux */
+:root[data-theme="win31"] pre.jush { padding: 4px 6px; border: 1px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); border-radius: 0; background: var(--surface); box-shadow: var(--sunk); }
+:root[data-theme="win31"] [contenteditable].jush { background: var(--surface); }
+:root[data-theme="win31"] [contenteditable].jush:focus { outline: 1px dotted var(--ink); outline-offset: -3px; }
+
+/* ---------- Schéma de la base : tables en petites fenêtres à filet noir ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="win31"] #schema { margin-bottom: 20px; }
+:root[data-theme="win31"] #schema .table { padding: 0 6px 4px; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); box-shadow: 2px 2px 0 var(--shade); line-height: 1.25; }
+:root[data-theme="win31"] #schema .table a:first-child { font-weight: 700; }
+
+/* ---------- Page de connexion : une boîte de dialogue sur le bureau ---------- */
+/* Repérée par le champ mot de passe. La fenêtre de la page devient la boîte « Login » (titre marine, pastille « ? »,
+   champs en creux, bouton par défaut) ; le logo en haut à gauche, la langue sous la boîte. */
+:root[data-theme="win31"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(480px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 130px 12px 32px;
+}
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; --gut: 24px; min-height: 0; margin: 0 !important; padding: var(--pt) var(--gut) 20px; box-shadow: var(--raise), 6px 6px 0 rgb(0 0 0 / .35); --content-end: 0px;
+  background: linear-gradient(var(--navy), var(--navy)) 4px 4px / calc(100% - 8px) 20px no-repeat, var(--face);
+}
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content::before { content: "Login"; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content > h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0 0 14px; font: 400 12px/16px var(--font); }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: "?"; flex: none; box-sizing: border-box; width: 32px; height: 32px; border: 2px solid var(--navy); border-radius: 50%;
+  background: var(--surface); color: var(--navy); font: 700 22px/28px Georgia, "Times New Roman", serif; text-align: center;
+}
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content > h2::after { content: "Which database do you want to open?"; flex: 1 1 14em; color: var(--ink); }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content .error { margin: 0 0 12px; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) table.layout { width: 100%; margin: 0; border-collapse: collapse; background: none; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) table.layout :is(th, td) { height: 30px; padding: 0; border: 0; background: none; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) table.layout th { width: 1%; padding-right: 12px; color: var(--ink); font: 400 12px/16px var(--font); white-space: nowrap; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { width: 100%; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) table.layout select:not([multiple]) { width: 100%; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin: 14px 0 0; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { min-width: 84px; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #content form > p label { color: var(--ink); cursor: pointer; }
+/* logo en haut à gauche, langue sous la boîte */
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menu::before { content: none; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; top: 28px; left: 8px; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menu #lang { margin: 18px 0 0; justify-content: center; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menu #lang label { justify-content: center; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menu #lang select { flex: none; }
+:root[data-theme="win31"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : barre du haut, menu en tiroir ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="win31"] { --top: 56px; --gut: 13px; --pt: 34px; }
+  :root[data-theme="win31"] body::before { content: ""; height: var(--top); background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 1px) / 100% 1px no-repeat, var(--face); }
+  :root[data-theme="win31"] #content { margin: var(--top) 4px 4px; margin-inline-start: 4px !important; padding: var(--pt) var(--gut) 13px; --content-end: 8px; }
+  :root[data-theme="win31"] .footer { margin-inline: calc(-1 * (var(--gut) - 5px)); }
+  :root[data-theme="win31"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
+  :root[data-theme="win31"] #breadcrumb { top: 8px; left: 52px !important; right: 6px; }
+  :root[data-theme="win31"].js #menuopen { top: 6px; left: 6px; z-index: 3; }
+  :root[data-theme="win31"] #menuopen button.icon {
+    width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 0; box-shadow: var(--raise);
+    background: var(--burger) center / 24px no-repeat var(--face);
+  }
+  :root[data-theme="win31"] #menuopen button.icon:active { box-shadow: var(--press); }
+  /* tiroir : la fenêtre des tables sous la barre (le bouton du menu reste à portée pour le refermer) */
+  :root[data-theme="win31"].js #foot:not(.foot) {
+    top: var(--top); z-index: 5; width: min(300px, calc(100% - 24px)); padding-bottom: 4px;   /* devant l'en-tête collant des tableaux */
+    background: var(--face); border: 1px solid var(--ink); box-shadow: var(--raise), 4px 4px 0 rgb(0 0 0 / .35);
+  }
+  :root[data-theme="win31"] #menu { position: relative; min-width: 0; width: auto; height: auto; margin: 0; border-width: 0; box-shadow: none; }
+  :root[data-theme="win31"] #menu::before { content: "Tables"; left: 0; right: 0; top: 0; }
+  :root[data-theme="win31"].js #foot .logout {
+    display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 6px 10px; border-bottom: 1px solid var(--shade);
+    background: none; box-shadow: none;
+  }
+  :root[data-theme="win31"]:has(input[name="auth[password]"]) body { padding: 80px 6px 24px; }
+  :root[data-theme="win31"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="win31"]:has(input[name="auth[password]"]) #content { --gut: 14px; padding: var(--pt) var(--gut) 16px; }
+}

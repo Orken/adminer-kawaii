@@ -41,6 +41,8 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 👾 Game Boy | `gameboy.css` | Adminer sur l'écran d'une console portable des années 1990 (l'écran seul, toute la page) : quatre verts, police à chasse fixe grasse, fenêtres de jeu de rôle à double bordure et coins en escalier, en-tête en vidéo inverse avec le logo « DATA BOY » en pile de base de données pixelisée, menu de combat, sac des tables (« TABLES ×47 »), curseur ▶ devant l'élément actif, lignes cochées en vidéo inverse, « ★ LEVEL UP! » pour les succès, barre d'actions en boîte de dialogue (« What will you do? », « 2 items want to be edited! ») ; connexion en écran titre (« A DATABASE ADVENTURE », « NEW GAME: LOGIN », « PRESS START ») |
 | 📠 Minitel | `minitel.css` | 3615 des années 1980 : couleurs du Vidéotex, double hauteur, mosaïques, compteur en francs ; 2 variantes (couleur, monochrome) ; connexion sur le Minitel entier |
 | 🌐 Netscape | `netscape.css` | fenêtre Windows 98 et portail web des années 1990 |
+| 💾 Norton Commander | `norton.css` | Adminer en gestionnaire de fichiers à deux panneaux, écran bleu et cadres doubles cyan : barre de menu cyan (fil d'Ariane, sélecteur de thème, déconnexion), à gauche le menu (actions en lignes « ► », base, tables en liste dont la courante a le curseur cyan), à droite la page (onglets en barre de touches, tableaux à colonnes séparées de filets cyan, lignes cochées en jaune), messages et erreurs en boîtes grises à ombre noire, ligne de commande et barre des touches F1–F10 décoratives en bas ; connexion en boîte de dialogue grise (titre « Login » en rouge, champs sur fond bleu, bouton jaune) |
+| 🗂️ Windows 3.1 | `win31.css` | Adminer en Gestionnaire de fichiers sur bureau gris : barre de menu blanche, fenêtres à relief à barre de titre marine (case système et bouton ▲), tables en dossiers jaunes (la table ouverte en dossier ouvert sur fond marine), liens de la table en boutons à relief, tableaux en liste de fichiers (en-têtes en boutons, ligne cochée marine), pied collant en barre d'état, messages et erreurs en boîtes grises à pastille ; connexion en boîte « Login » modale à pastille « ? » |
 | **Styles** | | |
 | 📐 Blueprint | `blueprint.css` | plan technique au trait sur papier millimétré ; 2 variantes (calque, cyanotype) ; connexion sur une feuille avec cartouche |
 | 🎀 Kawaii | `kawaii.css` | pastel ; 4 variantes (lavande, bonbon, menthe, nuit) et couleur d'accent au choix |
@@ -118,6 +120,10 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Thème Netscape : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>💾 Norton Commander</b><br><a href="docs/screenshots/norton-select.webp"><img src="docs/screenshots/norton-select.webp" width="380" alt="Thème Norton Commander : données d'une table"></a></td>
+<td><b>🗂️ Windows 3.1</b><br><a href="docs/screenshots/win31-select.webp"><img src="docs/screenshots/win31-select.webp" width="380" alt="Thème Windows 3.1 : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Thème Blueprint : données d'une table"></a></td>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Thème Kawaii : données d'une table"></a></td>
 </tr>
@@ -180,11 +186,15 @@ Et les pages de connexion mises en scène :
 </tr>
 <tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Thème Netscape : page de connexion"></a></td>
-<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Thème Blueprint : page de connexion"></a></td>
-<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Thème Matrix : page de connexion"></a></td>
+<td><b>💾 Norton Commander</b><br><a href="docs/screenshots/norton-login.webp"><img src="docs/screenshots/norton-login.webp" width="245" alt="Thème Norton Commander : page de connexion"></a></td>
+<td><b>🗂️ Windows 3.1</b><br><a href="docs/screenshots/win31-login.webp"><img src="docs/screenshots/win31-login.webp" width="245" alt="Thème Windows 3.1 : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Thème Blueprint : page de connexion"></a></td>
+<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Thème Matrix : page de connexion"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Thème Verre : page de connexion"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 </tr>
 </table>
@@ -440,6 +450,8 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 👾 Game Boy | `gameboy.css` | Adminer on the screen of a 1990s handheld console (just the screen, filling the page): four greens, bold monospace font, double-bordered RPG windows with stepped corners, an inverse-video header with a pixelated database-stack “DATA BOY” logo, a battle menu, a table bag (“TABLES ×47”), a ▶ cursor before the active item, checked rows in inverse video, “★ LEVEL UP!” for successes, the action bar as a dialog box (“What will you do?”, “2 items want to be edited!”); login as a title screen (“A DATABASE ADVENTURE”, “NEW GAME: LOGIN”, “PRESS START”) |
 | 📠 Minitel | `minitel.css` | the 1980s French videotex terminal: Videotex colors, double-height text, mosaic graphics, a cost meter in francs; 2 variants (color, monochrome); login on the whole Minitel |
 | 🌐 Netscape | `netscape.css` | Windows 98 window and 1990s web portal |
+| 💾 Norton Commander | `norton.css` | Adminer as a two-panel file manager, blue screen with cyan double frames: cyan menu bar (breadcrumb, theme picker, logout), the menu on the left (actions as “►” lines, database, tables as a list whose current one has the cyan cursor), the page on the right (tabs as a key bar, tables with cyan rules between columns, checked rows in yellow), messages and errors as grey boxes with a black shadow, decorative command line and F1–F10 key bar at the bottom; login as a grey dialog box (red “Login” title, fields on blue, yellow button) |
+| 🗂️ Windows 3.1 | `win31.css` | Adminer as a File Manager on a grey desktop: white menu bar, beveled windows with navy title bars (system box and ▲ button), tables as yellow folders (the open one as an open folder on navy), the table links as beveled buttons, tables as a file list (header buttons, checked row in navy), sticky footer as a status bar, messages and errors as grey boxes with an icon; login as a modal “Login” box with a “?” icon |
 | **Styles** | | |
 | 📐 Blueprint | `blueprint.css` | line drawing on graph paper; 2 variants (tracing paper, cyanotype); login on a drawing sheet with a title block |
 | 🎀 Kawaii | `kawaii.css` | pastel; 4 variants (lavender, candy, mint, night) and a custom accent color |
@@ -518,6 +530,10 @@ A table's data with each theme (click an image to enlarge it):
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-select.webp"><img src="docs/screenshots/netscape-select.webp" width="380" alt="Netscape theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>💾 Norton Commander</b><br><a href="docs/screenshots/norton-select.webp"><img src="docs/screenshots/norton-select.webp" width="380" alt="Norton Commander theme: table data"></a></td>
+<td><b>🗂️ Windows 3.1</b><br><a href="docs/screenshots/win31-select.webp"><img src="docs/screenshots/win31-select.webp" width="380" alt="Windows 3.1 theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-select.webp"><img src="docs/screenshots/blueprint-select.webp" width="380" alt="Blueprint theme: table data"></a></td>
 <td><b>🎀 Kawaii</b><br><a href="docs/screenshots/kawaii-select.webp"><img src="docs/screenshots/kawaii-select.webp" width="380" alt="Kawaii theme: table data"></a></td>
 </tr>
@@ -580,11 +596,15 @@ And the themes with a staged login page:
 </tr>
 <tr>
 <td><b>🌐 Netscape</b><br><a href="docs/screenshots/netscape-login.webp"><img src="docs/screenshots/netscape-login.webp" width="245" alt="Netscape theme: login page"></a></td>
-<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Blueprint theme: login page"></a></td>
-<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Matrix theme: login page"></a></td>
+<td><b>💾 Norton Commander</b><br><a href="docs/screenshots/norton-login.webp"><img src="docs/screenshots/norton-login.webp" width="245" alt="Norton Commander theme: login page"></a></td>
+<td><b>🗂️ Windows 3.1</b><br><a href="docs/screenshots/win31-login.webp"><img src="docs/screenshots/win31-login.webp" width="245" alt="Windows 3.1 theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>📐 Blueprint</b><br><a href="docs/screenshots/blueprint-login.webp"><img src="docs/screenshots/blueprint-login.webp" width="245" alt="Blueprint theme: login page"></a></td>
+<td><b>💊 Matrix</b><br><a href="docs/screenshots/matrix-login.webp"><img src="docs/screenshots/matrix-login.webp" width="245" alt="Matrix theme: login page"></a></td>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Verre theme: login page"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 </tr>
 </table>

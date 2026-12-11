@@ -133,6 +133,24 @@
         '<g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
         '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
     },
+    norton: {
+      label: '💾 Norton Commander',
+      group: 'Rétro',
+      // écran bleu à double cadre cyan, avec le curseur cyan d'une liste de fichiers (pas de logo, pas de marque)
+      icon: '<rect width="32" height="32" rx="2" fill="#0000aa"/>' +
+        '<rect x="3.5" y="3.5" width="25" height="25" fill="none" stroke="#55ffff" stroke-width="1"/>' +
+        '<rect x="6.5" y="6.5" width="19" height="19" fill="none" stroke="#55ffff" stroke-width="1"/>' +
+        '<rect x="9" y="10" width="14" height="4" fill="#00aaaa"/><path d="M9 18h14M9 22h9" stroke="#ffffff" stroke-width="1.6"/>'
+    },
+    win31: {
+      label: '🗂️ Windows 3.1',
+      group: 'Rétro',
+      // fenêtre grise à relief, barre de titre marine et dossier jaune (pas de drapeau)
+      icon: '<rect width="32" height="32" fill="#c0c0c0"/><rect x="2.5" y="2.5" width="27" height="27" fill="#c0c0c0" stroke="#000"/>' +
+        '<rect x="3" y="3" width="26" height="6" fill="#000080"/><rect x="3.5" y="3.5" width="5" height="5" fill="#c0c0c0" stroke="#000" stroke-width=".8"/>' +
+        '<rect x="5" y="12" width="22" height="15" fill="#fff" stroke="#000" stroke-width=".8"/>' +
+        '<path d="M8 15h6l1.4 1.6H24v7H8z" fill="#ffff00" stroke="#000" stroke-width=".9"/>'
+    },
     notion: {
       label: '📝 Notion',
       group: 'Sites et applis',
