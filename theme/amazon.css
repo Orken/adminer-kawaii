@@ -325,7 +325,7 @@
 :root[data-theme="amazon"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
   border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal), 0 0 0 4px var(--ring), inset 0 1px 2px rgb(15 17 17 / .15); outline: 2px solid transparent;
 }
-:root[data-theme="amazon"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--tint); color: #6f7373; box-shadow: none; }
+:root[data-theme="amazon"] :is(input, select, textarea):disabled { border-color: var(--line); background-color: var(--tint); color: #646868; box-shadow: none; }
 :root[data-theme="amazon"] select:not([multiple]) {
   appearance: none; padding-right: 28px; border-color: var(--line); border-radius: 8px;
   background: var(--chev) right 10px center / 9px 6px no-repeat, var(--tint); box-shadow: var(--drop-shadow);
@@ -369,7 +369,7 @@
 :root[data-theme="amazon"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { border-color: var(--danger); background: var(--danger-bg); }
 :root[data-theme="amazon"] :is(input[type=submit], input[type=button]):disabled,
 :root[data-theme="amazon"] :is(input[type=submit], input[type=button]):disabled:hover {
-  border-color: var(--line); background: var(--tint); color: #6f7373; box-shadow: none; cursor: not-allowed;
+  border-color: var(--line); background: var(--tint); color: #646868; box-shadow: none; cursor: not-allowed;
 }
 /* boutons-icônes d'Adminer (ajouter, supprimer une colonne) : pictogramme sarcelle, orange au survol */
 :root[data-theme="amazon"] button.icon { background-color: var(--teal); border-radius: 4px; }

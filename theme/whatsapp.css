@@ -125,6 +125,8 @@
 :root[data-theme="whatsapp"] :is(i, .null, .time) { color: var(--ink-2); }
 :root[data-theme="whatsapp"] .time { font-size: 12px; }
 
+:root[data-theme="whatsapp"] :is(#content p, .message, .error) a:is(:link, :visited):not(.links *, #breadcrumb *, .jush *, code *) { text-decoration: underline; text-underline-offset: 2px; }   /* lien dans du texte : soulignés (le bleu seul est à moins de 3:1 du texte, surtout en sombre) */
+
 /* body d'Adminer prend la largeur min-content de la page : le fil d'Ariane et les puces (sur une ligne) ne doivent pas
    l'élargir, sinon la page déborde ; les tableaux larges défilent dans leur cadre */
 :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #content { contain: inline-size; }
@@ -242,7 +244,13 @@
 :root[data-theme="whatsapp"] #breadcrumb::before {
   content: ""; position: absolute; left: 14px; top: 9px; width: 17px; height: 17px; background-color: var(--icon); mask: var(--i-search) center / 17px no-repeat;
 }
-:root[data-theme="whatsapp"] #breadcrumb:focus-within { border-color: var(--green); }
+:root[data-theme="whatsapp"] #breadcrumb:focus-within { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+/* champ « Search (Ctrl+K) » d'Adminer : à plat dans la pilule (elle porte déjà le contour et l'anneau de focus) */
+:root[data-theme="whatsapp"] #breadcrumb #jump input[type=search] {
+  min-height: 0; height: 34px; padding: 0 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 400 14px/34px var(--font); vertical-align: top;
+}
+:root[data-theme="whatsapp"] #breadcrumb #jump input[type=search]:focus-visible { border-radius: 6px; outline: 2px solid var(--link); outline-offset: -2px; }
+:root[data-theme="whatsapp"] #breadcrumb #jump input[type=search]::placeholder { color: var(--ink-2); }
 :root[data-theme="whatsapp"] #breadcrumb:focus-within::before { background-color: var(--green-text); }
 :root[data-theme="whatsapp"] #breadcrumb a:is(:link, :visited) { color: var(--ink); }
 :root[data-theme="whatsapp"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
@@ -458,20 +466,20 @@
 :root[data-theme="whatsapp"] label:has(> input:is([type=checkbox], [type=radio])) + label { margin-inline-start: 12px; }
 /* cases : carrés arrondis au contour gris, verts pleins une fois cochés ; boutons radio ronds */
 :root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]) {
-  appearance: none; flex: none; width: 18px; height: 18px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -4px;
+  appearance: none; flex: none; width: 24px; height: 24px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -7px;
   border: 2px solid var(--field); border-radius: 4px; background: none; cursor: pointer; transition: background-color .15s, border-color .15s;
 }
 :root[data-theme="whatsapp"] input[type=radio] { border-radius: 50%; }
 :root[data-theme="whatsapp"] :is(td[align=right], th[style*="right"]) > label > input:is([type=checkbox], [type=radio]) { margin: 0 0 0 8px; }
 :root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):hover { border-color: var(--green); }
-:root[data-theme="whatsapp"] input[type=checkbox]:checked { border-color: var(--green); background: var(--check) center / 14px no-repeat, var(--green); }
-:root[data-theme="whatsapp"] input[type=checkbox]:indeterminate { border-color: var(--green); background: linear-gradient(var(--on-green), var(--on-green)) center / 8px 2px no-repeat, var(--green); }
-:root[data-theme="whatsapp"] input[type=radio]:checked { border-color: var(--green); background: radial-gradient(circle, var(--green) 0 4px, transparent 4.5px); }
+:root[data-theme="whatsapp"] input[type=checkbox]:checked { border-color: var(--green); background: var(--check) center / 18px no-repeat, var(--green); }
+:root[data-theme="whatsapp"] input[type=checkbox]:indeterminate { border-color: var(--green); background: linear-gradient(var(--on-green), var(--on-green)) center / 10px 2px no-repeat, var(--green); }
+:root[data-theme="whatsapp"] input[type=radio]:checked { border-color: var(--green); background: radial-gradient(circle, var(--green) 0 5px, transparent 5.5px); }
 :root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* pas le halo des champs de base.css */
 :root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):focus-visible { outline-offset: 2px; }
 :root[data-theme="whatsapp"] input:is([type=checkbox], [type=radio]):disabled { opacity: .5; cursor: not-allowed; }
-/* cases des lignes : rondes, 20 px, dans une cible de 32 (la cellule les centre) */
-:root[data-theme="whatsapp"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 20px; height: 20px; margin: 6px; border-radius: 50%; vertical-align: middle; }
+/* cases des lignes : rondes, 24 px, dans une cible de 36 (la cellule les centre) */
+:root[data-theme="whatsapp"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 24px; height: 24px; margin: 6px; border-radius: 50%; vertical-align: middle; }
 
 /* boutons : pilules ; le principal vert plein, les secondaires au contour vert */
 :root[data-theme="whatsapp"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
@@ -487,7 +495,7 @@
 :root[data-theme="whatsapp"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { border-color: var(--red); background: var(--panel); color: var(--red); }
 :root[data-theme="whatsapp"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { border-color: var(--red); background: var(--red-tint); }
 :root[data-theme="whatsapp"] :is(input[type=submit], input[type=button]):disabled,
-:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button]):disabled:hover { opacity: .5; cursor: not-allowed; }
+:root[data-theme="whatsapp"] :is(input[type=submit], input[type=button]):disabled:hover { border-color: var(--line); background: var(--bar); color: var(--ink-2); opacity: 1; cursor: not-allowed; }
 /* boutons-icônes d'Adminer (ajouter, supprimer une colonne) : pictogramme gris, vert au survol */
 :root[data-theme="whatsapp"] button.icon { background-color: var(--icon); border-radius: 4px; }
 :root[data-theme="whatsapp"] button.icon:hover { background-color: var(--green); }
@@ -644,6 +652,10 @@
     overflow-clip-margin: 0px;   /* d'un bord à l'autre : la marge de rognage ferait déborder la page (l'anneau des liens est intérieur) */
   }
   :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #breadcrumb::before { left: var(--cpad); }
+  /* 44 px : le champ « Search » d'Adminer y est forcé (base.css), la pilule le contient */
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #breadcrumb { height: 44px; line-height: 42px; }
+  :root[data-theme="whatsapp"]:not(:has(input[name="auth[password]"])) #breadcrumb::before { top: 13px; }
+  :root[data-theme="whatsapp"] #breadcrumb #jump input[type=search] { height: 42px; line-height: 42px; }
   :root[data-theme="whatsapp"].js #menuopen { top: 6px; left: 8px; z-index: 3; }
   :root[data-theme="whatsapp"] #menuopen button.icon {
     position: relative; width: 44px; height: 44px; border-radius: 50%; background: none; font-size: 0;
@@ -697,7 +709,7 @@
   :root[data-theme="whatsapp"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
   :root[data-theme="whatsapp"] td.check a.edit { width: 44px; height: 44px; margin-block: -10px; }
   :root[data-theme="whatsapp"] td.check a.edit::before { inset: 13px; }
-  :root[data-theme="whatsapp"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 22px; height: 22px; margin: 11px; }
+  :root[data-theme="whatsapp"] .checkable :is(thead, tbody) > tr > td:first-child > input[type=checkbox] { width: 24px; height: 24px; margin: 10px; }
   :root[data-theme="whatsapp"] .checkable tbody td { height: 48px; }
   /* pastilles des variantes : cible de 44 px, pastille de 24 cerclée (bord transparent, anneau en ombre intérieure) */
   :root[data-theme="whatsapp"] #kawaii-switcher button.sw {

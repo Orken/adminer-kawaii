@@ -81,6 +81,9 @@
 :root[data-theme="tiktok"] h3 { margin: 24px 0 8px; font: 700 20px/26px var(--font-heading); }
 :root[data-theme="tiktok"] a:is(:link, :visited) { color: var(--link); font-weight: 400; text-decoration: none; }
 :root[data-theme="tiktok"] a:is(:link, :visited):hover { color: var(--link); text-decoration: underline; }
+/* liens au fil du texte (« Edit, Explain, Export », messages) : soulignés, le cyan seul les distinguait à peine du blanc (1,2:1) */
+:root[data-theme="tiktok"] :is(.sql-footer, .message, .error) a:is(:link, :visited) { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-theme="tiktok"] :is(.sql-footer, .message, .error) a:is(:link, :visited):hover { text-decoration-thickness: 2px; }
 :root[data-theme="tiktok"] code { padding: 1px 5px; border-radius: 4px; background: var(--card); color: var(--ink); font-size: 14px; }
 :root[data-theme="tiktok"] pre.jush { padding: 12px 16px; border-radius: 8px; background: var(--card); }
 :root[data-theme="tiktok"] hr { border: 0; border-top: 1px solid var(--line); }
@@ -268,6 +271,8 @@
 :root[data-theme="tiktok"] #breadcrumb a:is(:link, :visited) { color: var(--ink); }
 :root[data-theme="tiktok"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
 :root[data-theme="tiktok"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+/* champ « Search (Ctrl+K) » d'Adminer : à plat dans la pilule, qui porte déjà le fond (sa bordure faisait une pilule dans la pilule) */
+:root[data-theme="tiktok"] #breadcrumb #jump input[type=search]:not(:focus) { border-color: transparent; background-color: transparent; }
 
 /* ---------- Contenu : le titre en en-tête de profil, les onglets soulignés de blanc ---------- */
 /* grand avatar à gauche, titre en gras, « Follow » rouge en dessous (décoratif) */
@@ -419,8 +424,9 @@
 /* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
 :root[data-theme="tiktok"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { box-shadow: inset 0 0 0 1px var(--red); background: none; color: var(--red); }
 :root[data-theme="tiktok"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--red-tint); }
+/* désactivés : gris sombre à contour, texte à 5:1 (le rouge à demi transparent tombait à 3:1) */
 :root[data-theme="tiktok"] :is(input[type=submit], input[type=button]):disabled,
-:root[data-theme="tiktok"] :is(input[type=submit], input[type=button]):disabled:hover { opacity: .5; cursor: not-allowed; }
+:root[data-theme="tiktok"] :is(input[type=submit], input[type=button]):disabled:hover { background: var(--card); color: #8f8f8f; box-shadow: inset 0 0 0 1px var(--line); opacity: 1; cursor: not-allowed; }
 /* boutons-icônes d'Adminer (ajouter, déplacer, supprimer une colonne) : leur image est un carré clair percé du
    pictogramme ; inversés (comme dans dbhub.css), le carré devient sombre et le pictogramme clair, rose au survol */
 :root[data-theme="tiktok"] button.icon { filter: invert(1); background-color: rgb(from var(--ink) calc(255 - r) calc(255 - g) calc(255 - b)); border-radius: 4px; }
@@ -450,6 +456,8 @@
 :root[data-theme="tiktok"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
 
 /* éditeur SQL : champ comme les autres */
+/* ligne en erreur : voile jaune plus léger (le texte clair y restait à 3,6:1, il passe à 5:1) */
+:root[data-theme="tiktok"] .jush { --mark-bg-color: rgb(255 204 0 / .2); }
 :root[data-theme="tiktok"] [contenteditable].jush { border-radius: 4px; background: var(--card); box-shadow: inset 0 0 0 1px var(--field); }
 :root[data-theme="tiktok"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 1px var(--ink); }
 :root[data-theme="tiktok"] [contenteditable].jush:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }

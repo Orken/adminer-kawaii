@@ -81,6 +81,9 @@
 :root[data-theme="twitch"] h3 { margin: 20px 0 8px; font: 700 16px/22px var(--font-heading); }
 :root[data-theme="twitch"] a:is(:link, :visited) { color: var(--purple-l); font-weight: 400; }
 :root[data-theme="twitch"] a:is(:link, :visited):hover { color: var(--purple-l); text-decoration: underline; }
+/* liens au fil du texte (« Edit, Explain, Export », messages) : soulignés, le violet seul les distinguait à peine du blanc (2:1) */
+:root[data-theme="twitch"] :is(.sql-footer, .message, .error) a:is(:link, :visited) { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-theme="twitch"] :is(.sql-footer, .message, .error) a:is(:link, :visited):hover { text-decoration-thickness: 2px; }
 :root[data-theme="twitch"] code { padding: 1px 5px; border-radius: 4px; background: var(--card-2); color: var(--ink); font-size: 13px; }
 :root[data-theme="twitch"] pre.jush { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
 :root[data-theme="twitch"] hr { border: 0; border-top: 1px solid var(--line); }
@@ -149,6 +152,8 @@
 :root[data-theme="twitch"] #breadcrumb a:is(:link, :visited) { color: var(--ink); font-weight: 600; }
 :root[data-theme="twitch"] #breadcrumb a:is(:link, :visited):hover { color: var(--purple-l); text-decoration: none; }
 :root[data-theme="twitch"] #breadcrumb a:focus-visible { outline-offset: -2px; }
+/* champ « Search (Ctrl+K) » d'Adminer : à plat dans la recherche, qui porte déjà le fond et la bordure */
+:root[data-theme="twitch"] #breadcrumb #jump input[type=search]:not(:focus) { border-color: transparent; background-color: transparent; }
 
 /* compte : sélecteur, déconnexion (bouton gris), avatar à l'initiale (le nom entier reste lu) */
 :root[data-theme="twitch"] .logout span[title=Username] {
@@ -461,6 +466,8 @@
 :root[data-theme="twitch"] #help { padding: 8px 12px; border: 0; border-radius: 6px; background: var(--card); color: var(--ink); box-shadow: var(--pop-shadow); }
 
 /* éditeur SQL : champ comme les autres */
+/* ligne en erreur : voile jaune plus léger (le texte violet y restait à 3:1, il passe à 4,7:1) */
+:root[data-theme="twitch"] .jush { --mark-bg-color: rgb(255 204 0 / .17); }
 :root[data-theme="twitch"] [contenteditable].jush { border-radius: 4px; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--field); }
 :root[data-theme="twitch"] [contenteditable].jush:focus { background: #000; box-shadow: inset 0 0 0 2px var(--purple-l); outline: 2px solid transparent; }
 

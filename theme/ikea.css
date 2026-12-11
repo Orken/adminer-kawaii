@@ -97,6 +97,7 @@
 :root[data-theme="ikea"] h3 { margin: 20px 0 10px; color: var(--ink); font: 700 18px/24px var(--display); }
 :root[data-theme="ikea"] a:is(:link, :visited) { color: var(--blue); font-weight: 700; }
 :root[data-theme="ikea"] a:is(:link, :visited):hover { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="ikea"] a.doc { padding-inline: 5px; margin-inline: -5px; }   /* cible de 24 px (le pictogramme seul en fait 15) */
 :root[data-theme="ikea"] code { padding: 1px 5px; border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 13px; }
 :root[data-theme="ikea"] pre.jush { padding: 10px 14px; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper); }
 :root[data-theme="ikea"] hr { border: 0; border-top: 1px solid var(--line); }
@@ -154,6 +155,16 @@
 :root[data-theme="ikea"] #breadcrumb a:is(:link, :visited) { color: var(--ink); font-weight: 400; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
 :root[data-theme="ikea"] #breadcrumb a:is(:link, :visited):hover { color: var(--ink); text-decoration-color: var(--ink); }
 :root[data-theme="ikea"] #breadcrumb a:focus-visible { outline-offset: -1px; }
+
+/* recherche (#jump) : sa liste de suggestions, dans la pilule, était rognée par overflow: clip (il ne reste qu'un filet) ;
+   tant que le champ a le focus, la pilule laisse tout passer (!important : switcher.js pose clip en ligne quand le fil est
+   trop long). Fenêtre blanche, choix en jaune pâle (Adminer le marque .current, sur le même fond que la liste) */
+:root[data-theme="ikea"] #breadcrumb:has(#jump input:focus) { overflow: visible !important; }
+:root[data-theme="ikea"] #jump-list { z-index: 5; border: 1px solid var(--edge); border-radius: 6px; background: var(--paper); box-shadow: var(--pop-shadow); font: 400 14px/20px var(--font); }
+:root[data-theme="ikea"] #jump-list a:is(:link, :visited) { color: var(--ink); font-weight: 400; text-decoration: none; }
+:root[data-theme="ikea"] #jump-list a.jump-action:is(:link, :visited) { color: var(--blue); font-weight: 700; }
+:root[data-theme="ikea"] #jump-list a.current:is(:link, :visited) { background: var(--yellow-tint); }
+:root[data-theme="ikea"] #jump-list small { font-size: 12px; }
 
 /* compte : l'utilisateur (silhouette), la déconnexion en pilule noire */
 :root[data-theme="ikea"] .logout span[title=Username] {

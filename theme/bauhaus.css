@@ -55,6 +55,7 @@
 :root[data-theme="bauhaus"] a:is(:link, :visited):hover, :root[data-theme="bauhaus"] a:focus { text-decoration: underline 3px var(--red); text-underline-offset: 3px; }
 :root[data-theme="bauhaus"] #breadcrumb { background: var(--surface); color: var(--text); border-bottom: 4px solid var(--black); border-right: 4px solid var(--black); }
 :root[data-theme="bauhaus"] #kawaii-switcher { border-width: 3px; }
+:root[data-theme="bauhaus"] .time { font-size: 11px; }   /* durée des requêtes : 9,8 px chez Adminer */
 :root[data-theme="bauhaus"] #jump input { border-radius: 0; }
 
 /* ---------- Menu : panneaux séparés de filets noirs ---------- */
@@ -78,7 +79,7 @@
 :root[data-theme="bauhaus"] #menu h1::after {   /* bandeau noir sous le titre */
   margin: 8px 0 0; padding: 3px 8px; background: var(--black); color: var(--white); text-align: left; letter-spacing: .16em;
 }
-:root[data-theme="bauhaus"] #menu p.links a { border-width: 3px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .06em; font-size: .8em; }
+:root[data-theme="bauhaus"] #menu p.links a { border-width: 3px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
 :root[data-theme="bauhaus"] #menu p.links a.active { background-color: var(--red); border-color: var(--black); color: var(--white); }
 :root[data-theme="bauhaus"] #menu p.links a:hover { border-color: var(--black); }
 
@@ -109,7 +110,7 @@
 :root[data-theme="bauhaus"] h3 { padding-left: 10px; border-left: 10px solid var(--blue); font-size: 1em; letter-spacing: .1em; text-transform: uppercase; }
 
 /* actions du contenu : rectangles à bord noir */
-:root[data-theme="bauhaus"] .links a { border-width: 3px; font-family: var(--font-heading); font-size: .82em; letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="bauhaus"] .links a { border-width: 3px; font-family: var(--font-heading); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 :root[data-theme="bauhaus"] .links a:hover { border-color: var(--black); }
 :root[data-theme="bauhaus"] .footer { border-top: 4px solid var(--black); }
 
@@ -130,7 +131,7 @@
 :root[data-theme="bauhaus"] table { --table-bw: 4px; border-color: var(--black); }
 :root[data-theme="bauhaus"] :is(th, td) { border-bottom-color: var(--black); }
 :root[data-theme="bauhaus"] :is(th, td) + :is(th, td) { border-left: 1px solid var(--black); }
-:root[data-theme="bauhaus"] thead :is(th, td, td.hover) { border-bottom: 4px solid var(--red); border-left-color: var(--white); font-family: var(--font-heading); font-size: .85em; letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="bauhaus"] thead :is(th, td, td.hover) { border-bottom: 4px solid var(--red); border-left-color: var(--white); font-family: var(--font-heading); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 :root[data-theme="bauhaus"] thead :focus-visible { outline-color: var(--white); }
 :root[data-theme="bauhaus"] thead :is(a:link, a:visited, a:hover, a:focus) { text-decoration-color: var(--yellow); }
 :root[data-theme="bauhaus"].js .checkable .checked :is(td, th, td.hover) { background: var(--row-checked); }
@@ -194,7 +195,7 @@
 :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content > :is(form, .error, .message) { margin-inline: 24px; }
 :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout { --table-bw: 0px; width: 100%; margin: 0; background: none; border: 0; }
 :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 4px 8px 4px 0; background: none; border: 0; }
-:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 96px; font-family: var(--font-heading); font-size: .8em; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 96px; font-family: var(--font-heading); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
 :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
 :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select) { border-width: 3px; }
 :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 18px 0 0; padding-top: 16px; border-top: 4px solid var(--black); }

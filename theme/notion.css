@@ -14,9 +14,9 @@
 /* ---------- Variables : clair (variante par défaut) ---------- */
 :root[data-theme="notion"] {
   --bg: #ffffff; --surface: #ffffff; --surface-2: #f7f7f5; --text: #37352f; --muted: #6f6e69; --border: #e9e9e7;
-  --accent: #2383e2; --on-accent: #ffffff; --accent-text: #0b6bcb;
+  --accent: #2383e2; --on-accent: #ffffff; --accent-text: #0a64be;
   --ok: #1c7c54; --err: #c4332b; --on-err: #ffffff;
-  --jush-str: #1c7c54; --jush-num: #a8480f; --jush-id: #0b6bcb;
+  --jush-str: #197049; --jush-num: #a8480f; --jush-id: #0a64be;
   --shadow: none;
   color-scheme: light;
 
@@ -104,7 +104,7 @@
 :root[data-theme="notion"] h3 { margin: 20px 0 6px; color: var(--text); font: 600 18px/1.4 var(--font-heading); }
 :root[data-theme="notion"] a:is(:link, :visited) { color: var(--accent-text); font-weight: 400; }
 :root[data-theme="notion"] a:is(:link, :visited):hover { color: var(--accent-text); text-decoration: underline; }
-:root[data-theme="notion"] code { padding: 1px 5px; border-radius: 4px; background: rgb(135 131 120 / .15); color: var(--code-ink); font-size: 85%; }
+:root[data-theme="notion"] code { padding: 1px 5px; border-radius: 4px; background: rgb(135 131 120 / .15); color: var(--code-ink); font-size: max(85%, 12px); }   /* code dans du code (coloration SQL) : jamais sous 12 px */
 :root[data-theme="notion"] .time { color: var(--muted); font-size: 12px; }
 :root[data-theme="notion"] hr { border-top: 1px solid var(--line); }
 :root[data-theme="notion"] mark { background: rgb(255 212 0 / .35); color: var(--text); }
@@ -163,7 +163,7 @@
 
 /* espace de travail : un carré à l'initiale et le nom, version discrète */
 :root[data-theme="notion"] #menu h1 { display: flex; align-items: center; gap: 8px; height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 14px; border: 0; }
-:root[data-theme="notion"] #h1 { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font: 600 14px/1 var(--font-heading); font-style: normal; }
+:root[data-theme="notion"] #h1 { display: inline-flex; align-items: center; gap: 8px; color: var(--text); min-height: 24px; font: 600 14px/1 var(--font-heading); font-style: normal; }
 :root[data-theme="notion"] #h1 img { display: none; }
 :root[data-theme="notion"] #h1::before {
   content: "A"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px;

@@ -60,6 +60,12 @@
   box-shadow: 3px 3px 0 #111111;
 }
 
+/* version d'Adminer et durée des requêtes : Adminer les met à ~9 px, sous le minimum lisible (11 px) */
+:root[data-theme="popart"] :is(#menu .version, #version, .time) { font-size: 11px; }
+/* liens au milieu d'une phrase (« 1 row (0.001 s) Edit, Explain »…) : gras et bleu ne suffisent pas à les distinguer du texte noir
+   voisin (2,7:1 seulement) ; un trait dessous le fait, sans toucher aux liens des tableaux, du menu et des pastilles */
+:root[data-theme="popart"] :is(#content p:not(.links, #breadcrumb), .message) a:is(:link, :visited):not(.jush a) { text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---------- Titres : cartouche jaune à bord noir, lettrage Impact ---------- */
 :root[data-theme="popart"] :is(h1, h2, h3) { text-transform: uppercase; letter-spacing: .04em; }
 :root[data-theme="popart"] h2 {
@@ -182,6 +188,12 @@
 :root[data-theme="popart"] :is(input.default[type=submit], input[type=submit][name=save]) { background-color: var(--red); color: #ffffff; }
 :root[data-theme="popart"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background-color: #111111; color: var(--accent); box-shadow: 3px 3px 0 var(--red); }
 :root[data-theme="popart"] #kawaii-switcher button { text-transform: none; }
+
+/* bouton désactivé (Enregistrer, Modifier, Cloner, Supprimer tant que rien n'est coché) : bulle kaki à texte terne, filet noir plein
+   à la place de l'ombre dure, sans survol ; le jaune, le rouge et le noir des boutons actifs ne s'y retrouvent plus */
+:root[data-theme="popart"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):is(:disabled, :disabled:hover) {
+  background-color: #e4dcc0; color: #5f5a4c; border-color: #7a7462; box-shadow: none; transform: none; cursor: default;
+}
 
 /* ---------- Page de connexion : la première case de la planche ---------- */
 /* Repérée par le champ mot de passe. Case à cadre noir épais, fond cyan à trame de points ; la bulle « Mot de passe ? »

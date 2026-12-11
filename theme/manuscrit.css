@@ -69,6 +69,7 @@
 :root[data-theme="manuscrit"] a:is(:link, :visited):hover, :root[data-theme="manuscrit"] a:focus { text-decoration: underline wavy var(--err) 1px; text-underline-offset: 3px; }
 :root[data-theme="manuscrit"] input, :root[data-theme="manuscrit"] select, :root[data-theme="manuscrit"] textarea { font-family: var(--font-data); }
 :root[data-theme="manuscrit"] #breadcrumb { background: var(--surface); border-bottom: 2px dashed var(--border); }
+:root[data-theme="manuscrit"] .time { font-size: 12px; }   /* durée « (0.000 s) » : Adminer la met à 70 %, sous 11 px avec la police du thème */
 
 /* ---------- Titres : soulignés au feutre ---------- */
 :root[data-theme="manuscrit"] h2 {
@@ -172,7 +173,7 @@
    ligne marquée de la réglure. Le titre d'Adminer reste dans le DOM (taille nulle), seule sa version décorée est vue. */
 :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) { background-color: var(--desk); background-image: none; }
 :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) body {
-  display: grid; grid-template-columns: min(520px, 100%); justify-content: center; align-content: start;
+  display: grid; grid-template-columns: minmax(0, min(520px, 100%)); justify-content: center; align-content: start;
   min-height: 100vh; box-sizing: border-box; margin: 0; padding: 56px 12px 24px;
 }
 :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content {
@@ -189,7 +190,7 @@
 }
 :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #menuopen { display: none; }
 :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content > h2 {
-  height: 64px; margin: 0; padding: 0; box-sizing: border-box; font-size: 0; line-height: 32px;
+  min-height: 64px; margin: 0; padding: 0; box-sizing: border-box; font-size: 0; line-height: 32px;   /* 64 px, plus 32 par ligne de titre en plus : le texte tracé est plus large avec une police manuscrite, sans passer sur les champs */
   background: none; overflow: visible;
 }
 :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content > h2::before {

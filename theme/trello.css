@@ -527,7 +527,9 @@
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 10px; padding: 6px 10px; border-radius: 6px; background: var(--head); color: var(--ink-2);
 }
 :root[data-theme="trello"] #content > p:has(> code[class*="jush-"]) > code { padding: 0; background: none; font-size: 12.5px; }
-:root[data-theme="trello"] #content > p:has(> code[class*="jush-"]) > a:last-child { margin-inline-start: auto; font-weight: 600; font-size: 13px; }
+:root[data-theme="trello"] #content > p:has(> code[class*="jush-"]) > a:last-child {
+  display: inline-flex; align-items: center; min-height: 24px; margin-inline-start: auto; padding-inline: 4px; font-weight: 600; font-size: 13px;   /* cible de 24 px au moins */
+}
 
 /* résultat de la commande SQL : la requête dans la même bande grise */
 :root[data-theme="trello"] #content > pre[id^="sql-"] { margin: 0 0 10px; padding: 8px 12px; border-radius: 6px; background: var(--head); white-space: pre-wrap; }
@@ -644,7 +646,7 @@
 :root[data-theme="trello"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--red); color: #fff; }
 :root[data-theme="trello"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--red-h); }
 :root[data-theme="trello"] :is(input[type=submit], input[type=button]):disabled,
-:root[data-theme="trello"] :is(input[type=submit], input[type=button]):disabled:hover { background: var(--btn); color: #7a8599; cursor: not-allowed; }
+:root[data-theme="trello"] :is(input[type=submit], input[type=button]):disabled:hover { background: var(--btn); color: var(--icon); cursor: not-allowed; }
 /* boutons-icônes d'Adminer (ajouter, déplacer, supprimer une colonne) : pictogramme bleu nuit, bleu au survol */
 :root[data-theme="trello"] button.icon { background-color: var(--ink); border-radius: 3px; }
 :root[data-theme="trello"] button.icon:hover { background-color: var(--blue); }

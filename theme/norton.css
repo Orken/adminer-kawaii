@@ -90,12 +90,13 @@
 }
 /* fil d'Ariane : du texte noir sur la barre cyan */
 :root[data-theme="norton"] #breadcrumb {
+  --tap: var(--bar-h);   /* le champ de recherche tient dans la barre : le plancher tactile de base.css s'y règle à sa hauteur */
   height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; background: none;
   color: var(--black); font: 400 16px/var(--bar-h) var(--font); overflow: clip; text-overflow: ellipsis; white-space: nowrap;
 }
 :root[data-theme="norton"] #breadcrumb a:is(:link, :visited) { color: var(--black); font-weight: 400; }
 :root[data-theme="norton"] #breadcrumb a:is(:link, :visited):hover { background: var(--black); color: var(--teal); text-decoration: none; }
-:root[data-theme="norton"] #breadcrumb input { min-height: 20px; width: 11em; margin-right: 8px; padding: 0 6px; border: 0; border-radius: 0; background: var(--blue); color: var(--white); line-height: 20px; vertical-align: 1px; }
+:root[data-theme="norton"] #breadcrumb input { min-height: var(--bar-h); width: 11em; margin-right: 8px; padding: 0 6px; border: 0; border-radius: 0; background: var(--blue); color: var(--white); line-height: var(--bar-h); vertical-align: top; }
 :root[data-theme="norton"] #breadcrumb input::placeholder { color: var(--grey); opacity: 1; }
 :root[data-theme="norton"] :is(#breadcrumb, .logout, #kawaii-switcher) :where(a, button, input, select):focus-visible { outline-color: var(--black); box-shadow: none; }   /* sur le cyan : anneau noir */
 
@@ -205,14 +206,14 @@
 /* ligne cochée : jaune (comme un fichier marqué par Inser) ; curseur au survol : noir sur cyan, liens et textes grisés compris */
 :root[data-theme="norton"].js .checkable .checked :is(td, th, td.hover) { background: var(--bg); color: var(--yellow); }
 :root[data-theme="norton"].js .checkable .checked :is(td, th, td.hover) a:is(:link, :visited) { color: var(--yellow); }
-:root[data-theme="norton"] .checkable tbody tr:hover :is(td, th, td.hover),
+:root[data-theme="norton"] tbody tr:hover :is(td, th, td.hover),
 :root[data-theme="norton"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--teal); color: var(--black); }
-:root[data-theme="norton"] .checkable tbody tr:hover :is(a:link, a:visited, i, .null, .time),
-:root[data-theme="norton"].js .checkable .checked:hover a:is(:link, :visited) { color: var(--black); }
+:root[data-theme="norton"] tbody tr:hover :is(a:link, a:visited, i, .null, .time),
+:root[data-theme="norton"].js .checkable .checked:hover :is(td, th, td.hover) a:is(:link, :visited) { color: var(--black); }
 /* case à cocher en tête de ligne, crayon « edit » à sa droite */
 :root[data-theme="norton"] :is(td, th).check { width: 1%; padding-inline: 6px 4px; text-align: start; }
 :root[data-theme="norton"] td.check:has(a.edit) { padding-inline-end: 30px; }
-:root[data-theme="norton"] td.check a.edit { position: absolute; top: 50%; right: 4px; width: 22px; height: 22px; margin-top: -11px; font-size: 0; }
+:root[data-theme="norton"] td.check a.edit { position: absolute; top: 50%; right: 4px; width: 24px; height: 22px; translate: 0 -50%; font-size: 0; }
 :root[data-theme="norton"] td.check a.edit::before { content: ""; position: absolute; inset: 3px; background-color: var(--cyan); mask: var(--i-pencil) center / 16px no-repeat; }
 :root[data-theme="norton"] .checkable tr:hover td.check a.edit::before { background-color: var(--black); }
 
@@ -221,7 +222,7 @@
 :root[data-theme="norton"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 6px; }
 :root[data-theme="norton"] form#form:not([method]) > fieldset { margin: 0; }
 :root[data-theme="norton"] form#form:not([method]) > fieldset:not(:has(> legend a)) {
-  display: flex; align-items: center; gap: 8px; height: 26px; box-sizing: border-box; padding: 0 3px 0 8px;
+  display: flex; align-items: center; gap: 8px; min-height: 26px; box-sizing: border-box; padding: 0 3px 0 8px;
   border: 1px solid var(--cyan); background: none;
 }
 :root[data-theme="norton"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--white); font: 400 16px/22px var(--font); }
@@ -357,7 +358,7 @@
 :root[data-theme="norton"]:has(input[name="auth[password]"]) #content form > p input[type=checkbox] { border-color: var(--black); background: var(--grey); }
 :root[data-theme="norton"]:has(input[name="auth[password]"]) #content form > p input[type=checkbox]:checked { border-color: var(--black); background: var(--check) center / 12px no-repeat, var(--black); }
 /* nom du menu dans la barre cyan, langue sous la boîte */
-:root[data-theme="norton"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="norton"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; z-index: auto; display: block; }   /* z-index: auto : élément de grille, son z-index de 2 le passerait sous la barre et cacherait le nom du menu */
 :root[data-theme="norton"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; overflow: visible; background: none; border: 0; }
 :root[data-theme="norton"]:has(input[name="auth[password]"]) #menu h1 { position: fixed; z-index: 5; top: 0; left: 0; height: var(--bar-h); padding: 0 8px; border: 0; }
 :root[data-theme="norton"]:has(input[name="auth[password]"]) #h1, :root[data-theme="norton"]:has(input[name="auth[password]"]) #menu #h1:hover { color: var(--black); }
@@ -375,7 +376,8 @@
   :root[data-theme="norton"] .footer { margin-inline: -10px; }
   :root[data-theme="norton"] .footer > div { padding-inline: 10px; }
   :root[data-theme="norton"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
-  :root[data-theme="norton"] #breadcrumb { top: 0; left: 40px !important; right: 4px; z-index: 5; }
+  :root[data-theme="norton"] #h1 { min-height: 24px; }   /* cible tactile du nom (page de connexion) : 24 px au moins */
+  :root[data-theme="norton"] #breadcrumb { top: 0; left: 40px !important; right: 6px; z-index: 5; }   /* 6 px : la marge de rognage du fil (base.css) ne doit pas dépasser la fenêtre */
   :root[data-theme="norton"].js #menuopen { top: 0; left: 4px; z-index: 5; }
   :root[data-theme="norton"] #menuopen button.icon { width: 32px; height: 24px; border-radius: 0; background: var(--menu-img) center / 20px no-repeat transparent; }
   :root[data-theme="norton"] #menuopen button.icon:hover { background-color: var(--white); }

@@ -29,7 +29,7 @@
   --h2-border: 0;
 
   /* décor : triangle ▸ devant les tables (texte, pas emoji) */
-  --e-table: "\25B8\FE0E"; --e-ok: "\25C6\FE0E "; --e-err: "\25B2\FE0E ";
+  --e-table: "\25B8\FE0E"; --e-ok: "\25C6\FE0E\a0"; --e-err: "\25B2\FE0E\a0";   /* \a0 : l'espace qui suit une échappée hexadécimale est avalé */
   --banner: "\2605 OUTRUN \2605";
   --bg-pattern: linear-gradient(180deg, #120a2e 0%, #1c0d46 55%, #2a0f4d 100%);
   --bg-size: 100% 100%; --bg-pos: 0 0;
@@ -53,17 +53,24 @@
 
 /* ---------- Grille de perspective : plan fixé en bas de la fenêtre, derrière tout ---------- */
 /* Le plan est incliné autour de son bord haut (l'horizon, qui s'estompe) ; les lignes horizontales défilent très lentement
-   vers l'horizon. Lignes sombres et fines : le texte posé dessus (hors tableaux, au fond plein) garde plus de 7:1. */
+   vers l'horizon. Lignes sombres et fines : au croisement le plus clair, mesuré sur les images défilantes, le texte
+   posé dessus (hors tableaux, au fond plein) garde 6:1 (texte), 5:1 (liens cyan) et 4,5:1 (texte atténué). */
 :root[data-theme="synthwave"]::before {
   content: ""; position: fixed; z-index: -1; left: -50vw; right: -50vw; top: 64vh; height: 60vh; pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(255 42 157 / .34) 0 2px, transparent 2px) 0 0 / 64px 100%,
-    linear-gradient(0deg, rgb(157 77 255 / .4) 0 2px, transparent 2px) 0 0 / 100% 48px;
+    linear-gradient(90deg, rgb(255 42 157 / .26) 0 2px, transparent 2px) 0 0 / 64px 100%,
+    linear-gradient(0deg, rgb(157 77 255 / .3) 0 2px, transparent 2px) 0 0 / 100% 48px;
   transform-origin: 50% 0; transform: perspective(700px) rotateX(70deg);
   mask-image: linear-gradient(transparent, #000 40%);
   animation: synthwave-grid 9s linear infinite;
 }
 @keyframes synthwave-grid { to { background-position: 0 0, 0 48px; } }
+
+/* version d'Adminer et durée des requêtes : Adminer les met à ~9 px, sous le minimum lisible (11 px) */
+:root[data-theme="synthwave"] :is(#menu .version, #version, .time) { font-size: 11px; }
+/* liens au milieu d'une phrase (« 1 row (0.000 s) Edit, Explain »…) : gras et cyan ne suffisent pas à les distinguer du texte
+   clair voisin (1,3:1 seulement) ; un trait dessous le fait, sans toucher aux liens des tableaux, du menu et des pastilles */
+:root[data-theme="synthwave"] :is(#content p:not(.links, #breadcrumb), .message) a:is(:link, :visited):not(.jush a) { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Titres : italique gras majuscules, lueur néon, filet néon dessous ---------- */
 :root[data-theme="synthwave"] h2 {
@@ -155,7 +162,6 @@
   background-color: #2b1566; box-shadow: inset 0 0 0 2px var(--cyan), 0 0 14px rgb(34 232 255 / .8); filter: none;
 }
 :root[data-theme="synthwave"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: inset 0 0 0 2px var(--cyan), 0 0 6px rgb(34 232 255 / .5); }
-:root[data-theme="synthwave"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):disabled { opacity: .5; cursor: default; transform: none; box-shadow: inset 0 0 0 2px var(--cyan); }
 /* principal : rose plein à texte sombre, halo */
 :root[data-theme="synthwave"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)).default {
   background-color: var(--pink); color: var(--on-accent); box-shadow: inset 0 0 0 2px #ff8ccc, 0 0 14px rgb(255 42 157 / .7);
@@ -165,6 +171,11 @@
   background-color: #ff5a36; color: var(--on-err); box-shadow: inset 0 0 0 2px #ffa58f, 0 0 10px rgb(255 90 54 / .6);
 }
 :root[data-theme="synthwave"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background-color: #ff7a5a; box-shadow: inset 0 0 0 2px #ffc6b8, 0 0 18px rgb(255 90 54 / .9); }
+
+/* désactivé : à plat, violet terne sur indigo (l'opacité rendait le texte des boutons de suppression illisible, 2,4:1) */
+:root[data-theme="synthwave"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):is(:disabled, :disabled:hover) {
+  opacity: 1; background-color: #1a0d42; color: #a99bd4; box-shadow: inset 0 0 0 2px #5d4a99; text-shadow: none; transform: none; cursor: default;
+}
 
 /* ---------- Page de connexion : le soleil se couche sur la grille ---------- */
 /* Repérée par le champ mot de passe. Carte sombre à bordure rose lumineuse ; en haut, le soleil rayé et l'horizon néon

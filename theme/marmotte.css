@@ -86,6 +86,7 @@
 :root[data-theme="marmotte"] h3 { color: var(--ink); font: 700 16px/24px var(--font-heading); }
 :root[data-theme="marmotte"] a:is(:link, :visited) { color: var(--accent-text); font-weight: 500; }
 :root[data-theme="marmotte"] a:is(:link, :visited):hover { color: var(--ink); text-decoration: underline; }
+:root[data-theme="marmotte"] :is(#content p, .message, .error) a:is(:link, :visited):not(.links *, #breadcrumb *, .jush *, code *) { text-decoration: underline; text-underline-offset: 2px; }   /* lien dans du texte : souligné (l'indigo seul est à moins de 3:1 du texte) */
 :root[data-theme="marmotte"] code { padding: 1px 6px; border-radius: 8px; font-size: 12.5px; }
 :root[data-theme="marmotte"] .time { color: var(--muted); font-size: 12px; }
 
@@ -113,6 +114,12 @@
 }
 :root[data-theme="marmotte"] #breadcrumb a:is(:link, :visited) { color: var(--text); }
 :root[data-theme="marmotte"] #breadcrumb a:is(:link, :visited):hover { color: var(--text); }
+/* champ « Search (Ctrl+K) » d'Adminer : à plat dans la pilule blanche (elle porte déjà le contour) */
+:root[data-theme="marmotte"] #breadcrumb #jump input[type=search] {
+  min-height: 0; height: 46px; padding: 0 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 400 16px/46px var(--font); vertical-align: top;
+}
+:root[data-theme="marmotte"] #breadcrumb #jump input[type=search]:focus-visible { border-radius: 12px; outline: 2px solid var(--accent); outline-offset: -3px; }
+:root[data-theme="marmotte"] #breadcrumb:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
 /* utilisateur : pastille ronde à l'initiale (le nom complet reste dans le texte, lu par les lecteurs d'écran) */
 :root[data-theme="marmotte"] .logout span[title=Username] {
@@ -272,7 +279,7 @@
 :root[data-theme="marmotte"] :is(td, th).check { width: 1%; padding-inline: 12px 8px; text-align: start; }
 :root[data-theme="marmotte"] td.check:has(a.edit) { padding-inline-end: 36px; }
 :root[data-theme="marmotte"] td.check a.edit {
-  position: absolute; top: 50%; right: 6px; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; font-size: 0;
+  position: absolute; top: 50%; right: 6px; width: 24px; height: 24px; translate: 0 -50%; border-radius: 50%; font-size: 0;   /* translate : base.css lui donne 44 px de haut sur mobile */
 }
 :root[data-theme="marmotte"] td.check a.edit::before {
   content: ""; position: absolute; inset: 3px; background-color: var(--outline); mask: var(--i-pencil) center / 18px no-repeat;
@@ -357,16 +364,16 @@
 /* autocomplétion de l'éditeur SQL (liste ouverte) : menu flottant, sans chevron */
 :root[data-theme="marmotte"] select.jush-autocomplete { padding: 8px 0; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--lift-2); }
 :root[data-theme="marmotte"] input:is([type=checkbox], [type=radio]) {
-  appearance: none; flex: none; width: 18px; height: 18px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -4px;
+  appearance: none; flex: none; width: 24px; height: 24px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -7px;
   border: 2px solid var(--outline); border-radius: 6px; background: var(--surface); cursor: pointer; transition: box-shadow .12s;
 }
 :root[data-theme="marmotte"] input[type=radio] { border-radius: 50%; }
 :root[data-theme="marmotte"] input:is([type=checkbox], [type=radio]):hover { box-shadow: 0 0 0 7px rgb(12 10 102 / .08); }
 :root[data-theme="marmotte"] input[type=checkbox]:checked {
-  border-color: var(--accent); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat, var(--accent);
+  border-color: var(--accent); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 18px no-repeat, var(--accent);
 }
-:root[data-theme="marmotte"] input[type=checkbox]:indeterminate { border-color: var(--accent); background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, var(--accent); }
-:root[data-theme="marmotte"] input[type=radio]:checked { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 4px, var(--surface) 4.5px); }
+:root[data-theme="marmotte"] input[type=checkbox]:indeterminate { border-color: var(--accent); background: linear-gradient(#fff, #fff) center / 10px 2px no-repeat, var(--accent); }
+:root[data-theme="marmotte"] input[type=radio]:checked { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 5px, var(--surface) 5.5px); }
 :root[data-theme="marmotte"] input:is([type=checkbox], [type=radio]):disabled { border-color: rgb(12 10 102 / .3); background-color: transparent; box-shadow: none; cursor: default; }
 
 /* boutons : pilules bleu pâle ; action principale en bleu plein, suppressions en rouge pâle */
@@ -459,7 +466,8 @@
 @media (max-width: 800px) {
   :root[data-theme="marmotte"] #content { margin: var(--bar-h) 8px 8px; margin-inline-start: 8px !important; padding: 4px 12px 12px; --content-end: 12px; }
   :root[data-theme="marmotte"] #content .scrollable:has(> .checkable) { margin-inline: -12px; }
-  :root[data-theme="marmotte"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
+  :root[data-theme="marmotte"] td.check:has(a.edit) { position: relative; }
+  :root[data-theme="marmotte"] td.check a.edit { border-radius: 12px; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
   :root[data-theme="marmotte"] #breadcrumb { top: 8px; left: 8px !important; right: 8px; padding-left: 56px; }
   :root[data-theme="marmotte"] #breadcrumb::before { content: none; }   /* le bouton du menu prend la place de la loupe */
   :root[data-theme="marmotte"].js #menuopen { top: 12px; left: 12px; z-index: 3; }

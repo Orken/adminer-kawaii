@@ -92,6 +92,9 @@ input, textarea { caret-color: var(--accent-text); }
   font-size: .62rem; font-weight: 800; letter-spacing: .14em;
 }
 #menu .version, #version { color: var(--muted); }
+/* version et durée des requêtes : 62 % et 70 % chez Adminer (9 à 10 px) ; 11 px au moins, information tertiaire lisible */
+.version { font-size: max(11px, .62em); }
+.time { font-size: max(11px, .7em); }
 #menu p, #menu #dbs, #logins { padding: 2px 6px; margin: 4px 0; border-color: var(--border); }
 /* Adminer rogne #dbs (overflow: hidden), anneau de focus du sélecteur compris : on rogne au-delà de l'anneau (clip et sa
    marge ; flow-root garde le contexte de formatage de hidden) ; un nom de base trop long rétrécit le sélecteur, qui
@@ -112,7 +115,7 @@ input, textarea { caret-color: var(--accent-text); }
 #tables { margin: 8px 0 0; padding: 0 6px; border-color: var(--border); }
 #tables::before {
   content: "Tables"; display: block; margin: 0 4px 4px; color: var(--muted);
-  font-size: .8em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  font-size: max(11px, .8em); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
 }
 #tables li { display: flex; align-items: center; margin: 1px 0; list-style: none; border-radius: var(--radius-sm); }
 #tables li:hover { background: var(--surface-2); }
@@ -246,7 +249,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button
 }
 textarea { font-family: var(--font-mono); }
 input[type=number], input.size { min-width: 5.5em; }
-input:not([type=submit]):not([type=button]):focus, select:focus, textarea:focus {
+input:not([type=submit], [type=button], [type=checkbox], [type=radio]):focus, select:focus, textarea:focus {
   border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 1.1em; height: 1.1em; vertical-align: middle; }
@@ -399,6 +402,55 @@ pre.jush { background: var(--lit); }
      (largeur ajustée si la barre est un bloc, ligne entière si c'est un flex, qui doit alors passer à la ligne) */
   .js #foot .logout:has(> #kawaii-switcher > .opts:not([hidden])) { flex-wrap: wrap; }
   #kawaii-switcher.in-bar:has(> .opts:not([hidden])) { display: flex; flex: 1 0 100%; justify-content: flex-end; width: fit-content; margin: 0 0 6px auto; }
+}
+/* Cibles tactiles : sur écran étroit ou tactile (un grand écran tactile aussi), chaque contrôle offre au moins 44 px de
+   haut (--tap) et jamais moins de 24×24 (WCAG 2.5.8) ; neutre sur ordinateur. Des minimums seulement (min-block-size,
+   jamais de hauteur fixe) : un contrôle plus grand le reste, et un bouton .default garde sa taille au focus. !important :
+   ce plancher passe devant les hauteurs compactes des thèmes (min-height: 0, 22 px…) ; un thème l'ajuste par --tap.
+   Le sélecteur de thème a ses propres tailles (pastilles espacées : exception d'espacement de 2.5.8). La barre du haut
+   (#breadcrumb : champ « Search (Ctrl+K) ») rogne ce qui dépasse sa hauteur, anneau de focus compris : 24 px seulement */
+@media (max-width: 800px), (pointer: coarse) {
+  :root { --tap: 44px; }
+  :is(input:not([type=checkbox], [type=radio], [type=hidden], [type=color], [type=range]), select, button:not(.icon)):not(:is(#kawaii-switcher, #kawaii-themes, #breadcrumb) *) {
+    min-block-size: var(--tap) !important;
+  }
+  #breadcrumb :is(input:not([type=checkbox], [type=radio], [type=hidden]), select, button:not(.icon)) { min-block-size: 24px !important; }
+  /* largeur : les boutons seulement (un min-width !important remplacerait les largeurs minimales des champs, 5.5em…) */
+  :is(input:is([type=submit], [type=button], [type=reset]), button:not(.icon)):not(:is(#kawaii-switcher, #kawaii-themes) *) { min-inline-size: var(--tap); }
+  input:is([type=checkbox], [type=radio]):not(:is(#kawaii-switcher, #kawaii-themes) *) { min-inline-size: 24px !important; min-block-size: 24px !important; }
+  /* dans la barre du compte (menu ouvert) : 44 px et pastilles de variante de 28 px (au lieu de 18). Posé sur la page de
+     connexion (fixe, en haut à droite), il garde sa hauteur pour ne pas recouvrir la carte de connexion : bouton du thème
+     déjà à 24 px, pastilles portées à 24 px. Dans le panneau : pastilles de 24 px (au lieu de 20), espacées de 8 px */
+  #kawaii-switcher.in-bar button.theme { min-block-size: var(--tap) !important; }
+  #kawaii-switcher button.sw { width: 24px; height: 24px; }
+  #kawaii-switcher.in-bar button.sw { width: 28px; height: 28px; }
+  #kawaii-themes button.v { width: 24px; height: 24px; }
+  /* liens-boutons : tuiles et liste des tables du menu, pastilles d'actions, titres de fieldset, pagination, « modifier »
+     des lignes ; align-content centre leur texte sans changer leur display (ellipse des noms de table conservée) */
+  #menu p.links a, .links a, #tables :is(a.structure, a.view), #logins a, fieldset > legend > a, .footer fieldset > a, td.check > a.edit, a.loadmore {
+    min-block-size: var(--tap) !important; align-content: center; box-sizing: border-box;
+  }
+  fieldset > legend > a, .footer fieldset > a, td.check > a.edit { display: inline-block; }
+  .footer fieldset > a { min-inline-size: var(--tap) !important; text-align: center; }
+  .links a { margin-block: 3px; }
+  /* cœur « Donate » de la barre du compte : un lien en ligne y est exempté, mais un thème qui fait de la barre un flex
+     en fait une cible à part entière */
+  .logout #donation { display: inline-block; min-inline-size: 24px; min-block-size: var(--tap) !important; align-content: center; text-align: center; }
+  /* boutons-icônes (18 px) et bouton « données » du menu (20 px) : la zone cliquable déborde, invisible, du pictogramme
+     (pseudo-élément) ; les icônes voisines (ajouter / déplacer / supprimer) s'écartent pour que chacune garde 24 px */
+  button.icon:not(#menuopen *), #tables a.select { position: relative; }
+  button.icon:not(#menuopen *) { margin-inline: 3px; }
+  :is(button.icon:not(#menuopen *), #tables a.select)::after,
+  .js:not(:has(input[name="auth[password]"])) #menuopen::before {
+    content: ""; position: absolute; inset: min(0px, (100% - var(--tap)) / 2);
+  }
+  /* bouton du menu : la zone agrandie est sur son conteneur (qui ouvre le menu au clic), le bouton reste au-dessus */
+  :where(#menuopen) > :where(button) { position: relative; z-index: 1; }
+}
+/* écran court (téléphone en paysage) : la barre d'actions collante et les lignes à 44 px mangeraient l'écran ; 32 px
+   (toujours au-dessus des 24 px de WCAG 2.5.8) */
+@media ((max-width: 800px) or (pointer: coarse)) and (max-height: 500px) {
+  :root { --tap: 32px; }
 }
 @media (max-width: 600px) {
   #kawaii-switcher { right: 8px; }

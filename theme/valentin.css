@@ -44,6 +44,12 @@
 /* barres de défilement : poignée framboise, plus foncée vers le texte pour rester visible sur le rose pâle (voir base.css) */
 :root[data-theme="valentin"], :root[data-theme="valentin"] * { scrollbar-color: color-mix(in srgb, var(--accent), var(--text) 25%) var(--surface-2); }
 
+/* version d'Adminer et durée des requêtes : Adminer les met à ~9 px, sous le minimum lisible (11 px) */
+:root[data-theme="valentin"] :is(#menu .version, #version, .time) { font-size: 11px; }
+/* liens au milieu d'une phrase (« 1 row (0.001 s) Edit, Explain »…) : gras et framboise ne suffisent pas à les distinguer du
+   bordeaux voisin (2,2:1 seulement) ; un trait dessous le fait, sans toucher aux liens des tableaux, du menu et des pastilles */
+:root[data-theme="valentin"] :is(#content p:not(.links, #breadcrumb), .message) a:is(:link, :visited):not(.jush a) { text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---------- Titres : italique élégant, cœur et filet en pointillé ---------- */
 :root[data-theme="valentin"] :is(h2, h3, #h1) { font-style: italic; }
 :root[data-theme="valentin"] h2 {
@@ -72,6 +78,9 @@
 /* ---------- Tableaux : en-tête rose profond, filet de cœurs ---------- */
 :root[data-theme="valentin"] table { --table-bw: 1px; }
 :root[data-theme="valentin"] thead :is(th, td, td.hover) { border-bottom: 2px solid var(--accent-deep); }
+/* anneau de focus des liens et cases de l'en-tête : blanc, et resserré (2 px, sans écart) pour rester dans l'en-tête ; l'anneau
+   bordeaux du reste du thème s'y confondrait avec le rose profond (2:1) */
+:root[data-theme="valentin"] thead :is(a, input, select, button, summary):focus-visible { outline: 2px solid #ffffff; outline-offset: 0; }
 /* tables du schéma : opaques, le semis de cœurs passe derrière */
 :root[data-theme="valentin"] #schema .table { background-color: var(--surface); }
 
@@ -92,6 +101,12 @@
 :root[data-theme="valentin"] input.default[type=submit] { background-color: var(--accent-deep); box-shadow: 0 2px 0 #5c0a22; }
 :root[data-theme="valentin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: none; }
 :root[data-theme="valentin"] :is(input[name*=delete], input[name=drop], input[name=truncate]) { box-shadow: 0 2px 0 #4f0c1a; }
+
+/* bouton désactivé (Enregistrer, Modifier, Cloner, Supprimer tant que rien n'est coché) : pilule rose pâle à texte bordeaux terne,
+   filet à la place de l'ombre, sans survol */
+:root[data-theme="valentin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):is(:disabled, :disabled:hover) {
+  background-color: var(--surface-2); color: var(--muted); box-shadow: inset 0 0 0 2px var(--border); transform: none; filter: none; cursor: default;
+}
 
 /* ---------- Page de connexion : la lettre d'amour ---------- */
 /* Repérée par le champ mot de passe. Papier crème bordé d'une dentelle de cercles et de cœurs, cachet de cire en haut à

@@ -328,6 +328,10 @@
   min-height: 32px; padding: 4px 8px; border: 1px solid var(--field); border-radius: 4px; background-color: #fff;
   color: var(--ink); line-height: 22px; box-shadow: none;
 }
+/* champ « Search (Ctrl+K) » d'Adminer, dans le fil d'Ariane : à plat dans le champ de recherche, qui porte déjà le fond et l'anneau */
+:root[data-theme="linkedin"] #breadcrumb #jump input[type=search]:not(:focus) { border-color: transparent; background-color: transparent; }
+/* texte d'aide : le gris du texte atténué, sans l'opacité de base.css (3,1:1 sur le fond de la recherche, 5:1 ainsi) */
+:root[data-theme="linkedin"] ::placeholder { color: var(--ink-2); opacity: 1; }
 /* (mêmes :not() que la règle générale, pour passer devant elle) */
 :root[data-theme="linkedin"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea, select):focus {
   border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 0 4px #c5dcf2; outline: 2px solid transparent;   /* contour bleu et halo : plus épais, pas seulement plus bleu */
@@ -408,7 +412,10 @@
 /* bulle d'aide (fonctions SQL) : bulle blanche ombrée */
 :root[data-theme="linkedin"] #help { padding: 8px 12px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); box-shadow: var(--pop-shadow); }
 
-/* éditeur SQL : champ comme les autres */
+/* éditeur SQL : champ comme les autres ; la ligne en erreur est surlignée en multipliant (un voile jaune translucide par-dessus
+   faisait passer le texte bleu à 3,5:1), le texte reste à plus de 5:1 */
+:root[data-theme="linkedin"] .jush { --mark-bg-color: #ffe27a; }
+:root[data-theme="linkedin"] .jush-marked::after { mix-blend-mode: multiply; }
 :root[data-theme="linkedin"] [contenteditable].jush { border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--field); }
 :root[data-theme="linkedin"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 3px #c5dcf2; outline: 2px solid transparent; }   /* le contour bleu fait office d'anneau */
 
@@ -534,4 +541,8 @@
   :root[data-theme="linkedin"] #tables :is(a.structure, a.view) { padding-block: 13px; }
   :root[data-theme="linkedin"] #tables a.select { width: 44px; height: 44px; line-height: 44px; }
   :root[data-theme="linkedin"] td.check a.edit::after { content: ""; position: absolute; inset: -5px -9px; }
+  :root[data-theme="linkedin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)) { min-height: 44px; line-height: 42px; }
+  :root[data-theme="linkedin"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) { min-height: 44px; }
+  :root[data-theme="linkedin"] #content .links a { line-height: 42px; }
+  :root[data-theme="linkedin"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { line-height: 42px; }
 }

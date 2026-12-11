@@ -98,6 +98,7 @@
 }
 /* fil d'Ariane : champ en creux dans la barre des lecteurs */
 :root[data-theme="win31"] #breadcrumb {
+  --tap: 24px;   /* le champ de recherche tient dans la barre : le plancher tactile de base.css s'y règle à sa hauteur */
   height: 24px; box-sizing: border-box; margin: 0; padding: 0 6px; z-index: 1; border: 1px solid; border-color: var(--shade) var(--hi) var(--hi) var(--shade); border-radius: 0;
   background: var(--surface); box-shadow: var(--sunk); color: var(--ink); font: 400 12px/22px var(--font); overflow: clip; text-overflow: ellipsis;
 }
@@ -212,7 +213,7 @@
 :root[data-theme="win31"] #content .links a:focus-visible { outline-offset: -5px; }
 
 /* ---------- Tableaux : liste de Gestionnaire, en-têtes en boutons ---------- */
-:root[data-theme="win31"] table { --table-r: 0px; --table-bw: 0px; background: var(--surface); box-shadow: none; }
+:root[data-theme="win31"] table { --table-r: 0px; --table-bw: 0px; background: var(--surface); box-shadow: none; font-size: 12px; }   /* 12px : Adminer réduit les tableaux à 90 %, soit 10,8px */
 :root[data-theme="win31"] :is(th, td) { border: 0; border-bottom: 0; line-height: 16px; }
 :root[data-theme="win31"] thead { z-index: 3; }
 :root[data-theme="win31"] thead :is(th, td, td.hover) {
@@ -230,7 +231,7 @@
 /* case à cocher en tête de ligne, crayon « edit » à sa droite */
 :root[data-theme="win31"] :is(td, th).check { width: 1%; padding-inline: 6px 4px; text-align: start; }
 :root[data-theme="win31"] td.check:has(a.edit) { padding-inline-end: 30px; }
-:root[data-theme="win31"] td.check a.edit { position: absolute; top: 50%; right: 6px; width: 20px; height: 20px; margin-top: -10px; font-size: 0; }
+:root[data-theme="win31"] td.check a.edit { position: absolute; top: 50%; right: 6px; width: 24px; height: 20px; translate: 0 -50%; font-size: 0; }
 :root[data-theme="win31"] td.check a.edit::before {
   content: ""; position: absolute; inset: 3px; background-color: var(--muted); mask: var(--i-pencil) center / 14px no-repeat;
 }
@@ -399,6 +400,7 @@
   :root[data-theme="win31"] #content { margin: var(--top) 4px 4px; margin-inline-start: 4px !important; padding: var(--pt) var(--gut) 13px; --content-end: 8px; }
   :root[data-theme="win31"] .footer { margin-inline: calc(-1 * (var(--gut) - 5px)); }
   :root[data-theme="win31"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
+  :root[data-theme="win31"] #h1 { min-height: 24px; }   /* cible tactile du logo : 24 px au moins */
   :root[data-theme="win31"] #breadcrumb { top: 8px; left: 52px !important; right: 6px; }
   :root[data-theme="win31"].js #menuopen { top: 6px; left: 6px; z-index: 3; }
   :root[data-theme="win31"] #menuopen button.icon {
