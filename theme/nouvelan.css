@@ -1,0 +1,161 @@
+/* ===== Thème Nouvel An / Réveillon =====
+   Actif quand <html data-theme="nouvelan">. Une soirée du 31 décembre, à une seconde de minuit (un décor de fête, rien de plus) :
+   - fond noir bleuté piqué de confettis et de paillettes dorées, discrets (jamais assez pour gêner la lecture) ;
+   - or champagne en accent, crème pour le texte ; titres en serif Art déco, soulignés d'un serpentin ondulé ;
+   - le menu : serpentins en haut, un décompte « 23:59:59 » façon horloge sous le logo et le bandeau « BONNE ANNÉE ! » ;
+   - tables précédées d'une étoile ✦ ; tableaux à en-tête or sur noir, lignes noir et bleu nuit, survol or sombre ;
+   - boutons or à texte noir (le principal plus vif et lumineux), suppressions en rouge bordeaux, cases cochées en or ;
+   - messages de succès en 🥂, erreurs en 💥 ;
+   - page de connexion en carton de réveillon : grande horloge presque à minuit, décompte, « Cap sur la nouvelle année »,
+     champs sombres à liseré or, serpentins et confettis. */
+
+:root[data-theme="nouvelan"] {
+  --gold: #d4af37; --gold-hi: #f1d27a; --gold-dim: #8a7430; --wine: #8e1b32; --night: #14152d;
+  --bg: #0b0b14; --surface: #0e0e1b; --surface-2: #1a1b34; --text: #f6efdc; --muted: #cdc8dc; --border: var(--gold-dim);
+  --accent: var(--gold); --on-accent: #0b0b14;
+  --accent-text: var(--gold-hi);       /* liens : or clair, 13:1 sur le noir */
+  --ok: #6fdca0; --err: #ff7d8d; --on-err: #ffffff;
+  --jush-str: #8fe3b0; --jush-num: var(--gold-hi); --jush-id: #9dbdff;
+  --shadow: 0 3px 12px rgb(0 0 0 / .5);
+  color-scheme: dark;
+
+  /* formes : angles francs, un peu Art déco ; titres en Didot / Bodoni, sinon Georgia */
+  --radius: 6px; --radius-sm: 4px; --pill: 6px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Didot", "Bodoni MT", "Bodoni 72", Georgia, "Times New Roman", serif;
+  --h2-border: 0;
+
+  /* décor : étoile devant les tables (texte, pas emoji), coupes de champagne et éclat */
+  --e-after: " \2726\FE0E"; --e-table: "\2726\FE0E"; --e-ok: "🥂 "; --e-err: "💥 ";
+  --banner: "🥂 BONNE ANNÉE !";
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M9 26Q9 32 15 32Q9 32 9 38Q9 32 3 32Q9 32 9 26Z' fill='%23f1d27a' fill-opacity='.25'/%3E%3Ccircle cx='96' cy='162' r='1.6' fill='%23f1d27a' fill-opacity='.3'/%3E%3Crect x='55.4' y='177.5' width='7' height='2.5' rx='.6' fill='%23ff6b81' fill-opacity='0.3' transform='rotate(100 59 179)'/%3E%3Crect x='153.0' y='35.6' width='8' height='3' rx='.6' fill='%233fd0c9' fill-opacity='0.3' transform='rotate(71 157 37)'/%3E%3Cpath d='M128 104Q128 108 132 108Q128 108 128 112Q128 108 124 108Q128 108 128 104Z' fill='%23f6efdc' fill-opacity='.25'/%3E%3Ccircle cx='100' cy='233' r='1.6' fill='%23f6efdc' fill-opacity='.3'/%3E%3Crect x='216.8' y='96.4' width='7' height='3' rx='.6' fill='%23d4af37' fill-opacity='0.3' transform='rotate(154 220 98)'/%3E%3Crect x='47.8' y='79.8' width='7' height='3' rx='.6' fill='%23f1d27a' fill-opacity='0.25' transform='rotate(47 51 81)'/%3E%3Cpath d='M223 191Q223 197 229 197Q223 197 223 203Q223 197 217 197Q223 197 223 191Z' fill='%23f6efdc' fill-opacity='.25'/%3E%3Ccircle cx='87' cy='52' r='1.6' fill='%233fd0c9' fill-opacity='.3'/%3E%3Crect x='193.2' y='230.0' width='7' height='3' rx='.6' fill='%239b7bff' fill-opacity='0.3' transform='rotate(87 197 231)'/%3E%3Crect x='9.4' y='172.1' width='7' height='3' rx='.6' fill='%23f6efdc' fill-opacity='0.25' transform='rotate(70 13 174)'/%3E%3Cpath d='M204 148Q204 154 210 154Q204 154 204 160Q204 154 198 154Q204 154 204 148Z' fill='%23f1d27a' fill-opacity='.25'/%3E%3Ccircle cx='15' cy='83' r='1.6' fill='%23f1d27a' fill-opacity='.3'/%3E%3Crect x='78.2' y='94.8' width='8' height='3' rx='.6' fill='%23ff6b81' fill-opacity='0.3' transform='rotate(10 82 96)'/%3E%3Crect x='149.5' y='195.4' width='8' height='2.5' rx='.6' fill='%233fd0c9' fill-opacity='0.3' transform='rotate(114 153 197)'/%3E%3Cpath d='M50 212Q50 216 54 216Q50 216 50 220Q50 216 46 216Q50 216 50 212Z' fill='%23f6efdc' fill-opacity='.25'/%3E%3Ccircle cx='146' cy='151' r='2.4' fill='%23f6efdc' fill-opacity='.3'/%3E%3Crect x='176.5' y='62.6' width='9' height='3' rx='.6' fill='%23d4af37' fill-opacity='0.3' transform='rotate(77 181 64)'/%3E%3Crect x='42.7' y='15.0' width='7' height='2.5' rx='.6' fill='%23f1d27a' fill-opacity='0.25' transform='rotate(86 46 16)'/%3E%3Cpath d='M28 132Q28 137 33 137Q28 137 28 142Q28 137 23 137Q28 137 28 132Z' fill='%23f1d27a' fill-opacity='.25'/%3E%3Ccircle cx='204' cy='35' r='2.4' fill='%233fd0c9' fill-opacity='.3'/%3E%3Crect x='139.0' y='76.0' width='8' height='3' rx='.6' fill='%239b7bff' fill-opacity='0.3' transform='rotate(69 143 78)'/%3E%3Crect x='119.7' y='41.6' width='7' height='2.5' rx='.6' fill='%23f6efdc' fill-opacity='0.25' transform='rotate(39 123 43)'/%3E%3Cpath d='M135 225Q135 230 140 230Q135 230 135 235Q135 230 130 230Q135 230 135 225Z' fill='%23f1d27a' fill-opacity='.25'/%3E%3Ccircle cx='183' cy='112' r='1.6' fill='%23f1d27a' fill-opacity='.3'/%3E%3C/svg%3E");
+  --bg-size: 240px 240px; --bg-pos: 0 0;
+  --serpentin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' fill='none' stroke-linecap='round'%3E%3Cpath d='M0 7Q20 -1 40 7T80 7' stroke='%23d4af37' stroke-width='2.6'/%3E%3Cpath d='M0 7Q20 15 40 7T80 7' stroke='%23ff6b81' stroke-width='2.2'/%3E%3Cpath d='M-20 7Q0 -1 20 7T60 7T100 7' stroke='%233fd0c9' stroke-width='1.6' stroke-opacity='.9'/%3E%3C/svg%3E");
+
+  --th-bg: var(--gold); --th-text: #0b0b14;
+  --zebra: #171938;
+  --lit: #16172e;
+  --row-hover: #3d3315;
+}
+
+/* boutons-icônes : carré d'Adminer inversé, pictogramme de la couleur du texte (fond donné inversé, voir noel.css) */
+:root[data-theme="nouvelan"] button.icon { filter: invert(1); background-color: rgb(from var(--text) calc(255 - r) calc(255 - g) calc(255 - b)); }
+:root[data-theme="nouvelan"] button.icon:hover { background-color: rgb(from var(--accent-text) calc(255 - r) calc(255 - g) calc(255 - b)); }
+/* requête en erreur : voile rose translucide (le jaune d'Adminer ternit les mots dorés) */
+:root[data-theme="nouvelan"] .jush { --mark-bg-color: rgb(255 125 141 / .2); }
+/* barres de défilement : l'or, déjà à plus de 3:1 sur les fonds sombres (voir base.css) */
+:root[data-theme="nouvelan"], :root[data-theme="nouvelan"] * { scrollbar-color: var(--gold) var(--surface-2); }
+
+/* ---------- Titres : serif Art déco en or, serpentin dessous ---------- */
+:root[data-theme="nouvelan"] h2 {
+  color: var(--gold-hi); font-size: 1.55em; font-weight: 700; letter-spacing: .03em; border: 0; padding-bottom: 20px;
+  background: var(--serpentin) 0 100% / 80px 14px repeat-x;
+}
+:root[data-theme="nouvelan"] h3 { color: var(--gold-hi); letter-spacing: .02em; }
+
+/* ---------- Menu : serpentins en haut, décompte et bandeau sous le logo ---------- */
+:root[data-theme="nouvelan"] #menu {
+  background-color: var(--surface);
+  background-image: var(--serpentin), linear-gradient(180deg, #17183b, var(--surface) 240px);
+  background-size: 80px 14px, 100% 100%; background-position: 0 4px, 0 0; background-repeat: repeat-x, no-repeat;
+  padding-top: 24px;
+}
+:root[data-theme="nouvelan"] #menu h1 { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 1.25em; }
+:root[data-theme="nouvelan"] #h1 { order: 1; }
+:root[data-theme="nouvelan"] #menu .version { order: 2; }
+/* décompte décoratif : un cadran noir, chiffres dorés lumineux */
+:root[data-theme="nouvelan"] #menu h1::before {
+  content: "23:59:59"; order: 3; box-sizing: border-box; width: 100%; margin: 8px 0 0; padding: 3px 6px;
+  background: #05050b; border: 1px solid var(--gold-dim); border-radius: var(--radius-sm);
+  color: var(--gold-hi); font: 700 1.1rem/1.3 var(--font-mono); letter-spacing: .14em; text-align: center;
+  text-shadow: 0 0 8px rgb(241 210 122 / .55); animation: nouvelan-tick 2.4s ease-in-out infinite;
+}
+:root[data-theme="nouvelan"] #menu h1::after {
+  order: 4; box-sizing: border-box; width: 100%; margin-top: 6px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #0b0b14; border-radius: var(--radius-sm); font-size: .68rem;
+}
+@keyframes nouvelan-tick { 50% { text-shadow: 0 0 2px rgb(241 210 122 / .25); } }
+:root[data-theme="nouvelan"] #menu select { background-color: #07070f; }
+
+/* ---------- Tableaux : en-tête or sur noir à texte noir, lignes noir et bleu nuit, survol or sombre ---------- */
+:root[data-theme="nouvelan"] :is(th, td) { border-bottom-color: #2b2c50; }
+:root[data-theme="nouvelan"] thead :is(th, td, td.hover) {
+  background-image: linear-gradient(180deg, var(--gold-hi), var(--gold)); border-bottom: 2px solid var(--gold-dim);
+}
+:root[data-theme="nouvelan"] #schema .table { background-color: var(--surface); }
+
+/* ---------- Cases à cocher : carré or, coche noire ---------- */
+:root[data-theme="nouvelan"] input[type=checkbox] {
+  appearance: none; width: 16px; height: 16px; margin: 0 3px; border: 2px solid #b8962e; border-radius: 3px; vertical-align: middle;
+  background: #07070f center / 12px 12px no-repeat; cursor: pointer;
+}
+:root[data-theme="nouvelan"] input[type=checkbox]:hover { border-color: var(--gold-hi); }
+:root[data-theme="nouvelan"] input[type=checkbox]:checked { background-color: var(--gold); border-color: var(--gold-hi); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l3 3 5.8-6.4' fill='none' stroke='%230b0b14' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-theme="nouvelan"] input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Boutons : or champagne, le principal plus vif et lumineux ; suppressions en bordeaux ---------- */
+:root[data-theme="nouvelan"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  background-image: linear-gradient(180deg, var(--gold-hi), var(--gold)); border-radius: var(--radius-sm);
+}
+:root[data-theme="nouvelan"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):disabled { opacity: .5; cursor: default; transform: none; filter: none; }
+/* principal : or vif, halo (box-shadow seul : Adminer le pose au focus, la taille ne doit pas bouger) */
+:root[data-theme="nouvelan"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)).default {
+  background-image: linear-gradient(180deg, #ffe590, #e8b923); box-shadow: 0 2px 0 #8a6d12, 0 0 14px rgb(241 210 122 / .5);
+}
+:root[data-theme="nouvelan"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) {
+  background-image: none; background-color: var(--wine); color: var(--on-err); border: 1px solid #e58a9b; box-shadow: 0 2px 0 #4f0d1b;
+}
+
+/* ---------- Page de connexion : le carton de réveillon ---------- */
+/* Repérée par le champ mot de passe. Carton bleu nuit à double filet d'or, confettis, horloge presque à minuit, décompte
+   et serpentins ; les champs restent sombres, liseré or. Le titre du menu, en étiquette sous le carton. */
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(500px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 40px 12px 24px;
+}
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 18px 28px 34px;
+  background: var(--night) var(--bg-pattern) 0 0 / var(--bg-size);
+  border: 2px solid var(--gold); border-radius: var(--radius);
+  box-shadow: inset 0 0 0 5px var(--night), inset 0 0 0 6px var(--gold-dim), 0 14px 36px rgb(0 0 0 / .7);
+}
+/* horloge SVG au-dessus, décompte doré dessous */
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content::before {
+  content: "23:59:59"; display: block; padding-top: 108px; margin: 0 0 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke-linecap='round'%3E%3Ccircle cx='48' cy='48' r='45' fill='%230b0b14' stroke='%23d4af37' stroke-width='3'/%3E%3Ccircle cx='48' cy='48' r='40' stroke='%238a7430' stroke-width='1'/%3E%3Cpath d='M48 8v3' transform='rotate(30 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v3' transform='rotate(60 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v6' transform='rotate(90 48 48)' stroke='%23d4af37' stroke-width='2.4'/%3E%3Cpath d='M48 8v3' transform='rotate(120 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v3' transform='rotate(150 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v6' transform='rotate(180 48 48)' stroke='%23d4af37' stroke-width='2.4'/%3E%3Cpath d='M48 8v3' transform='rotate(210 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v3' transform='rotate(240 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v6' transform='rotate(270 48 48)' stroke='%23d4af37' stroke-width='2.4'/%3E%3Cpath d='M48 8v3' transform='rotate(300 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 8v3' transform='rotate(330 48 48)' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M48 5.5l1.7 3.6 3.8.5-2.8 2.6.7 3.8-3.4-1.9-3.4 1.9.7-3.8-2.8-2.6 3.8-.5z' fill='%23f1d27a'/%3E%3Cpath d='M48 48V27' stroke='%23f6efdc' stroke-width='4' transform='rotate(-2.5 48 48)'/%3E%3Cpath d='M48 48V16' stroke='%23f6efdc' stroke-width='2.4' transform='rotate(5 48 48)'/%3E%3Cpath d='M48 56V13' stroke='%23ff6b81' stroke-width='1.2' transform='rotate(-6 48 48)'/%3E%3Ccircle cx='48' cy='48' r='3.2' fill='%23d4af37'/%3E%3C/svg%3E") center top / 96px 96px no-repeat;
+  color: var(--gold-hi); font: 700 1.7rem/1.2 var(--font-mono); letter-spacing: .2em; text-align: center;
+  text-shadow: 0 0 10px rgb(241 210 122 / .55); animation: nouvelan-tick 2.4s ease-in-out infinite;
+}
+/* bandeau de serpentins au bas du carton */
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 11px; height: 14px; pointer-events: none;
+  background: var(--serpentin) 0 0 / 80px 14px repeat-x;
+}
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content > h2 { text-align: center; padding-bottom: 18px; margin-bottom: 10px; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "Cap sur la nouvelle année"; display: block; margin-top: 2px;
+  color: var(--muted); font: italic 400 .62em var(--font-heading); letter-spacing: .1em;
+}
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; width: 100%; margin-top: 4px; background: none; box-shadow: none; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 6px 6px 5px 0; background: none; border-bottom: 1px solid #2b2c50; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { color: var(--gold-hi); font-weight: 600; width: 90px; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; background-color: #07070f; border-color: var(--gold-dim); }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { padding: 4px 22px; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 24px auto 0; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; border-radius: var(--radius); }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; padding-bottom: 0; border: 0; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #menu h1::before { display: none; }
+:root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : le volet sur fond de nuit, compte en haut, le menu dessous ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="nouvelan"].js #foot:not(.foot) {
+    left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--bg); border-radius: 0 0 var(--radius) 0; box-shadow: 0 8px 28px rgb(0 0 0 / .6);
+  }
+  :root[data-theme="nouvelan"] #menu { margin: 0; }
+  :root[data-theme="nouvelan"].js #foot .logout { padding: 6px 8px; }
+  :root[data-theme="nouvelan"]:has(input[name="auth[password]"]) #foot { position: static; }
+}

@@ -49,10 +49,16 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 💊 Matrix | `matrix.css` | écran d'opérateur façon Matrix : noir et vert phosphore en chasse fixe, pluie de katakanas qui tombe une fois puis se fige, menu en terminal « root@nebuchadnezzar:~$ », table ouverte et onglet courant en vidéo inverse, « There is no spoon. » aux succès ; connexion « Wake up, root… » avec le lapin blanc et Login en pilule rouge |
 | 📒 Skeuomorphic | `skeuomorphic.css` | cuir, papier et boutons de verre |
 | 🌌 Verre | `verre.css` | verre dépoli façon visionOS : fenêtres translucides et floues aux arêtes lumineuses, sur une aurore boréale violet-turquoise qui ondule lentement ; 2 variantes (nuit, jour) ; connexion dans une fenêtre de verre |
+| ✍️ Manuscrit | `manuscrit.css` | cahier d'écolier à grands carreaux Seyès et marge rouge, encre bleu nuit, titres soulignés au feutre, en-têtes surlignés au fluo, boutons en post-it, cases cochées d'une croix ; connexion en feuille « Exercice n° 1 » |
 | **Fêtes** | | |
 | 🎃 Halloween | `halloween.css` | violet nuit et orange |
 | 🎄 Noël | `noel.css` | menu en pull de Noël tricoté (côtes, bande jacquard de sapins et de flocons), neige qui tombe doucement, titres soulignés d'une guirlande lumineuse, cases à cocher en boules de sapin, boutons en écussons de feutre surpiqués ; 2 variantes (neige, nuit) ; connexion en lettre au Père Noël, avec timbre et liseré « par avion » |
 | 🍺 Oktoberfest | `oktoberfest.css` | losanges bavarois bleu et blanc |
+| 🎆 4 juillet | `july4.css` | fête nationale américaine : étoiles et bandes rouges très pâles, feux d'artifice discrets, menu à canton d'étoiles sur marine, titres à double bande, cases cochées d'une étoile ; connexion en parchemin « We the People… » à cachet de cire |
+| 🎇 14 juillet | `bastille.css` | bal populaire : gerbes de feu d'artifice, guirlande de fanions et lampions bleu-blanc-rouge, cocardes devant les tables, titres au liseré tricolore ; connexion en carton d'invitation « Grand bal populaire » |
+| 🥂 Nouvel An | `nouvelan.css` | réveillon en noir et or : confettis et paillettes, serpentins, décompte « 23:59:59 » dans le menu, en-têtes de tableaux dorés ; connexion en carton à grande horloge presque à minuit |
+| 🎭 Carnaval | `carnaval.css` | Mardi gras violet, or et vert : confettis, fanions, bande de losanges d'Arlequin, serpentin sous les titres ; connexion en billet d'entrée au bal masqué à masque doré |
+| 💘 Saint-Valentin | `valentin.css` | rose poudré et framboise : semis de cœurs, titres en italique, menu en carte de vœux, cases à cocher en cœurs ; connexion en lettre d'amour à dentelle et cachet de cire dont le cœur bat doucement |
 
 - Le sélecteur s'affiche en haut à droite, à côté de la déconnexion. Il ouvre un panneau où les thèmes sont rangés en
   colonnes par thématique, comme dans le tableau. Le choix est mémorisé dans le navigateur (`localStorage`).
@@ -133,11 +139,23 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 </tr>
 <tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Thème Verre : données d'une table"></a></td>
-<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
+<td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-select.webp"><img src="docs/screenshots/manuscrit-select.webp" width="380" alt="Thème Manuscrit : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
+<td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-select.webp"><img src="docs/screenshots/july4-select.webp" width="380" alt="Thème 4 juillet : données d'une table"></a></td>
+</tr>
+<tr>
+<td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-select.webp"><img src="docs/screenshots/bastille-select.webp" width="380" alt="Thème 14 juillet : données d'une table"></a></td>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Thème Nouvel An : données d'une table"></a></td>
+</tr>
+<tr>
+<td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-select.webp"><img src="docs/screenshots/carnaval-select.webp" width="380" alt="Thème Carnaval : données d'une table"></a></td>
+<td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-select.webp"><img src="docs/screenshots/valentin-select.webp" width="380" alt="Thème Saint-Valentin : données d'une table"></a></td>
 </tr>
 </table>
 
@@ -195,7 +213,17 @@ Et les pages de connexion mises en scène :
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Thème Verre : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-login.webp"><img src="docs/screenshots/manuscrit-login.webp" width="245" alt="Thème Manuscrit : page de connexion"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
+<td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-login.webp"><img src="docs/screenshots/july4-login.webp" width="245" alt="Thème 4 juillet : page de connexion"></a></td>
+</tr>
+<tr>
+<td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-login.webp"><img src="docs/screenshots/bastille-login.webp" width="245" alt="Thème 14 juillet : page de connexion"></a></td>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-login.webp"><img src="docs/screenshots/nouvelan-login.webp" width="245" alt="Thème Nouvel An : page de connexion"></a></td>
+<td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-login.webp"><img src="docs/screenshots/carnaval-login.webp" width="245" alt="Thème Carnaval : page de connexion"></a></td>
+</tr>
+<tr>
+<td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-login.webp"><img src="docs/screenshots/valentin-login.webp" width="245" alt="Thème Saint-Valentin : page de connexion"></a></td>
 </tr>
 </table>
 
@@ -458,10 +486,16 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 💊 Matrix | `matrix.css` | Matrix-style operator screen: black and phosphor green in a monospace font, katakana code rain that falls once then freezes, terminal menu “root@nebuchadnezzar:~$”, open table and current tab in inverse video, “There is no spoon.” on success; “Wake up, root…” login with the white rabbit and a red-pill Login button |
 | 📒 Skeuomorphic | `skeuomorphic.css` | leather, paper and glass buttons |
 | 🌌 Verre | `verre.css` | French for “glass”: visionOS-style frosted glass, translucent blurred windows with glowing edges over a slowly drifting purple and teal aurora; 2 variants (night, day); login in a single glass window |
+| ✍️ Manuscrit | `manuscrit.css` | French school notebook: Seyès grid and red margin, midnight-blue ink, felt-tip underlined titles, highlighted table headers, sticky-note buttons, boxes ticked with a cross; login as an “Exercice n° 1” sheet |
 | **Holidays** | | |
 | 🎃 Halloween | `halloween.css` | night purple and orange |
 | 🎄 Noël | `noel.css` | Christmas: the menu as a knitted Christmas jumper (ribbing, a jacquard band of trees and snowflakes), gently falling snow, headings underlined with fairy lights, checkboxes as baubles, buttons as stitched felt patches; 2 variants (snow, night); login as a letter to Santa, with a stamp and an airmail border |
 | 🍺 Oktoberfest | `oktoberfest.css` | blue and white Bavarian diamonds |
+| 🎆 4 juillet | `july4.css` | American Independence Day: very pale red stripes and stars, discreet fireworks, the menu with a star canton on navy, double-striped titles, checked boxes marked with a star; login as a “We the People…” parchment with a wax seal |
+| 🎇 14 juillet | `bastille.css` | French national day as a village dance: fireworks, garland of blue-white-red bunting and lanterns, cockades before tables, tricolour rules under titles; login as a “Grand bal populaire” invitation card |
+| 🥂 Nouvel An | `nouvelan.css` | New Year's Eve in black and gold: confetti and glitter, streamers, a “23:59:59” countdown in the menu, gold table headers; login as a card with a big clock just before midnight |
+| 🎭 Carnaval | `carnaval.css` | Mardi Gras in purple, gold and green: confetti, bunting, a band of harlequin diamonds, a streamer under titles; login as a masked-ball ticket with a golden mask |
+| 💘 Saint-Valentin | `valentin.css` | Valentine's Day in powder pink and raspberry: scattered hearts, italic titles, the menu as a greeting card, heart-shaped checkboxes; login as a love letter with lace and a wax seal whose heart beats softly |
 
 - The switcher sits in the top right corner, next to the logout button. It opens a panel where themes are laid out in
   columns by category, as in the table (group names are in French). The choice is remembered in the browser
@@ -543,11 +577,23 @@ A table's data with each theme (click an image to enlarge it):
 </tr>
 <tr>
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-select.webp"><img src="docs/screenshots/verre-select.webp" width="380" alt="Verre theme: table data"></a></td>
-<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
+<td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-select.webp"><img src="docs/screenshots/manuscrit-select.webp" width="380" alt="Manuscrit theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
+<td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-select.webp"><img src="docs/screenshots/july4-select.webp" width="380" alt="4 juillet theme: table data"></a></td>
+</tr>
+<tr>
+<td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-select.webp"><img src="docs/screenshots/bastille-select.webp" width="380" alt="14 juillet theme: table data"></a></td>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Nouvel An theme: table data"></a></td>
+</tr>
+<tr>
+<td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-select.webp"><img src="docs/screenshots/carnaval-select.webp" width="380" alt="Carnaval theme: table data"></a></td>
+<td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-select.webp"><img src="docs/screenshots/valentin-select.webp" width="380" alt="Saint-Valentin theme: table data"></a></td>
 </tr>
 </table>
 
@@ -605,7 +651,17 @@ And the themes with a staged login page:
 <td><b>🌌 Verre</b><br><a href="docs/screenshots/verre-login.webp"><img src="docs/screenshots/verre-login.webp" width="245" alt="Verre theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-login.webp"><img src="docs/screenshots/manuscrit-login.webp" width="245" alt="Manuscrit theme: login page"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
+<td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-login.webp"><img src="docs/screenshots/july4-login.webp" width="245" alt="4 juillet theme: login page"></a></td>
+</tr>
+<tr>
+<td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-login.webp"><img src="docs/screenshots/bastille-login.webp" width="245" alt="14 juillet theme: login page"></a></td>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-login.webp"><img src="docs/screenshots/nouvelan-login.webp" width="245" alt="Nouvel An theme: login page"></a></td>
+<td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-login.webp"><img src="docs/screenshots/carnaval-login.webp" width="245" alt="Carnaval theme: login page"></a></td>
+</tr>
+<tr>
+<td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-login.webp"><img src="docs/screenshots/valentin-login.webp" width="245" alt="Saint-Valentin theme: login page"></a></td>
 </tr>
 </table>
 

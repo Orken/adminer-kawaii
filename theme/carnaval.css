@@ -1,0 +1,156 @@
+/* ===== Thème Carnaval (Mardi gras) =====
+   Actif quand <html data-theme="carnaval">. Pas de variante. Les trois couleurs de Mardi gras (violet, or, vert) et des
+   confettis roses et turquoise :
+   - fond crème-lilas parsemé de confettis discrets (rubans, ronds, triangles), guirlande de fanions tout en haut de page ;
+   - menu coiffé d'une bande de losanges d'Arlequin, bandeau « EN AVANT LE CARNAVAL ! », tables marquées d'un losange ;
+   - titres en Georgia gras italique, soulignés d'un serpentin ondulé multicolore ;
+   - en-têtes de tableaux violets à liseré or, lignes alternées lilas très pâle, survol et lignes cochées dorés ;
+   - boutons violets, bouton principal vert profond, suppressions rouge foncé ; cases à cocher violettes, or une fois cochées ;
+   - messages « 🎉 » (succès) et « 💥 » (erreur) ;
+   - page de connexion en billet d'entrée au bal masqué : bords en dents de scie, encoches de contrôle, masque dessiné,
+     une ligne d'écriture par champ. */
+
+:root[data-theme="carnaval"] {
+  --violet: #4b1d7a; --gold: #f2b705; --green-deep: #1b6b3f; --pink: #e8398f;
+
+  --bg: #f6f0fb; --surface: #ffffff; --surface-2: #ece2f7; --text: #2a1740; --muted: #5e4a78; --border: #8a6db3;
+  --accent: #5a2a96; --on-accent: #ffffff;
+  --accent-text: #5a2a96;              /* liens : violet */
+  --ok: #1e7a45; --err: #b3261e; --on-err: #ffffff;
+  --jush-str: #1b6b3f; --jush-num: #8f4b00; --jush-id: #8a1d5e;
+  --shadow: 0 3px 10px rgb(75 29 122 / .16);
+
+  /* formes et police */
+  --radius: 10px; --radius-sm: 6px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+
+  /* décor : losange devant les tables (texte, pas emoji), fête devant les messages */
+  --e-table: "\25C6\FE0E"; --e-ok: "🎉 "; --e-err: "💥 ";
+  --banner: "🎭 EN AVANT LE CARNAVAL !";
+
+  /* fond : fanions en haut de page (défilent avec elle), confettis fixes derrière tout */
+  --bg-pattern:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='22'%3E%3Cpath d='M0 2Q18 9 36 2Q54 9 72 2' fill='none' stroke='%234b1d7a' stroke-width='1.2'/%3E%3Cpath d='M4.5 4.6h9l-4.5 12zM13.5 5.5h9l-4.5 12zM22.5 4.6h9l-4.5 12z' fill='%23f2b705'/%3E%3Cpath d='M13.5 5.5h9l-4.5 12z' fill='%23e8398f'/%3E%3Cpath d='M22.5 4.6h9l-4.5 12z' fill='%232e9e5b'/%3E%3Cpath d='M40.5 4.6h9l-4.5 12z' fill='%2317b3b0'/%3E%3Cpath d='M49.5 5.5h9l-4.5 12z' fill='%235a2a96'/%3E%3Cpath d='M58.5 4.6h9l-4.5 12z' fill='%23f2b705'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill-opacity='.3'%3E%3Crect x='20' y='18' width='9' height='3.5' rx='1' fill='%23f2b705' transform='rotate(35 24 20)'/%3E%3Ccircle cx='70' cy='12' r='2.6' fill='%23e8398f'/%3E%3Crect x='118' y='30' width='9' height='3.5' rx='1' fill='%2317b3b0' transform='rotate(-20 122 32)'/%3E%3Cpath d='M150 14q4-6 8 0t8 0' fill='none' stroke='%238a68bd' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='200' cy='40' r='2.4' fill='%232e9e5b'/%3E%3Crect x='36' y='70' width='9' height='3.5' rx='1' fill='%23e8398f' transform='rotate(70 40 72)'/%3E%3Cpath d='M88 82l5-8 5 8z' fill='%23f2b705'/%3E%3Ccircle cx='140' cy='84' r='2.8' fill='%2317b3b0'/%3E%3Crect x='190' y='96' width='9' height='3.5' rx='1' fill='%238a68bd' transform='rotate(15 194 98)'/%3E%3Cpath d='M12 120q4-6 8 0t8 0' fill='none' stroke='%232e9e5b' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='132' r='2.6' fill='%23f2b705'/%3E%3Crect x='110' y='140' width='9' height='3.5' rx='1' fill='%232e9e5b' transform='rotate(-50 114 142)'/%3E%3Cpath d='M156 156l5-8 5 8z' fill='%23e8398f'/%3E%3Ccircle cx='204' cy='160' r='2.2' fill='%238a68bd'/%3E%3Crect x='30' y='186' width='9' height='3.5' rx='1' fill='%2317b3b0' transform='rotate(20 34 188)'/%3E%3Cpath d='M84 196q4-6 8 0t8 0' fill='none' stroke='%23e8398f' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='200' r='2.4' fill='%232e9e5b'/%3E%3Crect x='178' y='206' width='9' height='3.5' rx='1' fill='%23f2b705' transform='rotate(-35 182 208)'/%3E%3C/svg%3E");
+  --bg-size: 72px 22px, 220px 220px; --bg-pos: 0 0, 0 0;
+  --harlequin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M12 0L24 12 12 24 0 12z' fill='%234b1d7a'/%3E%3Cpath d='M36 0L48 12 36 24 24 12z' fill='%23f2b705'/%3E%3Cpath d='M24-12L36 0 24 12 12 0zM24 12L36 24 24 36 12 24z' fill='%232e9e5b'/%3E%3Cpath d='M0-12L12 0 0 12-12 0zM48-12L60 0 48 12 36 0zM0 12L12 24 0 36-12 24zM48 12L60 24 48 36 36 24z' fill='%23e8398f'/%3E%3C/svg%3E");
+  --serpentine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='10' fill='none' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M1 5Q9-1 17 5T32 5' stroke='%234b1d7a'/%3E%3Cpath d='M33 5Q41-1 49 5T64 5' stroke='%23f2b705'/%3E%3Cpath d='M65 5Q73-1 81 5T96 5' stroke='%232e9e5b'/%3E%3Cpath d='M97 5Q105-1 113 5T128 5' stroke='%23e8398f'/%3E%3Cpath d='M129 5Q137-1 145 5T159 5' stroke='%2317b3b0'/%3E%3C/svg%3E");
+
+  /* tableaux : en-tête violet, lignes alternées lilas très pâle, survol et sélection dorés */
+  --th-bg: var(--violet); --th-text: #ffffff;
+  --zebra: #f7f2fc; --lit: #f4eefa;
+  --row-hover: #fff0c2; --row-checked: #ffe38a;
+  --sep: #e3d6f1;                      /* filets entre les lignes : plus légers que les contours des champs */
+}
+/* fonds : fanions qui défilent avec la page, confettis qui restent en place */
+:root[data-theme="carnaval"] { background-repeat: repeat-x, repeat; background-attachment: scroll, fixed; }
+
+/* ---------- Menu : bande d'Arlequin, bandeau, filet violet ---------- */
+:root[data-theme="carnaval"] #menu {
+  border-right: 3px solid var(--violet); padding-top: 26px;
+  background-image: var(--harlequin); background-size: 36px 18px; background-repeat: repeat-x; background-position: 0 0;
+}
+:root[data-theme="carnaval"] #menu h1::after {
+  color: var(--gold); background-color: var(--violet); border: 2px solid var(--gold); border-radius: var(--radius-sm);
+  font-family: var(--font-heading); letter-spacing: .08em;
+}
+:root[data-theme="carnaval"] #tables li:has(a.active) { box-shadow: inset 4px 0 0 var(--gold); }
+:root[data-theme="carnaval"] #tables a.structure::before { color: var(--pink); }
+:root[data-theme="carnaval"] #breadcrumb { border-bottom: 3px solid var(--gold); }
+
+/* ---------- Titres : Georgia gras italique, serpentin dessous ---------- */
+:root[data-theme="carnaval"] h2 {
+  color: var(--violet); font-size: 1.6em; font-style: italic; border: 0; padding-bottom: 18px;
+  background: var(--serpentine) 0 100% / 160px 10px repeat-x;
+}
+:root[data-theme="carnaval"] h3 { color: var(--violet); font-style: italic; }
+
+/* ---------- Tableaux : liseré or sous l'en-tête, lignes cochées dorées ---------- */
+:root[data-theme="carnaval"] th, :root[data-theme="carnaval"] td { border-bottom-color: var(--sep); }
+:root[data-theme="carnaval"] thead :is(th, td, td.hover) { border-bottom: 3px solid var(--gold); }
+:root[data-theme="carnaval"].js .checkable .checked :is(td, th, td.hover) { background: var(--row-checked); }
+:root[data-theme="carnaval"] fieldset { border-color: var(--border); }
+:root[data-theme="carnaval"] #schema .table { background-color: var(--surface); }
+
+/* ---------- Cases à cocher : cadre violet, or une fois cochées ---------- */
+:root[data-theme="carnaval"] input[type=checkbox] {
+  appearance: none; width: 16px; height: 16px; margin: -2px 3px 0; border: 2px solid var(--violet); border-radius: 4px;
+  background: var(--surface) center / 12px no-repeat; vertical-align: middle; cursor: pointer;
+}
+:root[data-theme="carnaval"] input[type=checkbox]:hover { background-color: #fff0c2; }
+:root[data-theme="carnaval"] input[type=checkbox]:checked {
+  background-color: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.8 2.8L10 3' fill='none' stroke='%234b1d7a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme="carnaval"] input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Boutons : violets ; principal vert profond ; suppressions rouge foncé ---------- */
+:root[data-theme="carnaval"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  box-shadow: 0 2px 0 #2d0f4f; letter-spacing: .02em;
+}
+:root[data-theme="carnaval"] :is(input.default[type=submit], input[type=submit][name=save]) {
+  background-color: var(--green-deep); color: #ffffff; box-shadow: 0 2px 0 #0f3d24;
+}
+:root[data-theme="carnaval"] :is(input[name*=delete], input[name=drop], input[name=truncate]) {
+  background-color: #a11d1d; box-shadow: 0 2px 0 #5c0d0d;
+}
+:root[data-theme="carnaval"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: none; }
+
+/* sélecteur de thème : cadre violet */
+:root[data-theme="carnaval"] #kawaii-switcher { border-color: var(--violet); }
+
+/* ---------- Page de connexion : le billet d'entrée au bal masqué ---------- */
+/* Repérée par le champ mot de passe. Billet crème aux bords en dents de scie (haut et bas) et aux encoches de contrôle
+   (côtés), cadre en pointillés, masque dessiné en haut à droite, une ligne d'écriture par champ. Le menu (titre et
+   langue) passe en étiquette sous le billet. */
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(500px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 48px 12px 24px;
+}
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 30px 32px 26px; background: #fffaf0;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 20px 100% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 20px 100% repeat-x,
+    radial-gradient(circle 13px at 0 50%, #0000 96%, #000) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, #0000 96%, #000) 0 0 / 100% 100% no-repeat;
+  mask-composite: intersect;
+}
+/* cadre en pointillés, à l'intérieur du billet */
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content::before {
+  content: ""; position: absolute; inset: 14px 16px; border: 2px dashed var(--violet); border-radius: 4px; opacity: .55; pointer-events: none;
+}
+/* masque de bal : or, yeux percés, losanges d'Arlequin au front, rubans */
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content::after {
+  content: ""; position: absolute; top: 26px; right: 30px; width: 96px; height: 58px; rotate: -6deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M8 26Q-2 30-4 40M92 26Q102 30 104 40' fill='none' stroke='%23e8398f' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M10 22Q30 6 50 18Q70 6 90 22Q92 46 74 52Q60 54 54 42Q50 38 46 42Q40 54 26 52Q8 46 10 22Z' fill='%23f2b705' stroke='%234b1d7a' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M17 32Q27 24 40 31Q38 42 28 43Q19 42 17 32ZM83 32Q73 24 60 31Q62 42 72 43Q81 42 83 32Z' fill='%23fffaf0' stroke='%234b1d7a' stroke-width='2'/%3E%3Cpath d='M50 9l4 5-4 5-4-5z' fill='%234b1d7a'/%3E%3Cpath d='M36 14l3 3.5-3 3.5-3-3.5zM64 14l3 3.5-3 3.5-3-3.5z' fill='%232e9e5b'/%3E%3Cpath d='M22 24l2.5 3-2.5 3-2.5-3zM78 24l2.5 3-2.5 3-2.5-3z' fill='%23e8398f'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content > h2 { margin-right: 0; padding: 0 112px 18px 0; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "Bal masqué — entrée sur présentation du mot de passe"; display: block; margin-top: 4px;
+  color: var(--muted); font-size: .52em; font-style: italic; font-weight: 400; letter-spacing: .02em;
+}
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; width: 100%; margin-top: 8px; background: none; box-shadow: none; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 6px 6px 5px 0; background: none; border-bottom: 1px dashed #b8a2d6; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { color: var(--muted); font-weight: 600; width: 90px; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { padding: 4px 18px; background-color: var(--green-deep); box-shadow: 0 2px 0 #0f3d24; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 24px auto 0; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; border-radius: var(--radius); }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; padding-bottom: 0; border: 0; text-align: center; }
+:root[data-theme="carnaval"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : le volet sur fond de page, compte en haut, le menu dessous ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="carnaval"].js #foot:not(.foot) {
+    left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--bg); border-radius: 0 0 var(--radius) 0; box-shadow: 0 8px 28px rgb(42 23 64 / .3);
+  }
+  :root[data-theme="carnaval"] #menu { margin: 0; }
+  :root[data-theme="carnaval"].js #foot .logout { padding: 6px 8px; }
+  :root[data-theme="carnaval"]:has(input[name="auth[password]"]) #foot { position: static; }
+}

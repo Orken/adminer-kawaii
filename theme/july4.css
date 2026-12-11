@@ -1,0 +1,159 @@
+/* ===== Thème 4 juillet (Independence Day) =====
+   Actif quand <html data-theme="july4">. Clin d'œil non officiel à la fête nationale américaine : ni drapeau fidèle ni
+   blason, des étoiles et des bandes suggérées. Pas de variante.
+   - fond blanc cassé semé de petites étoiles bleues très pâles, avec des bandes rouges très pâles ;
+   - menu : canton d'étoiles blanches sur bleu marine en haut, rayures rouges et blanches en liseré, bandeau « HAPPY 4TH OF JULY ! » ;
+   - titres en slab serif bleu marine, soulignés d'une double bande (marine, blanc, rouge) ; tables marquées d'une étoile ;
+   - tableaux : en-tête bleu marine à texte blanc, lignes de nappe de pique-nique (blanc / rouge très pâle), survol bleu très pâle ;
+   - boutons rouges à texte blanc (le principal en bleu marine), cases à cocher qui se remplissent d'une étoile ;
+   - feux d'artifice discrets derrière la page (gerbes qui respirent doucement, immobiles si l'on réduit les animations) ;
+   - page de connexion en parchemin de déclaration : « We the People… », lignes d'écriture, cachet de cire rouge. */
+
+:root[data-theme="july4"] {
+  --red: #b22234; --navy: #0a3161; --paper: #fbf8ef;
+
+  --bg: var(--paper); --surface: #ffffff; --surface-2: #e8edf6; --text: #14213a; --muted: #46526a; --border: #7886a4;
+  --accent: var(--red); --on-accent: #ffffff;
+  --accent-text: #9e1b2d;              /* liens : rouge profond */
+  --ok: #1f5fa8; --err: #8f1423; --on-err: #ffffff;
+  --jush-str: #1f6a3a; --jush-num: #8a5a00; --jush-id: #0a3161;
+  --shadow: 0 2px 8px rgb(10 49 97 / .12);
+
+  /* formes : coins peu arrondis, titres en slab serif */
+  --radius: 6px; --radius-sm: 4px; --pill: 6px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Rockwell", "Roboto Slab", "Zilla Slab", Georgia, "Times New Roman", serif;
+  --h2-border: 3px solid var(--red);
+
+  /* décor : étoile devant les tables (texte, pas emoji), feux d'artifice et statue pour les messages */
+  --e-table: "\2605\FE0E"; --e-ok: "🎆 "; --e-err: "💥 ";
+  --banner: "🎆 HAPPY 4TH OF JULY ! 🗽";
+  /* fond : bandes rouges et étoiles bleues très pâles */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect y='0' width='96' height='6' fill='%23b22234' fill-opacity='.055'/%3E%3Crect y='48' width='96' height='6' fill='%23b22234' fill-opacity='.055'/%3E%3Cpolygon points='24.00,20.00 25.65,24.73 30.66,24.84 26.66,27.87 28.11,32.66 24.00,29.80 19.89,32.66 21.34,27.87 17.34,24.84 22.35,24.73' fill='%230a3161' fill-opacity='.09'/%3E%3Cpolygon points='72.00,68.00 73.65,72.73 78.66,72.84 74.66,75.87 76.11,80.66 72.00,77.80 67.89,80.66 69.34,75.87 65.34,72.84 70.35,72.73' fill='%230a3161' fill-opacity='.09'/%3E%3C/svg%3E");
+  --bg-size: 96px 96px; --bg-pos: 0 0;
+
+  /* tableaux : nappe de pique-nique */
+  --th-bg: var(--navy); --th-text: #ffffff;
+  --zebra: #fbeef0;
+  --row-hover: #e1eaf8;
+}
+
+/* ---------- Feux d'artifice : un calque fixe derrière la page, trois gerbes pâles qui respirent ---------- */
+:root[data-theme="july4"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .17;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none'%3E%3Cline x1='135.8' y1='110.0' x2='202.0' y2='110.0' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='213.0' cy='110.0' r='2.6' fill='%23b22234'/%3E%3Cline x1='133.8' y1='119.9' x2='195.0' y2='145.2' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='205.2' cy='149.4' r='2.6' fill='%230a3161'/%3E%3Cline x1='128.2' y1='128.2' x2='175.1' y2='175.1' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='182.9' cy='182.9' r='2.6' fill='%23b22234'/%3E%3Cline x1='119.9' y1='133.8' x2='145.2' y2='195.0' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='149.4' cy='205.2' r='2.6' fill='%230a3161'/%3E%3Cline x1='110.0' y1='135.8' x2='110.0' y2='202.0' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='110.0' cy='213.0' r='2.6' fill='%23b22234'/%3E%3Cline x1='100.1' y1='133.8' x2='74.8' y2='195.0' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='70.6' cy='205.2' r='2.6' fill='%230a3161'/%3E%3Cline x1='91.8' y1='128.2' x2='44.9' y2='175.1' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='37.1' cy='182.9' r='2.6' fill='%23b22234'/%3E%3Cline x1='86.2' y1='119.9' x2='25.0' y2='145.2' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='14.8' cy='149.4' r='2.6' fill='%230a3161'/%3E%3Cline x1='84.2' y1='110.0' x2='18.0' y2='110.0' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='7.0' cy='110.0' r='2.6' fill='%23b22234'/%3E%3Cline x1='86.2' y1='100.1' x2='25.0' y2='74.8' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='14.8' cy='70.6' r='2.6' fill='%230a3161'/%3E%3Cline x1='91.8' y1='91.8' x2='44.9' y2='44.9' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='37.1' cy='37.1' r='2.6' fill='%23b22234'/%3E%3Cline x1='100.1' y1='86.2' x2='74.8' y2='25.0' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='70.6' cy='14.8' r='2.6' fill='%230a3161'/%3E%3Cline x1='110.0' y1='84.2' x2='110.0' y2='18.0' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='110.0' cy='7.0' r='2.6' fill='%23b22234'/%3E%3Cline x1='119.9' y1='86.2' x2='145.2' y2='25.0' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='149.4' cy='14.8' r='2.6' fill='%230a3161'/%3E%3Cline x1='128.2' y1='91.8' x2='175.1' y2='44.9' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='182.9' cy='37.1' r='2.6' fill='%23b22234'/%3E%3Cline x1='133.8' y1='100.1' x2='195.0' y2='74.8' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='205.2' cy='70.6' r='2.6' fill='%230a3161'/%3E%3Ccircle cx='110' cy='110' r='3.5' fill='%23b22234'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='none'%3E%3Cline x1='91.6' y1='77.3' x2='134.4' y2='83.4' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='141.5' cy='84.4' r='2.6' fill='%230a3161'/%3E%3Cline x1='88.2' y1='85.3' x2='122.3' y2='111.9' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='128.0' cy='116.4' r='2.6' fill='%23c58f12'/%3E%3Cline x1='81.3' y1='90.6' x2='97.5' y2='130.6' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='100.2' cy='137.3' r='2.6' fill='%230a3161'/%3E%3Cline x1='72.7' y1='91.6' x2='66.6' y2='134.4' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='65.6' cy='141.5' r='2.6' fill='%23c58f12'/%3E%3Cline x1='64.7' y1='88.2' x2='38.1' y2='122.3' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='33.6' cy='128.0' r='2.6' fill='%230a3161'/%3E%3Cline x1='59.4' y1='81.3' x2='19.4' y2='97.5' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12.7' cy='100.2' r='2.6' fill='%23c58f12'/%3E%3Cline x1='58.4' y1='72.7' x2='15.6' y2='66.6' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='8.5' cy='65.6' r='2.6' fill='%230a3161'/%3E%3Cline x1='61.8' y1='64.7' x2='27.7' y2='38.1' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='22.0' cy='33.6' r='2.6' fill='%23c58f12'/%3E%3Cline x1='68.7' y1='59.4' x2='52.5' y2='19.4' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='49.8' cy='12.7' r='2.6' fill='%230a3161'/%3E%3Cline x1='77.3' y1='58.4' x2='83.4' y2='15.6' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='84.4' cy='8.5' r='2.6' fill='%23c58f12'/%3E%3Cline x1='85.3' y1='61.8' x2='111.9' y2='27.7' stroke='%230a3161' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='116.4' cy='22.0' r='2.6' fill='%230a3161'/%3E%3Cline x1='90.6' y1='68.7' x2='130.6' y2='52.5' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='137.3' cy='49.8' r='2.6' fill='%23c58f12'/%3E%3Ccircle cx='75' cy='75' r='3.5' fill='%230a3161'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' fill='none'%3E%3Cline x1='104.5' y1='86.7' x2='154.7' y2='91.1' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='163.1' cy='91.8' r='2.6' fill='%23c58f12'/%3E%3Cline x1='101.9' y1='95.0' x2='145.2' y2='120.8' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='152.4' cy='125.0' r='2.6' fill='%23b22234'/%3E%3Cline x1='95.8' y1='101.3' x2='123.7' y2='143.3' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='128.4' cy='150.3' r='2.6' fill='%23c58f12'/%3E%3Cline x1='87.7' y1='104.4' x2='94.6' y2='154.3' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='95.7' cy='162.7' r='2.6' fill='%23b22234'/%3E%3Cline x1='79.0' y1='103.7' x2='63.5' y2='151.6' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='61.0' cy='159.6' r='2.6' fill='%23c58f12'/%3E%3Cline x1='71.5' y1='99.2' x2='36.8' y2='135.7' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='31.0' cy='141.8' r='2.6' fill='%23b22234'/%3E%3Cline x1='66.7' y1='91.9' x2='19.5' y2='109.8' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='11.7' cy='112.7' r='2.6' fill='%23c58f12'/%3E%3Cline x1='65.5' y1='83.3' x2='15.3' y2='78.9' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='6.9' cy='78.2' r='2.6' fill='%23b22234'/%3E%3Cline x1='68.1' y1='75.0' x2='24.8' y2='49.2' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='17.6' cy='45.0' r='2.6' fill='%23c58f12'/%3E%3Cline x1='74.2' y1='68.7' x2='46.3' y2='26.7' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='41.6' cy='19.7' r='2.6' fill='%23b22234'/%3E%3Cline x1='82.3' y1='65.6' x2='75.4' y2='15.7' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='74.3' cy='7.3' r='2.6' fill='%23c58f12'/%3E%3Cline x1='91.0' y1='66.3' x2='106.5' y2='18.4' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='109.0' cy='10.4' r='2.6' fill='%23b22234'/%3E%3Cline x1='98.5' y1='70.8' x2='133.2' y2='34.3' stroke='%23c58f12' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='139.0' cy='28.2' r='2.6' fill='%23c58f12'/%3E%3Cline x1='103.3' y1='78.1' x2='150.5' y2='60.2' stroke='%23b22234' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='158.3' cy='57.3' r='2.6' fill='%23b22234'/%3E%3Ccircle cx='85' cy='85' r='3.5' fill='%23c58f12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 220px 220px, 150px 150px, 170px 170px;
+  background-position: right 36px top 60px, right 300px top 14px, right 150px bottom 90px;
+  animation: july4-glow 7s ease-in-out infinite alternate;
+}
+@keyframes july4-glow { from { opacity: .1; } to { opacity: .2; } }
+
+/* ---------- Menu : canton d'étoiles, rayures rouges et blanches ---------- */
+:root[data-theme="july4"] #menu {
+  padding-top: 38px; border-radius: 0; border-right: 5px solid;
+  border-image: repeating-linear-gradient(180deg, var(--red) 0 10px, #ffffff 10px 20px) 0 5 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='20'%3E%3Crect width='22' height='20' fill='%230a3161'/%3E%3Cpolygon points='11.00,4.40 12.41,8.46 16.71,8.55 13.28,11.14 14.53,15.25 11.00,12.80 7.47,15.25 8.72,11.14 5.29,8.55 9.59,8.46' fill='%23ffffff'/%3E%3C/svg%3E"), repeating-linear-gradient(90deg, var(--red) 0 10px, #ffffff 10px 20px);
+  background-size: 22px 20px, 100% 6px; background-position: 0 0, 0 20px; background-repeat: repeat-x, no-repeat;
+}
+:root[data-theme="july4"] #h1 { color: var(--navy); }
+:root[data-theme="july4"] #menu h1::after {
+  color: #ffffff; background-color: var(--navy); border: 2px solid var(--red); border-radius: var(--radius-sm);
+  font-family: var(--font-heading); letter-spacing: .06em;
+}
+:root[data-theme="july4"] #tables li:has(a.active) { box-shadow: inset 4px 0 0 var(--navy); }
+:root[data-theme="july4"] #breadcrumb { border-bottom: 3px solid var(--red); }
+
+/* ---------- Titres : slab serif marine, double bande dessous (marine, blanc, rouge) ---------- */
+:root[data-theme="july4"] h2 {
+  color: var(--navy); font-size: 1.6em; padding-bottom: 9px;
+  background: linear-gradient(var(--navy), var(--navy)) 0 calc(100% - 6px) / 100% 3px no-repeat;
+}
+:root[data-theme="july4"] h3 { color: var(--navy); font-family: var(--font-heading); }
+
+/* ---------- Tableaux : en-tête marine à liseré rouge, filets marine ---------- */
+:root[data-theme="july4"] table { border-color: var(--navy); }
+:root[data-theme="july4"] thead :is(th, td, td.hover) { border-bottom: 3px solid var(--red); }
+:root[data-theme="july4"] thead th { letter-spacing: .03em; }
+/* anneau de focus clair sur l'en-tête marine */
+:root[data-theme="july4"] thead :is(a, input):focus-visible { outline-color: #ffffff; }
+:root[data-theme="july4"] #schema .table { background-color: var(--surface); }
+:root[data-theme="july4"] fieldset { border-color: var(--navy); }
+
+/* ---------- Cases à cocher : l'étoile apparaît quand on coche ---------- */
+:root[data-theme="july4"] input[type=checkbox] {
+  appearance: none; width: 16px; height: 16px; margin: 0 3px; border: 0; vertical-align: middle; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23ffffff' stroke='%230a3161' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat; box-shadow: 0 0 0 1px rgb(255 255 255 / .85);
+}
+:root[data-theme="july4"] input[type=checkbox]:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23fbeef0' stroke='%23b22234' stroke-width='2'/%3E%3C/svg%3E"); }
+:root[data-theme="july4"] input[type=checkbox]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23b22234' stroke='%236f1320' stroke-width='1.5'/%3E%3Cpolygon points='8.00,3.30 9.22,6.82 12.95,6.89 9.98,9.14 11.06,12.71 8.00,10.58 4.94,12.71 6.02,9.14 3.05,6.89 6.78,6.82' fill='%23ffffff'/%3E%3C/svg%3E"); }
+:root[data-theme="july4"] input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Boutons : rouges, le principal en bleu marine ---------- */
+:root[data-theme="july4"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  border: 0; letter-spacing: .02em; box-shadow: 0 2px 0 #6f1320;
+}
+:root[data-theme="july4"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: none; }
+/* (Adminer ne marque le bouton principal, .default, que lorsque le formulaire a le focus : marine en permanence, même taille) */
+:root[data-theme="july4"] input.default[type=submit] { background-color: var(--navy); color: #ffffff; box-shadow: 0 2px 0 #041a38; }
+:root[data-theme="july4"] input.default[type=submit]:active { box-shadow: none; }
+:root[data-theme="july4"] :is(input[name*=delete], input[name=drop], input[name=truncate]) { box-shadow: 0 2px 0 #4f0b15; }
+
+/* pastilles repliées (Select / Search / Sort) : cadre marine ; ouvertes : titre marine */
+:root[data-theme="july4"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border-color: var(--navy); box-shadow: 0 2px 0 var(--navy); }
+:root[data-theme="july4"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { background-color: var(--navy); }
+:root[data-theme="july4"] #kawaii-switcher { border-color: var(--navy); }
+
+/* ---------- Page de connexion : le parchemin ---------- */
+/* Repérée par le champ mot de passe. Papier jauni, double filet marine, titre et pied de déclaration, cachet de cire rouge ;
+   le parchemin garde ses couleurs de papier. Le menu (titre et langue) en étiquette sous le parchemin. */
+:root[data-theme="july4"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(520px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 56px 12px 24px;
+}
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content {
+  --text: #2a1f10; --muted: #5c4a2c; --surface: #fff9e6; --surface-2: #ead7a4; --border: #8a6a2c;
+  --accent-text: #8f1b2c;
+  grid-row: 1; position: relative; margin: 0 !important; padding: 22px 34px 78px; color: var(--text); color-scheme: light;
+  background: radial-gradient(ellipse at 28% 18%, rgb(255 246 214 / .95), transparent 62%), linear-gradient(160deg, #f4e5b9, #e6cd96);
+  border: 6px double var(--navy); border-radius: 3px;
+  box-shadow: inset 0 0 0 8px #e6cd96, inset 0 0 0 10px #8a6a2c, 0 12px 32px rgb(10 49 97 / .28);
+}
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content::before {
+  content: "We the People…"; display: block; margin: 4px 0 2px; color: var(--navy); text-align: center;
+  font: italic 700 2rem/1.15 var(--font-heading);
+}
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content::after {
+  content: "…to open this database."; display: block; margin: 14px 70px 0 0; color: var(--navy); text-align: center;
+  font: italic 600 1.15rem/1.2 var(--font-heading);
+}
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content > h2 {
+  margin: 0 0 6px; padding-bottom: 8px; color: var(--muted); text-align: center; font-size: .85rem; letter-spacing: .22em; text-transform: uppercase;
+  background-image: linear-gradient(var(--navy), var(--navy)); background-size: 100% 2px; background-position: 0 calc(100% - 5px);
+  border-bottom: 2px solid var(--red);
+}
+/* cachet de cire : posé en bas à droite du parchemin */
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "\2605\FE0E"; position: absolute; right: 30px; bottom: 22px; display: grid; place-items: center; width: 54px; height: 54px; rotate: -8deg;
+  border-radius: 50%; color: #f8e3b0; font-size: 26px; line-height: 1; font-weight: 400;
+  background: radial-gradient(circle at 34% 28%, #e0505e, var(--red) 52%, #7a1220);
+  box-shadow: inset 0 0 0 4px rgb(122 18 32 / .55), inset 0 0 0 5px rgb(248 227 176 / .35), 0 3px 5px rgb(60 20 10 / .35);
+}
+:root[data-theme="july4"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; width: 100%; margin-top: 6px; background: none; box-shadow: none; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 7px 6px 6px 0; background: none; border-bottom: 1px solid #8a6a2c; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { color: var(--muted); font-family: var(--font-heading); font-weight: 700; width: 90px; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { padding: 4px 18px; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 24px auto 0; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; padding-bottom: 0; border: 0; text-align: center; }
+:root[data-theme="july4"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : le volet garde le canton, compte en haut ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="july4"] #menu { margin: 0; }
+  :root[data-theme="july4"]:has(input[name="auth[password]"]) #content { padding: 18px 20px 76px; }
+  :root[data-theme="july4"]:has(input[name="auth[password]"]) #content::before { font-size: 1.7rem; }
+  :root[data-theme="july4"]:has(input[name="auth[password]"]) #foot { position: static; }
+}

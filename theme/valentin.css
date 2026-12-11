@@ -1,0 +1,160 @@
+/* ===== Thème Saint-Valentin =====
+   Actif quand <html data-theme="valentin">. Pas de variante. Une carte de vœux écrite à la plume :
+   - palette rose poudré, framboise, crème et rose profond, texte bordeaux très foncé ;
+   - fond crème-rose semé de petits cœurs et de pétales très pâles ;
+   - titres en italique Georgia, soulignés d'un cœur et d'un filet en pointillé ; tables précédées d'un cœur ;
+   - le menu en carte de vœux : frise de cœurs en haut, bandeau « Je t'aime… un peu, beaucoup, passionnément » ;
+   - tableaux à en-tête rose profond, lignes rosées alternées, survol rose ; succès « 💘 », erreurs « 💔 » ;
+   - cases à cocher en cœurs (vides, puis pleins une fois cochées) ; boutons-pilules framboise, rouge profond pour le
+     principal, bordeaux pour les suppressions ;
+   - page de connexion en lettre d'amour : papier crème à liseré de dentelle rose, cachet de cire au cœur qui bat
+     doucement, « Ma chère base de données, » en tête, champs sur lignes d'écriture, formule de politesse en pied. */
+
+/* ---------- Variables ---------- */
+:root[data-theme="valentin"] {
+  --bg: #fff3f5; --surface: #fffbfa; --surface-2: #fde6ec; --text: #45101e; --muted: #80384d; --border: #c9718b;
+  --accent: #b5174d; --on-accent: #ffffff;
+  --accent-deep: #8a0f33;              /* rouge profond : bouton principal, cachet */
+  --accent-text: #a3123f;              /* liens : framboise foncé */
+  --ok: #2d7a50; --err: #8b1a2b; --on-err: #ffffff;
+  --jush-str: #1f6f4a; --jush-num: #8f4f00; --jush-id: #7a2a8c;
+  --shadow: 0 2px 8px rgb(139 26 43 / .12);
+
+  /* formes : tout en rondeurs, pilules ; titres en italique élégant */
+  --radius: 14px; --radius-sm: 9px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-heading: Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
+
+  /* décor : cœur (texte, pas emoji) devant les tables ; 💘 / 💔 devant les messages ; bandeau sous le logo */
+  --e-table: "\2665\FE0E"; --e-ok: "💘 "; --e-err: "💔 ";
+  --banner: "💌 Je t'aime… un peu, beaucoup, passionnément";
+
+  /* fond : cœurs et pétales très pâles (la couleur la plus dense reste à 6:1 sous le texte des liens) */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23e0587a' fill-opacity='.16'%3E%3Cpath d='M5 9C1 6 0 4.2 0 2.7A2.4 2.4 0 0 1 5 2.2 2.4 2.4 0 0 1 10 2.7C10 4.2 9 6 5 9Z' transform='translate(14 12) rotate(-14) scale(1.1)'/%3E%3Cpath d='M5 9C1 6 0 4.2 0 2.7A2.4 2.4 0 0 1 5 2.2 2.4 2.4 0 0 1 10 2.7C10 4.2 9 6 5 9Z' transform='translate(64 54) rotate(12) scale(1.3)'/%3E%3Cpath d='M5 9C1 6 0 4.2 0 2.7A2.4 2.4 0 0 1 5 2.2 2.4 2.4 0 0 1 10 2.7C10 4.2 9 6 5 9Z' transform='translate(30 74) rotate(-6) scale(.8)'/%3E%3C/g%3E%3Cg fill='%23f19db1' fill-opacity='.3'%3E%3Cpath d='M0 0C3-4 7-4 8 0 7 4 3 4 0 0Z' transform='translate(58 14) rotate(35) scale(1.4)'/%3E%3Cpath d='M0 0C3-4 7-4 8 0 7 4 3 4 0 0Z' transform='translate(12 52) rotate(-50) scale(1.2)'/%3E%3Cpath d='M0 0C3-4 7-4 8 0 7 4 3 4 0 0Z' transform='translate(80 86) rotate(100) scale(1.1)'/%3E%3C/g%3E%3C/svg%3E");
+  --bg-size: 96px 96px; --bg-pos: 0 0;
+
+  /* titres : cœur puis filet en pointillé */
+  --heart-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='18'%3E%3Cpath d='M10 16.5C3 11.4 1 8.4 1 5.6A4.6 4.6 0 0 1 10 4.2 4.6 4.6 0 0 1 19 5.6C19 8.4 17 11.4 10 16.5Z' fill='%23b5174d'/%3E%3C/svg%3E");
+
+  /* tableaux : en-tête rose profond, lignes rosées, survol rose */
+  --th-bg: #9d1348; --th-text: #ffffff;
+  --zebra: #fff0f3;
+  --row-hover: #fbd0dc;
+}
+/* barres de défilement : poignée framboise, plus foncée vers le texte pour rester visible sur le rose pâle (voir base.css) */
+:root[data-theme="valentin"], :root[data-theme="valentin"] * { scrollbar-color: color-mix(in srgb, var(--accent), var(--text) 25%) var(--surface-2); }
+
+/* ---------- Titres : italique élégant, cœur et filet en pointillé ---------- */
+:root[data-theme="valentin"] :is(h2, h3, #h1) { font-style: italic; }
+:root[data-theme="valentin"] h2 {
+  font-size: 1.55em; font-weight: 700; border: 0; padding: 10px 0 14px;
+  background:
+    var(--heart-rule) 0 100% / 18px 16px no-repeat,
+    radial-gradient(circle, var(--border) 1.2px, transparent 1.6px) 28px 100% / 8px 4px repeat-x;
+}
+
+/* ---------- Menu : la carte de vœux ---------- */
+/* frise de cœurs sur bande rose en haut (hors de la zone de texte), puis le papier crème */
+:root[data-theme="valentin"] #menu {
+  background-color: var(--surface); border-right: 2px solid var(--border); padding-top: 30px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='20'%3E%3Cpath d='M11 16C5 12 3.4 9.4 3.4 7.2A3.6 3.6 0 0 1 11 6 3.6 3.6 0 0 1 18.6 7.2C18.6 9.4 17 12 11 16Z' fill='%23b5174d'/%3E%3C/svg%3E"),
+    linear-gradient(#f7c3d0, #f7c3d0);
+  background-size: 22px 20px, 100% 20px; background-position: 0 0, 0 0; background-repeat: repeat-x, no-repeat;
+}
+:root[data-theme="valentin"] #menu h1::after {
+  margin: 8px 0 2px; padding: 5px 8px; border: 1px dashed var(--border); border-radius: var(--radius-sm); background-color: var(--surface-2);
+  color: var(--text); font: italic 700 .8rem/1.3 var(--font-heading); letter-spacing: 0;
+}
+:root[data-theme="valentin"] #breadcrumb { border-bottom: 2px dotted var(--border); }
+:root[data-theme="valentin"] #tables li:has(a.active) { box-shadow: inset 3px 0 0 var(--accent); }
+
+/* ---------- Tableaux : en-tête rose profond, filet de cœurs ---------- */
+:root[data-theme="valentin"] table { --table-bw: 1px; }
+:root[data-theme="valentin"] thead :is(th, td, td.hover) { border-bottom: 2px solid var(--accent-deep); }
+/* tables du schéma : opaques, le semis de cœurs passe derrière */
+:root[data-theme="valentin"] #schema .table { background-color: var(--surface); }
+
+/* ---------- Cases à cocher : cœurs ---------- */
+:root[data-theme="valentin"] input[type=checkbox] {
+  appearance: none; width: 18px; height: 16px; margin: -2px 3px 0; border: 0; vertical-align: middle; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C3 11.4 1 8.4 1 5.6A4.6 4.6 0 0 1 10 4.2 4.6 4.6 0 0 1 19 5.6C19 8.4 17 11.4 10 16.5Z' fill='%23fffbfa' stroke='%23b0436a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-theme="valentin"] input[type=checkbox]:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C3 11.4 1 8.4 1 5.6A4.6 4.6 0 0 1 10 4.2 4.6 4.6 0 0 1 19 5.6C19 8.4 17 11.4 10 16.5Z' fill='%23fbd0dc' stroke='%23b5174d' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-theme="valentin"] input[type=checkbox]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C3 11.4 1 8.4 1 5.6A4.6 4.6 0 0 1 10 4.2 4.6 4.6 0 0 1 19 5.6C19 8.4 17 11.4 10 16.5Z' fill='%23b5174d' stroke='%238a0f33' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.2 8.4l2.7 2.7 4.9-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-theme="valentin"] input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Boutons : pilules framboise, rouge profond pour le principal, bordeaux pour les suppressions ---------- */
+/* Adminer marque .default le bouton d'un formulaire dont un champ a le focus : même taille, seule la couleur change */
+:root[data-theme="valentin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  letter-spacing: .02em; box-shadow: 0 2px 0 var(--accent-deep);
+}
+:root[data-theme="valentin"] input.default[type=submit] { background-color: var(--accent-deep); box-shadow: 0 2px 0 #5c0a22; }
+:root[data-theme="valentin"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: none; }
+:root[data-theme="valentin"] :is(input[name*=delete], input[name=drop], input[name=truncate]) { box-shadow: 0 2px 0 #4f0c1a; }
+
+/* ---------- Page de connexion : la lettre d'amour ---------- */
+/* Repérée par le champ mot de passe. Papier crème bordé d'une dentelle de cercles et de cœurs, cachet de cire en haut à
+   droite, « Ma chère base de données, » en tête, une ligne d'écriture par champ, formule de politesse en pied. Le menu
+   (titre et langue) passe en carte sous la lettre. */
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(500px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 48px 12px 24px;
+}
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 26px 30px 20px; background-color: #fffaf3;
+  border: 10px solid transparent; border-radius: 4px;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cg fill='%23fde6ec' stroke='%23c9718b' stroke-width='1.4'%3E%3Ccircle cx='15' cy='5' r='3.4'/%3E%3Ccircle cx='15' cy='25' r='3.4'/%3E%3Ccircle cx='5' cy='15' r='3.4'/%3E%3Ccircle cx='25' cy='15' r='3.4'/%3E%3C/g%3E%3Cg fill='%23b5174d'%3E%3Cpath d='M5 8.6C2 6.6 1.2 5.2 1.2 4.2A1.8 1.8 0 0 1 5 3.6 1.8 1.8 0 0 1 8.8 4.2C8.8 5.2 8 6.6 5 8.6Z'/%3E%3Cpath d='M25 8.6C22 6.6 21.2 5.2 21.2 4.2A1.8 1.8 0 0 1 25 3.6 1.8 1.8 0 0 1 28.8 4.2C28.8 5.2 28 6.6 25 8.6Z'/%3E%3Cpath d='M5 28.6C2 26.6 1.2 25.2 1.2 24.2A1.8 1.8 0 0 1 5 23.6 1.8 1.8 0 0 1 8.8 24.2C8.8 25.2 8 26.6 5 28.6Z'/%3E%3Cpath d='M25 28.6C22 26.6 21.2 25.2 21.2 24.2A1.8 1.8 0 0 1 25 23.6 1.8 1.8 0 0 1 28.8 24.2C28.8 25.2 28 26.6 25 28.6Z'/%3E%3C/g%3E%3C/svg%3E") 10 round;
+  box-shadow: 0 12px 30px rgb(139 26 43 / .2);
+}
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content > h2 { margin-right: 80px; }
+/* cachet de cire : disque irrégulier, anneau et cœur en relief ; le cœur bat doucement */
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content::before {
+  content: ""; position: absolute; top: 14px; right: 18px; width: 64px; height: 64px; rotate: 8deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='w' cx='.35' cy='.3' r='.85'%3E%3Cstop offset='0' stop-color='%23d63a58'/%3E%3Cstop offset='.6' stop-color='%23a3122f'/%3E%3Cstop offset='1' stop-color='%23740a20'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M60.7 32.0 L60.4 35.0 L59.2 37.8 L58.3 40.5 L57.5 43.4 L55.9 45.8 L53.7 47.8 L51.8 49.8 L49.9 51.9 L47.4 53.2 L44.4 53.5 L41.9 54.3 L40.1 57.0 L38.0 60.4 L35.1 61.9 L32.0 60.8 L29.2 59.0 L26.4 58.1 L23.7 57.6 L21.2 56.3 L19.0 54.5 L16.8 53.0 L14.3 51.6 L12.4 49.6 L11.1 47.2 L9.2 45.2 L6.0 43.6 L3.2 41.4 L3.0 38.2 L4.9 34.8 L6.7 32.0 L6.7 29.3 L6.4 26.5 L6.9 23.9 L8.2 21.4 L9.2 18.8 L10.0 16.0 L11.7 13.7 L13.8 11.8 L15.7 9.5 L17.4 6.8 L20.0 5.0 L23.4 5.7 L26.8 7.6 L29.5 8.2 L32.0 6.8 L34.8 5.3 L37.7 5.3 L40.4 6.3 L43.1 7.0 L46.0 7.7 L48.5 9.3 L50.5 11.5 L52.6 13.5 L54.8 15.4 L55.9 18.2 L55.3 21.6 L54.6 24.7 L55.8 26.9 L58.6 29.2Z' fill='url(%23w)'/%3E%3Ccircle cx='32' cy='32' r='19.5' fill='none' stroke='%23620819' stroke-opacity='.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='21.5' fill='none' stroke='%23ff8aa0' stroke-opacity='.3' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(80 8 24 / .35)); pointer-events: none;
+}
+/* le cœur du cachet : un second calque, pour ne faire battre que lui */
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content::after {
+  content: ""; position: absolute; top: 33px; right: 37px; width: 26px; height: 24px; rotate: 8deg; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 17.4C3 12.3 1 9.3 1 6.5A4.6 4.6 0 0 1 10 5.1 4.6 4.6 0 0 1 19 6.5C19 9.3 17 12.3 10 17.4Z' fill='%23620819' fill-opacity='.55'/%3E%3Cpath d='M10 16C3 11 1 8 1 5.2A4.6 4.6 0 0 1 10 3.8 4.6 4.6 0 0 1 19 5.2C19 8 17 11 10 16Z' fill='%23e8546f'/%3E%3Cpath d='M5.2 4.6c1.2-1.2 3.2-.9 4 .6' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: valentin-beat 2.4s ease-in-out infinite;
+}
+@keyframes valentin-beat { 0%, 55%, 100% { transform: scale(1); } 65% { transform: scale(1.14); } 75% { transform: scale(.98); } 85% { transform: scale(1.08); } }
+/* « Ma chère base de données, » en tête ; formule de politesse en pied */
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content form::before {
+  content: "Ma chère base de données,"; display: block; margin: 2px 0 0; color: var(--accent-text);
+  font: italic 1.12em/1.4 var(--font-heading);
+}
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content form::after {
+  content: "Avec tout mon amour, ton Adminer \2665\FE0E"; display: block; margin: 12px 0 0; text-align: right; color: var(--muted);
+  font: italic .95em/1.4 var(--font-heading);
+}
+/* champs sur lignes d'écriture : plus de cadre, un trait en bas de chaque ligne */
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; width: 100%; margin-top: 2px; background: none; box-shadow: none; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 7px 6px 4px 0; background: none; border-bottom: 1px solid #e8bcc9; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { color: var(--muted); font-weight: 600; font-style: italic; font-family: var(--font-heading); width: 96px; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  background: transparent; border-width: 0 0 2px; border-radius: 0; border-color: var(--border); padding-inline: 2px;
+}
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { padding: 4px 20px; background-color: var(--accent-deep); box-shadow: 0 2px 0 #5c0a22; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 24px auto 0; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; border: 2px solid var(--border); border-radius: var(--radius); }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; padding-bottom: 0; border: 0; text-align: center; }
+:root[data-theme="valentin"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : le volet sur fond rose, compte en haut, la carte dessous ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="valentin"].js #foot:not(.foot) {
+    left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--bg); border-radius: 0 0 var(--radius) 0; box-shadow: 0 8px 28px rgb(139 26 43 / .25);
+  }
+  :root[data-theme="valentin"] #menu { margin: 0; }
+  :root[data-theme="valentin"].js #foot .logout { padding: 6px 8px; }
+  :root[data-theme="valentin"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="valentin"]:has(input[name="auth[password]"]) #content { padding-inline: 20px; }
+  :root[data-theme="valentin"]:has(input[name="auth[password]"]) #content > h2 { margin-right: 70px; }
+}

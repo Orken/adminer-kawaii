@@ -1,0 +1,137 @@
+/* ===== Thème 14 juillet : le bal populaire (Bastille) =====
+   Actif quand <html data-theme="bastille">. Une soirée de fête nationale, bal sur la place et feu d'artifice :
+   - palette bleu, blanc, rouge sur blanc cassé, étincelles dorées ; fond semé de gerbes de feu d'artifice très discrètes ;
+   - menu : guirlande de fanions bleu-blanc-rouge et de lampions en haut, bandeau « VIVE LE 14 JUILLET ! » ;
+   - titres en slab serif, soulignés d'un liseré tricolore ; tables précédées d'une cocarde dans le menu ;
+   - tableaux : en-tête bleu à liseré rouge, lignes blanc et bleu pâle, survol doré pâle ;
+   - boutons bleus, principal rouge, suppressions rouge sombre ; succès « 🎆 », erreurs « 💥 » ;
+   - page de connexion en carton d'invitation au bal : bordure tricolore, fanions, champs sur lignes. */
+
+:root[data-theme="bastille"] {
+  --blue: #1b3a8a; --red: #c8102e; --red-deep: #7a0a1b; --gold-deep: #8a5c00; --paper: #fffdf7;
+  --bg: #f7f5ee; --surface: #ffffff; --surface-2: #e6ebf7; --text: #14214a; --muted: #4a5578; --border: #7585bd;
+  --accent: var(--blue); --on-accent: #ffffff;
+  --accent-text: var(--blue);          /* liens en bleu de France */
+  --ok: #1b3a8a; --err: #c8102e; --on-err: #ffffff;
+  --jush-str: #a10f28; --jush-num: #8a5c00; --jush-id: #1b3a8a;
+  --shadow: 0 2px 8px rgb(27 58 138 / .14);
+
+  /* formes : coins nets, titres en slab serif */
+  --radius: 8px; --radius-sm: 5px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Rockwell", "Roboto Slab", "Zilla Slab", Georgia, "Times New Roman", serif;
+
+  /* décor : étoile devant les titres, étoile pour les tables (le menu la remplace par une cocarde) */
+  --e-title: "✦ "; --e-table: "✦"; --e-ok: "🎆 "; --e-err: "💥 ";
+  --banner: "VIVE LE 14 JUILLET !";
+  /* fond : gerbes de feu d'artifice, bleues, rouges et dorées, à peine visibles */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke-linecap='round'%3E%3Cg stroke='%231b3a8a' stroke-opacity='0.14' stroke-width='1.8'%3E%3Cpath d='M86.1 80.0L116.0 80.0M84.5 87.0L101.1 95.0M80.0 92.6L98.7 116.0M73.6 95.7L77.7 113.6M66.4 95.7L59.8 124.8M60.0 92.6L48.5 107.0M55.5 87.0L28.6 100.0M53.9 80.0L35.5 80.0M55.5 73.0L28.6 60.0M60.0 67.4L48.5 53.0M66.4 64.3L59.8 35.2M73.6 64.3L77.7 46.4M80.0 67.4L98.7 44.0M84.5 73.0L101.1 65.0'/%3E%3Ccircle cx='121.0' cy='80.0' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='105.6' cy='97.1' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='101.8' cy='119.9' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='78.8' cy='118.5' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='58.7' cy='129.7' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='45.4' cy='110.9' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='24.1' cy='102.1' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='30.5' cy='80.0' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='24.1' cy='57.9' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='45.4' cy='49.1' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='58.7' cy='30.3' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='78.8' cy='41.5' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='101.8' cy='40.1' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='105.6' cy='62.9' r='1.6' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='70' cy='80' r='2.2' fill='%231b3a8a' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3Cg stroke='%23c8102e' stroke-opacity='0.13' stroke-width='1.8'%3E%3Cpath d='M271.9 50.0L294.0 50.0M270.3 55.9L282.1 62.8M265.9 60.3L277.0 79.4M260.0 61.9L260.0 75.5M254.1 60.3L243.0 79.4M249.7 55.9L237.9 62.8M248.1 50.0L226.0 50.0M249.7 44.1L237.9 37.3M254.0 39.7L243.0 20.6M260.0 38.1L260.0 24.5M265.9 39.7L277.0 20.6M270.3 44.0L282.1 37.2'/%3E%3Ccircle cx='299.0' cy='50.0' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='286.4' cy='65.2' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='279.5' cy='83.8' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='260.0' cy='80.5' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='240.5' cy='83.8' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='233.6' cy='65.2' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='221.0' cy='50.0' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='233.6' cy='34.8' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='240.5' cy='16.2' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='260.0' cy='19.5' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='279.5' cy='16.2' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='286.4' cy='34.7' r='1.6' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3Ccircle cx='260' cy='50' r='2.2' fill='%23c8102e' fill-opacity='0.13' stroke='none'/%3E%3C/g%3E%3Cg stroke='%23e0a82e' stroke-opacity='0.32' stroke-width='1.8'%3E%3Cpath d='M347.5 230.0L380.0 230.0M346.2 236.7L364.6 244.4M342.4 242.4L365.4 265.4M336.7 246.2L344.4 264.6M330.0 247.5L330.0 280.0M323.3 246.2L315.6 264.6M317.6 242.4L294.6 265.4M313.8 236.7L295.4 244.4M312.5 230.0L280.0 230.0M313.8 223.3L295.4 215.6M317.6 217.6L294.6 194.6M323.3 213.8L315.6 195.4M330.0 212.5L330.0 180.0M336.7 213.8L344.4 195.4M342.4 217.6L365.4 194.6M346.2 223.3L364.6 215.6'/%3E%3Ccircle cx='385.0' cy='230.0' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='369.3' cy='246.3' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='368.9' cy='268.9' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='346.3' cy='269.3' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='330.0' cy='285.0' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='313.7' cy='269.3' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='291.1' cy='268.9' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='290.7' cy='246.3' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='275.0' cy='230.0' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='290.7' cy='213.7' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='291.1' cy='191.1' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='313.7' cy='190.7' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='330.0' cy='175.0' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='346.3' cy='190.7' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='368.9' cy='191.1' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='369.3' cy='213.7' r='1.6' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3Ccircle cx='330' cy='230' r='2.2' fill='%23e0a82e' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3Cg stroke='%23c8102e' stroke-opacity='0.12' stroke-width='1.8'%3E%3Cpath d='M133.3 270.0L158.0 270.0M131.5 276.6L144.7 284.2M126.7 281.5L139.0 302.9M120.0 283.3L120.0 298.5M113.4 281.5L101.0 302.9M108.5 276.6L95.3 284.2M106.7 270.0L82.0 270.0M108.5 263.4L95.3 255.8M113.3 258.5L101.0 237.1M120.0 256.7L120.0 241.5M126.7 258.5L139.0 237.1M131.5 263.4L144.7 255.8'/%3E%3Ccircle cx='163.0' cy='270.0' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='149.0' cy='286.8' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='141.5' cy='307.2' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='120.0' cy='303.5' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='98.5' cy='307.2' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='91.0' cy='286.8' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='77.0' cy='270.0' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='91.0' cy='253.2' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='98.5' cy='232.8' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='120.0' cy='236.5' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='141.5' cy='232.8' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='149.0' cy='253.2' r='1.6' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='120' cy='270' r='2.2' fill='%23c8102e' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3Cg stroke='%231b3a8a' stroke-opacity='0.12' stroke-width='1.8'%3E%3Cpath d='M224.1 160.0L241.0 160.0M222.4 165.3L230.8 171.5M217.8 168.7L223.0 184.7M212.2 168.7L209.0 178.5M207.6 165.3L194.0 175.3M205.9 160.0L195.5 160.0M207.6 154.7L194.0 144.7M212.2 151.3L209.0 141.5M217.8 151.3L223.0 135.3M222.4 154.7L230.8 148.5'/%3E%3Ccircle cx='246.0' cy='160.0' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='234.8' cy='174.4' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='224.6' cy='189.5' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='207.4' cy='183.3' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='189.9' cy='178.2' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='190.5' cy='160.0' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='189.9' cy='141.8' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='207.4' cy='136.7' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='224.6' cy='130.5' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='234.8' cy='145.6' r='1.6' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3Ccircle cx='215' cy='160' r='2.2' fill='%231b3a8a' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3Ccircle cx='59' cy='320' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='391' cy='338' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='131' cy='143' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='135' cy='154' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='42' cy='342' r='1.4' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='160' cy='243' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='208' cy='206' r='1' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='139' cy='119' r='1.4' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='188' cy='138' r='1.4' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='328' cy='328' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='81' cy='87' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='345' cy='344' r='1.4' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='89' cy='10' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3Ccircle cx='40' cy='67' r='1.8' fill='%23e0a82e' fill-opacity='.4' stroke='none'/%3E%3C/svg%3E");
+  --bg-size: 400px 400px; --bg-pos: 0 0;
+  --bunting: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 4Q18 14 36 4Q54 14 72 4' fill='none' stroke='%231b3a8a' stroke-width='1.2'/%3E%3Cpath d='M3 6.5L13 6.5L8 20.5Z' fill='%23fff' stroke='%231b3a8a' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M18 9v3' stroke='%231b3a8a' stroke-width='1'/%3E%3Crect x='15' y='11.5' width='6' height='2' rx='.6' fill='%23a8730a'/%3E%3Cellipse cx='18' cy='20.5' rx='6' ry='7.5' fill='%23c8102e'/%3E%3Cpath d='M12.3 18.5Q18 21 23.7 18.5M12.3 22.5Q18 25 23.7 22.5' fill='none' stroke='%23f3c44f' stroke-width='1'/%3E%3Cellipse cx='15.8' cy='17.5' rx='1.2' ry='2.2' fill='%23fff' fill-opacity='.45'/%3E%3Crect x='15' y='27.5' width='6' height='1.8' rx='.6' fill='%23a8730a'/%3E%3Cpath d='M18 29v3' stroke='%23a8730a' stroke-width='1'/%3E%3Cpath d='M23 6.5L33 6.5L28 20.5Z' fill='%231b3a8a' stroke='%231b3a8a' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M37 5.8L47 5.8L42 19.8Z' fill='%23c8102e' stroke='%238a0b1f' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M49 8L59 8L54 22Z' fill='%23fff' stroke='%231b3a8a' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M61 5.8L71 5.8L66 19.8Z' fill='%231b3a8a' stroke='%231b3a8a' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* tableaux : en-tête bleu, lignes blanc et bleu très pâle, survol doré pâle */
+  --th-bg: var(--blue); --th-text: #ffffff;
+  --zebra: #eef2fb;
+  --row-hover: #fdf0c8;
+  --lit: #f1f4fc;
+}
+
+/* ---------- Menu : guirlande de fanions et de lampions, bandeau tricolore ---------- */
+:root[data-theme="bastille"] #menu {
+  border-right: 4px solid var(--blue); padding-top: 42px;
+  background-image: var(--bunting); background-size: 72px 36px; background-repeat: repeat-x; background-position: 0 0;
+}
+:root[data-theme="bastille"] #h1::before { color: var(--gold-deep); }
+:root[data-theme="bastille"] #menu h1::after {
+  color: #ffffff; background-color: var(--blue); border-block: 3px solid var(--red); border-inline: 2px solid var(--blue); border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2l1.4 4.2 4.4.1-3.5 2.6 1.3 4.2L9 10.6 5.4 13.1l1.3-4.2L3.2 6.3l4.4-.1z' fill='%23ffffff' fill-opacity='.13'/%3E%3C/svg%3E");
+  background-size: 18px 18px;
+}
+:root[data-theme="bastille"] #tables li:has(a.active) { box-shadow: inset 4px 0 0 var(--red); }
+/* tables du menu : une cocarde (disque concentrique rouge, blanc, bleu) */
+:root[data-theme="bastille"] #tables a.structure::before {
+  content: ""; display: inline-block; width: .9em; height: .9em; margin-right: 7px; border-radius: 50%; vertical-align: -.1em;
+  background: radial-gradient(circle, var(--red) 0 26%, #ffffff 27% 54%, var(--blue) 55%);
+}
+:root[data-theme="bastille"] #breadcrumb { border-bottom: 3px solid var(--red); }
+
+/* ---------- Titres : slab serif, liseré tricolore dessous ---------- */
+:root[data-theme="bastille"] h2 {
+  color: var(--blue); font-size: 1.55em; border: 0; padding-bottom: 11px;
+  background:
+    linear-gradient(90deg, var(--blue) 0 44px, #ffffff 44px 88px, var(--red) 88px 132px) 0 100% / 132px 5px no-repeat,
+    linear-gradient(var(--surface-2), var(--surface-2)) 0 100% / 100% 5px no-repeat;
+}
+:root[data-theme="bastille"] h2::before { color: var(--gold-deep); }
+:root[data-theme="bastille"] h3 { color: var(--blue); }
+
+/* ---------- Tableaux et cartes : cadre bleu, en-tête à liseré rouge ---------- */
+:root[data-theme="bastille"] table { border-color: var(--blue); }
+:root[data-theme="bastille"] thead :is(th, td, td.hover) { border-bottom: 3px solid var(--red); }
+:root[data-theme="bastille"] fieldset { border-color: var(--blue); }
+:root[data-theme="bastille"] #schema .table { background-color: var(--surface); }
+
+/* pastilles repliées (Select / Search / Sort) : cadre bleu */
+:root[data-theme="bastille"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border-color: var(--blue); box-shadow: 0 2px 0 var(--blue); }
+
+/* ---------- Boutons : bleus ; principal rouge ; suppressions rouge sombre ---------- */
+:root[data-theme="bastille"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  box-shadow: 0 2px 0 #0f2260; letter-spacing: .02em;
+}
+:root[data-theme="bastille"] :is(input.default, input[type=submit][name=save], input[type=submit][name=insert]),
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content form > p input[type=submit] {
+  background-color: var(--red); box-shadow: 0 2px 0 var(--red-deep);
+}
+:root[data-theme="bastille"] :is(input[name*=delete], input[name=drop], input[name=truncate]) {
+  background-color: var(--red-deep); box-shadow: 0 2px 0 #470610;
+}
+:root[data-theme="bastille"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: none; }
+
+/* sélecteur de thème : cadre bleu */
+:root[data-theme="bastille"] #kawaii-switcher { border-color: var(--blue); }
+
+/* ---------- Page de connexion : le carton d'invitation au bal ---------- */
+/* Repérée par le champ mot de passe. Carton crème bordé de bleu, blanc et rouge, fanions en haut, texte d'invitation
+   (décoratif) au-dessus du formulaire ; une ligne d'écriture par champ. Le menu (titre et langue) en étiquette dessous. */
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(500px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 40px 12px 24px;
+}
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; display: flex; flex-direction: column; margin: 0 !important; padding: 50px 28px 20px;
+  background-color: var(--paper); background-image: var(--bunting); background-size: 72px 36px; background-repeat: repeat-x; background-position: 0 0;
+  border: 10px solid; border-image: repeating-linear-gradient(-45deg, #1b3a8a 0 12px, #fffdf7 12px 20px, #c8102e 20px 32px, #fffdf7 32px 40px) 10;
+  box-shadow: 0 12px 32px rgb(20 33 74 / .25);
+}
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content::before {
+  content: "Grand bal populaire"; order: -2; margin: 4px 0 0; text-align: center; color: var(--blue);
+  font: 800 1.9em/1.15 var(--font-heading); letter-spacing: .02em;
+}
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content::after {
+  content: "— ce soir, place de la Base —"; order: -1; margin: 2px 0 14px; text-align: center; color: var(--red);
+  font: italic 700 1.1em/1.3 var(--font-heading);
+}
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content > h2 { font-size: 1.1em; padding-bottom: 9px; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; width: 100%; margin-top: 4px; background: none; box-shadow: none; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 6px 6px 5px 0; background: none; border-bottom: 1px solid #aab5da; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { color: var(--muted); font-weight: 600; width: 90px; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { padding: 4px 18px; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 24px auto 0; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; border-radius: var(--radius); }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; padding-bottom: 0; border: 0; text-align: center; }
+:root[data-theme="bastille"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : le volet sur fond de page, compte en haut, menu dessous ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="bastille"].js #foot:not(.foot) {
+    left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--bg); border-radius: 0 0 var(--radius) 0; box-shadow: 0 8px 28px rgb(20 33 74 / .3);
+  }
+  :root[data-theme="bastille"] #menu { margin: 0; }
+  :root[data-theme="bastille"].js #foot .logout { padding: 6px 8px; }
+  :root[data-theme="bastille"]:has(input[name="auth[password]"]) #foot { position: static; }
+}

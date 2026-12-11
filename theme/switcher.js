@@ -50,6 +50,58 @@
         'fill="#f6ecd6"/>' +
         '<path d="M16 1.2l1 2.6 2.8.2-2.2 1.7.8 2.7-2.4-1.5-2.4 1.5.8-2.7-2.2-1.7 2.8-.2z" fill="#f0c040"/>'
     },
+    valentin: {
+      label: '💘 Saint-Valentin',
+      group: 'Fêtes',
+      // cœur framboise sur papier rose poudré
+      icon: '<rect width="32" height="32" rx="7" fill="#fde6ec"/>' +
+        '<path d="M16 27C6 20 4 13 8.5 9.5 12 7 15 9 16 12c1-3 4-5 7.5-2.5C28 13 26 20 16 27z" fill="#b5174d"/>' +
+        '<path d="M10 12.5c1-1.4 3-1.4 4 0" fill="none" stroke="#fde6ec" stroke-width="1.4" stroke-linecap="round"/>'
+    },
+    july4: {
+      label: '🎆 4 juillet',
+      group: 'Fêtes',
+      // étoile blanche sur marine, rayures rouges
+      icon: '<rect width="32" height="32" rx="7" fill="#0a3161"/>' +
+        '<path d="M16 5l2.4 5.8 6.2.5-4.7 4 1.5 6.1L16 18.2l-5.4 3.2 1.5-6.1-4.7-4 6.2-.5z" fill="#fbf8ef"/>' +
+        '<path d="M6 25h20M6 28.5h20" stroke="#b22234" stroke-width="2"/>'
+    },
+    bastille: {
+      label: '🎇 14 juillet',
+      group: 'Fêtes',
+      // cocarde bleu, blanc, rouge et étincelles dorées
+      icon: '<rect width="32" height="32" rx="7" fill="#fbf8ef"/>' +
+        '<circle cx="16" cy="17" r="11.5" fill="#1b3a8a"/><circle cx="16" cy="17" r="7.6" fill="#ffffff"/>' +
+        '<circle cx="16" cy="17" r="3.8" fill="#c8102e"/>' +
+        '<path d="M5 6.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1zM27 4l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="#e0a82e"/>'
+    },
+    nouvelan: {
+      label: '🥂 Nouvel An',
+      group: 'Fêtes',
+      // étincelle champagne sur nuit, confettis dorés
+      icon: '<rect width="32" height="32" rx="7" fill="#0b0b14"/>' +
+        '<path d="M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z" fill="#f1d27a"/>' +
+        '<circle cx="6.5" cy="6.5" r="1.4" fill="#d4af37"/><circle cx="26" cy="7" r="1.1" fill="#fbf3e0"/>' +
+        '<circle cx="25.5" cy="26" r="1.5" fill="#d4af37"/><circle cx="6.5" cy="25.5" r="1" fill="#fbf3e0"/>'
+    },
+    carnaval: {
+      label: '🎭 Carnaval',
+      group: 'Fêtes',
+      // masque de bal doré sur violet
+      icon: '<rect width="32" height="32" rx="7" fill="#4b1d7a"/>' +
+        '<path d="M4.5 13.5Q16 7 27.5 13.5 26 22.5 20.5 21.5 16 18.5 11.5 21.5 6 22.5 4.5 13.5z" fill="#f2b705"/>' +
+        '<ellipse cx="11" cy="15" rx="3.2" ry="1.9" fill="#4b1d7a"/><ellipse cx="21" cy="15" rx="3.2" ry="1.9" fill="#4b1d7a"/>' +
+        '<path d="M16 8.5l1.8 2.2-1.8 2.2-1.8-2.2z" fill="#2e9e5b"/>'
+    },
+    manuscrit: {
+      label: '✍️ Manuscrit',
+      group: 'Styles',
+      // feuille à grands carreaux, marge rouge, trait d'encre
+      icon: '<rect width="32" height="32" rx="5" fill="#fffdf5"/>' +
+        '<path d="M0 9h32M0 15h32M0 21h32M0 27h32M12 0v32M20 0v32M28 0v32" stroke="#c3cdf0" stroke-width="1"/>' +
+        '<path d="M6.5 0v32" stroke="#c0392b" stroke-width="1.6"/>' +
+        '<path d="M10 21q2-9 4 0t4 0 4 0" fill="none" stroke="#1b2a6b" stroke-width="2" stroke-linecap="round"/>'
+    },
     dbhub: {
       label: '▶ DBHub',
       group: 'Sites et applis',

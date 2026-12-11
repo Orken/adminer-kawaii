@@ -1,0 +1,228 @@
+/* ===== Thème Manuscrit (groupe « Styles ») =====
+   Actif quand <html data-theme="manuscrit">. Tout est écrit à la main sur un cahier d'écolier français :
+   - papier crème à grands carreaux Seyès (lignes bleu pâle tous les 8 px, ligne plus marquée et ligne verticale tous les
+     32 px) et marge rouge à gauche du contenu ; le motif ne passe jamais sous les cellules des tableaux, qui sont pleines ;
+   - encre bleu nuit pour le texte, rouge de correction pour les erreurs, les puces et les soulignements ;
+   - polices manuscrites du système (Segoe Print, Bradley Hand, Chilanka, Comic Neue, Comic Sans MS, Marker Felt) pour les
+     titres, libellés, menu et boutons ; les données des tableaux, les champs et le SQL gardent une police lisible ;
+   - titres soulignés au feutre rouge (trait irrégulier) ; en-têtes de tableaux surlignés au fluo jaune ;
+   - menu en page de cahier perforée, tables en liste à puces « → », actions en étiquettes autocollantes légèrement inclinées ;
+   - boutons en post-it, cases à cocher cochées d'une croix tracée au stylo, messages de succès en post-it, erreurs au stylo
+     rouge, fieldsets en cadres tracés à main levée ;
+   - page de connexion en feuille de cahier : en-tête « Nom, Prénom, Classe », « Exercice n° 1 », champs posés sur les lignes
+     de la réglure, bouton en tampon rouge. Aucune animation. */
+
+:root[data-theme="manuscrit"] {
+  --bg: #fffdf5; --surface: #fffef9; --surface-2: #eaeffb; --text: #1b2a6b; --muted: #404b86; --border: #7d8cc4;
+  --accent: #ffe98a; --on-accent: #1b2a6b;
+  --accent-text: #2340b5;              /* liens : stylo bleu, plus vif que l'encre du texte */
+  --ok: #1d6b3a; --err: #b3301f; --on-err: #ffffff;
+  --jush-str: #1d6b3a; --jush-num: #8a4b00; --jush-id: #6a2c91;
+  --shadow: 2px 3px 0 rgb(27 42 107 / .16);
+
+  /* papier : réglure Seyès, surligneur, post-it, bureau de la page de connexion */
+  --line: #dce6f6; --line-strong: #c3d2ee; --line-v: #cfdbf1;
+  --margin: #e6a39a;
+  --hl: #fff04d; --postit: #ffe98a; --desk: #d5dcec;
+
+  /* formes : coins presque carrés, tracés irréguliers */
+  --radius: 6px; --radius-sm: 4px;
+  --pill: 4px 10px 5px 9px / 9px 5px 10px 4px;
+  --fs: 15px; --pad-y: 3px; --pad-x: 9px;
+  --font: "Segoe Print", "Bradley Hand", "Chilanka", "Comic Neue", "Comic Sans MS", "Marker Felt", cursive;
+  --font-heading: var(--font);
+  --font-data: "Segoe UI", "Trebuchet MS", "DejaVu Sans", system-ui, sans-serif;
+
+  /* décor : puce « → » devant les tables, coche et croix au stylo devant les messages */
+  --e-table: "\2192"; --e-ok: "\2713\00a0"; --e-err: "\2717\00a0";
+  --banner: "CAHIER 96 PAGES";
+
+  /* fond : marge rouge, ligne verticale puis ligne marquée tous les 32 px, ligne pâle tous les 8 px */
+  --bg-pattern:
+    linear-gradient(90deg, var(--margin) 0 1.5px, transparent 1.5px 4.5px, var(--margin) 4.5px 6px, transparent 6px),
+    linear-gradient(90deg, var(--line-v) 0 1px, transparent 1px),
+    linear-gradient(0deg, var(--line-strong) 0 1px, transparent 1px),
+    linear-gradient(0deg, var(--line) 0 1px, transparent 1px);
+  --bg-size: 6px 100%, 32px 32px, 100% 32px, 100% 8px;
+  --bg-pos: 305px 0, 0 0, 0 0, 0 0;
+  --bg-repeat: no-repeat, repeat, repeat, repeat;
+
+  /* trait de feutre rouge sous les titres, perforations du cahier */
+  --underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5C20 2 40 8 62 4S105 3 128 6 175 4 199 3' fill='none' stroke='%23b3301f' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6 8C50 6 90 9 140 7S180 8 196 7' fill='none' stroke='%23b3301f' stroke-opacity='.7' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='64'%3E%3Cg fill='%23d5dcec' stroke='%2395a3cf' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='5.5'/%3E%3Ccircle cx='16' cy='48' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
+
+  --th-bg: var(--hl); --th-text: var(--text);
+  --zebra: #f4f7fd;
+  --row-hover: #dfe8fb;
+  --lit: #f4f6fc;
+  --row-checked: #fbe1dc;
+}
+/* barres de défilement : l'encre, bien visible sur le papier (voir base.css) */
+:root[data-theme="manuscrit"], :root[data-theme="manuscrit"] * { scrollbar-color: var(--text) var(--surface-2); }
+
+/* ---------- Page : papier réglé ---------- */
+:root[data-theme="manuscrit"] { background-repeat: var(--bg-repeat); }
+:root[data-theme="manuscrit"] .footer, :root[data-theme="manuscrit"] .footer > div {
+  background-color: var(--bg); background-image: var(--bg-pattern); background-size: var(--bg-size);
+  background-position: var(--bg-pos); background-repeat: var(--bg-repeat); background-attachment: fixed;
+}
+:root[data-theme="manuscrit"] a:is(:link, :visited):hover, :root[data-theme="manuscrit"] a:focus { text-decoration: underline wavy var(--err) 1px; text-underline-offset: 3px; }
+:root[data-theme="manuscrit"] input, :root[data-theme="manuscrit"] select, :root[data-theme="manuscrit"] textarea { font-family: var(--font-data); }
+:root[data-theme="manuscrit"] #breadcrumb { background: var(--surface); border-bottom: 2px dashed var(--border); }
+
+/* ---------- Titres : soulignés au feutre ---------- */
+:root[data-theme="manuscrit"] h2 {
+  width: fit-content; max-width: 100%; margin-bottom: 14px; padding: 0 0 14px; border: 0; font-size: 1.7em; line-height: 1.2;
+  background: var(--underline) 0 100% / 100% 10px no-repeat;
+}
+:root[data-theme="manuscrit"] h3 { text-decoration: underline wavy var(--err) 1.5px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
+
+/* ---------- Menu : page de cahier perforée ---------- */
+:root[data-theme="manuscrit"] #menu {
+  padding-left: 40px; background-color: var(--surface);
+  background-image: linear-gradient(90deg, transparent 0 31px, var(--margin) 31px 32.5px, transparent 32.5px), var(--holes);
+  background-size: 100% 100%, 32px 64px; background-position: 0 0, 0 4px; background-repeat: no-repeat, repeat-y;
+  border: 2px solid var(--border); border-left: 0;
+}
+/* la page de cahier est plus large que le menu d'Adminer de 34 px de marge : la largeur reste celle du menu (21em de marge du contenu) */
+@media not all and (max-width: 800px) { :root[data-theme="manuscrit"] #menu { width: calc(19em - 34px); } }
+:root[data-theme="manuscrit"] #content { padding-left: 22px; }
+:root[data-theme="manuscrit"] #menu h1 { font-size: 1.4em; padding-bottom: 8px; border: 0; background: var(--underline) 0 100% / 100% 8px no-repeat; }
+:root[data-theme="manuscrit"] #h1 { color: var(--text); }
+:root[data-theme="manuscrit"] #menu h1::after {   /* étiquette de couverture */
+  margin: 12px 0 0; padding: 2px 8px; background: #fff; color: var(--text); border: 1.5px solid var(--border); border-radius: 2px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .1em; rotate: -1deg;
+}
+:root[data-theme="manuscrit"] #menu .version { color: var(--muted); }
+:root[data-theme="manuscrit"] #menu a:hover { background: var(--surface-2); }
+
+/* actions : étiquettes autocollantes légèrement penchées */
+:root[data-theme="manuscrit"] :is(#menu p.links a, .links a) { border: 1.5px solid var(--border); border-radius: 2px 5px 3px 5px / 5px 2px 5px 3px; box-shadow: 1px 2px 0 rgb(27 42 107 / .15); }
+:root[data-theme="manuscrit"] .links a:nth-child(odd) { rotate: -.7deg; }
+:root[data-theme="manuscrit"] .links a:nth-child(even) { rotate: .6deg; }
+:root[data-theme="manuscrit"] #menu p.links a:is(:hover, .active) { background-color: var(--postit); border-color: var(--text); color: var(--text); text-decoration: none; }
+
+/* tables : liste à puces « → » rouges, table ouverte surlignée au fluo */
+:root[data-theme="manuscrit"] #tables a.structure::before { color: var(--err); font-weight: 800; }
+:root[data-theme="manuscrit"] #tables li:has(a.active) { background: var(--hl); box-shadow: none; }
+:root[data-theme="manuscrit"] #tables a.select { border: 1.5px solid var(--text); }
+
+/* ---------- Tableaux : cellules pleines, en-tête au surligneur ---------- */
+:root[data-theme="manuscrit"] table { --table-r: 3px; --table-bw: 1.5px; border-color: var(--text); }
+:root[data-theme="manuscrit"] :is(th, td) { border-bottom-color: var(--line-strong); }
+:root[data-theme="manuscrit"] :is(td, th) + :is(td, th) { border-left: 1px solid var(--line-strong); }
+:root[data-theme="manuscrit"] :is(tbody, tfoot) :is(td, th) { font-family: var(--font-data); font-size: .93em; }
+:root[data-theme="manuscrit"] thead :is(th, td, td.hover) { border-bottom: 2px solid var(--text); }
+:root[data-theme="manuscrit"] .checkable tr.checked :is(td, th, td.hover) { background-color: var(--row-checked); }
+:root[data-theme="manuscrit"] #schema .table { background-color: var(--surface); }
+
+/* ---------- Messages : post-it et stylo rouge ---------- */
+:root[data-theme="manuscrit"] .message {
+  border: 0; border-radius: 2px 2px 16px 2px; padding: 8px 14px; rotate: -.5deg;
+  background: linear-gradient(rgb(255 255 255 / .4), transparent 40%), var(--postit); color: var(--text);
+  box-shadow: 2px 4px 6px rgb(27 42 107 / .22);
+}
+:root[data-theme="manuscrit"] .message::before { color: var(--ok); font-weight: 800; }
+:root[data-theme="manuscrit"] .error {
+  background: var(--surface); border: 2px solid var(--err); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding: 6px 16px; color: var(--err); font-weight: 700;
+}
+
+/* ---------- Fieldsets : cadres tracés à main levée ---------- */
+:root[data-theme="manuscrit"] fieldset { border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 4px 14px 8px; }
+:root[data-theme="manuscrit"] legend { font-family: var(--font-heading); }
+
+/* ---------- Champs ---------- */
+:root[data-theme="manuscrit"] input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), :root[data-theme="manuscrit"] :is(select, textarea) {
+  border-width: 1.5px; border-radius: 4px 6px 5px 7px / 6px 4px 7px 5px;
+}
+:root[data-theme="manuscrit"] input:not([type=submit]):not([type=button]):focus, :root[data-theme="manuscrit"] :is(select, textarea):focus {
+  border-color: var(--text); box-shadow: 0 0 0 4px var(--postit);
+}
+:root[data-theme="manuscrit"] input[type=radio] { accent-color: var(--text); }
+
+/* cases à cocher : cochées d'une croix tracée au stylo */
+:root[data-theme="manuscrit"] input[type=checkbox] {
+  appearance: none; width: 17px; height: 17px; margin: 0 3px; vertical-align: middle; cursor: pointer;
+  background: var(--surface) center / 15px 15px no-repeat; border: 1.5px solid var(--text); border-radius: 3px 5px 3px 4px / 4px 3px 5px 3px;
+}
+:root[data-theme="manuscrit"] input[type=checkbox]:hover { background-color: var(--postit); }
+:root[data-theme="manuscrit"] input[type=checkbox]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231b2a6b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2.6 2.9 13.1 13.2'/%3E%3Cpath d='M13 2.6C10 6 6.5 9.8 3 13.4'/%3E%3C/svg%3E");
+}
+:root[data-theme="manuscrit"] input[type=checkbox]:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Boutons : post-it, tampon rouge pour la suppression ---------- */
+:root[data-theme="manuscrit"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  background-color: var(--postit); color: var(--text); border: 1.5px solid var(--text);
+  border-radius: 3px 6px 4px 7px / 6px 3px 7px 4px; padding: 2px 13px 3px; rotate: -.6deg;
+  font-family: var(--font-heading); box-shadow: 2px 3px 0 rgb(27 42 107 / .28);
+}
+:root[data-theme="manuscrit"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):nth-of-type(even) { rotate: .6deg; }
+:root[data-theme="manuscrit"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { rotate: 0deg; }
+:root[data-theme="manuscrit"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: none; }
+:root[data-theme="manuscrit"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) {
+  background-color: var(--err); color: var(--on-err); border-color: color-mix(in srgb, var(--err) 60%, #000);
+  box-shadow: 2px 3px 0 rgb(179 48 31 / .35);
+}
+
+/* ---------- Page de connexion : feuille de cahier ---------- */
+/* Repérée par le champ mot de passe. Feuille à carreaux Seyès perforée et sa marge rouge, posée sur un bureau ; l'en-tête
+   « Nom, Prénom, Classe » et l'« Exercice n° 1 » occupent chacun un multiple de 32 px, de sorte que chaque champ repose sur une
+   ligne marquée de la réglure. Le titre d'Adminer reste dans le DOM (taille nulle), seule sa version décorée est vue. */
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) { background-color: var(--desk); background-image: none; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(520px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 56px 12px 24px;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content {
+  --bg-pos: 52px 0, 0 0, 0 0, 0 0;
+  grid-row: 1; position: relative; margin: 0 !important; padding: 0 28px 32px 68px; color: var(--text);
+  background-color: var(--bg); background-image: var(--holes), var(--bg-pattern); background-size: 32px 64px, var(--bg-size);
+  background-position: 0 0, var(--bg-pos); background-repeat: repeat-y, var(--bg-repeat); background-attachment: scroll;
+  border-radius: 3px 6px 4px 5px; box-shadow: 0 10px 28px rgb(27 42 107 / .28), 3px 4px 0 rgb(27 42 107 / .12);
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content::before {
+  content: "Nom : ________ Prénom : ________ Classe : _____"; content: "Nom : ________ Prénom : ________ Classe : _____" / "";
+  display: flex; align-items: flex-end; box-sizing: border-box; height: 32px; padding-bottom: 3px; white-space: nowrap; overflow: hidden;
+  color: var(--muted); font-family: var(--font-heading); font-size: .86em;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content > h2 {
+  height: 64px; margin: 0; padding: 0; box-sizing: border-box; font-size: 0; line-height: 32px;
+  background: none; overflow: visible;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: "Exercice n° 1 : ouvre ta base de données"; content: "Exercice n° 1 : ouvre ta base de données" / "";
+  display: inline; font-size: 1.1rem; color: var(--text);
+  background: var(--underline) 0 100% / 100% 8px no-repeat; padding-bottom: 5px;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) table.layout { --table-r: 0px; --table-bw: 0px; width: 100%; margin: 0; background: none; box-shadow: none; border: 0; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) {
+  height: 32px; box-sizing: border-box; padding: 0 6px 0 0; background: none; border: 0; vertical-align: bottom;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 92px; padding-bottom: 4px; font-weight: 400; color: var(--text); font-family: var(--font-heading); }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  width: 100%; height: 27px; padding: 0 4px; background: none; border: 0; border-bottom: 2px dotted var(--text); border-radius: 0;
+  font-family: var(--font-heading); font-size: 1.02em;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=submit]):not([type=button]), select):focus { background: var(--postit); box-shadow: none; border-bottom-color: var(--text); }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; min-height: 64px; margin: 0; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content form > p input[type=submit] {   /* tampon d'encre rouge */
+  background-color: var(--surface); color: var(--err); border: 3px double var(--err); padding: 3px 18px 4px; rotate: -1deg;
+  font-weight: 800; letter-spacing: .08em; text-transform: uppercase; box-shadow: none;
+}
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 24px auto 0; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; }
+:root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; text-align: center; }
+
+/* ---------- Mobile : la marge rouge suit le contenu, le tiroir garde sa page perforée ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="manuscrit"] { --bg-pos: 4px 0, 0 0, 0 0, 0 0; }
+  :root[data-theme="manuscrit"] #content { padding-left: 18px; }
+  :root[data-theme="manuscrit"].js #foot:not(.foot) { background: var(--bg); }
+  :root[data-theme="manuscrit"] #menu { margin: 0; }
+  :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #content { --bg-pos: 46px 0, 0 0, 0 0, 0 0; padding: 0 16px 32px 60px; }
+  :root[data-theme="manuscrit"]:has(input[name="auth[password]"]) #foot { position: static; }
+}
