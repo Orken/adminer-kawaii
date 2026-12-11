@@ -102,6 +102,36 @@
         '<path d="M6.5 0v32" stroke="#c0392b" stroke-width="1.6"/>' +
         '<path d="M10 21q2-9 4 0t4 0 4 0" fill="none" stroke="#1b2a6b" stroke-width="2" stroke-linecap="round"/>'
     },
+    popart: {
+      label: '💥 Pop-art',
+      group: 'Styles',
+      // explosion jaune cernée de noir sur trame de points rouges
+      icon: '<rect width="32" height="32" rx="5" fill="#fff8e1"/>' +
+        '<path d="M0 0h32v32H0z" fill="none"/>' +
+        '<circle cx="6" cy="6" r="1.3" fill="#e8222e"/><circle cx="12" cy="6" r="1.3" fill="#e8222e"/><circle cx="26" cy="26" r="1.3" fill="#0a8fd8"/><circle cx="20" cy="26" r="1.3" fill="#0a8fd8"/>' +
+        '<path d="M16 3l3 6 6-3-1.5 6.5L30 16l-6.5 2.5L25 25l-6-3-3 7-3-7-6 3 1.5-6.5L2 16l6.5-2.5L7 6l6 3z" fill="#ffd400" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>'
+    },
+    bauhaus: {
+      label: '🔺 Bauhaus',
+      group: 'Styles',
+      // cercle rouge, carré bleu, triangle jaune cernés de noir
+      icon: '<rect width="32" height="32" fill="#f5f1e6"/>' +
+        '<rect x="3" y="3" width="26" height="26" fill="none" stroke="#111" stroke-width="2.4"/>' +
+        '<rect x="5" y="17" width="10" height="10" fill="#1f4fa3" stroke="#111" stroke-width="1.6"/>' +
+        '<circle cx="21.5" cy="10.5" r="5.5" fill="#d62718" stroke="#111" stroke-width="1.6"/>' +
+        '<path d="M17 27l5-8 5 8z" fill="#f7c600" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>'
+    },
+    synthwave: {
+      label: '🌆 Synthwave',
+      group: 'Styles',
+      // soleil rayé sur grille de perspective, nuit violette
+      icon: '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff2a9d"/></linearGradient></defs>' +
+        '<rect width="32" height="32" rx="7" fill="#120a2e"/>' +
+        '<circle cx="16" cy="15" r="9" fill="url(#s)"/>' +
+        '<path d="M5 17h22M5 20h22" stroke="#120a2e" stroke-width="1.4"/>' +
+        '<path d="M2 21h28v9H2z" fill="#120a2e"/>' +
+        '<path d="M2 21.5h28M2 25h28M2 29h28M16 21v9M9 21l-6 9M23 21l6 9" fill="none" stroke="#22e8ff" stroke-width="1"/>'
+    },
     dbhub: {
       label: '▶ DBHub',
       group: 'Sites et applis',

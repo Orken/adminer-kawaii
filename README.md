@@ -50,6 +50,9 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 📒 Skeuomorphic | `skeuomorphic.css` | cuir, papier et boutons de verre |
 | 🌌 Verre | `verre.css` | verre dépoli façon visionOS : fenêtres translucides et floues aux arêtes lumineuses, sur une aurore boréale violet-turquoise qui ondule lentement ; 2 variantes (nuit, jour) ; connexion dans une fenêtre de verre |
 | ✍️ Manuscrit | `manuscrit.css` | cahier d'écolier à grands carreaux Seyès et marge rouge, encre bleu nuit, titres soulignés au feutre, en-têtes surlignés au fluo, boutons en post-it, cases cochées d'une croix ; connexion en feuille « Exercice n° 1 » |
+| 💥 Pop-art | `popart.css` | bande dessinée : papier de journal à trame de points Ben-Day, gros contours noirs et ombres dures, titres en cartouches jaunes, tableaux à en-tête noir, boutons en bulles, messages « POW! » et « BAM! » ; connexion en première case de BD avec bulle « Mot de passe ? » et bouton en explosion |
+| 🔺 Bauhaus | `bauhaus.css` | Bauhaus et De Stijl : aplats rouge, jaune et bleu cernés de gros traits noirs, aucun arrondi ni dégradé, titres en bandeaux noirs, tables précédées de carrés et de ronds colorés ; connexion en composition de Mondrian |
+| 🌆 Synthwave | `synthwave.css` | années 80 : nuit violette, néons rose et cyan, soleil rayé, grille de perspective qui défile lentement ; connexion en carte néon sous un soleil à l'horizon |
 | **Fêtes** | | |
 | 🎃 Halloween | `halloween.css` | violet nuit et orange |
 | 🎄 Noël | `noel.css` | menu en pull de Noël tricoté (côtes, bande jacquard de sapins et de flocons), neige qui tombe doucement, titres soulignés d'une guirlande lumineuse, cases à cocher en boules de sapin, boutons en écussons de feutre surpiqués ; 2 variantes (neige, nuit) ; connexion en lettre au Père Noël, avec timbre et liseré « par avion » |
@@ -142,19 +145,26 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-select.webp"><img src="docs/screenshots/manuscrit-select.webp" width="380" alt="Thème Manuscrit : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-select.webp"><img src="docs/screenshots/popart-select.webp" width="380" alt="Thème Pop-art : données d'une table"></a></td>
+<td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-select.webp"><img src="docs/screenshots/bauhaus-select.webp" width="380" alt="Thème Bauhaus : données d'une table"></a></td>
+</tr>
+<tr>
+<td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-select.webp"><img src="docs/screenshots/synthwave-select.webp" width="380" alt="Thème Synthwave : données d'une table"></a></td>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-select.webp"><img src="docs/screenshots/july4-select.webp" width="380" alt="Thème 4 juillet : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-select.webp"><img src="docs/screenshots/bastille-select.webp" width="380" alt="Thème 14 juillet : données d'une table"></a></td>
-<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Thème Nouvel An : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Thème Nouvel An : données d'une table"></a></td>
 <td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-select.webp"><img src="docs/screenshots/carnaval-select.webp" width="380" alt="Thème Carnaval : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-select.webp"><img src="docs/screenshots/valentin-select.webp" width="380" alt="Thème Saint-Valentin : données d'une table"></a></td>
 </tr>
 </table>
@@ -214,6 +224,11 @@ Et les pages de connexion mises en scène :
 </tr>
 <tr>
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-login.webp"><img src="docs/screenshots/manuscrit-login.webp" width="245" alt="Thème Manuscrit : page de connexion"></a></td>
+<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-login.webp"><img src="docs/screenshots/popart-login.webp" width="245" alt="Thème Pop-art : page de connexion"></a></td>
+<td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-login.webp"><img src="docs/screenshots/bauhaus-login.webp" width="245" alt="Thème Bauhaus : page de connexion"></a></td>
+</tr>
+<tr>
+<td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-login.webp"><img src="docs/screenshots/synthwave-login.webp" width="245" alt="Thème Synthwave : page de connexion"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-login.webp"><img src="docs/screenshots/july4-login.webp" width="245" alt="Thème 4 juillet : page de connexion"></a></td>
 </tr>
@@ -487,6 +502,9 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 📒 Skeuomorphic | `skeuomorphic.css` | leather, paper and glass buttons |
 | 🌌 Verre | `verre.css` | French for “glass”: visionOS-style frosted glass, translucent blurred windows with glowing edges over a slowly drifting purple and teal aurora; 2 variants (night, day); login in a single glass window |
 | ✍️ Manuscrit | `manuscrit.css` | French school notebook: Seyès grid and red margin, midnight-blue ink, felt-tip underlined titles, highlighted table headers, sticky-note buttons, boxes ticked with a cross; login as an “Exercice n° 1” sheet |
+| 💥 Pop-art | `popart.css` | comic book: newsprint with Ben-Day dots, thick black outlines and hard shadows, titles in yellow caption boxes, tables with a black header, speech-bubble buttons, “POW!” and “BAM!” messages; login as a first comic panel with a “Mot de passe ?” bubble and an explosion button |
+| 🔺 Bauhaus | `bauhaus.css` | Bauhaus and De Stijl: red, yellow and blue flats ringed by thick black lines, no rounded corners or gradients, titles on black banners, tables prefixed with coloured squares and circles; login as a Mondrian composition |
+| 🌆 Synthwave | `synthwave.css` | 80s: purple night, pink and cyan neon, striped sun, a perspective grid that scrolls slowly; login as a neon card under a sun on the horizon |
 | **Holidays** | | |
 | 🎃 Halloween | `halloween.css` | night purple and orange |
 | 🎄 Noël | `noel.css` | Christmas: the menu as a knitted Christmas jumper (ribbing, a jacquard band of trees and snowflakes), gently falling snow, headings underlined with fairy lights, checkboxes as baubles, buttons as stitched felt patches; 2 variants (snow, night); login as a letter to Santa, with a stamp and an airmail border |
@@ -580,19 +598,26 @@ A table's data with each theme (click an image to enlarge it):
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-select.webp"><img src="docs/screenshots/manuscrit-select.webp" width="380" alt="Manuscrit theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-select.webp"><img src="docs/screenshots/popart-select.webp" width="380" alt="Pop-art theme: table data"></a></td>
+<td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-select.webp"><img src="docs/screenshots/bauhaus-select.webp" width="380" alt="Bauhaus theme: table data"></a></td>
+</tr>
+<tr>
+<td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-select.webp"><img src="docs/screenshots/synthwave-select.webp" width="380" alt="Synthwave theme: table data"></a></td>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-select.webp"><img src="docs/screenshots/july4-select.webp" width="380" alt="4 juillet theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-select.webp"><img src="docs/screenshots/bastille-select.webp" width="380" alt="14 juillet theme: table data"></a></td>
-<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Nouvel An theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Nouvel An theme: table data"></a></td>
 <td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-select.webp"><img src="docs/screenshots/carnaval-select.webp" width="380" alt="Carnaval theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-select.webp"><img src="docs/screenshots/valentin-select.webp" width="380" alt="Saint-Valentin theme: table data"></a></td>
 </tr>
 </table>
@@ -652,6 +677,11 @@ And the themes with a staged login page:
 </tr>
 <tr>
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-login.webp"><img src="docs/screenshots/manuscrit-login.webp" width="245" alt="Manuscrit theme: login page"></a></td>
+<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-login.webp"><img src="docs/screenshots/popart-login.webp" width="245" alt="Pop-art theme: login page"></a></td>
+<td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-login.webp"><img src="docs/screenshots/bauhaus-login.webp" width="245" alt="Bauhaus theme: login page"></a></td>
+</tr>
+<tr>
+<td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-login.webp"><img src="docs/screenshots/synthwave-login.webp" width="245" alt="Synthwave theme: login page"></a></td>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-login.webp"><img src="docs/screenshots/july4-login.webp" width="245" alt="4 juillet theme: login page"></a></td>
 </tr>

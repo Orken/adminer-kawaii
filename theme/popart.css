@@ -1,0 +1,237 @@
+/* ===== Thème Pop-art / bande dessinée (groupe « Styles ») =====
+   Actif quand <html data-theme="popart">. Pas de variante. Une planche de bande dessinée des années 60 :
+   - papier de journal crème à trame de points Ben-Day (rouge et cyan très pâles, jamais plus denses que ce qu'un lien
+     lisible supporte) ; couleurs primaires saturées : jaune, rouge, cyan, noir ;
+   - gros contours noirs de 3 px et ombres portées dures décalées (4 px 4 px) sur menu, tableaux, fieldsets, boutons, messages ;
+   - titres en Impact / Arial Black, majuscules, ombre dure ; h2 dans un cartouche jaune à bord noir, légèrement penché ;
+   - menu en bandeau de planche : cadre noir épais, titre « ADMINER » en cartouche jaune incliné, bandeau cyan, tables
+     précédées d'un ▶ rouge ;
+   - tableaux à en-tête noir à texte jaune, lignes alternées crème / jaune très pâle, ligne survolée ou cochée cyan pâle ;
+   - boutons jaunes à texte noir en bulle (arrondis contrastés), principal rouge à texte blanc, suppressions noires à texte jaune ;
+   - messages : bulle de dialogue verte « POW! » avec sa queue, erreurs en explosion rouge « BAM! » ;
+   - cases à cocher à gros contour noir, cochées d'une croix rouge épaisse ;
+   - page de connexion en première case de BD : cadre noir épais, fond cyan à trame de points, bulle « Mot de passe ? »
+     au-dessus du formulaire, bouton en explosion. Aucune animation. Clin d'œil au style, aucune œuvre ni marque copiée. */
+
+:root[data-theme="popart"] {
+  --bg: #fff8e1; --surface: #fffbec; --surface-2: #ffeeb0; --text: #111111; --muted: #44403a; --border: #111111;
+  --accent: #ffd400; --on-accent: #111111;
+  --accent-text: #0a5ca8;              /* liens : bleu franc, 4,7:1 au moins sur toutes les surfaces du thème */
+  --ok: #0b6b3a; --err: #d4141f; --on-err: #ffffff;
+  --jush-str: #0b6b2e; --jush-num: #9a3600; --jush-id: #7a1fa2;
+  --shadow: 4px 4px 0 #111111;
+
+  /* formes : coins presque carrés ; arrondis contrastés pour les bulles (boutons, étiquettes) */
+  --radius: 4px; --radius-sm: 3px;
+  --pill: 14px 4px 14px 4px;
+  --fs: 13px; --pad-y: 2px; --pad-x: 8px;
+  --font: system-ui, "Segoe UI", Arial, sans-serif;
+  --font-heading: Impact, Haettenschweiler, "Arial Black", "Arial Narrow Bold", sans-serif;
+
+  /* décor : ▶ devant les tables (texte, pas emoji) ; les préfixes POW! / BAM! des messages sont posés plus bas */
+  --e-table: "\25B6\FE0E";
+  --banner: "\2605 POW! ZAP! WHAM! \2605";
+
+  /* fond : trame Ben-Day (points rouges et cyan en quinconce) */
+  --bg-pattern:
+    radial-gradient(circle, rgb(232 34 46 / .13) 0 2px, transparent 2.4px),
+    radial-gradient(circle, rgb(10 143 216 / .12) 0 2px, transparent 2.4px);
+  --bg-size: 14px 14px, 14px 14px; --bg-pos: 0 0, 7px 7px;
+
+  /* tableaux : en-tête noir à texte jaune, lignes crème / jaune très pâle, survol et sélection cyan pâle */
+  --th-bg: #111111; --th-text: #ffd400;
+  --zebra: #fff3b5; --lit: #fff6cf;
+  --row-hover: #d3effb; --row-checked: #a9defa;
+  --sep: #e3d38c;                      /* filets entre les lignes : plus légers que les contours */
+  --red: #d4141f; --cyan: #0a8fd8; --panel: #bfe6f8;
+  font-synthesis-weight: none;         /* Impact n'a qu'une graisse : pas de gras synthétique ; les polices de repli gardent leur vrai gras */
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpolygon points='100.0,2.0 116.9,16.4 145.5,7.5 146.8,24.1 180.7,22.7 166.0,37.7 197.3,44.2 170.0,54.2 191.6,67.0 158.1,69.6 165.0,85.9 132.8,80.6 123.5,96.6 100.0,84.6 76.5,96.6 67.2,80.6 35.0,85.9 41.9,69.6 8.4,67.0 30.0,54.2 2.7,44.2 34.0,37.7 19.3,22.7 53.2,24.1 54.5,7.5 83.1,16.4' fill='%23ffd400' stroke='%23111' stroke-width='3.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='100.0,15.0 114.2,22.8 134.4,19.0 139.3,29.0 160.9,30.1 155.4,40.1 173.5,45.8 158.8,53.4 169.2,62.4 148.7,65.9 149.1,76.2 127.5,74.8 117.7,84.0 100.0,78.0 82.3,84.0 72.5,74.8 50.9,76.2 51.3,65.9 30.8,62.4 41.2,53.4 26.5,45.8 44.6,40.1 39.1,30.1 60.7,29.0 65.6,19.0 85.8,22.8' fill='%23d4141f' stroke='%23111' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+/* barres de défilement : poignée noire, bien visible sur le papier (voir base.css) */
+:root[data-theme="popart"], :root[data-theme="popart"] * { scrollbar-color: #111111 var(--surface-2); }
+
+/* ---------- Page : papier de journal à trame ---------- */
+:root[data-theme="popart"] .footer, :root[data-theme="popart"] .footer > div {
+  background-color: var(--bg); background-image: var(--bg-pattern); background-size: var(--bg-size);
+  background-position: var(--bg-pos); background-attachment: fixed;
+}
+:root[data-theme="popart"] #breadcrumb {
+  background: var(--surface-2); color: var(--muted); border: 3px solid #111111; border-width: 0 3px 3px 0; border-radius: 0;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+/* ---------- Titres : cartouche jaune à bord noir, lettrage Impact ---------- */
+:root[data-theme="popart"] :is(h1, h2, h3) { text-transform: uppercase; letter-spacing: .04em; }
+:root[data-theme="popart"] h2 {
+  width: fit-content; max-width: 100%; box-sizing: border-box; margin: 4px 0 14px; padding: 2px 16px 3px;
+  background: var(--accent); border: 3px solid #111111; border-radius: 0; box-shadow: 4px 4px 0 #111111;
+  font-size: 1.55em; font-weight: 900; line-height: 1.2; text-shadow: 2px 2px 0 var(--red); rotate: -.8deg;
+}
+:root[data-theme="popart"] h3 { font-weight: 900; text-shadow: 2px 2px 0 var(--accent); }
+
+/* ---------- Menu : bandeau de planche, cadre noir épais ---------- */
+:root[data-theme="popart"] #menu {
+  border: 3px solid #111111; border-left: 0; border-radius: 0; box-shadow: 4px 4px 0 #111111;
+}
+:root[data-theme="popart"] #menu h1 { margin: 4px 6px 8px; font-size: 1.1em; }
+:root[data-theme="popart"] #h1 {   /* cartouche jaune incliné */
+  display: inline-block; padding: 1px 10px 2px; background: var(--accent); color: #111111; border: 3px solid #111111;
+  box-shadow: 3px 3px 0 #111111; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 900;
+  letter-spacing: .06em; text-shadow: 2px 2px 0 var(--red); rotate: -2deg; vertical-align: middle;
+}
+:root[data-theme="popart"] #menu h1::after {   /* bandeau cyan */
+  margin: 10px 0 2px; background: var(--cyan); color: #111111; border: 2px solid #111111; font-family: var(--font-heading);
+  font-size: .8rem; font-weight: 900; letter-spacing: .12em; rotate: 1deg;
+}
+:root[data-theme="popart"] #menu a:hover { background: var(--surface-2); }
+:root[data-theme="popart"] #menu p.links a, :root[data-theme="popart"] .links a {
+  border-color: #111111; border-radius: var(--pill); box-shadow: 2px 2px 0 #111111;
+}
+:root[data-theme="popart"] #menu p.links a:is(:hover, .active), :root[data-theme="popart"] .links a:hover {
+  background-color: var(--accent); border-color: #111111; color: #111111;
+}
+:root[data-theme="popart"] #tables::before { color: #111111; font-family: var(--font-heading); font-size: .95em; letter-spacing: .1em; }
+:root[data-theme="popart"] #tables li:hover { background: var(--row-hover); }
+:root[data-theme="popart"] #tables li:has(a.active) { background: var(--accent); box-shadow: inset 0 0 0 2px #111111; }
+:root[data-theme="popart"] #tables a.structure::before { color: var(--red); }
+:root[data-theme="popart"] #tables a.select { border: 2px solid #111111; background-color: var(--surface); }
+:root[data-theme="popart"] #tables a.select::before { color: #111111; }
+
+/* ---------- Tableaux : en-tête noir, gros contour, ombre dure ---------- */
+:root[data-theme="popart"] table { --table-r: 0px; --table-bw: 3px; border-color: #111111; }
+:root[data-theme="popart"] :is(th, td) { border-bottom-color: var(--sep); }
+:root[data-theme="popart"] thead :is(th, td, td.hover) {
+  border-bottom: 3px solid #111111; font-family: var(--font-heading); font-weight: 900; letter-spacing: .05em; text-transform: uppercase;
+}
+:root[data-theme="popart"] thead :is(a, input, select, button, summary):focus-visible { outline-color: var(--accent); }   /* l'anneau noir se perdrait sur l'en-tête noir */
+:root[data-theme="popart"] .checkable tr.checked :is(td, th, td.hover) { background-color: var(--row-checked); }
+:root[data-theme="popart"] #schema .table { background-color: var(--surface); }
+
+/* ---------- Messages : bulle de dialogue « POW! », explosion « BAM! » ---------- */
+:root[data-theme="popart"] .message {
+  --msg-bg: #b4efd9;
+  position: relative; margin: 10px 4px 26px; padding: 8px 18px; background: var(--msg-bg); color: #111111;
+  border: 3px solid #111111; border-radius: 22px; box-shadow: 4px 4px 0 #111111;
+}
+:root[data-theme="popart"] .message::before {
+  content: "POW!\00a0"; content: "POW!\00a0" / ""; font-family: var(--font-heading); font-size: 1.35em; font-weight: 900;
+  letter-spacing: .06em; text-shadow: 2px 2px 0 #ffffff;
+}
+:root[data-theme="popart"] .message::after {   /* queue de la bulle */
+  content: ""; position: absolute; left: 34px; bottom: -13px; width: 20px; height: 20px; box-sizing: border-box;
+  background: var(--msg-bg); border: solid #111111; border-width: 0 3px 3px 0; rotate: 45deg;
+}
+:root[data-theme="popart"] .error {
+  position: relative; margin: 22px 24px; padding: 12px 30px; background: none; color: #111111; border: 0; border-radius: 0;
+  box-shadow: none; font-weight: 700;
+  /* contour noir de l'explosion : ombres dures dans les quatre directions, suivant la découpe */
+  filter: drop-shadow(3px 0 0 #111111) drop-shadow(-3px 0 0 #111111) drop-shadow(0 3px 0 #111111) drop-shadow(0 -3px 0 #111111) drop-shadow(5px 5px 0 #111111);
+}
+:root[data-theme="popart"] .error::before {
+  content: "BAM!\00a0"; content: "BAM!\00a0" / ""; font-family: var(--font-heading); font-size: 1.4em; font-weight: 900;
+  letter-spacing: .06em; text-shadow: 2px 2px 0 var(--accent);
+}
+:root[data-theme="popart"] .error::after {   /* éclats rouges, derrière le texte */
+  content: ""; position: absolute; inset: -11px -16px; z-index: -1; background: #f2444a;
+  clip-path: polygon(0.00% 0, 4.17% 11px, 8.33% 0, 12.50% 11px, 16.67% 0, 20.83% 11px, 25.00% 0, 29.17% 11px, 33.33% 0, 37.50% 11px, 41.67% 0, 45.83% 11px, 50.00% 0, 54.17% 11px, 58.33% 0, 62.50% 11px, 66.67% 0, 70.83% 11px, 75.00% 0, 79.17% 11px, 83.33% 0, 87.50% 11px, 91.67% 0, 95.83% 11px, 100.00% 0, calc(100% - 11px) 25.00%, 100% 50.00%, calc(100% - 11px) 75.00%, 100% 100.00%, 95.83% calc(100% - 11px), 91.67% 100%, 87.50% calc(100% - 11px), 83.33% 100%, 79.17% calc(100% - 11px), 75.00% 100%, 70.83% calc(100% - 11px), 66.67% 100%, 62.50% calc(100% - 11px), 58.33% 100%, 54.17% calc(100% - 11px), 50.00% 100%, 45.83% calc(100% - 11px), 41.67% 100%, 37.50% calc(100% - 11px), 33.33% 100%, 29.17% calc(100% - 11px), 25.00% 100%, 20.83% calc(100% - 11px), 16.67% 100%, 12.50% calc(100% - 11px), 8.33% 100%, 4.17% calc(100% - 11px), 0.00% 100%, 11px 75.00%, 0 50.00%, 11px 25.00%);
+}
+
+/* liens dans une explosion : le bleu se perd sur le rouge */
+:root[data-theme="popart"] .error a:is(:link, :visited) { color: #111111; text-decoration: underline; }
+
+/* ---------- Fieldsets : cadres noirs à ombre dure, légende en cartouche ---------- */
+:root[data-theme="popart"] fieldset { border-width: 3px; border-radius: 0; padding: 4px 10px 8px; margin: 6px 4px 10px 0; }
+:root[data-theme="popart"] legend {
+  border: 2px solid #111111; border-radius: var(--pill); font-family: var(--font-heading); font-weight: 900;
+  letter-spacing: .05em; text-transform: uppercase; color: #111111;
+}
+:root[data-theme="popart"] fieldset > legend:not(:has(a)) { padding: 0 10px; }
+:root[data-theme="popart"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { box-shadow: 2px 2px 0 #111111; }
+:root[data-theme="popart"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { color: var(--red); }
+
+/* ---------- Champs ---------- */
+:root[data-theme="popart"] input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), :root[data-theme="popart"] :is(select, textarea) {
+  background: #ffffff; border-color: #111111; border-radius: 3px;
+}
+:root[data-theme="popart"] input:not([type=submit]):not([type=button]):focus, :root[data-theme="popart"] :is(select, textarea):focus {
+  border-color: #111111; box-shadow: 3px 3px 0 var(--accent), 3px 3px 0 1px #111111;
+}
+:root[data-theme="popart"] input:is([type=checkbox], [type=radio]):focus { box-shadow: none; }   /* l'ombre jaune des champs n'a pas de sens sur une case */
+:root[data-theme="popart"] input[type=radio] { accent-color: #111111; }
+
+/* cases à cocher : gros contour noir, cochées d'une croix rouge épaisse */
+:root[data-theme="popart"] input[type=checkbox] {
+  appearance: none; width: 18px; height: 18px; margin: -2px 3px 0; vertical-align: middle; cursor: pointer;
+  background: #ffffff center / 14px 14px no-repeat; border: 3px solid #111111; border-radius: 3px;
+}
+:root[data-theme="popart"] input[type=checkbox]:hover { background-color: var(--accent); }
+:root[data-theme="popart"] input[type=checkbox]:checked {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.8 1.8 12.2 12.2M12.2 1.8 1.8 12.2' fill='none' stroke='%23d4141f' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+:root[data-theme="popart"] input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Boutons : bulles jaunes ; principal rouge ; suppressions noires ---------- */
+:root[data-theme="popart"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  background-color: var(--accent); color: #111111; border: 3px solid #111111; border-radius: 14px 4px 14px 4px;
+  padding: 1px 12px; font-family: var(--font-heading); font-size: 1.08em; font-weight: 900; letter-spacing: .05em;
+  text-transform: uppercase; box-shadow: 3px 3px 0 #111111;
+}
+:root[data-theme="popart"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button):hover { filter: none; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111111; }
+:root[data-theme="popart"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { transform: translate(3px, 3px); box-shadow: none; }
+:root[data-theme="popart"] :is(input.default[type=submit], input[type=submit][name=save]) { background-color: var(--red); color: #ffffff; }
+:root[data-theme="popart"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background-color: #111111; color: var(--accent); box-shadow: 3px 3px 0 var(--red); }
+:root[data-theme="popart"] #kawaii-switcher button { text-transform: none; }
+
+/* ---------- Page de connexion : la première case de la planche ---------- */
+/* Repérée par le champ mot de passe. Case à cadre noir épais, fond cyan à trame de points ; la bulle « Mot de passe ? »
+   (::before) et sa queue (::after) flottent au-dessus du formulaire ; le bouton est une explosion (fond SVG étiré). */
+:root[data-theme="popart"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(540px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 56px 14px 28px;
+}
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 100px 26px 30px; color: #111111;
+  background-color: var(--panel); background-image: radial-gradient(circle, rgb(10 143 216 / .32) 0 2.6px, transparent 3px);
+  background-size: 11px 11px; border: 5px solid #111111; box-shadow: 8px 8px 0 #111111;
+}
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content::before {   /* la bulle */
+  content: "Mot de passe ?"; content: "Mot de passe ?" / ""; position: absolute; top: 20px; left: 24px; box-sizing: border-box;
+  height: 46px; padding: 0 22px; background: #ffffff; color: #111111; border: 3px solid #111111; border-radius: 26px;
+  font-family: var(--font-heading); font-size: 1.45rem; font-weight: 900; letter-spacing: .05em; line-height: 40px; text-transform: uppercase; white-space: nowrap;
+}
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content::after {   /* queue de la bulle, vers le formulaire */
+  content: ""; position: absolute; top: 56px; left: 50px; width: 20px; height: 20px; box-sizing: border-box;
+  background: #ffffff; border: solid #111111; border-width: 0 3px 3px 0; rotate: 45deg;
+}
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content > h2 { margin-top: 0; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) table.layout { width: 100%; margin: 0; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 90px; font-family: var(--font-heading); font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 26px 0 0; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content form > p input[type=submit] {   /* explosion jaune et rouge */
+  padding: 22px 44px; background: transparent var(--star) center / 100% 100% no-repeat; color: #ffffff; border: 0; border-radius: 0;
+  font-size: 1.5em; letter-spacing: .08em; text-shadow: 2px 2px 0 #111111; box-shadow: none; rotate: -3deg;
+}
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:hover { box-shadow: none; transform: scale(1.04); }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:active { transform: scale(.97); }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 28px auto 0; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; border-left: 3px solid #111111; }
+:root[data-theme="popart"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; text-align: center; }
+
+/* ---------- Mobile : le volet sur fond de page, cadre noir ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="popart"].js #foot:not(.foot) {
+    left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--bg); border: 3px solid #111111; border-left: 0; box-shadow: 5px 5px 0 #111111;
+  }
+  :root[data-theme="popart"] #menu { margin: 0; box-shadow: none; border: 0; }
+  :root[data-theme="popart"].js #foot .logout { padding: 6px 8px; }
+  :root[data-theme="popart"]:has(input[name="auth[password]"]) #foot { position: static; }
+  :root[data-theme="popart"]:has(input[name="auth[password]"]) #menu { border: 3px solid #111111; box-shadow: 4px 4px 0 #111111; }
+  :root[data-theme="popart"]:has(input[name="auth[password]"]) #content { padding: 96px 16px 26px; box-shadow: 6px 6px 0 #111111; }
+  :root[data-theme="popart"]:has(input[name="auth[password]"]) #content::before { left: 14px; font-size: 1.25rem; padding: 0 16px; }
+  :root[data-theme="popart"]:has(input[name="auth[password]"]) #content::after { left: 40px; }
+}

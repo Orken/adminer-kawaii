@@ -1,0 +1,216 @@
+/* ===== Thème Bauhaus / De Stijl (groupe « Styles ») =====
+   Actif quand <html data-theme="bauhaus">. Pas de variante. Clin d'œil non officiel aux affiches du Bauhaus et aux
+   compositions de Mondrian : aplats primaires, traits noirs épais, formes géométriques pures :
+   - fond blanc cassé uni ; aucun dégradé, aucun arrondi, aucune ombre (le thème pose --radius et --pill à 0 et --shadow à none) ;
+   - titres en sans-serif géométrique (Futura, Century Gothic, Avenir Next, Trebuchet MS), gras, capitales espacées ;
+     le texte courant garde la police du système, plus lisible ;
+   - menu en panneaux séparés de filets noirs de 4 px : en-tête jaune au trio cercle rouge, carré bleu, triangle blanc,
+     liste sur blanc, bord droit rouge ; chaque table est précédée d'un carré ou d'un cercle rouge, jaune ou bleu ;
+   - h2 en bandeau noir à texte blanc, souligné de trois blocs de couleur ; h3 marqué d'une barre bleue ;
+   - tableaux : cadre noir de 4 px, en-tête noir à texte blanc et filet rouge, lignes blanc / crème, survol jaune pâle,
+     lignes cochées bleu pâle ;
+   - boutons rectangulaires à bord noir, jaune à texte noir (principal rouge, suppressions noires), qui s'inversent au
+     survol ; cases à cocher carrées noires, rouges une fois cochées ;
+   - messages en bandeaux à texte blanc : succès bleu (rond blanc), erreurs rouges (triangle blanc) ;
+   - page de connexion en affiche : composition de panneaux colorés séparés de traits noirs en arrière-plan, formulaire
+     dans un panneau blanc à cadre noir, bandeau « LOGIN », trio de formes au-dessus, grand cercle et grand triangle
+     posés au fond. Aucune animation. */
+
+:root[data-theme="bauhaus"] {
+  --red: #c8200f; --yellow: #f7c600; --blue: #1f4fa3; --black: #111111; --white: #ffffff;
+
+  --bg: #f5f1e6; --surface: #ffffff; --surface-2: #e9e3d0; --text: #111111; --muted: #4d4a42; --border: #111111;
+  --accent: #f7c600; --on-accent: #111111;
+  --accent-text: #1f4fa3;              /* liens : bleu */
+  --ok: #1f4fa3; --err: #c8200f; --on-err: #ffffff;
+  --jush-str: #a8200f; --jush-num: #7a4a00; --jush-id: #1f4fa3;
+  --shadow: none;
+
+  /* formes : rien d'arrondi ; titres en géométrique, texte courant en police du système */
+  --radius: 0; --radius-sm: 0; --pill: 0;
+  --fs: 14px; --pad-y: 3px; --pad-x: 10px;
+  --font: system-ui, "Segoe UI", sans-serif;
+  --font-heading: "Futura", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+
+  /* tableaux */
+  --th-bg: #111111; --th-text: #ffffff;
+  --zebra: #f5f1e6; --row-hover: #fff1a8; --row-checked: #e1eaf7; --lit: #f3eedf;
+
+  /* décor : carré plein devant les tables (la forme colorée est dessinée plus bas), bandeau sous le logo */
+  --banner: "FORM FOLLOWS FUNCTION";
+  --e-table: "";
+
+
+  /* trio de formes (logo du menu, en-tête de la connexion), formes de fond de la connexion, trois blocs sous les h2 */
+  --trio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 24'%3E%3Cg stroke='%23111' stroke-width='2.5' stroke-linejoin='miter'%3E%3Ccircle cx='11.5' cy='12' r='9.5' fill='%23c8200f'/%3E%3Cpath fill='%231f4fa3' d='M26 2.5h19v19H26z'/%3E%3Cpath fill='%23f7c600' d='M55.5 2.5 64.5 21.5H46.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --trio-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 24'%3E%3Cg stroke='%23111' stroke-width='2.5' stroke-linejoin='miter'%3E%3Ccircle cx='11.5' cy='12' r='9.5' fill='%23c8200f'/%3E%3Cpath fill='%231f4fa3' d='M26 2.5h19v19H26z'/%3E%3Cpath fill='%23ffffff' d='M55.5 2.5 64.5 21.5H46.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f4fa3' stroke='%23111' stroke-width='5' stroke-linejoin='miter' d='M50 5 96 95H4z'/%3E%3C/svg%3E");
+  --blocks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath fill='%23c8200f' d='M0 0h52v8H0z'/%3E%3Cpath fill='%23f7c600' d='M52 0h20v8H52z'/%3E%3Cpath fill='%231f4fa3' d='M72 0h28v8H72z'/%3E%3C/svg%3E");
+  --mondrian: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23f7c600' d='M0 0h17v20H0z'/%3E%3Cpath fill='%23c8200f' d='M0 20h17v48H0z'/%3E%3Cpath fill='%231f4fa3' d='M83 68h17v32H83z'/%3E%3Cpath fill='%23f7c600' d='M17 86h23v14H17z'/%3E%3Cg fill='none' stroke='%23111' stroke-width='6' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M17 0V100'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M83 0V68'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M40 68V100'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 20H100'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 68H100'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 86H40'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* barres de défilement : poignée noire, bien visible sur le blanc cassé (voir base.css) */
+:root[data-theme="bauhaus"], :root[data-theme="bauhaus"] * { scrollbar-color: var(--black) var(--surface-2); }
+
+/* ---------- Page : liens, barre du haut ---------- */
+:root[data-theme="bauhaus"] a:is(:link, :visited):hover, :root[data-theme="bauhaus"] a:focus { text-decoration: underline 3px var(--red); text-underline-offset: 3px; }
+:root[data-theme="bauhaus"] #breadcrumb { background: var(--surface); color: var(--text); border-bottom: 4px solid var(--black); border-right: 4px solid var(--black); }
+:root[data-theme="bauhaus"] #kawaii-switcher { border-width: 3px; }
+:root[data-theme="bauhaus"] #jump input { border-radius: 0; }
+
+/* ---------- Menu : panneaux séparés de filets noirs ---------- */
+/* en-tête jaune, liste sur blanc, bord droit rouge (ombre interne nette, sans flou) */
+:root[data-theme="bauhaus"] #menu {
+  padding: 6px 20px 14px 6px; background: var(--surface);
+  border: 0; border-right: 4px solid var(--black); border-bottom: 4px solid var(--black);
+  box-shadow: inset -14px 0 0 var(--red);
+}
+:root[data-theme="bauhaus"] #menu h1 {
+  margin: -6px -20px 8px -6px; padding: 10px 12px; background: var(--yellow); border: 0; border-bottom: 4px solid var(--black);
+  font-size: 1.2em; letter-spacing: .12em; text-transform: uppercase;
+}
+:root[data-theme="bauhaus"] #logo { display: none; }
+:root[data-theme="bauhaus"] #h1 { color: var(--text); font-style: normal; }
+:root[data-theme="bauhaus"] #h1::before {
+  content: ""; display: inline-block; width: 44px; height: 16px; margin-right: 8px; vertical-align: -2px;
+  background: var(--trio-menu) center / contain no-repeat;
+}
+:root[data-theme="bauhaus"] #menu .version { color: var(--text); letter-spacing: .04em; font-size: .7em; }
+:root[data-theme="bauhaus"] #menu h1::after {   /* bandeau noir sous le titre */
+  margin: 8px 0 0; padding: 3px 8px; background: var(--black); color: var(--white); text-align: left; letter-spacing: .16em;
+}
+:root[data-theme="bauhaus"] #menu p.links a { border-width: 3px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .06em; font-size: .8em; }
+:root[data-theme="bauhaus"] #menu p.links a.active { background-color: var(--red); border-color: var(--black); color: var(--white); }
+:root[data-theme="bauhaus"] #menu p.links a:hover { border-color: var(--black); }
+
+/* tables : carré ou rond plein, rouge, jaune ou bleu selon la rangée, cerclé de noir (pictogramme à 3:1 au moins) */
+:root[data-theme="bauhaus"] #tables::before { color: var(--text); font-family: var(--font-heading); letter-spacing: .14em; }
+:root[data-theme="bauhaus"] #tables li { margin: 2px 0; }
+:root[data-theme="bauhaus"] #tables a.structure::before {
+  content: ""; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px;
+  background: var(--red); border: 2px solid var(--black);
+}
+:root[data-theme="bauhaus"] #tables li:nth-child(3n+2) a.structure::before { background: var(--yellow); border-radius: 50%; }
+:root[data-theme="bauhaus"] #tables li:nth-child(3n) a.structure::before { background: var(--blue); }
+:root[data-theme="bauhaus"] #tables li:has(a.active) { background: var(--blue); box-shadow: none; }
+:root[data-theme="bauhaus"] #tables li:has(a.active) a.structure { color: var(--white); }
+:root[data-theme="bauhaus"] #tables li:has(a.active) a.structure::before { border-color: var(--white); }
+:root[data-theme="bauhaus"] #tables li:has(a.active) :is(a.structure, a.select):focus-visible { outline-color: var(--white); }
+:root[data-theme="bauhaus"] #tables a.select { border-radius: 0; border: 2px solid var(--black); }
+
+/* ---------- Titres : bandeau noir, trois blocs de couleur dessous ---------- */
+:root[data-theme="bauhaus"] h2 {
+  width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 14px; padding: 6px 22px 14px 12px; border: 0;
+  background-color: var(--black); background-image: var(--blocks); background-size: 100% 8px; background-position: 0 100%; background-repeat: no-repeat;
+  color: var(--white); font-size: 1.15em; letter-spacing: .14em; text-transform: uppercase;
+}
+:root[data-theme="bauhaus"] h2 :is(a:link, a:visited, a:hover, a:focus) { color: var(--white); }
+:root[data-theme="bauhaus"] h2 :is(a, span) { text-transform: none; }   /* noms de bases et de tables : respecter la casse */
+:root[data-theme="bauhaus"] h2 :focus-visible { outline-color: var(--white); }
+:root[data-theme="bauhaus"] h3 { padding-left: 10px; border-left: 10px solid var(--blue); font-size: 1em; letter-spacing: .1em; text-transform: uppercase; }
+
+/* actions du contenu : rectangles à bord noir */
+:root[data-theme="bauhaus"] .links a { border-width: 3px; font-family: var(--font-heading); font-size: .82em; letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="bauhaus"] .links a:hover { border-color: var(--black); }
+:root[data-theme="bauhaus"] .footer { border-top: 4px solid var(--black); }
+
+/* ---------- Messages : bandeaux à texte blanc ---------- */
+:root[data-theme="bauhaus"] :is(.message, .error) {
+  border: 0; border-left: 14px solid var(--black); padding: 7px 14px; color: var(--white); font-weight: 600;
+}
+:root[data-theme="bauhaus"] .message { background: var(--blue); }
+:root[data-theme="bauhaus"] .error { background: var(--red); }
+:root[data-theme="bauhaus"] :is(.message, .error)::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .6em; background: var(--white); }
+:root[data-theme="bauhaus"] .message::before { border-radius: 50%; }
+:root[data-theme="bauhaus"] .error::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+:root[data-theme="bauhaus"] :is(.message, .error) :is(a:link, a:visited, a:hover, a:focus) { color: var(--white); text-decoration: underline; }
+:root[data-theme="bauhaus"] :is(.message, .error) :is(i, .time, .null) { color: inherit; }
+:root[data-theme="bauhaus"] :is(.message, .error) :focus-visible { outline-color: var(--white); }
+
+/* ---------- Tableaux : cadre noir de 4 px, en-tête noir, filet rouge ---------- */
+:root[data-theme="bauhaus"] table { --table-bw: 4px; border-color: var(--black); }
+:root[data-theme="bauhaus"] :is(th, td) { border-bottom-color: var(--black); }
+:root[data-theme="bauhaus"] :is(th, td) + :is(th, td) { border-left: 1px solid var(--black); }
+:root[data-theme="bauhaus"] thead :is(th, td, td.hover) { border-bottom: 4px solid var(--red); border-left-color: var(--white); font-family: var(--font-heading); font-size: .85em; letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="bauhaus"] thead :focus-visible { outline-color: var(--white); }
+:root[data-theme="bauhaus"] thead :is(a:link, a:visited, a:hover, a:focus) { text-decoration-color: var(--yellow); }
+:root[data-theme="bauhaus"].js .checkable .checked :is(td, th, td.hover) { background: var(--row-checked); }
+:root[data-theme="bauhaus"] #schema .table { background-color: var(--surface); }
+
+/* ---------- Champs, fieldsets, cases à cocher ---------- */
+:root[data-theme="bauhaus"] input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), :root[data-theme="bauhaus"] :is(select, textarea) { border-width: 2px; }
+:root[data-theme="bauhaus"] input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]):focus, :root[data-theme="bauhaus"] :is(select, textarea):focus { border-color: var(--black); background: #fff8d6; box-shadow: none; }
+:root[data-theme="bauhaus"] input[type=radio] { accent-color: var(--black); }
+:root[data-theme="bauhaus"] fieldset { border-width: 3px; }
+:root[data-theme="bauhaus"] legend { font-family: var(--font-heading); letter-spacing: .04em; }
+:root[data-theme="bauhaus"] fieldset > legend:not(:has(a)) { color: var(--text); }
+:root[data-theme="bauhaus"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { border: 2px solid var(--black); }
+
+/* cases à cocher : carrés noirs, rouges une fois cochées */
+:root[data-theme="bauhaus"] input[type=checkbox] {
+  appearance: none; width: 18px; height: 18px; margin: -2px 3px 0; vertical-align: middle; cursor: pointer;
+  background: var(--surface) center / 14px 14px no-repeat; border: 2px solid var(--black); border-radius: 0;
+}
+:root[data-theme="bauhaus"] input[type=checkbox]:hover { background-color: var(--yellow); }
+:root[data-theme="bauhaus"] input[type=checkbox]:checked {
+  background-color: var(--red);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.4 7.4 5.6 10.6 11.8 3.6' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+:root[data-theme="bauhaus"] input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Boutons : jaune à bord noir ; principal rouge ; suppressions noires ; inversés au survol ---------- */
+:root[data-theme="bauhaus"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  background-color: var(--yellow); color: var(--text); border: 3px solid var(--black); box-shadow: none;
+  font-family: var(--font-heading); letter-spacing: .06em; text-transform: uppercase;
+}
+:root[data-theme="bauhaus"] :is(input.default[type=submit], input[type=submit][name=save]) { background-color: var(--red); color: var(--white); }
+:root[data-theme="bauhaus"] :is(input[name*=delete], input[name=drop], input[name=truncate]) { background-color: var(--black); color: var(--white); }
+:root[data-theme="bauhaus"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):is(:hover, :active) { background-color: var(--blue); color: var(--white); filter: none; box-shadow: none; }
+:root[data-theme="bauhaus"] :is(input.default[type=submit], input[type=submit][name=save]):is(:hover, :active) { background-color: var(--black); }
+:root[data-theme="bauhaus"] :is(input[name*=delete], input[name=drop], input[name=truncate]):is(:hover, :active) { background-color: var(--red); }
+
+/* ---------- Page de connexion : l'affiche ---------- */
+/* Repérée par le champ mot de passe. Composition de Mondrian en fond de page (panneaux colorés séparés de traits noirs, étirée
+   à la fenêtre), grand cercle rouge et grand triangle bleu posés au fond (décor seul, derrière le panneau) ; le formulaire
+   dans un panneau blanc à cadre noir de 6 px, bandeau « LOGIN » à ras du cadre, trio de formes posé sur son bord haut.
+   Le menu (titre et langue) passe en étiquette sous le panneau. */
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) { background-color: var(--bg); background-image: var(--mondrian); background-size: 100% 100%; background-position: 0 0; background-attachment: fixed; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(520px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 88px 12px 24px;
+}
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) body::before, :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) body::before { right: 4vw; bottom: 10vh; width: min(32vmin, 260px); aspect-ratio: 1; background: var(--red); border: 5px solid var(--black); border-radius: 50%; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) body::after { left: 3vw; top: 32vh; width: min(24vmin, 190px); aspect-ratio: 1; background: var(--triangle) center / contain no-repeat; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 0 0 24px; background: var(--surface); border: 6px solid var(--black);
+}
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content::before {   /* trio de formes posé sur le bord haut du panneau */
+  content: ""; position: absolute; top: -66px; right: 18px; width: 150px; height: 54px; background: var(--trio) center / contain no-repeat;
+}
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content > h2 {
+  width: auto; max-width: none; margin: 0 0 18px; padding: 16px 24px 24px; font-size: 1.9em; letter-spacing: .4em; line-height: 1.1;
+}
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content > :is(form, .error, .message) { margin-inline: 24px; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout { --table-bw: 0px; width: 100%; margin: 0; background: none; border: 0; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 4px 8px 4px 0; background: none; border: 0; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 96px; font-family: var(--font-heading); font-size: .8em; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select) { border-width: 3px; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 18px 0 0; padding-top: 16px; border-top: 4px solid var(--black); }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { padding: 4px 22px; letter-spacing: .3em; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 28px auto 0; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; border: 4px solid var(--black); box-shadow: none; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #menu h1 { margin: 0; padding: 10px 12px 0; border: 0; }
+:root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #menu h1::after { margin: 10px -12px 0; padding: 4px 12px; text-align: center; }
+
+/* ---------- Mobile : le volet garde un fond plein, la composition s'allège ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="bauhaus"].js #foot:not(.foot) { background: var(--bg); }
+  :root[data-theme="bauhaus"] #menu { margin: 0; }
+  :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) body { padding-top: 76px; }
+  :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content::before { top: -58px; right: auto; left: 12px; width: 126px; height: 46px; }
+  :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #content > h2 { font-size: 1.5em; letter-spacing: .25em; }
+  :root[data-theme="bauhaus"]:has(input[name="auth[password]"]) #foot { position: static; }
+}
