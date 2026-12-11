@@ -133,6 +133,19 @@
         '<g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="16" cy="10" rx="7" ry="2.75"/>' +
         '<path d="M9 10v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V10M9 16c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75"/></g>'
     },
+    notion: {
+      label: '📝 Notion',
+      group: 'Sites et applis',
+      variants: { clair: '#ffffff', sombre: '#191919' },
+      defaultVariant: 'clair',
+      // page vierge à bord fin marquée d'une pile de base de données, aux couleurs de la variante (pas le cube de Notion)
+      icon: function (c) {
+        var nuit = onAccent(c) === '#ffffff', ink = nuit ? '#e6e6e5' : '#37352f';
+        return '<rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="' + c + '" stroke="' + (nuit ? '#454545' : '#d3d2ce') + '" stroke-width="1.5"/>' +
+          '<g fill="none" stroke="' + ink + '" stroke-width="2.2"><ellipse cx="16" cy="10.5" rx="6.5" ry="2.6"/>' +
+          '<path d="M9.5 10.5v11c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-11M9.5 16c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6"/></g>';
+      }
+    },
     marmotte: {
       label: '🐹 Marmotte',
       group: 'Sites et applis',

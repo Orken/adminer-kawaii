@@ -1,0 +1,474 @@
+/* ===== Thème Notion (2 variantes) =====
+   Actif quand <html data-theme="notion">. Variante : data-variant = clair (défaut) | sombre. Adminer présenté comme un
+   espace de travail Notion (clin d'œil non officiel : le « A » du logo n'est pas le cube de Notion) :
+   - à gauche une barre latérale grise sur toute la hauteur : l'espace « Adminer » (carré à l'initiale), « SQL command »
+     et les actions en lignes à pictogramme, la base, puis les tables en pages (feuille grise, la page ouverte en gris) ;
+   - en haut, le fil d'Ariane en texte simple, puis le sélecteur de thème, la déconnexion et l'utilisateur en pastille ;
+   - la page : un grand titre, les liens de la table en vues de base de données (onglets soulignés), des tableaux à
+     filets fins comme une base Notion, des filtres en petites puces, les lignes cochées en bleu pâle ;
+   - messages et erreurs en encadrés (callouts) à pictogramme ;
+   - connexion en page vierge : l'icône de page, le titre, un encadré « Your database, one block at a time. », les champs
+     empilés et un bouton plein ; elle n'imite pas la page de connexion de Notion.
+   Mobile : barre du haut (bouton du menu, fil d'Ariane), le menu en volet. Pas de police embarquée : la police du système. */
+
+/* ---------- Variables : clair (variante par défaut) ---------- */
+:root[data-theme="notion"] {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f7f7f5; --text: #37352f; --muted: #6f6e69; --border: #e9e9e7;
+  --accent: #2383e2; --on-accent: #ffffff; --accent-text: #0b6bcb;
+  --ok: #1c7c54; --err: #c4332b; --on-err: #ffffff;
+  --jush-str: #1c7c54; --jush-num: #a8480f; --jush-id: #0b6bcb;
+  --shadow: none;
+  color-scheme: light;
+
+  --radius: 6px; --radius-sm: 4px; --pill: 4px;
+  --fs: 14px; --pad-y: 4px; --pad-x: 8px;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-heading: var(--font);
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace;
+  --h2-border: 0;
+  --e-title: ""; --e-after: ""; --e-table: ""; --e-logo: ""; --e-ok: ""; --e-err: "";
+  --banner: none;
+
+  --th-bg: var(--bg); --th-text: var(--muted);
+  --zebra: var(--bg);
+  --row-hover: var(--hover-2);
+  --lit: var(--surface-2);
+  --dim: var(--surface-2);
+
+  /* palette Notion */
+  --primary: #1b76d1; --primary-h: #1565b8;      /* bouton plein (texte blanc à 4,5:1 au moins) */
+  --hover: rgb(55 53 47 / .08); --hover-2: rgb(55 53 47 / .04);
+  --nav-on: rgb(55 53 47 / .1);                  /* page ou action courante de la barre latérale */
+  --checked: #e7f3f8;                            /* ligne cochée */
+  --line: #e9e9e7; --line-2: #d3d2ce;            /* filets ; bordure des boutons */
+  --outline: #8f8e89;                            /* bordure des champs et des cases (3:1 au moins) */
+  --ok-box: #edf3ec; --on-ok-box: #1c3829;
+  --err-box: #fdebec; --on-err-box: #5d1715;
+  --callout: #f7f7f5;
+  --code-ink: #c4332b;
+  --pop: 0 0 0 1px rgb(15 15 15 / .05), 0 3px 6px rgb(15 15 15 / .1), 0 9px 24px rgb(15 15 15 / .2);
+  --bar-h: 45px;                                 /* barre du haut */
+  --side: 240px;                                 /* barre latérale */
+  --gut: 48px;                                   /* marge gauche et droite de la page */
+
+  /* pictogrammes (masques, peints dans la couleur du texte) */
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'/%3E%3C/svg%3E");
+  --i-import: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14v6h16v-6M12 4v11M7.5 10.5 12 15l4.5-4.5'/%3E%3C/svg%3E");
+  --i-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3.5 20 21 12 3.5 4l2.2 8zM5.7 12H12'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --i-inbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Cpath d='M4 14h4.5l1.5 2.5h4l1.5-2.5H20'/%3E%3C/svg%3E");
+  --i-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5.5M12 7.6v.1'/%3E%3C/svg%3E");
+  --i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  --i-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 14 5-5 5 5'/%3E%3C/svg%3E");
+  --i-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14'/%3E%3C/svg%3E");
+  --i-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1zM14 3.5V8h4M9 12.5h6M9 16h6'/%3E%3C/svg%3E");
+  --i-db: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='2.75'/%3E%3Cpath d='M5 6v12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75V6M5 12c0 1.5 3.1 2.75 7 2.75s7-1.25 7-2.75'/%3E%3C/svg%3E");
+  --i-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.1'/%3E%3C/svg%3E");
+  --i-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12.3 2.7 2.7L16 9.5'/%3E%3C/svg%3E");
+  --i-bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8985' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E");
+  --i-menu-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8985' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%236f6e69'/%3E%3C/svg%3E");
+}
+
+/* ---------- Variables : sombre ---------- */
+:root[data-theme="notion"][data-variant="sombre"] {
+  --bg: #191919; --surface: #191919; --surface-2: #202020; --text: #e6e6e5; --muted: #9b9b9a; --border: #2f2f2f;
+  --accent: #2eaadc; --on-accent: #191919; --accent-text: #6cb8f2;
+  --ok: #5bb98c; --err: #ff8f87; --on-err: #191919;
+  --jush-str: #5bb98c; --jush-num: #f0a050; --jush-id: #6cb8f2;
+  color-scheme: dark;
+
+  --primary: #1b76d1; --primary-h: #2a85e0;
+  --hover: rgb(255 255 255 / .08); --hover-2: rgb(255 255 255 / .04);
+  --nav-on: rgb(255 255 255 / .1);
+  --checked: #1d3440;
+  --line: #2f2f2f; --line-2: #454545;
+  --outline: #7b7b7a;
+  --ok-box: #243b30; --on-ok-box: #d5efe0;
+  --err-box: #4a2220; --on-err-box: #ffd1cd;
+  --callout: #252525;
+  --code-ink: #ff8f87;
+  --pop: 0 0 0 1px rgb(255 255 255 / .1), 0 3px 6px rgb(15 15 15 / .4), 0 9px 24px rgb(15 15 15 / .6);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%239b9b9a'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 7.2 3 3 6-6.4' fill='none' stroke='%23191919' stroke-width='2'/%3E%3C/svg%3E");
+}
+:root[data-theme="notion"], :root[data-theme="notion"] * { scrollbar-color: color-mix(in srgb, var(--outline), var(--bg) 25%) transparent; }
+:root[data-theme="notion"] body { line-height: 20px; }
+/* focus clavier : anneau bleu (4,6:1 au moins sur le blanc, le gris et le noir) */
+:root[data-theme="notion"] :where(a, button, summary, input, select, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* ---------- Page : titre en grand, liens bleus ---------- */
+:root[data-theme="notion"] h2 { margin: 28px 0 14px; padding: 0; color: var(--text); font: 700 34px/1.2 var(--font-heading); letter-spacing: -.01em; }
+:root[data-theme="notion"] h3 { margin: 20px 0 6px; color: var(--text); font: 600 18px/1.4 var(--font-heading); }
+:root[data-theme="notion"] a:is(:link, :visited) { color: var(--accent-text); font-weight: 400; }
+:root[data-theme="notion"] a:is(:link, :visited):hover { color: var(--accent-text); text-decoration: underline; }
+:root[data-theme="notion"] code { padding: 1px 5px; border-radius: 4px; background: rgb(135 131 120 / .15); color: var(--code-ink); font-size: 85%; }
+:root[data-theme="notion"] .time { color: var(--muted); font-size: 12px; }
+:root[data-theme="notion"] hr { border-top: 1px solid var(--line); }
+:root[data-theme="notion"] mark { background: rgb(255 212 0 / .35); color: var(--text); }
+
+/* ---------- Barre du haut (écran large) : fil d'Ariane, puis thème, déconnexion et utilisateur ---------- */
+@media not all and (max-width: 800px) {
+  :root[data-theme="notion"] #menu { top: 0; width: var(--side); }
+  :root[data-theme="notion"] #content { margin: var(--bar-h) 0 0 var(--side); min-height: calc(100vh - var(--bar-h)); }
+  :root[data-theme="notion"] #breadcrumb { top: 0; left: var(--side); right: 380px; max-width: 760px; }
+  :root[data-theme="notion"] .logout {
+    top: 0; height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 12px 0 8px;
+    display: flex; align-items: center; gap: 8px; background: none; box-shadow: none;
+  }
+}
+/* fil d'Ariane : du texte simple, comme le chemin d'une page */
+:root[data-theme="notion"] #breadcrumb {
+  height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 12px; border-radius: 0; background: none;
+  color: var(--muted); font: 400 14px/var(--bar-h) var(--font); overflow: clip; text-overflow: ellipsis;
+}
+:root[data-theme="notion"] #breadcrumb a:is(:link, :visited) { color: var(--muted); }
+:root[data-theme="notion"] #breadcrumb a:is(:link, :visited):hover { color: var(--text); text-decoration: none; background: var(--hover); border-radius: 4px; }
+:root[data-theme="notion"] #breadcrumb :is(input, button) { line-height: 20px; }
+
+/* utilisateur : pastille ronde à l'initiale (le nom complet reste dans le texte, lu par les lecteurs d'écran) */
+:root[data-theme="notion"] .logout span[title=Username] {
+  order: 3; display: inline-block; flex: none; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; white-space: nowrap;
+  background: var(--hover); color: var(--text); font: 600 0/24px var(--font-heading); text-align: center; cursor: default;
+}
+:root[data-theme="notion"] .logout span[title=Username]::first-letter { font-size: 12px; text-transform: uppercase; }
+:root[data-theme="notion"] .logout #logout {
+  order: 2; min-height: 28px; padding: 0 8px; border: 0; border-radius: 4px; background: none;
+  color: var(--text); font: 500 14px/28px var(--font); box-shadow: none;
+}
+:root[data-theme="notion"] .logout #logout:hover { background: var(--hover); box-shadow: none; }
+
+/* sélecteur de thème : sans cadre */
+:root[data-theme="notion"] #kawaii-switcher { top: 10px; padding: 0; font-size: 14px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-theme="notion"] #kawaii-switcher.in-bar { top: auto; margin: 0; }
+:root[data-theme="notion"] #kawaii-switcher button.theme { font-weight: 500; }
+
+/* ---------- Barre latérale : espace, actions, base, tables, langue ---------- */
+/* p.links s'efface (display: contents) : ses liens se rangent un à un, la base de données s'intercale après le premier */
+:root[data-theme="notion"] #menu {
+  display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 0 0 12px;
+  background: var(--surface-2); border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-theme="notion"] #menu > * { order: 4; }
+:root[data-theme="notion"] #menu > h1 { order: 0; }
+:root[data-theme="notion"] #menu p.links { display: contents; }
+:root[data-theme="notion"] #menu p.links a[href*="sql="] { order: 1; }
+:root[data-theme="notion"] #menu > form:has(#dbs) { order: 2; }
+:root[data-theme="notion"] #menu p.links a:not([href*="sql="]) { order: 3; }
+:root[data-theme="notion"] #menu > form:has(#lang) { order: 9; }
+:root[data-theme="notion"] #menu :is(p, #dbs, #logins, #tables) { border: 0; }
+:root[data-theme="notion"] #menu a:hover { background: none; text-decoration: none; }
+
+/* espace de travail : un carré à l'initiale et le nom, version discrète */
+:root[data-theme="notion"] #menu h1 { display: flex; align-items: center; gap: 8px; height: var(--bar-h); box-sizing: border-box; margin: 0; padding: 0 14px; border: 0; }
+:root[data-theme="notion"] #h1 { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font: 600 14px/1 var(--font-heading); font-style: normal; }
+:root[data-theme="notion"] #h1 img { display: none; }
+:root[data-theme="notion"] #h1::before {
+  content: "A"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px;
+  background: var(--text); color: var(--bg); font: 700 13px/1 var(--font-heading);
+}
+:root[data-theme="notion"] #menu #h1:hover { color: var(--text); text-decoration: none; }
+:root[data-theme="notion"] #menu .version { margin-top: 2px; color: var(--muted); font: 400 11px/1 var(--font); }
+
+/* actions (SQL command, import, export, création) et tables : lignes à pictogramme, grises au survol */
+:root[data-theme="notion"] #menu p.links a,
+:root[data-theme="notion"] #tables li {
+  display: flex; align-items: center; height: 28px; box-sizing: border-box; margin: 1px 6px; border: 0;
+  border-radius: 4px; background: none; color: var(--muted); font: 500 14px/20px var(--font); text-align: left; box-shadow: none;
+}
+:root[data-theme="notion"] #menu p.links a { gap: 8px; padding: 0 8px; }
+:root[data-theme="notion"] #menu p.links a::before {
+  content: ""; flex: none; width: 18px; height: 18px; background-color: currentColor; mask: var(--icon, var(--i-plus)) center / 18px no-repeat;
+}
+:root[data-theme="notion"] #menu p.links a[href*="sql="] { --icon: var(--i-code); color: var(--text); }
+:root[data-theme="notion"] #menu p.links a[href*="import="] { --icon: var(--i-import); }
+:root[data-theme="notion"] #menu p.links a[href*="dump="] { --icon: var(--i-send); }
+:root[data-theme="notion"] #menu p.links a:hover,
+:root[data-theme="notion"] #tables li:hover { background: var(--hover); color: var(--text); }
+:root[data-theme="notion"] #menu p.links a.active,
+:root[data-theme="notion"] #tables li:has(a.active) { background: var(--nav-on); color: var(--text); font-weight: 600; box-shadow: none; }
+
+/* base de données : libellé discret, liste pleine largeur */
+:root[data-theme="notion"] #menu :is(#dbs, #lang) { margin: 6px 14px; padding: 0; }
+:root[data-theme="notion"] #menu :is(#dbs, #lang) label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+:root[data-theme="notion"] #menu :is(#dbs, #lang) select { flex: 1; min-width: 0; font-size: 14px; }
+:root[data-theme="notion"] #menu #lang { position: static; margin: 12px 14px 0; }
+
+/* tables : en-tête « Tables », feuille grise devant chaque nom, bouton « données » au survol */
+:root[data-theme="notion"] #tables { margin: 10px 0 0; padding: 0; }
+:root[data-theme="notion"] #tables::before {
+  margin: 0 14px 2px; color: var(--muted); font: 600 12px/24px var(--font); letter-spacing: 0; text-transform: none;
+}
+:root[data-theme="notion"] #tables li { padding: 0 4px 0 8px; }
+:root[data-theme="notion"] #tables :is(a.structure, a.view) { padding: 0; color: inherit; font-weight: inherit; }
+:root[data-theme="notion"] #menu #tables :is(a.structure, a.view):hover { background: none; color: inherit; }
+:root[data-theme="notion"] #tables :is(a.structure, a.view)::before {
+  content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px;
+  color: inherit; background-color: currentColor; mask: var(--i-doc) center / 18px no-repeat;
+}
+:root[data-theme="notion"] #tables li:has(a.active) :is(a.structure, a.view) { font-weight: 600; }
+:root[data-theme="notion"] #tables a.select { width: 22px; height: 22px; margin: 0; line-height: 22px; border-radius: 4px; background-color: transparent; }
+:root[data-theme="notion"] #tables a.select::before {
+  content: ""; display: inline-block; width: 16px; height: 16px; vertical-align: middle;
+  background-color: var(--muted); mask: var(--i-list) center / 16px no-repeat;
+}
+:root[data-theme="notion"] #menu #tables a.select:hover { background-color: var(--hover); }
+:root[data-theme="notion"] #menu .message { margin: 4px 14px 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); }
+
+/* ---------- Page ---------- */
+:root[data-theme="notion"] #content { box-sizing: border-box; padding: 0 var(--gut) 40px; background: none; --content-end: var(--gut); }
+
+/* liens d'action : vues de base de données (onglets soulignés) quand l'un est la page courante, sinon boutons discrets */
+:root[data-theme="notion"] #content .links { display: flex; flex-wrap: wrap; gap: 6px; }
+:root[data-theme="notion"] #content .links a {
+  margin: 0; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 4px; background: none;
+  color: var(--text); font: 500 14px/26px var(--font);
+}
+:root[data-theme="notion"] #content .links a:hover { background: var(--hover); color: var(--text); text-decoration: none; }
+:root[data-theme="notion"] #content .links:has(a.active) {
+  flex-wrap: nowrap; gap: 2px; margin: 0 0 8px; padding: 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+  contain: inline-size;   /* les onglets défilent dans la barre : sans quoi la page (min-width: fit-content chez Adminer) s'élargit à leur mesure */
+}
+:root[data-theme="notion"] #content .links:has(a.active) a {
+  position: relative; display: flex; align-items: center; gap: 6px; flex: none; height: 34px; box-sizing: border-box;
+  padding: 0 10px; border: 0; border-radius: 4px; color: var(--muted); line-height: 20px;
+}
+:root[data-theme="notion"] #content .links:has(a.active) a::before {
+  content: ""; flex: none; width: 16px; height: 16px; background-color: currentColor; mask: var(--icon, none) center / 16px no-repeat;
+}
+:root[data-theme="notion"] #content .links:has(a.active) a:not([href*="select="], [href*="table="], [href*="create="], [href*="edit="])::before { content: none; }
+:root[data-theme="notion"] #content .links a[href*="select="] { --icon: var(--i-inbox); }
+:root[data-theme="notion"] #content .links a[href*="table="] { --icon: var(--i-info); }
+:root[data-theme="notion"] #content .links a[href*="create="] { --icon: var(--i-pencil); }
+:root[data-theme="notion"] #content .links a[href*="edit="] { --icon: var(--i-plus); }
+:root[data-theme="notion"] #content .links:has(a.active) a:hover { background: var(--hover); color: var(--text); }
+:root[data-theme="notion"] #content .links:has(a.active) a:focus-visible { outline-offset: -2px; }   /* la barre défile et rognerait l'anneau */
+:root[data-theme="notion"] #content .links:has(a.active) a.active { color: var(--text); font-weight: 600; }
+:root[data-theme="notion"] #content .links a.active::after {
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 2px; background: var(--text);
+}
+
+/* ---------- Tableaux : filets fins, comme une base de données ---------- */
+:root[data-theme="notion"] table { --table-r: 0px; --table-bw: 0px; background: var(--surface); box-shadow: none; }
+:root[data-theme="notion"] :is(th, td) { border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); line-height: 20px; }
+:root[data-theme="notion"] :is(th, td):last-child { border-inline-end: 0; }
+:root[data-theme="notion"] thead { z-index: 3; }   /* au-dessus de la ligne survolée */
+:root[data-theme="notion"] thead :is(th, td, td.hover) {
+  height: 34px; border-top: 1px solid var(--line); color: var(--muted); font: 400 14px/20px var(--font); white-space: nowrap;
+}
+:root[data-theme="notion"] thead th .column { border-color: var(--line-2); border-radius: 6px; box-shadow: var(--pop); }
+:root[data-theme="notion"] thead th .column a.text:is(:link, :visited):is(:hover, :focus-visible) { background: var(--hover); color: var(--text); }
+:root[data-theme="notion"] .odds tbody tr { background: transparent; }   /* Adminer zèbre les lignes en #f5f5f5 */
+:root[data-theme="notion"] .checkable tbody td { height: 34px; padding-block: 0; }
+:root[data-theme="notion"] .checkable tbody tr:hover :is(td, th, td.hover) { background: var(--hover-2); }
+:root[data-theme="notion"].js .checkable .checked :is(td, th, td.hover),
+:root[data-theme="notion"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--checked); }
+/* case à cocher en tête de ligne, crayon « edit » à sa droite */
+:root[data-theme="notion"] :is(td, th).check { width: 1%; padding-inline: 8px 6px; text-align: start; }
+:root[data-theme="notion"] td.check:has(a.edit) { padding-inline-end: 34px; }
+:root[data-theme="notion"] td.check a.edit {
+  position: absolute; top: 50%; right: 6px; width: 24px; height: 24px; margin-top: -12px; border-radius: 4px; font-size: 0;
+}
+:root[data-theme="notion"] td.check a.edit::before {
+  content: ""; position: absolute; inset: 3px; background-color: var(--muted); mask: var(--i-pencil) center / 18px no-repeat;
+}
+:root[data-theme="notion"] .checkable tr:hover td.check a.edit::before { background-color: var(--text); }
+:root[data-theme="notion"] td.check a.edit:hover { background: var(--hover); }
+
+/* ---------- Filtres de la page « Sélectionner » : petites puces à contour ---------- */
+/* (seul #form est envoyé en GET, d'où :not([method])) */
+:root[data-theme="notion"] form#form:not([method]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 6px; }
+:root[data-theme="notion"] form#form:not([method]) > fieldset { margin: 0; }
+:root[data-theme="notion"] form#form:not([method]) > fieldset:not(:has(> legend a)) {
+  display: flex; align-items: center; gap: 8px; height: 30px; box-sizing: border-box; padding: 0 4px 0 10px;
+  border: 1px solid var(--line-2); border-radius: 4px; background: none;
+}
+:root[data-theme="notion"] form#form:not([method]) > fieldset:not(:has(> legend a)) > legend { float: left; margin: 0; padding: 0; background: none; color: var(--muted); font: 500 14px/20px var(--font); }
+:root[data-theme="notion"] form#form:not([method]) > fieldset:not(:has(> legend a)) input.size { width: 5em; min-width: 0; min-height: 22px; padding: 0 6px; border: 0; background: var(--hover); }
+/* fieldset « Action » : le bouton seul (titre lu par les lecteurs d'écran) */
+:root[data-theme="notion"] form#form:not([method]) > fieldset:has(input[type=submit]) { padding: 0; border: 0; }
+:root[data-theme="notion"] form#form:not([method]) > fieldset:has(input[type=submit]) > legend {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cartes : cadre fin ; repliées, puces à contour et chevron ; ouvertes, titre en gras ---------- */
+:root[data-theme="notion"] fieldset { padding: 4px 12px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); box-shadow: none; }
+:root[data-theme="notion"] legend { padding: 0 4px; background: none; border-radius: 0; color: var(--text); font: 600 14px/20px var(--font); }
+:root[data-theme="notion"] fieldset > legend a.toggle::after {
+  content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 4px; vertical-align: -3px;
+  background-color: currentColor; mask: var(--i-up) center / 16px no-repeat;
+}
+:root[data-theme="notion"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {
+  border: 1px solid var(--line-2); border-radius: 4px; background: none; box-shadow: none; transition: none;
+}
+:root[data-theme="notion"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a {
+  padding: 0 8px 0 10px; color: var(--text); font-weight: 500; line-height: 28px;
+}
+:root[data-theme="notion"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a::before { content: none; }
+:root[data-theme="notion"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a.toggle::after { mask-image: var(--i-down); }
+:root[data-theme="notion"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--hover); border-color: var(--line-2); transform: none; }
+:root[data-theme="notion"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a { color: var(--text); text-decoration: none; }
+:root[data-theme="notion"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { padding: 0 4px; background: none; }
+:root[data-theme="notion"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a,
+:root[data-theme="notion"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a:is(:link, :visited):hover { color: var(--text); }
+:root[data-theme="notion"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend a::before { content: none; }
+
+/* pied collant (actions, pagination) : barre à filet, groupes séparés par un trait ; titres à côté des boutons */
+:root[data-theme="notion"] .footer { margin: 12px calc(-1 * var(--gut)) 0; }
+:root[data-theme="notion"] .footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; padding: 8px var(--gut); background: var(--surface); border-top: 1px solid var(--line);
+}
+:root[data-theme="notion"] .footer fieldset {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0 12px;
+  border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; background: none;
+}
+:root[data-theme="notion"] .footer fieldset:first-child { border-inline-start: 0; padding-inline-start: 0; }
+:root[data-theme="notion"] .footer fieldset > legend { float: left; margin: 0; padding: 0; color: var(--muted); font-weight: 400; }
+:root[data-theme="notion"] .footer fieldset > div:not(.hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+:root[data-theme="notion"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) { border-inline-start: 1px solid var(--line); }
+:root[data-theme="notion"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend { border: 0; }
+:root[data-theme="notion"] .footer fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend a { padding: 0 8px; border-radius: 4px; color: var(--accent-text); }
+:root[data-theme="notion"] .footer fieldset:has(> legend a):has(> div:not(.hidden)) > legend a { line-height: 28px; }
+
+/* ---------- Formulaires : champs à contour fin, cases bleues ---------- */
+:root[data-theme="notion"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), textarea),
+:root[data-theme="notion"] select {   /* hors du :is(), sinon sa spécificité écraserait la marge du chevron ci-dessous */
+  min-height: 28px; padding: 3px 8px; border: 1px solid var(--outline); border-radius: 4px; background-color: var(--surface-2);
+  color: var(--text); line-height: 20px; box-shadow: none;
+}
+:root[data-theme="notion"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):hover { border-color: var(--muted); }
+:root[data-theme="notion"] :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select):focus {
+  border-color: var(--accent); background-color: var(--surface); box-shadow: 0 0 0 2px rgb(35 131 226 / .35);
+}
+:root[data-theme="notion"] :is(input, select, textarea):disabled { border-color: var(--line); color: var(--muted); background-color: var(--hover-2); }
+:root[data-theme="notion"] select:not([multiple]) {
+  appearance: none; padding-right: 28px;
+  background: var(--chev) right 4px center / 20px no-repeat, var(--surface-2);
+}
+:root[data-theme="notion"] select:not([multiple]):focus { background: var(--chev) right 4px center / 20px no-repeat, var(--surface); }
+/* autocomplétion de l'éditeur SQL (liste ouverte) : menu flottant, sans chevron */
+:root[data-theme="notion"] select.jush-autocomplete { padding: 6px 0; border: 0; border-radius: 6px; background: var(--surface); box-shadow: var(--pop); }
+:root[data-theme="notion"] input:is([type=checkbox], [type=radio]) {
+  appearance: none; flex: none; width: 16px; height: 16px; box-sizing: border-box; margin: 0 8px 0 0; vertical-align: -3px;
+  border: 1.5px solid var(--outline); border-radius: 3px; background: var(--surface); cursor: pointer; transition: background-color .12s;
+}
+:root[data-theme="notion"] input[type=radio] { border-radius: 50%; }
+:root[data-theme="notion"] input:is([type=checkbox], [type=radio]):hover { background-color: var(--hover); }
+:root[data-theme="notion"] input[type=checkbox]:checked {
+  border-color: var(--accent); background: var(--check) center / 14px no-repeat, var(--accent);
+}
+:root[data-theme="notion"] input[type=checkbox]:indeterminate { border-color: var(--accent); background: linear-gradient(var(--on-accent), var(--on-accent)) center / 8px 2px no-repeat, var(--accent); }
+:root[data-theme="notion"] input[type=radio]:checked { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 3.5px, var(--surface) 4px); }
+:root[data-theme="notion"] input:is([type=checkbox], [type=radio]):disabled { border-color: var(--line-2); background-color: transparent; cursor: default; }
+
+/* boutons : contour fin et fond transparent ; action principale en bleu plein, suppressions en rouge */
+:root[data-theme="notion"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  min-height: 28px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--surface); color: var(--text);
+  font: 500 14px/26px var(--font); box-shadow: none; transition: background-color .12s;
+}
+:root[data-theme="notion"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):hover { background: var(--hover); box-shadow: none; transform: none; filter: none; }
+:root[data-theme="notion"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { background: var(--nav-on); box-shadow: none; transform: none; }
+:root[data-theme="notion"] input.default[type=submit] { border-color: var(--primary); background: var(--primary); color: #fff; }
+:root[data-theme="notion"] input.default[type=submit]:hover { border-color: var(--primary-h); background: var(--primary-h); }
+/* (sélecteurs répétés : ils doivent l'emporter sur la règle générale des boutons, plus spécifique) */
+:root[data-theme="notion"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { border-color: var(--err); background: none; color: var(--err); }
+:root[data-theme="notion"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]):hover { background: var(--err-box); color: var(--on-err-box); }
+:root[data-theme="notion"] :is(input[type=submit], input[type=button]):disabled,
+:root[data-theme="notion"] :is(input[type=submit], input[type=button]):disabled:hover {
+  border-color: var(--line); background: var(--hover-2); color: var(--muted); box-shadow: none; cursor: default;
+}
+
+/* ---------- Messages : encadrés (callouts) à pictogramme ---------- */
+:root[data-theme="notion"] :is(#content .message, .error) {
+  position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 10px 0; padding: 10px 14px 10px 42px;
+  border: 0; border-radius: 6px; box-shadow: none; font-weight: 400;
+}
+:root[data-theme="notion"] :is(#content .message, .error)::before {
+  content: ""; position: absolute; left: 14px; top: 12px; width: 18px; height: 18px; background-color: currentColor; mask: var(--i-ok) center / 18px no-repeat;
+}
+:root[data-theme="notion"] #content .message { background: var(--ok-box); color: var(--on-ok-box); }
+:root[data-theme="notion"] .error { background: var(--err-box); color: var(--on-err-box); }
+:root[data-theme="notion"] :is(#content .error, .error)::before { mask-image: var(--i-warn); }
+:root[data-theme="notion"] #content .message a:is(:link, :visited) { color: inherit; font-weight: 600; text-decoration: underline; }
+:root[data-theme="notion"] #content .message :is(code, .time) { background: rgb(0 0 0 / .08); color: inherit; }
+
+/* bulle d'aide (fonctions SQL) : carte ombrée */
+:root[data-theme="notion"] #help { padding: 8px 12px; border: 0; border-radius: 6px; background: var(--surface); color: var(--text); box-shadow: var(--pop); }
+
+/* éditeur SQL : zone à contour fin */
+:root[data-theme="notion"] pre.jush { padding: 8px 12px; border-radius: 6px; background: var(--surface-2); }
+:root[data-theme="notion"] [contenteditable].jush { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--outline); }
+:root[data-theme="notion"] [contenteditable].jush:focus { box-shadow: inset 0 0 0 2px var(--accent); outline: none; }   /* le contour bleu fait office d'anneau */
+
+/* ---------- Schéma de la base : tables en cartes à filet ---------- */
+/* interligne de 1,25 : celui sur lequel Adminer place les flèches des clés (en em) */
+:root[data-theme="notion"] #schema { margin-bottom: 24px; }
+:root[data-theme="notion"] #schema .table { padding: 0 6px 4px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); box-shadow: none; line-height: 1.25; }
+:root[data-theme="notion"] #schema .table a:first-child { font-weight: 600; }
+
+/* ---------- Page de connexion : une page vierge ---------- */
+/* Repérée par le champ mot de passe. L'icône de page (la pile de base de données), le titre, un encadré, puis les champs
+   empilés sous leur libellé et un bouton plein. Logo en haut à gauche ; la langue sous le formulaire. */
+:root[data-theme="notion"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(400px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 112px 16px 32px;
+}
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content { grid-row: 1; display: flex; flex-direction: column; min-height: 0; margin: 0 !important; padding: 0; background: none; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content > * { order: 2; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content > h2 { order: 0; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content > h2 { margin: 0 0 14px; font-size: 40px; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: ""; display: block; width: 64px; height: 64px; margin-bottom: 14px; background-color: var(--text); mask: var(--i-db) center / 64px no-repeat;
+}
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content::before {
+  content: "Your database, one block at a time."; order: 1; display: block; margin-bottom: 18px; padding: 12px 14px 12px 44px; border-radius: 6px;
+  background: var(--i-bulb) left 14px top 13px / 18px no-repeat, var(--callout); color: var(--text);
+}
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content .error { margin: 0 0 14px; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) table.layout, :root[data-theme="notion"]:has(input[name="auth[password]"]) table.layout :is(tbody, tr, th, td) { display: block; width: auto; margin: 0; padding: 0; border: 0; background: none; height: auto; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) table.layout { margin: 0 0 4px; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) table.layout th { padding: 0 0 4px; color: var(--muted); font: 500 12px/18px var(--font); }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) table.layout td { padding: 0 0 12px; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) table.layout :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]), select) {
+  width: 100%; min-height: 34px; padding: 0 10px; font-size: 14px;
+}
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content form > p { display: grid; gap: 12px; margin: 8px 0 0; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content form > p input[type=submit] { width: 100%; min-height: 36px; font-size: 15px; line-height: 34px; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #content form > p label { color: var(--muted); cursor: pointer; }
+/* logo en haut à gauche, langue sous le formulaire */
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #menu h1 { position: absolute; top: 0; left: 0; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #menu #lang { margin: 24px 0 0; justify-content: center; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #menu #lang label { justify-content: center; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #menu #lang select { flex: none; }
+:root[data-theme="notion"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+
+/* ---------- Mobile : barre du haut, menu en tiroir ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="notion"] { --gut: 16px; }
+  :root[data-theme="notion"] #content { margin: var(--bar-h) 0 0; margin-inline-start: 0 !important; }
+  :root[data-theme="notion"] h2 { font-size: 28px; }
+  :root[data-theme="notion"] td.check:has(a.edit) { position: relative; }   /* Adminer n'y colle plus la case : le crayon s'y repère */
+  :root[data-theme="notion"] #breadcrumb { top: 0; left: 52px !important; right: 8px; padding-left: 4px; }
+  :root[data-theme="notion"].js #menuopen { top: 4px; left: 8px; z-index: 3; }
+  :root[data-theme="notion"] #menuopen button.icon {
+    width: 36px; height: 36px; border-radius: 4px;
+    background: var(--i-menu-img) center / 22px no-repeat transparent;
+  }
+  :root[data-theme="notion"] #menuopen button.icon:hover { background-color: var(--hover); }
+  /* tiroir gris sous la barre (le bouton du menu reste à portée pour le refermer) */
+  :root[data-theme="notion"].js #foot:not(.foot) {
+    top: var(--bar-h); z-index: 5; width: min(300px, calc(100% - 40px)); padding-bottom: 8px;   /* devant l'en-tête collant des tableaux */
+    background: var(--surface-2); box-shadow: var(--pop);
+  }
+  :root[data-theme="notion"] #menu { position: static; min-width: 0; width: auto; margin: 0; background: none; border: 0; box-shadow: none; }
+  :root[data-theme="notion"].js #foot .logout {
+    display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line);
+    background: none; box-shadow: none;
+  }
+  :root[data-theme="notion"]:has(input[name="auth[password]"]) body { padding: 88px 16px 24px; }
+  :root[data-theme="notion"]:has(input[name="auth[password]"]) #foot { position: static; }
+}
