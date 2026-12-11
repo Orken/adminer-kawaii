@@ -132,6 +132,16 @@
         '<path d="M2 21h28v9H2z" fill="#120a2e"/>' +
         '<path d="M2 21.5h28M2 25h28M2 29h28M16 21v9M9 21l-6 9M23 21l6 9" fill="none" stroke="#22e8ff" stroke-width="1"/>'
     },
+    kitsch: {
+      label: '🦄 Kitsch',
+      group: 'Styles',
+      // boule à facettes rose sur fond arc-en-ciel, étoile dorée
+      icon: '<defs><linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fb0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#3fd0ff"/></linearGradient></defs>' +
+        '<rect width="32" height="32" rx="7" fill="url(#k)"/>' +
+        '<circle cx="16" cy="17" r="9" fill="#f5e9ff" stroke="#7a2fd0" stroke-width="1.6"/>' +
+        '<path d="M7 17h18M16 8v18M9.4 11.5q6.6 3 13.2 0M9.4 22.5q6.6-3 13.2 0" fill="none" stroke="#b58be8" stroke-width="1.1"/>' +
+        '<path d="M16 1.5l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.4-2.2 3.2-.4z" fill="#fff4a8" stroke="#d99a00" stroke-width=".8"/>'
+    },
     dbhub: {
       label: '▶ DBHub',
       group: 'Sites et applis',

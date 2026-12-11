@@ -1,0 +1,347 @@
+/* ===== Thème Kitsch (groupe « Styles ») =====
+   Actif quand <html data-theme="kitsch">. Pas de variante. Une page perso de 1999 : Geocities, MySpace, boule à facettes
+   et licorne, volontairement de très mauvais goût. Les effets animés viennent de deux endroits :
+   ce fichier (décor et animations CSS) et theme/kitsch.js (traînée d'étoiles, confettis, pluie de paillettes, mascottes,
+   boule à facettes, code Konami…), qui ne tourne que sous ce thème et nettoie tout en le quittant.
+   - fond arc-en-ciel pastel qui dérive très lentement (un seul calque déplacé en translation, cycle de 60 s), deux voiles
+     d'étoiles qui scintillent à leur rythme (cycles de 7 et 11 s) ;
+   - titres en dégradé arc-en-ciel qui défile, soulignés d'un serpentin ; ombres portées multicolores sur tableaux,
+     cadres, boutons et messages ;
+   - menu : ruban « UNDER CONSTRUCTION » en bandes de chantier, logo arc-en-ciel, bandeau défilant « BIENVENUE SUR MA BASE
+     DE DONNÉES », compteur de visites à diodes vertes (le numéro vient de kitsch.js, 000042 sans script), liseré arc-en-ciel ;
+   - cadres dorés à bordure qui scintille (fieldsets, carte de connexion), rangée de cœurs en pixel art sous le fil d'Ariane ;
+   - boutons en dégradé arc-en-ciel sombre à liseré doré : ils rebondissent et brillent au survol et au focus (une fois),
+     le principal rayonne doucement ;
+   - tableaux : en-têtes violets à liseré or, cellules sur fond plein, calmes et lisibles (aucune animation dedans) ;
+   - page de connexion en page d'accueil Geocities : cadre doré, titre arc-en-ciel, ruban de chantier, compteur de visites,
+     libellés décoratifs, panneau de formulaire sur fond plein, un seul gros bouton.
+   Accessibilité : aucune animation ne clignote (cycles de 5 s au plus lents, jamais plus de 1 changement par seconde),
+   tout s'arrête sous prefers-reduced-motion (base.css coupe les @keyframes, le script s'éteint) et le décor statique
+   reste. Clin d'œil à l'esthétique du web des années 2000 : aucune marque, aucun logo, aucune image externe. */
+
+:root[data-theme="kitsch"] {
+  --gold: #ffd23f; --pink: #ff4fa8; --ink: #2a0b4d; --violet: #5b1a9c; --berry: #8f0057;
+
+  --bg: #ffe3f6; --surface: #fffafe; --surface-2: #f3e1ff; --text: #2a0b4d; --muted: #5a3d86; --border: #7a2bd4;
+  --accent: #b5006f; --on-accent: #ffffff;
+  --accent-text: #8f0057;              /* liens : framboise, 5,8:1 au moins sur le pire pixel du fond */
+  --ok: #0b7a4f; --err: #c4002f; --on-err: #ffffff;
+  --jush-str: #0b6e4f; --jush-num: #7d4000; --jush-id: #7a1fa2;
+  --shadow: 3px 3px 0 #ffd23f, 6px 6px 0 #ff7ac8;   /* ombres portées multicolores */
+
+  --radius: 12px; --radius-sm: 8px;
+  --font: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Trebuchet MS", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Fira Code", Consolas, monospace;
+
+  /* décor : étoile devant les titres et les tables (texte, jamais d'emoji seul) ; fête devant les messages */
+  --e-title: "\2605\FE0E\00A0"; --e-after: "\00A0\2605\FE0E"; --e-table: "\2726\FE0E"; --e-ok: "🎉 "; --e-err: "💥 ";
+  --banner: "\2605 BIENVENUE SUR MA BASE DE DONNÉES \2605 \2665 SIGNEZ MON LIVRE D'OR \2665 \2605 BEST VIEWED IN NETSCAPE \2605";
+  --msg-border: dashed;
+
+  --th-bg: #3b1478; --th-text: #ffffff;
+  --zebra: #fff0fb; --lit: #f6ecff;
+  --row-hover: #fff3a8; --row-checked: #ffd0ee;
+
+  /* fond : étoiles fixes (le défilement et le scintillement viennent des calques plus bas) */
+  --stars-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23fff'%3E%3Cpath transform='translate(40 36) scale(1.5)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(170 70) scale(1)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(95 150) scale(1.2)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(220 200) scale(1.7)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(30 220) scale(.9)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3C/g%3E%3Cg fill='%23ffe066'%3E%3Ccircle cx='120' cy='30' r='2.2'/%3E%3Ccircle cx='240' cy='120' r='2'/%3E%3Ccircle cx='70' cy='100' r='1.8'/%3E%3Ccircle cx='160' cy='230' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --stars-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cg fill='%23fff7c2'%3E%3Cpath transform='translate(60 80) scale(1.3)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(250 40) scale(1.6)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(200 190) scale(1)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(80 280) scale(1.5)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3Cpath transform='translate(300 290) scale(1.1)' d='M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='140' cy='60' r='2'/%3E%3Ccircle cx='310' cy='150' r='2.4'/%3E%3Ccircle cx='20' cy='190' r='2'/%3E%3Ccircle cx='170' cy='300' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  /* ornements : cœurs en pixel art (rangée), serpentin arc-en-ciel (soulignement des titres) */
+  --pixel-hearts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 24 6' shape-rendering='crispEdges'%3E%3Cg fill='%23ff4fa8'%3E%3Cpath d='M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z'/%3E%3C/g%3E%3Cg fill='%23ffd23f'%3E%3Cpath d='M9 0h2v1H9zM12 0h2v1h-2zM8 1h7v2H8zM9 3h5v1H9zM10 4h3v1h-3zM11 5h1v1h-1z'/%3E%3C/g%3E%3Cg fill='%233fd0ff'%3E%3Cpath d='M17 0h2v1h-2zM20 0h2v1h-2zM16 1h7v2h-7zM17 3h5v1h-5zM18 4h3v1h-3zM19 5h1v1h-1z'/%3E%3C/g%3E%3Cpath d='M1.4 1.2h1v1h-1zM9.4 1.2h1v1h-1zM17.4 1.2h1v1h-1z' fill='%23fff'/%3E%3C/svg%3E");
+  --serpentine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='10' fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M1 5Q8-1 15 5T30 5' stroke='%23ff4fa8'/%3E%3Cpath d='M30 5Q37-1 44 5T58 5' stroke='%23ffb020'/%3E%3Cpath d='M58 5Q65-1 72 5T86 5' stroke='%2333c46b'/%3E%3Cpath d='M86 5Q93-1 100 5T114 5' stroke='%233fd0ff'/%3E%3Cpath d='M114 5Q121-1 128 5T140 5' stroke='%23b36bff'/%3E%3C/svg%3E");
+  --rainbow-v: linear-gradient(180deg, #ff4fa8, #ff9a3d, #ffd23f, #4ddc7a, #3fd0ff, #8f6bff, #ff4fa8);
+  --rainbow-ink: linear-gradient(90deg, #8f0057, #5b1a9c, #0a4fb0, #005a5a, #7d4000, #8f0057);   /* texte en dégradé : tous les arrêts ≥ 5:1 sur le fond du thème */
+  --gold-frame: linear-gradient(115deg, #b8860b, #ffe066, #fff6c8, #ffd23f, #b8860b, #ffe066, #b8860b);
+}
+
+/* ---------- Fond : arc-en-ciel pastel qui dérive, deux voiles d'étoiles qui scintillent ---------- */
+/* Trois calques fixes derrière la page (z-index négatifs) ; seuls transform et opacity bougent, donc rien ne se repeint.
+   L'arc-en-ciel est un calque de deux fois la largeur de la fenêtre : il glisse d'exactement une période (la moitié), la boucle
+   ne se voit pas. Toutes ses couleurs sont pastel (sombre le plus clair possible : le pire pixel donne 10:1 avec le texte). */
+:root[data-theme="kitsch"]::before {
+  content: ""; position: fixed; z-index: -3; top: 0; left: 0; width: 200%; height: 100%; pointer-events: none;
+  background: linear-gradient(90deg, #ffc6ec, #ffe2b8, #fff6b0, #c9f7cf, #bdeeff, #d3c8ff, #f2c6ff,
+    #ffc6ec, #ffe2b8, #fff6b0, #c9f7cf, #bdeeff, #d3c8ff, #f2c6ff, #ffc6ec);
+  animation: kitsch-drift 60s linear infinite;
+}
+:root[data-theme="kitsch"]::after {
+  content: ""; position: fixed; z-index: -2; inset: 0; pointer-events: none; background: var(--stars-a) 0 0 / 260px 260px;
+  animation: kitsch-twinkle 7s ease-in-out infinite alternate;
+}
+:root[data-theme="kitsch"] body::before {
+  content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; background: var(--stars-b) 0 0 / 340px 340px;
+  animation: kitsch-twinkle 11s ease-in-out -4s infinite alternate;
+}
+@keyframes kitsch-drift { to { transform: translateX(-50%); } }
+@keyframes kitsch-twinkle { from { opacity: .35; } to { opacity: 1; } }
+
+/* ---------- Barre du haut : fil d'Ariane en bandeau doré, cœurs en pixel art dessous ---------- */
+:root[data-theme="kitsch"] #breadcrumb {
+  background: linear-gradient(90deg, #fff3a8, #ffd0ee, #d9d0ff); color: var(--ink);
+  border-bottom: 3px dashed var(--berry); padding-bottom: 0;
+}
+:root[data-theme="kitsch"] #breadcrumb a { color: var(--berry); }
+:root[data-theme="kitsch"] .logout {
+  background: linear-gradient(90deg, #d9d0ff, #fff3a8); box-shadow: none; border-radius: 0 0 0 var(--radius);
+  border-bottom: 3px dashed var(--berry); padding-block: 2px; margin-top: 0; color: var(--ink);
+}
+:root[data-theme="kitsch"] .logout a { color: var(--berry); }
+
+/* ---------- Menu : ruban de chantier, logo arc-en-ciel, bandeau défilant, compteur ---------- */
+:root[data-theme="kitsch"] #menu {
+  background-color: var(--surface); background-image: linear-gradient(180deg, #fffafe, #ffeefb 60%, #f1e6ff);
+  border: 5px solid transparent; border-left-width: 0; border-image: var(--rainbow-v) 5;
+  border-radius: 0; box-shadow: 4px 4px 0 #ffd23f, 8px 8px 0 #ff7ac8; padding: 8px 6px 16px;
+}
+/* ruban « chantier » : bandes jaune et encre en bordure, étiquette pleine au milieu */
+:root[data-theme="kitsch"] #menu::before {
+  content: "\2605 UNDER CONSTRUCTION \2605"; display: block; margin: 0 0 8px; padding: 3px 4px; text-align: center;
+  font: 800 11px/1.3 var(--font); letter-spacing: .08em; color: var(--ink); background: #ffe066;
+  border: 4px solid transparent; border-image: repeating-linear-gradient(-45deg, #2a0b4d 0 6px, #ffd23f 6px 12px) 4;
+}
+:root[data-theme="kitsch"] #menu h1 { border: 0; margin-bottom: 4px; }
+/* logo : dégradé arc-en-ciel qui défile (couleurs sombres : 5:1 au moins sur le menu) */
+:root[data-theme="kitsch"] #h1 {
+  color: var(--berry); font-family: var(--font-heading); font-style: italic;
+  background: var(--rainbow-ink) 0 0 / 300px 100% repeat-x; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; animation: kitsch-slide 16s linear infinite;
+}
+/* bandeau défilant : texte qui entre à droite et sort à gauche (text-indent : le texte seul bouge, dans une boîte à hauteur
+   fixe, la mise en page autour ne change pas) ; au repos (mouvement réduit) : début du texte, immobile */
+:root[data-theme="kitsch"] #menu h1::after {
+  overflow: hidden; contain: inline-size; white-space: nowrap; text-align: left; letter-spacing: .06em; font-size: 11px; font-weight: 800;
+  color: var(--ink); background: linear-gradient(90deg, #fff3a8, #ffd0ee, #fff3a8); border: 2px ridge #ffb020; border-radius: 4px;
+  animation: kitsch-marquee 18s linear infinite;
+}
+@keyframes kitsch-marquee { from { text-indent: 100%; } to { text-indent: -300%; } }
+/* compteur de visites : diodes vertes sur noir violacé ; le numéro est posé par kitsch.js (--kitsch-n), 000042 sans lui */
+:root[data-theme="kitsch"] #menu::after {
+  content: "VISITEUR N\00B0  " var(--kitsch-n, "000042"); display: block; margin: 8px 4px 0; padding: 4px 6px; text-align: center;
+  font: 700 12px/1.3 var(--font-mono); letter-spacing: .12em; color: #00ff66; background: #10002a;
+  border: 3px inset #b8a8e8; border-radius: 4px;
+}
+:root[data-theme="kitsch"] #menu a:hover { background: #ffe0f5; }
+:root[data-theme="kitsch"] #menu p.links a { border-color: var(--border); box-shadow: 2px 2px 0 #ffd23f; }
+:root[data-theme="kitsch"] #menu p.links a:is(:hover, .active) { background-color: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 2px 2px 0 #2a0b4d; }
+:root[data-theme="kitsch"] #tables a.structure::before { color: var(--pink); }
+:root[data-theme="kitsch"] #tables li:hover { background: #ffe0f5; }
+:root[data-theme="kitsch"] #tables li:has(a.active) { background: #fff3a8; box-shadow: inset 4px 0 0 var(--accent); }
+
+/* ---------- Titres : dégradé arc-en-ciel qui défile, serpentin dessous ---------- */
+/* Comic Sans en tête de la liste : le thème est volontairement de mauvais goût. Sans script, le dégradé défile sur le texte ;
+   avec kitsch.js, les lettres ondulent une à une et portent chacune sa couleur (data-kitsch sur <html>) */
+:root[data-theme="kitsch"] h2 {
+  width: fit-content; max-width: 100%; font-size: 1.7em; font-style: italic; color: var(--berry); padding: 0 6px 16px;
+  border: 0; border-bottom: 10px solid transparent; border-image: var(--serpentine) 0 0 10 0 / 0 0 10px 0 repeat;
+  background: var(--rainbow-ink) 0 0 / 300px 100% repeat-x; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; animation: kitsch-slide 14s linear infinite;
+}
+:root[data-theme="kitsch"] h2::before, :root[data-theme="kitsch"] h2::after { color: var(--berry); -webkit-text-fill-color: var(--berry); }
+:root[data-theme="kitsch"] h3 { color: var(--violet); font-style: italic; }
+@keyframes kitsch-slide { to { background-position: -300px 0; } }
+/* lettres du titre (posées par kitsch.js) : couleur propre à chacune, ondulation décalée */
+:root[data-theme="kitsch"][data-kitsch] h2 { background: none; animation: none; -webkit-text-fill-color: currentColor; }
+:root[data-theme="kitsch"] h2 .kitsch-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+:root[data-theme="kitsch"] h2 .kitsch-v { user-select: none; -webkit-user-select: none; }
+:root[data-theme="kitsch"] h2 .kitsch-w { display: inline-block; white-space: nowrap; }
+:root[data-theme="kitsch"] h2 .kitsch-c {
+  display: inline-block; -webkit-text-fill-color: currentColor; text-shadow: 2px 2px 0 #ffe066;
+  animation: kitsch-wave 3.2s ease-in-out calc(var(--i) * -170ms) infinite;
+}
+:root[data-theme="kitsch"] h2 .kitsch-c:nth-child(6n+1) { color: #8f0057; }
+:root[data-theme="kitsch"] h2 .kitsch-c:nth-child(6n+2) { color: #5b1a9c; }
+:root[data-theme="kitsch"] h2 .kitsch-c:nth-child(6n+3) { color: #0a4fb0; }
+:root[data-theme="kitsch"] h2 .kitsch-c:nth-child(6n+4) { color: #005a5a; }
+:root[data-theme="kitsch"] h2 .kitsch-c:nth-child(6n+5) { color: #7d4000; }
+:root[data-theme="kitsch"] h2 .kitsch-c:nth-child(6n+6) { color: #a1002f; }
+@keyframes kitsch-wave { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }
+
+/* ---------- Tableaux : cadre violet, ombres multicolores, en-tête violet à liseré or ---------- */
+:root[data-theme="kitsch"] table { --table-bw: 3px; border-color: var(--border); }
+:root[data-theme="kitsch"] th, :root[data-theme="kitsch"] td { border-bottom-color: #e3cdf7; }
+:root[data-theme="kitsch"] thead :is(th, td, td.hover) { border-bottom: 3px solid var(--gold); }
+:root[data-theme="kitsch"] thead :is(a, input):focus-visible { outline-color: #ffffff; }
+:root[data-theme="kitsch"].js .checkable .checked :is(td, th, td.hover) { background: var(--row-checked); }
+:root[data-theme="kitsch"] #schema .table { background-color: var(--surface); }
+:root[data-theme="kitsch"] #content .scrollable.fits { padding-bottom: 8px; }   /* place des ombres décalées sous le tableau */
+
+/* ---------- Cadres dorés à bordure qui scintille (cartes et fieldsets), messages ---------- */
+/* le dégradé doré glisse lentement sous le cadre (aller-retour de 12 s) ; l'intérieur reste un aplat de --surface */
+:root[data-theme="kitsch"] fieldset {
+  border: 4px solid transparent; border-radius: var(--radius);
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-frame) border-box;
+  background-size: auto, 300% 100%; animation: kitsch-gold 12s ease-in-out infinite alternate;
+  transition: transform .2s ease-out;
+}
+@keyframes kitsch-gold { from { background-position: 0 0, 0% 0; } to { background-position: 0 0, 100% 0; } }
+:root[data-theme="kitsch"] legend { border: 2px solid var(--border); }
+:root[data-theme="kitsch"] .message, :root[data-theme="kitsch"] .error { border-width: 3px; }
+:root[data-theme="kitsch"] .message { background: #dcffe9; }
+:root[data-theme="kitsch"] .error { background: #ffe0e6; }
+:root[data-theme="kitsch"] code { background: #f3e1ff; }
+
+/* ---------- Champs ---------- */
+:root[data-theme="kitsch"] :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button], [type=file], [type=color]), select, textarea) {
+  border-color: var(--border); border-radius: 10px;
+}
+:root[data-theme="kitsch"] input[type=checkbox], :root[data-theme="kitsch"] input[type=radio] { accent-color: var(--accent); }
+
+/* ---------- Boutons : dégradé arc-en-ciel sombre, liseré doré, rebond et éclat au survol ---------- */
+/* texte blanc sur un dégradé dont tous les arrêts sont foncés (6:1 au moins). Pas de pseudo-élément (les <input> n'en ont pas) :
+   l'éclat est le glissement du dégradé, le rebond un transform. Au repos, seul le bouton principal rayonne (box-shadow). La taille
+   du bouton .default ne change jamais (bordure constante, aucun padding ni font-size au focus). */
+:root[data-theme="kitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  background-image: linear-gradient(100deg, #b5006f, #7a2bd4, #0a4fb0, #7a2bd4, #b5006f); background-size: 300% 100%; background-position: 0 0;
+  border: 2px solid var(--gold); letter-spacing: .02em; text-shadow: 0 1px 0 rgb(0 0 0 / .35);
+  box-shadow: 0 3px 0 #2a0b4d, 0 5px 0 #ffd23f;
+}
+:root[data-theme="kitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button):is(:hover, :focus-visible) {
+  animation: kitsch-boing .6s ease-out 1, kitsch-sheen 1.8s ease-in-out 1 forwards;
+}
+:root[data-theme="kitsch"] :is(input.default[type=submit], input[type=submit][name=save]) {
+  background-image: linear-gradient(100deg, #007a8f, #0a4fb0, #7a2bd4, #0a4fb0, #007a8f);
+  animation: kitsch-glow 3.6s ease-in-out infinite;
+}
+:root[data-theme="kitsch"] :is(input.default[type=submit], input[type=submit][name=save]):is(:hover, :focus-visible) {
+  animation: kitsch-boing .6s ease-out 1, kitsch-sheen 1.8s ease-in-out 1 forwards, kitsch-glow 3.6s ease-in-out infinite;
+}
+:root[data-theme="kitsch"] :is(input[name*=delete], input[name=drop], input[name=truncate]) {
+  background-image: linear-gradient(100deg, #c4002f, #7a0030, #c4002f); box-shadow: 0 3px 0 #4d0013, 0 5px 0 #ffd23f;
+}
+:root[data-theme="kitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: 0 1px 0 #2a0b4d; }
+:root[data-theme="kitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):disabled {
+  background-color: var(--surface-2); background-image: none; color: var(--muted); border-color: var(--border); text-shadow: none;
+  box-shadow: none; cursor: default; transform: none; filter: none; animation: none;
+}
+@keyframes kitsch-boing { 0% { transform: scale(1); } 28% { transform: scale(1.12, .9); } 50% { transform: scale(.95, 1.08); } 72% { transform: scale(1.04, .98); } 100% { transform: scale(1); } }
+@keyframes kitsch-sheen { to { background-position: 100% 0; } }
+@keyframes kitsch-glow {
+  0%, 100% { box-shadow: 0 3px 0 #2a0b4d, 0 5px 0 #ffd23f, 0 0 0 0 rgb(255 79 168 / 0); }
+  50% { box-shadow: 0 3px 0 #2a0b4d, 0 5px 0 #ffd23f, 0 0 16px 4px rgb(255 79 168 / .75); }
+}
+
+/* ---------- Pied collant : aplat opaque, rangée de cœurs en pixel art ---------- */
+:root[data-theme="kitsch"] .footer, :root[data-theme="kitsch"] .footer > div { background: var(--bg); }
+:root[data-theme="kitsch"] .footer::before { content: ""; display: block; height: 12px; background: var(--pixel-hearts) 0 0 / 48px 12px repeat-x; }
+
+/* ---------- Mise en perspective au survol (posée par kitsch.js, uniquement à la souris) ---------- */
+:root[data-theme="kitsch"] #menu p.links a { transition: transform .2s ease-out, background-color .12s; }
+:root[data-theme="kitsch"] [data-kitsch-tilt] { transform: perspective(700px) rotateX(var(--kitsch-ry, 0deg)) rotateY(var(--kitsch-rx, 0deg)); }
+
+/* ---------- Effets du script : un seul conteneur fixe, derrière les contrôles du sélecteur (z-index 99) ---------- */
+:root[data-theme="kitsch"] #kitsch-fx { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
+:root[data-theme="kitsch"] #kitsch-fx > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* mascottes : petits dessins en SVG (jamais d'emoji, l'affichage ne dépend d'aucune police) qui dérivent ; le script les déplace */
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-m {
+  position: absolute; left: 0; top: 0; width: 30px; height: 30px; opacity: .8; will-change: transform;
+  background: center / contain no-repeat;
+}
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-m[data-m="0"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 2l3 9-7 1z' fill='%23ffd23f' stroke='%23a06a00' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M6 14c0-5 4-8 9-8 5 0 9 3 10 8 1 5-1 9-5 11l-3 4H9l1-6c-3-2-4-5-4-9z' fill='%23fff' stroke='%232a0b4d' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M7 8c-3 3-3 8-1 12M9 6c-4 3-5 10-2 16' fill='none' stroke='%23ff4fa8' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M9 6c-2 1-3 2-4 4' fill='none' stroke='%233fd0ff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='15' r='1.8' fill='%232a0b4d'/%3E%3Cpath d='M22 21q2-1 3-3' fill='none' stroke='%23ff4fa8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-m[data-m="1"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3.2'%3E%3Cpath d='M3 26a13 13 0 0 1 26 0' stroke='%23ff4fa8'/%3E%3Cpath d='M6.2 26a9.8 9.8 0 0 1 19.6 0' stroke='%23ffb020'/%3E%3Cpath d='M9.4 26a6.6 6.6 0 0 1 13.2 0' stroke='%2333c46b'/%3E%3Cpath d='M12.6 26a3.4 3.4 0 0 1 6.8 0' stroke='%233fd0ff'/%3E%3C/svg%3E"); }
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-m[data-m="2"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11.5A6.5 6.5 0 0 1 16 9a6.5 6.5 0 0 1 13 2.5C29 20 16 28 16 28z' fill='%23ff4fa8' stroke='%238f0057' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M8 12c1-2 3-2.5 4.5-1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-m[data-m="3"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4.2 9 9.8 1.2-7.3 6.7 2 9.7L16 23.6 7.3 28.6l2-9.7L2 12.2 11.8 11z' fill='%23ffd23f' stroke='%23a06a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-m[data-m="4"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 18l9 12' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='10' fill='%23ff4fa8' stroke='%238f0057' stroke-width='1.6'/%3E%3Cpath d='M13 13m0 0a2 2 0 1 1 3 1 5 5 0 1 1-8-3 8 8 0 0 1 12 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* boule à facettes : suspendue à son fil, elle se balance ; les facettes défilent pour la faire « tourner » */
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-ball {
+  position: absolute; top: -6px; left: 68%; width: 44px; height: 84px; transform-origin: 50% 0;
+  animation: kitsch-swing 6s ease-in-out infinite alternate;
+}
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-ball::before { content: ""; position: absolute; left: 21px; top: 0; width: 2px; height: 40px; background: #7a6aa8; }
+:root[data-theme="kitsch"] #kitsch-fx .kitsch-ball::after {
+  content: ""; position: absolute; left: 0; top: 38px; width: 44px; height: 44px; border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, rgb(20 10 60 / .35) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgb(20 10 60 / .35) 0 1px, transparent 1px 6px),
+    radial-gradient(circle at 34% 28%, #ffffff 0, #d6dcff 30%, #8a92d6 65%, #3a3f86 100%);
+  background-size: 100% 100%, 6px 100%, 100% 100%;
+  box-shadow: 0 0 18px 5px rgb(255 255 255 / .6), inset -4px -6px 10px rgb(30 20 90 / .45);
+  animation: kitsch-facet 5s linear infinite;
+}
+@keyframes kitsch-swing { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes kitsch-facet { to { background-position: 0 0, 6px 0, 0 0; } }
+@media (max-width: 1100px) { :root[data-theme="kitsch"] #kitsch-fx .kitsch-ball { display: none; } }
+
+/* ---------- Accessibilité : états, liens dans le texte, petits textes ---------- */
+:root[data-theme="kitsch"] :is(#content p:not(.links, #breadcrumb), .message, .error) a:is(:link, :visited):not(:is(code, pre, .jush, .sqlarea) *) { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-theme="kitsch"] :is(#menu .version, .time) { font-size: 11px; }
+:root[data-theme="kitsch"] #kawaii-switcher { border-color: var(--border); box-shadow: 2px 2px 0 #ffd23f, 4px 4px 0 #ff7ac8; }
+
+/* ---------- Page de connexion : la page d'accueil Geocities ---------- */
+/* Repérée par le champ mot de passe. Carte à cadre doré qui scintille, ruban de chantier en haut, titre arc-en-ciel,
+   libellés décoratifs, panneau de formulaire sur fond plein, compteur de visites en bas ; le menu (titre, langue) passe en
+   étiquette sous la carte. Un seul bouton principal, gros. */
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(520px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 56px 12px 24px;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 18px 24px 20px; color: var(--text);
+  border: 7px solid transparent; border-radius: 16px;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-frame) border-box;
+  background-size: auto, 300% 100%; animation: kitsch-gold 12s ease-in-out infinite alternate;
+  box-shadow: 5px 5px 0 #ff7ac8, 10px 10px 0 #3fd0ff; transition: transform .2s ease-out;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content::before {
+  content: "\2605 UNDER CONSTRUCTION \2605 \2665 NEW! \2665"; display: block; margin: 0 0 12px; padding: 4px 6px; text-align: center;
+  font: 800 12px/1.3 var(--font); letter-spacing: .1em; color: var(--ink); background: #ffe066;
+  border: 5px solid transparent; border-image: repeating-linear-gradient(-45deg, #2a0b4d 0 8px, #ffd23f 8px 16px) 5;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content > h2 { font-size: 2.1em; margin: 0 auto 6px; text-align: center; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content > h2::after {
+  content: "\2726 bienvenue sur ma page perso \2726"; display: block; margin-top: 2px; color: var(--violet); -webkit-text-fill-color: var(--violet);
+  font-size: .5em; font-style: italic; font-weight: 400; letter-spacing: .04em;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) table.layout {
+  --table-r: 10px; --table-bw: 3px; width: 100%; margin-top: 10px; border-color: var(--border); background: var(--surface);
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { color: var(--ink); width: 90px; font-style: italic; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 6px 8px; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content form > p { display: flex; align-items: center; gap: 16px; margin: 16px 0 0; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content form > p input[type=submit] {   /* Adminer retire la classe .default au focus d'un autre champ : le bouton garde son look */
+  padding: 6px 32px; font-size: 1.25em; background-image: linear-gradient(100deg, #007a8f, #0a4fb0, #7a2bd4, #0a4fb0, #007a8f);
+  animation: kitsch-glow 3.6s ease-in-out infinite;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content form > p input[type=submit]:is(:hover, :focus-visible) {
+  animation: kitsch-boing .6s ease-out 1, kitsch-sheen 1.8s ease-in-out 1 forwards, kitsch-glow 3.6s ease-in-out infinite;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+/* compteur de la page d'accueil (le même que celui du menu, qui est masqué ici) */
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content::after {
+  content: "\2665  VOUS \00CATES LE VISITEUR N\00B0  " var(--kitsch-n, "000042") "  \2665"; display: block; margin: 16px auto 0; padding: 5px 8px; width: fit-content; max-width: 100%;
+  text-align: center; font: 700 12px/1.3 var(--font-mono); letter-spacing: .08em; color: #00ff66; background: #10002a;
+  border: 3px inset #b8a8e8; border-radius: 4px;
+}
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 28px 0 0; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; margin: 0; border-width: 5px; border-radius: var(--radius); }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #menu::before, :root[data-theme="kitsch"]:has(input[name="auth[password]"]) #menu::after { display: none; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #menu h1 { margin-bottom: 0; padding-bottom: 0; border: 0; text-align: center; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="kitsch"]:has(input[name="auth[password]"]) #breadcrumb { display: none; }
+
+/* ---------- Mobile : le volet sur fond opaque, compte en haut, le menu dessous ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="kitsch"].js #foot:not(.foot) {
+    left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--bg); border-radius: 0 0 var(--radius) 0; box-shadow: 0 8px 28px rgb(42 11 77 / .35);
+  }
+  :root[data-theme="kitsch"] #menu { margin: 0; border-left-width: 0; }
+  :root[data-theme="kitsch"].js #foot .logout { padding: 6px 8px; }
+  :root[data-theme="kitsch"]:has(input[name="auth[password]"]) #foot { position: static; }
+  /* le sélecteur de thème, haut de 44 px sur mobile, ne recouvre plus le haut de la carte */
+  :root[data-theme="kitsch"]:has(input[name="auth[password]"]) body { padding-top: 64px; }
+  :root[data-theme="kitsch"] h2 { font-size: 1.45em; }
+}
+@media (max-width: 480px) {
+  :root[data-theme="kitsch"]:has(input[name="auth[password]"]) #content::after { font-size: 11px; letter-spacing: .02em; }
+}
+
+/* ---------- Mouvement réduit : le décor statique reste, rien ne bouge ---------- */
+/* base.css coupe déjà les animations ; ici, les états de repos des effets qui en dépendent */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="kitsch"]::before { transform: none; }
+  :root[data-theme="kitsch"]::after, :root[data-theme="kitsch"] body::before { opacity: .8; }
+  :root[data-theme="kitsch"] #menu h1::after { text-indent: 0; }
+}
