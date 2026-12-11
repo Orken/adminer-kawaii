@@ -475,6 +475,8 @@
 :root[data-theme="trello"] table > :last-child > tr:last-child > :is(th, td) { border-bottom: 0; }
 :root[data-theme="trello"] .odds tbody tr { background: transparent; }
 :root[data-theme="trello"] tbody tr:hover :is(td, th) { background: var(--head); }
+/* cellule collée (td.check.sticky) : jamais transparente, sinon les colonnes défilantes passent dessous (zébrure à alpha 0) */
+:root[data-theme="trello"] td.check { --zebra: var(--card); }
 :root[data-theme="trello"] #content .scrollable > .checkable { width: 100%; }
 :root[data-theme="trello"] .checkable tbody td { height: 44px; padding-block: 0; }
 :root[data-theme="trello"] tbody td.number { font-variant-numeric: tabular-nums; }

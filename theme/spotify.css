@@ -272,6 +272,8 @@
 :root[data-theme="spotify"] tbody tr:hover :is(td, th, td.hover) { background-color: var(--hover); color: #fff; }
 :root[data-theme="spotify"].js .checkable .checked :is(td, th, td.hover) { background-color: #5a5a5a; color: #fff; }
 :root[data-theme="spotify"].js .checkable .checked a:is(:link, :visited) { color: #fff; }
+/* colonne collée (case, ▶) : fond opaque, celui du panneau ; sinon les colonnes qui défilent passent dessous. Le survol et la ligne cochée ont déjà un fond plein */
+:root[data-theme="spotify"] tbody td.check.sticky { background-color: var(--panel); }
 :root[data-theme="spotify"] tbody tr :is(td, th):first-child { border-radius: 4px 0 0 4px; }
 :root[data-theme="spotify"] tbody tr :is(td, th):last-child { border-radius: 0 4px 4px 0; }
 :root[data-theme="spotify"] tbody tr:first-child :is(td, th):first-child { border-radius: 0; }

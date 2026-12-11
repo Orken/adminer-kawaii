@@ -337,6 +337,9 @@
 :root[data-theme="twitch"].js .checkable .checked :is(td, th, td.hover),
 :root[data-theme="twitch"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--purple-tint); }
 :root[data-theme="twitch"].js .checkable .checked > :first-child { box-shadow: inset 3px 0 0 var(--purple); }
+/* colonne collée (td.check.sticky) : fond toujours opaque (le contenu défile dessous), même teinte vue que la ligne */
+:root[data-theme="twitch"] tbody tr td.check.sticky { background: var(--card); }
+:root[data-theme="twitch"].js .checkable .checked td.check.sticky { background: linear-gradient(var(--purple-tint), var(--purple-tint)), var(--card); }
 :root[data-theme="twitch"] tbody td.number { font-variant-numeric: tabular-nums; }
 /* case de sélection, puis crayon « edit » (cible de 28 px) */
 :root[data-theme="twitch"] :is(td, th).check { width: 1%; padding-inline: 12px 6px; text-align: start; white-space: nowrap; }

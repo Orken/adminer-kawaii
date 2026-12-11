@@ -58,7 +58,7 @@
   --banner: none;
 
   --th-bg: var(--mx-green-2); --th-text: #000;
-  --zebra: transparent; --row-hover: var(--mx-panel-2);
+  --zebra: var(--mx-panel); --row-hover: var(--mx-panel-2);   /* opaque, comme le panneau du tableau : la colonne collée (case, crayon) ne laisse rien voir dessous */
   --lit: #000; --dim: var(--mx-panel-2);
 
   --hdr: 48px;     /* barre du haut */

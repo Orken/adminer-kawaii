@@ -321,6 +321,10 @@
 :root[data-theme="tiktok"] .checkable tbody td { height: 44px; padding-block: 0; }
 :root[data-theme="tiktok"].js .checkable .checked :is(td, th, td.hover),
 :root[data-theme="tiktok"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--red-tint); }
+/* colonne collée (td.check.sticky) : fond toujours opaque (le contenu défile dessous), même teinte vue que la ligne */
+:root[data-theme="tiktok"] tbody tr td.check.sticky { background: var(--page); }
+:root[data-theme="tiktok"] tbody tr:hover td.check.sticky { background: linear-gradient(var(--row), var(--row)), var(--page); }
+:root[data-theme="tiktok"].js .checkable .checked td.check.sticky { background: linear-gradient(var(--red-tint), var(--red-tint)), var(--page); }
 :root[data-theme="tiktok"] tbody td.number { font-variant-numeric: tabular-nums; }
 /* case de sélection, puis crayon « edit » (cible de 32 px autour d'un dessin de 17) */
 :root[data-theme="tiktok"] :is(td, th).check { width: 1%; padding-inline: 12px 6px; text-align: start; white-space: nowrap; }

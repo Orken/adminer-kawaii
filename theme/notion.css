@@ -263,6 +263,8 @@
 :root[data-theme="notion"] .odds tbody tr { background: transparent; }   /* Adminer zèbre les lignes en #f5f5f5 */
 :root[data-theme="notion"] .checkable tbody td { height: 34px; padding-block: 0; }
 :root[data-theme="notion"] .checkable tbody tr:hover :is(td, th, td.hover) { background: var(--hover-2); }
+/* cellule collée (td.check.sticky) : le survol (alpha .04) est posé sur le fond opaque, sinon les colonnes défilantes passent dessous */
+:root[data-theme="notion"] .checkable tbody tr:hover td.check { background: linear-gradient(var(--hover-2), var(--hover-2)), var(--surface); }
 :root[data-theme="notion"].js .checkable .checked :is(td, th, td.hover),
 :root[data-theme="notion"].js .checkable .checked:hover :is(td, th, td.hover) { background: var(--checked); }
 /* case à cocher en tête de ligne, crayon « edit » à sa droite */

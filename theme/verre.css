@@ -53,6 +53,7 @@
   --row-on: rgb(255 255 255 / .17);      /* table ouverte dans le menu */
   --thead: rgb(8 10 30 / .30);           /* en-tête des tableaux */
   --thead-stuck: rgb(60 58 98 / .95);    /* le même, collé en haut pendant le défilement : presque opaque */
+  --stick: rgb(29 33 65);                /* fond opaque de la colonne collée à gauche (case, crayon) : la teinte du verre */
   --pop: rgb(22 24 56 / .96); --pop-border: rgb(255 255 255 / .16);   /* menus de colonne, aide, tables du schéma */
   --well-border: rgb(255 255 255 / .08); --well-inset: inset 0 1px 3px rgb(0 0 0 / .35); --well-focus: rgb(94 234 212 / .6);
   --option: #161a3a; --thumb: rgb(255 255 255 / .35);
@@ -115,6 +116,7 @@
   --row-on: rgb(255 255 255 / .8);
   --thead: rgb(255 255 255 / .55);
   --thead-stuck: rgb(253 253 255 / .95);
+  --stick: rgb(245 242 254);
   --pop: rgb(252 250 255 / .97); --pop-border: rgb(40 36 90 / .14);
   --well-border: rgb(40 36 90 / .12); --well-inset: inset 0 1px 2px rgb(40 36 90 / .10); --well-focus: rgb(124 58 237 / .55);
   --option: #fbf9ff; --thumb: rgb(40 36 90 / .28);
@@ -241,6 +243,16 @@
   :root[data-theme="verre"] thead :is(th, td, td.hover) { background-color: var(--thead-stuck); }
 }
 :root[data-theme="verre"].js .checkable .checked :is(td, th, td.hover) { background: var(--sel); }
+/* colonne collée à gauche (case, crayon) : fond opaque de la teinte du verre (--stick), sinon les colonnes qui défilent
+   passent dessous en net (le flou d'un backdrop-filter imbriqué est ignoré). Plateau, en-tête, survol et sélection : leur
+   teinte posée sur ce fond (dégradé à deux couches), pour le même rendu qu'avant */
+:root[data-theme="verre"] tbody td.check.sticky { background: var(--stick); }
+:root[data-theme="verre"] tbody tr:hover td.check.sticky { background: linear-gradient(var(--row-hover), var(--row-hover)), var(--stick); }
+:root[data-theme="verre"].js .checkable .checked td.check.sticky { background: linear-gradient(var(--sel), var(--sel)), var(--stick); }
+:root[data-theme="verre"] thead td.check.sticky { background: linear-gradient(var(--thead), var(--thead)), var(--stick); }
+@container scroll-state(stuck: top) {
+  :root[data-theme="verre"] thead td.check.sticky { background: linear-gradient(var(--thead-stuck), var(--thead-stuck)), var(--stick); }
+}
 /* menu de colonne (tri, recherche) : posé sur l'en-tête, il doit le masquer */
 :root[data-theme="verre"] thead th .column { background: var(--pop); border-color: var(--pop-border); }
 
