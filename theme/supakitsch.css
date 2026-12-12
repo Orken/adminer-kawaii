@@ -1,0 +1,526 @@
+/* ===== Thème SupaKitsch (groupe « Styles ») =====
+   Actif quand <html data-theme="supakitsch">. Pas de variante. Le deuxième thème kitsch, indépendant du premier : la page
+   perso de 1999 en version outrancière (fond arc-en-ciel saturé, WordArt, cadres dorés, boutons vernis, boutons 88×31).
+   Le décor est ici ; les effets animés et les éléments interactifs du menu (lecteur MIDI factice, livre d'or) viennent de
+   theme/supakitsch.js, qui ne tourne que sous ce thème et retire tout en le quittant. Tout est préfixé « supakitsch ».
+   - fond : arc-en-ciel saturé (rose, orange, jaune, vert, cyan, violet) en bandes obliques qui dérivent (un seul calque
+     déplacé en translation, cycle de 90 s), semé d'étoiles blanches qui scintillent doucement (cycle de 9 s) ;
+   - barre du haut : bandeau violet à double filet doré (WordArt « Adminer », fil d'Ariane en cadre crème, compte), sous
+     lequel défile un marquee à diodes (texte vert sur noir) ;
+   - titres en WordArt (dégradé chrome doré, contour violet, double ombre rose et cyan) ; cadres dorés à bordure dégradée
+     et double ombre rose + cyan (menu, fieldsets, carte de connexion) ; flammes en pixel art (SVG) ;
+   - menu : ruban « SITE EN CONSTRUCTION », pilules roses vernies, lecteur « ♪ En ce moment » avec égaliseur, globe, compteur à
+     diodes, boutons 88×31 d'époque et « @ » qui pivote (ces derniers, ajoutés par le script, dessinés en CSS pur) ;
+   - onglets et liens d'action en pilules dorées, boutons en pilules vernies (rose, bleu, noir pour les suppressions), pastille
+     « NEW! » en étoile qui pulse ; tableaux à en-tête violet biseauté, lignes jaune pâle et rose pâle, bordure « ridge » dorée ;
+   - connexion « Bienvenue !!! » : WordArt, ruban de chantier, flammes, formulaire dans le cadre doré, gros bouton, compteur.
+   Lisibilité : tout texte kitsch (arc-en-ciel, WordArt, marquee) est posé sur un panneau clair ou sombre (4,5:1 au moins ;
+   le WordArt, grand texte, 3:1) ; cellules, champs, SQL et messages sont sur fond plein et sans animation.
+   Accessibilité : rien ne clignote (le plus rapide est l'égaliseur, de petites barres qui montent et descendent en 1,1 s au moins, sans changement de couleur), tout s'arrête sous
+   prefers-reduced-motion (base.css coupe les @keyframes ; le script arrête ses effets) et le décor statique reste.
+   Symboles Unicode et dessins CSS/SVG, aucune police emoji ni image externe. Clin d'œil à l'esthétique du web des années 2000. */
+
+:root[data-theme="supakitsch"] {
+  --ink: #2a0040; --paper: #fff7fd; --violet: #5b00c9;
+  --supakitsch-msg-0: "\2605 BIENVENUE SUR MA BASE DE DONN\0000C9ES \2605 SIGNEZ MON LIVRE D'OR \2605 MEILLEUR AVEC NETSCAPE 4.0 EN 800\0000D7600 \2605 NE PAS OUBLIER DE FAIRE UNE SAUVEGARDE \2605 MERCI DE VOTRE VISITE \2605 \2665 \266A \273F \2665 \2605";   /* message du marquee sans script (le script le remplace par --supakitsch-msg) */
+
+  --bg: #fff7fd; --surface: #fffafe; --surface-2: #f3e1ff; --text: #2a0040; --muted: #5b2d86; --border: #7a2bd4;
+  --accent: #c9167f; --on-accent: #ffffff;
+  --accent-text: #a1006b;              /* liens : 5,2:1 au moins sur toutes les lignes de tableau et les cadres */
+  --ok: #0b7a4f; --err: #c4002f; --on-err: #ffffff;
+  --jush-str: #0b6e4f; --jush-num: #7d4000; --jush-id: #7a1fa2;
+  --shadow: 3px 3px 0 #ff2bb0, 6px 6px 0 #00e5ff;   /* double ombre dure rose + cyan */
+
+  --radius: 14px; --radius-sm: 10px;
+  --font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Trebuchet MS", system-ui, sans-serif;
+  --font-heading: var(--font);
+  --font-mono: ui-monospace, "Fira Code", Consolas, monospace;
+  --wordart-font: Impact, "Arial Black", Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+  /* décor texte : symboles Unicode seulement (jamais d'emoji : l'affichage ne dépend d'aucune police) */
+  --e-table: "\2726\FE0E"; --e-ok: "\2605\FE0E\0000A0"; --e-err: "\2620\FE0E\0000A0";
+  --banner: "Menu";
+  --msg-border: ridge;
+
+  --th-bg: #5b00c9; --th-text: #ffffff;
+  --zebra: #fff0fa; --lit: #f6ecff; --row-odd: #fffbe0;
+  --row-hover: #ffe680; --row-checked: #ffc2ec;
+
+  /* gloss des boutons : ton clair en haut, filet sombre au milieu (comme un bouton Web 2.0 de 1999), tous les arrêts ≥ 4,8:1 sous le blanc */
+  --gloss-pink: linear-gradient(180deg, #d6168f 0%, #c9167f 48%, #a8006a 52%, #c4147f 100%);
+  --gloss-blue: linear-gradient(180deg, #1a6fd8 0%, #0a62c8 48%, #004a9e 52%, #0a62c8 100%);
+  --gloss-black: linear-gradient(180deg, #5a5a5a 0%, #3a3a3a 48%, #111111 52%, #4a4a4a 100%);
+  --gloss-gold: linear-gradient(180deg, #fff7a8 0%, #ffd400 50%, #ffb300 52%, #ffe36a 100%);
+  --gloss-rose: linear-gradient(180deg, #ffffff 0%, #ffd1f0 48%, #ff9ad9 52%, #ffe0f6 100%);
+  --gloss-violet: linear-gradient(180deg, #8a3be8 0%, #5b00c9 50%, #3d0090 52%, #6a1ad8 100%);
+  --gold-frame: linear-gradient(90deg, #ffd400, #fff7a8, #ffb300, #ff2bb0, #00e5ff, #ffd400);
+  --wordart: linear-gradient(180deg, #fff 0%, #ffe9a8 28%, #ffb300 50%, #c76a00 52%, #ffd54a 78%, #fff3c4 100%);
+  --rainbow-ink: linear-gradient(90deg, #a1006b, #b34a00, #7a6a00, #00780f, #005fb8, #6a2bd4, #a1006b);   /* texte arc-en-ciel : tous les arrêts ≥ 5:1 sur blanc */
+  --hazard: repeating-linear-gradient(-45deg, #ffd400 0 12px, #2a0040 12px 24px);
+
+  /* ornements en pixel art et dessins SVG : flammes, étoiles blanches du fond, icônes des boutons */
+  --flames: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='34'%3E%3Cpath d='M0 34C4 22 2 14 10 4c1 8 6 8 8 14 2-6 4-10 4-16 8 8 10 18 6 30z' fill='%23ff3d00'/%3E%3Cpath d='M6 34c2-8 2-12 8-18 0 6 4 8 4 12 2-4 4-6 6-10 4 6 4 12 0 16z' fill='%23ff9d00'/%3E%3Cpath d='M12 34c1-5 3-7 6-10 0 4 3 5 3 10z' fill='%23ffe14a'/%3E%3C/svg%3E");
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 6l4 12 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z' fill='%23fff' fill-opacity='.55'/%3E%3Ccircle cx='8' cy='52' r='2.2' fill='%23ffd400'/%3E%3Ccircle cx='54' cy='46' r='1.6' fill='%2300e5ff'/%3E%3Cpath d='M50 10l1.2 3 3 1.2-3 1.2L50 18l-1.2-2.6-3-1.2 3-1.2z' fill='%23fff'/%3E%3C/svg%3E");
+  --i-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.8-5.5 5 1.6 7.4L12 17.8l-6.6 3.8L7 14.2l-5.5-5 7.4-.8z' fill='%23ffe36a' stroke='%232a0040' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S2.5 15 2.5 8.6A5 5 0 0 1 12 6.4a5 5 0 0 1 9.5 2.2C21.5 15 12 21 12 21z' fill='%23ffb0e0' stroke='%232a0040' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-skull: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.5 2 3.5 5.6 3.5 10c0 2.6 1.2 4.4 3 5.4V19h11v-3.6c1.8-1 3-2.8 3-5.4C20.5 5.6 17.5 2 12 2z' fill='%23fff' stroke='%232a0040' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8.6' cy='10.4' r='2.2' fill='%232a0040'/%3E%3Ccircle cx='15.4' cy='10.4' r='2.2' fill='%232a0040'/%3E%3Cpath d='M12 13l-1.3 2.4h2.6zM9.5 19v3M12 19v3M14.5 19v3' stroke='%232a0040' stroke-width='1.4' fill='%232a0040'/%3E%3C/svg%3E");
+  --i-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l8 9h-5v9H9v-9H4z' fill='%23fff' stroke='%232a0040' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Fond : arc-en-ciel saturé en bandes obliques qui dérivent, étoiles blanches qui scintillent ---------- */
+/* Deux calques fixes derrière la page (z-index négatifs) ; seuls transform et opacity bougent, donc rien ne se repeint.
+   Le dégradé est un motif répété de 1600 px le long de sa direction (115°) : le calque, plus grand que la fenêtre, glisse
+   d'exactement une période (1450 px à droite, 677 px en bas) et la boucle ne se voit pas. Rien n'est posé directement
+   dessus que des titres en WordArt : tout le reste de la page est sur un panneau. */
+:root[data-theme="supakitsch"]::before {
+  content: ""; position: fixed; z-index: -4; left: -1460px; top: -690px; width: calc(100vw + 1460px); height: calc(100vh + 690px); pointer-events: none;
+  background: repeating-linear-gradient(115deg, #ff2bb0 0, #ff7a00 300px, #ffd400 560px, #7dff3a 800px, #00e5ff 1050px, #8a5cff 1350px, #ff2bb0 1600px);
+  animation: supakitsch-drift 90s linear infinite;
+}
+:root[data-theme="supakitsch"]::after {
+  content: ""; position: fixed; z-index: -3; inset: 0; pointer-events: none; background: var(--stars) 0 0 / 64px 64px;
+  animation: supakitsch-twinkle 9s ease-in-out infinite alternate;
+}
+@keyframes supakitsch-drift { to { transform: translate(1450px, 677px); } }
+@keyframes supakitsch-twinkle { from { opacity: .6; } to { opacity: 1; } }
+
+/* ---------- Barre du haut : bandeau violet à double filet doré, marquee à diodes dessous ---------- */
+:root[data-theme="supakitsch"] body::before {
+  content: ""; position: absolute; z-index: -2; top: 0; left: 0; right: 0; height: 42px; pointer-events: none;
+  background: linear-gradient(180deg, #5b00c9, #2a0040);
+}
+/* marquee : texte vert sur noir (15:1) ; le texte seul bouge (text-indent), dans une boîte à hauteur fixe ; au repos (mouvement
+   réduit) : début du texte, immobile. supakitsch.js remplace le message (--supakitsch-msg), il reste lisible sans lui */
+:root[data-theme="supakitsch"] body::after {
+  content: var(--supakitsch-msg, var(--supakitsch-msg-0)); content: var(--supakitsch-msg, var(--supakitsch-msg-0)) / "";
+  position: absolute; z-index: -2; top: 42px; left: 0; right: 0; height: 22px; box-sizing: content-box; overflow: hidden; contain: inline-size; pointer-events: none;
+  white-space: nowrap; font: 700 14px/22px var(--font-mono); letter-spacing: .04em; color: #7dff3a; background: #000;
+  border: 3px ridge #ffd400; border-left: 0; border-right: 0; border-bottom: 5px double #ffd400;
+  animation: supakitsch-marquee 55s linear infinite;
+}
+@keyframes supakitsch-marquee { from { text-indent: 100%; } to { text-indent: -2600px; } }
+/* logo en WordArt, dans le bandeau (le menu garde le sien) */
+:root[data-theme="supakitsch"] #content::before {
+  content: "Adminer"; content: "Adminer" / ""; position: absolute; z-index: 1; top: 2px; left: 14px; pointer-events: none;
+  font: 900 italic 34px/38px var(--wordart-font); letter-spacing: .02em; text-transform: uppercase;
+  background: var(--wordart); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #2a0060; filter: drop-shadow(2px 2px 0 #ff2bb0) drop-shadow(4px 4px 0 #00e5ff);
+}
+:root[data-theme="supakitsch"] #content { margin-top: 74px; }
+:root[data-theme="supakitsch"] #breadcrumb {
+  top: 5px; left: 272px; right: auto; width: auto;   /* switcher.js (fitCrumb) l'arrête avant la barre du compte */
+  box-sizing: border-box; padding: 3px 14px; border: 3px ridge #ffd400; border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf0, #fff0fa); color: var(--ink); box-shadow: 2px 2px 0 #ff2bb0;
+}
+:root[data-theme="supakitsch"] #breadcrumb a { color: var(--accent-text); }
+:root[data-theme="supakitsch"] .logout {
+  background: none; box-shadow: none; border: 0; border-radius: 0; margin: 0; padding: 4px 12px 0 0; color: #ffffff; text-shadow: none;
+}
+:root[data-theme="supakitsch"] .logout a { color: #ffe36a; }
+:root[data-theme="supakitsch"] .logout #donation { background: var(--paper); border-radius: 50%; padding: 0 3px; }
+:root[data-theme="supakitsch"] .logout :is(a, input):focus-visible { outline-color: #ffffff; }
+:root[data-theme="supakitsch"] #kawaii-switcher { border: 3px ridge #ffd400; box-shadow: 2px 2px 0 #ff2bb0; }
+:root[data-theme="supakitsch"] #menuopen button.icon { background-color: #ffd400; border: 2px outset #ffd400; outline-color: #ffffff; }
+
+/* ---------- Menu : cadre doré, ruban de chantier, flammes, pilules vernies ---------- */
+:root[data-theme="supakitsch"] #menu {
+  top: 70px; margin-top: 6px; height: calc(100vh - 92px); height: calc(100dvh - 92px); padding: 8px 8px 12px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain;   /* trop court (écran bas) : le panneau défile, lecteur et livre d'or restent atteignables */
+  border: 5px solid transparent; border-left-width: 0; border-radius: 0 20px 20px 0; text-align: center;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--gold-frame) border-box;
+  box-shadow: 6px 6px 0 #ff2bb0, 12px 12px 0 #00e5ff;
+}
+/* ruban « chantier » : bandes jaune et encre en bordure, étiquette pleine au milieu */
+:root[data-theme="supakitsch"] #menu::before {
+  content: "\2605 SITE EN CONSTRUCTION \2605"; content: "\2605 SITE EN CONSTRUCTION \2605" / ""; display: block; flex: none; margin: 0 0 6px; padding: 2px 4px; text-align: center;
+  font: 900 11px/1.5 var(--font); letter-spacing: .1em; color: var(--ink); background: #ffd400;
+  border: 4px solid transparent; border-image: var(--hazard) 4;
+}
+/* « Language » et « DB » : posés au-dessus du menu par Adminer, ils rentrent dans le panneau, libellé et champ sur une ligne */
+:root[data-theme="supakitsch"] #lang { position: static; padding: 0 4px; margin: 2px 0; }
+:root[data-theme="supakitsch"] :is(#lang, #dbs) label { display: flex; align-items: center; gap: 6px; }
+:root[data-theme="supakitsch"] :is(#lang, #dbs) select { flex: 1; min-width: 0; }
+:root[data-theme="supakitsch"] #menu #dbs { margin: 2px 0; }
+:root[data-theme="supakitsch"] #menu h1 { flex: none; margin: 2px 0 0; border: 0; text-align: center; }
+:root[data-theme="supakitsch"] #h1 { color: var(--accent-text); font-style: italic; }
+:root[data-theme="supakitsch"] #menu .version { color: var(--muted); }
+/* « Menu » : WordArt (le texte vient de --banner) */
+:root[data-theme="supakitsch"] #menu h1::after {
+  margin: 2px 0 0; padding: 0; font: 900 italic 26px/1.1 var(--wordart-font); letter-spacing: .02em; text-transform: uppercase;
+  background: var(--wordart); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #2a0060; filter: drop-shadow(2px 2px 0 #ff2bb0) drop-shadow(4px 4px 0 #00e5ff);
+}
+:root[data-theme="supakitsch"] #menu :is(p, #dbs, #logins) { border: 0; }
+:root[data-theme="supakitsch"] #menu a:hover { background: none; }
+/* actions : pilules roses vernies entre deux rangées de flammes ; la page courante en or */
+:root[data-theme="supakitsch"] #menu p.links { flex: none; grid-template-columns: 1fr 1fr; gap: 4px; margin: 2px 0; padding: 0 4px; color: var(--ink); }
+:root[data-theme="supakitsch"] #menu p.links::before, :root[data-theme="supakitsch"] #menu p.links::after {
+  content: ""; display: block; grid-column: 1 / -1; height: 18px; background: var(--flames) repeat-x bottom / 26px 18px;
+}
+:root[data-theme="supakitsch"] #menu p.links a {
+  margin: 0; padding: 1px 4px; border: 3px outset #ff9ad9; border-radius: 30px; background: var(--gloss-rose); color: var(--ink);
+  box-shadow: 2px 2px 0 var(--violet); font-size: .9em; text-shadow: none;
+}
+:root[data-theme="supakitsch"] #menu p.links a:is(:hover, .active) { background: var(--gloss-gold); border-color: #ffb300; color: var(--ink); }
+:root[data-theme="supakitsch"] #menu p.links a:hover { filter: brightness(1.04); }
+/* liste des tables : la place qui reste (le lecteur et les boutons sont dessous) ; max-height : celui que pose switcher.js */
+:root[data-theme="supakitsch"] #tables { flex: 1 1 0; min-height: 90px; max-height: none !important; margin: 4px 0 6px; padding: 0 4px; text-align: left; }
+:root[data-theme="supakitsch"] #tables::before { color: var(--violet); }
+:root[data-theme="supakitsch"] #tables a.structure::before { color: #d6168f; }
+:root[data-theme="supakitsch"] #tables li:hover { background: #ffe680; }
+:root[data-theme="supakitsch"] #tables li:has(a.active) { background: #ffd400; box-shadow: inset 4px 0 0 #a1006b; }
+:root[data-theme="supakitsch"] #tables li:has(a.active) a.structure { color: var(--ink); }
+
+/* ---------- Titres : WordArt (dégradé chrome doré, contour violet, double ombre rose + cyan) ---------- */
+/* grand texte sur le fond animé : le contour violet foncé (4:1 au moins sur le pire fond, le violet ; 5:1 sur le rose) tient chaque lettre. Avec le script, les
+   lettres ondulent : elles portent alors chacune le dégradé et l'ombre, et le texte d'origine reste dans la page, caché à l'œil */
+:root[data-theme="supakitsch"] h2 {
+  width: fit-content; max-width: 100%; margin: 4px 0 8px; padding: 0 8px 4px 0; border: 0; box-sizing: border-box;
+  font: 900 italic 40px/1.1 var(--wordart-font); letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere;
+  background: var(--wordart); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #2a0060; filter: drop-shadow(3px 3px 0 #ff2bb0) drop-shadow(6px 6px 0 #00e5ff);
+}
+:root[data-theme="supakitsch"] h2::before, :root[data-theme="supakitsch"] h2::after { content: none; }
+:root[data-theme="supakitsch"][data-supakitsch] #content h2:has(> .supakitsch-v) { font-size: 0; background: none; filter: none; -webkit-text-stroke: 0; padding-bottom: 8px; }
+:root[data-theme="supakitsch"] h2 .supakitsch-v { display: inline; font-size: 40px; user-select: none; -webkit-user-select: none; }
+:root[data-theme="supakitsch"] h2 .supakitsch-w { display: inline-block; }
+:root[data-theme="supakitsch"] h2 .supakitsch-c {
+  display: inline-block; font-size: 40px; line-height: 1.1;
+  background: var(--wordart); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #2a0060; filter: drop-shadow(3px 3px 0 #ff2bb0) drop-shadow(6px 6px 0 #00e5ff);
+  animation: supakitsch-wave 3.6s ease-in-out calc(var(--i) * -190ms) infinite;
+}
+@keyframes supakitsch-wave { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }
+/* texte posé sur le fond arc-en-ciel : un panneau crème à filet doré (paragraphes, sous-titres, listes de la page ; pas ceux des cadres,
+   du pied collant, des tableaux ni des messages, qui ont déjà un fond plein) */
+:root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) #content :is(p:not(.links, #breadcrumb), h3, ul, ol, dl):not(:is(fieldset, .footer, table, code, .message, .error, li) *) {
+  width: fit-content; max-width: 100%; box-sizing: border-box; padding: 3px 14px; border: 3px ridge #ffd400; border-radius: 16px;
+  background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 #ff2bb0;
+}
+:root[data-theme="supakitsch"] #content h3:not(:is(fieldset, .footer, table, .message, .error) *) { padding: 2px 16px; font-style: italic; color: var(--violet); }
+:root[data-theme="supakitsch"] #content :is(ul, ol):not(:is(fieldset, .footer, table, li) *) { padding-inline-start: 32px; }
+:root[data-theme="supakitsch"] #content p:not(.links, #breadcrumb):has(> code.sql) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; padding: 8px 10px; border-radius: 18px; }
+:root[data-theme="supakitsch"] #content p:not(.links) .time { color: var(--muted); }
+:root[data-theme="supakitsch"] #content p:not(.links, #breadcrumb):has(> :is(.sqlarea, textarea)) { width: 100%; }   /* l'éditeur SQL : pleine largeur */
+
+/* ---------- Onglets et liens d'action : pilules dorées vernies ---------- */
+:root[data-theme="supakitsch"] .links a {
+  padding: 2px 16px; margin: 0 6px 8px 0; border: 3px outset #ffd400; border-radius: 30px; background: var(--gloss-gold); color: var(--ink);
+  font-weight: 800; box-shadow: 2px 2px 0 var(--violet); text-shadow: none;
+}
+:root[data-theme="supakitsch"] #content .links a:is(:hover, :focus-visible) { background: var(--gloss-gold); color: var(--ink); filter: brightness(1.05); }
+:root[data-theme="supakitsch"] #content .links a.active { background: var(--gloss-pink); border-color: #ffd400; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="supakitsch"] #content .links a.active:hover { background: var(--gloss-pink); color: #ffffff; }
+:root[data-theme="supakitsch"] #content p.links { margin: 6px 0 4px; }
+
+/* ---------- Tableaux : bordure dorée « ridge », en-tête violet biseauté, lignes jaune pâle et rose pâle ---------- */
+:root[data-theme="supakitsch"] table { --table-bw: 4px; --table-r: 8px; border-style: ridge; border-color: #ffd400; box-shadow: 5px 5px 0 #ff2bb0, 10px 10px 0 #00e5ff; }
+:root[data-theme="supakitsch"] th, :root[data-theme="supakitsch"] td { border-bottom: 1px dotted #c070d0; }
+:root[data-theme="supakitsch"] thead :is(th, td, td.hover) {
+  background: var(--gloss-violet); color: #ffffff; text-shadow: 1px 1px 0 #000; border-right: 1px solid #ffd400; border-bottom: 3px solid #ffd400;
+}
+:root[data-theme="supakitsch"] thead :is(th, td):last-child { border-right: 0; }
+:root[data-theme="supakitsch"] thead :is(a, input):focus-visible { outline-color: #ffffff; }
+:root[data-theme="supakitsch"] tbody tr:nth-child(odd) :is(td, th, td.hover) { background: var(--row-odd); }
+:root[data-theme="supakitsch"] tbody tr:nth-child(even) :is(td, th, td.hover) { background: var(--zebra); }
+:root[data-theme="supakitsch"] tbody tr:hover :is(td, th, td.hover) { background: var(--row-hover); }
+:root[data-theme="supakitsch"].js .checkable .checked :is(td, th, td.hover) { background: var(--row-checked); font-weight: 700; }
+:root[data-theme="supakitsch"] #schema .table { background-color: var(--surface); }
+:root[data-theme="supakitsch"] #content .scrollable.fits { padding-bottom: 12px; }   /* place des ombres décalées sous le tableau */
+:root[data-theme="supakitsch"] #content .scrollable:not(.fits) { padding: 0 12px 12px 0; }
+
+/* ---------- Cadres dorés (fieldsets), messages, code SQL ---------- */
+:root[data-theme="supakitsch"] fieldset {
+  border: 4px solid transparent; border-radius: var(--radius);
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--gold-frame) border-box; box-shadow: 4px 4px 0 #ff2bb0, 8px 8px 0 #00e5ff;
+}
+:root[data-theme="supakitsch"] legend { border: 3px ridge #ffd400; color: var(--accent-text); }
+:root[data-theme="supakitsch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend {   /* repliés : pastilles dorées comme les onglets */
+  background: var(--gloss-gold); border: 3px outset #ffd400; box-shadow: 2px 2px 0 var(--violet);
+}
+:root[data-theme="supakitsch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover { background: var(--gloss-gold); filter: brightness(1.05); }
+:root[data-theme="supakitsch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a,
+:root[data-theme="supakitsch"] fieldset:has(> div.hidden):not(:has(> div:not(.hidden))) > legend:hover a::before { color: var(--ink); }
+:root[data-theme="supakitsch"] fieldset:has(> legend a):has(> div:not(.hidden)) > legend { background: var(--gloss-pink); border-color: #ffd400; }
+:root[data-theme="supakitsch"] .message, :root[data-theme="supakitsch"] .error { border-width: 4px; box-shadow: 3px 3px 0 #ff2bb0; }
+:root[data-theme="supakitsch"] .message { background: #dcffe9; }
+:root[data-theme="supakitsch"] .error { background: #ffe0e6; }
+:root[data-theme="supakitsch"] code { background: #f3e1ff; }
+/* SQL affiché : panneau violet sombre, mots-clés cyan, textes or (7:1 au moins) */
+:root[data-theme="supakitsch"] #content p > code.sql {
+  flex: 1 1 320px; display: block; margin: 0; padding: 6px 10px; background: #2a0040; color: #ffffff; border: 2px solid #ffd400; border-radius: 8px;
+}
+:root[data-theme="supakitsch"] #content p > code.sql .jush {
+  --text-color: #ffffff; --bg-color: transparent; --border-color: #ffd400; --keyword-color: #00e5ff; --string-color: #ffd400; --string-plain-color: #ffd400;
+  --value-color: #7dff3a; --number-color: #7dff3a; --identifier-color: #ffb0e8; --attribute-color: #00e5ff;
+}
+:root[data-theme="supakitsch"] #content p > code.sql :is(a:link, a:visited) { color: #00e5ff; text-decoration: none; }
+:root[data-theme="supakitsch"] #content p > code.sql a:is(:hover, :focus-visible) { color: #ffffff; text-decoration: underline; }
+:root[data-theme="supakitsch"] #content p > code.sql :focus-visible { outline-color: #ffffff; }
+
+/* ---------- Champs ---------- */
+:root[data-theme="supakitsch"] :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button], [type=file], [type=color]), select, textarea) {
+  border: 3px inset #7a2bd4; border-radius: 20px; padding-inline: 12px; background: #ffffff;
+}
+:root[data-theme="supakitsch"] textarea { border-radius: 14px; }
+:root[data-theme="supakitsch"] input[type=checkbox], :root[data-theme="supakitsch"] input[type=radio] { accent-color: #c9167f; }
+
+/* ---------- Boutons : pilules vernies (rose, bleu, noir pour les suppressions), étoiles et cœurs dessinés ---------- */
+/* Un <input> n'a pas de pseudo-élément : les ★ ♥ ☠ sont des dessins SVG en fond, de part et d'autre du libellé (marge intérieure
+   la même pour tous les boutons, avec ou sans dessin : la taille du bouton .default ne change jamais, même quand Adminer lui retire sa classe). Texte blanc sur des arrêts ≥ 4,8:1. */
+:root[data-theme="supakitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button) {
+  background: var(--gloss-pink); color: #ffffff; border: 3px outset #ffd400; border-radius: 30px; padding: 3px 28px; letter-spacing: .02em;
+  text-shadow: 1px 1px 0 #000; box-shadow: 3px 3px 0 var(--violet), inset 0 0 0 2px rgb(255 255 255 / .4);
+}
+:root[data-theme="supakitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link), .button):is(:hover, :focus-visible) { filter: brightness(1.08); }
+:root[data-theme="supakitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):active { box-shadow: 1px 1px 0 var(--violet); transform: translate(2px, 2px); }
+:root[data-theme="supakitsch"] input[type=submit]:is([name=clone], [name=export], [name=move], [name=copy]) { background: var(--gloss-blue); }
+:root[data-theme="supakitsch"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) { background: var(--gloss-black); border-color: #ff3d00; }
+:root[data-theme="supakitsch"] input[type=submit]:is(.default, [name=edit]) {
+  background: var(--i-star) left 10px center / 14px 14px no-repeat, var(--i-star) right 10px center / 14px 14px no-repeat, var(--gloss-pink);
+}
+:root[data-theme="supakitsch"] input[type=submit][name=clone] {
+  background: var(--i-heart) left 10px center / 14px 14px no-repeat, var(--i-heart) right 10px center / 14px 14px no-repeat, var(--gloss-blue);
+}
+:root[data-theme="supakitsch"] input[type=submit][name=export] { background: var(--i-up) left 10px center / 14px 14px no-repeat, var(--gloss-blue); }
+:root[data-theme="supakitsch"] input[type=submit]:is([name*=delete], [name=drop], [name=truncate]) {
+  background: var(--i-skull) left 10px center / 14px 14px no-repeat, var(--i-skull) right 10px center / 14px 14px no-repeat, var(--gloss-black);
+}
+:root[data-theme="supakitsch"] :is(input[type=submit], input[type=button], button:not(.icon):not(.link)):disabled {
+  background: #e6d6f5; color: #5b2d86; border: 3px outset #d8c4ee; text-shadow: none; box-shadow: none; cursor: default; transform: none; filter: none;
+}
+
+/* ---------- Pied collant : aplat opaque, rangée de flammes ---------- */
+:root[data-theme="supakitsch"] .footer, :root[data-theme="supakitsch"] .footer > div { background: var(--paper); }
+:root[data-theme="supakitsch"] .footer { border-top: 4px double #ffd400; }
+:root[data-theme="supakitsch"] .footer::before { content: ""; display: block; height: 24px; background: var(--flames) 0 100% / 36px 24px repeat-x; }
+
+/* ---------- Pastille « NEW! » : étoile qui pulse lentement ---------- */
+:root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) #content::after {
+  content: "NEW!"; content: "NEW!" / ""; position: absolute; z-index: 1; top: 76px; right: 22px; width: 64px; height: 64px; pointer-events: none;
+  background: #d6006b; color: #ffffff; font: 900 14px/64px var(--wordart-font); letter-spacing: .05em; text-align: center; text-shadow: 1px 1px 0 #000;
+  clip-path: polygon(50% 0, 61% 18%, 80% 8%, 80% 30%, 100% 36%, 86% 54%, 100% 70%, 78% 74%, 78% 96%, 58% 84%, 50% 100%, 40% 84%, 20% 96%, 20% 74%, 0 70%, 14% 54%, 0 36%, 20% 30%, 20% 8%, 39% 18%);
+  transform: rotate(12deg); animation: supakitsch-pulse 3.2s ease-in-out infinite;
+}
+@keyframes supakitsch-pulse { 50% { transform: rotate(12deg) scale(1.12); } }
+
+/* ---------- Effets du script : un seul conteneur fixe, derrière le sélecteur de thème (z-index 99) ---------- */
+:root[data-theme="supakitsch"] #supakitsch-fx { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
+:root[data-theme="supakitsch"] #supakitsch-fx > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-m { position: absolute; left: 0; top: 0; width: 34px; height: 34px; opacity: .85; will-change: transform; background: center / contain no-repeat; }
+/* mascottes : dessins SVG (chaton, licorne, arc-en-ciel, étoile, cœur), jamais d'emoji */
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-m[data-m="0"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 3l7 6h10l7-6v15c0 6-5 10-12 10S4 24 4 18z' fill='%23fff' stroke='%232a0040' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.5 7l3 2.6M25.5 7l-3 2.6' stroke='%23ff2bb0' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='16.5' r='1.9' fill='%232a0040'/%3E%3Ccircle cx='20.5' cy='16.5' r='1.9' fill='%232a0040'/%3E%3Cpath d='M14.6 20h2.8l-1.4 1.8z' fill='%23ff2bb0'/%3E%3Cpath d='M2 19l7 1M2 23l7-1.4M30 19l-7 1M30 23l-7-1.4' stroke='%232a0040' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M13 24q3 2.4 6 0' fill='none' stroke='%232a0040' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-m[data-m="1"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 1l3.4 9-7 1.2z' fill='%23ffd400' stroke='%23a06a00' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M6 14c0-5 4-8 9-8 5 0 9 3 10 8 1 5-1 9-5 11l-3 4H9l1-6c-3-2-4-5-4-9z' fill='%23fff' stroke='%232a0040' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M7 8c-3 3-3 8-1 12M10 6c-4 3-5 10-2 16' fill='none' stroke='%23ff2bb0' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M10 6c-2 1-3 2-4 4' fill='none' stroke='%2300a8ff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='15' r='1.8' fill='%232a0040'/%3E%3Cpath d='M22 21q2-1 3-3' fill='none' stroke='%23ff2bb0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-m[data-m="2"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3.2'%3E%3Cpath d='M3 26a13 13 0 0 1 26 0' stroke='%23ff2bb0'/%3E%3Cpath d='M6.2 26a9.8 9.8 0 0 1 19.6 0' stroke='%23ff7a00'/%3E%3Cpath d='M9.4 26a6.6 6.6 0 0 1 13.2 0' stroke='%232fbf3a'/%3E%3Cpath d='M12.6 26a3.4 3.4 0 0 1 6.8 0' stroke='%2300a8ff'/%3E%3Cpath d='M1 28.5h8M23 28.5h8' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E"); }
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-m[data-m="3"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4.2 9 9.8 1.2-7.3 6.7 2 9.7L16 23.6 7.3 28.6l2-9.7L2 12.2 11.8 11z' fill='%23ffd400' stroke='%23a06a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='15' r='1.4' fill='%232a0040'/%3E%3Ccircle cx='19' cy='15' r='1.4' fill='%232a0040'/%3E%3Cpath d='M13.4 18.4q2.6 2 5.2 0' fill='none' stroke='%232a0040' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-m[data-m="4"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11.5A6.5 6.5 0 0 1 16 9a6.5 6.5 0 0 1 13 2.5C29 20 16 28 16 28z' fill='%23ff2bb0' stroke='%238f0057' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M8 12c1-2 3-2.5 4.5-1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M26 3l1 2.4 2.4 1-2.4 1L26 10l-1-2.6-2.4-1 2.4-1z' fill='%23fff'/%3E%3C/svg%3E"); }
+/* boule à facettes : suspendue à son fil au-dessus du bandeau, elle se balance ; les facettes défilent pour la faire « tourner » */
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-ball {
+  position: absolute; top: -6px; left: calc(100% - 300px); width: 44px; height: 84px; transform-origin: 50% 0;
+  animation: supakitsch-swing 7s ease-in-out infinite alternate;
+}
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-ball::before { content: ""; position: absolute; left: 21px; top: 0; width: 2px; height: 40px; background: #c9c0ff; }
+:root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-ball::after {
+  content: ""; position: absolute; left: 0; top: 38px; width: 44px; height: 44px; border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, rgb(20 10 60 / .35) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgb(20 10 60 / .35) 0 1px, transparent 1px 6px),
+    radial-gradient(circle at 34% 28%, #ffffff 0, #d6dcff 30%, #8a92d6 65%, #3a3f86 100%);
+  background-size: 100% 100%, 6px 100%, 100% 100%;
+  box-shadow: 0 0 18px 5px rgb(255 255 255 / .6), inset -4px -6px 10px rgb(30 20 90 / .45);
+  animation: supakitsch-facet 6s linear infinite;
+}
+@keyframes supakitsch-swing { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes supakitsch-facet { to { background-position: 0 0, 6px 0, 0 0; } }
+@media (max-width: 1100px) { :root[data-theme="supakitsch"] #supakitsch-fx .supakitsch-ball { display: none; } }
+/* mise en perspective au survol (posée par le script, uniquement à la souris) */
+:root[data-theme="supakitsch"] [data-supakitsch-tilt] { transform: perspective(700px) rotateX(var(--supakitsch-ry, 0deg)) rotateY(var(--supakitsch-rx, 0deg)); }
+
+/* ---------- Le dock du menu, ajouté par le script : lecteur MIDI factice, globe, compteur, boutons 88×31, livre d'or ---------- */
+:root[data-theme="supakitsch"] #supakitsch-dock { flex: none; margin: 0; padding: 4px 0 0; border-top: 3px double #ffd400; font-size: 12px; line-height: 1.3; color: var(--ink); }
+:root[data-theme="supakitsch"] .supakitsch-now { margin: 2px 0 0; padding: 0; text-align: center; }
+:root[data-theme="supakitsch"] .supakitsch-track { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent-text); font-family: var(--font-mono); font-size: 12px; }
+:root[data-theme="supakitsch"] .supakitsch-eq { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+:root[data-theme="supakitsch"] .supakitsch-eq i { width: 5px; height: 100%; transform: scaleY(.5); transform-origin: 50% 100%; background: linear-gradient(180deg, #ff2bb0, #ffd400 60%, #2fbf3a); animation: supakitsch-eq 1.4s ease-in-out infinite alternate; }
+:root[data-theme="supakitsch"] .supakitsch-eq i:nth-child(3n) { animation-duration: 1.1s; }
+:root[data-theme="supakitsch"] .supakitsch-eq i:nth-child(3n+1) { animation-duration: 1.9s; }
+:root[data-theme="supakitsch"] .supakitsch-eq i:nth-child(4n) { animation-delay: -.6s; }
+:root[data-theme="supakitsch"] .supakitsch-eq i:nth-child(5n+2) { animation-delay: -1.2s; }
+@keyframes supakitsch-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+:root[data-theme="supakitsch"] .supakitsch-deck[data-paused] .supakitsch-eq i { animation-play-state: paused; }
+:root[data-theme="supakitsch"] .supakitsch-ctl { display: flex; gap: 6px; }
+:root[data-theme="supakitsch"] .supakitsch-bar { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin-top: 3px; }
+:root[data-theme="supakitsch"] #supakitsch-dock .supakitsch-ctl button {
+  position: relative; width: 36px; height: 22px; min-height: 22px; padding: 0; font-size: 0; border-width: 2px; border-radius: 12px; line-height: 1;
+  background: var(--gloss-violet); border-color: #ffd400; box-shadow: 2px 2px 0 var(--violet);
+}
+/* pictogrammes dessinés (triangles et barres) : lisibles même sans police de symboles */
+:root[data-theme="supakitsch"] .supakitsch-ctl button::before { content: ""; position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; background: #ffe36a; }
+:root[data-theme="supakitsch"] .supakitsch-prev::before { clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+:root[data-theme="supakitsch"] .supakitsch-next::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+:root[data-theme="supakitsch"] .supakitsch-play::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+:root[data-theme="supakitsch"] .supakitsch-deck[data-paused] .supakitsch-play::before { clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+:root[data-theme="supakitsch"] .supakitsch-ctl button:active { transform: translate(1px, 1px); }
+:root[data-theme="supakitsch"] .supakitsch-ctl button:focus-visible, :root[data-theme="supakitsch"] .supakitsch-sign:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+:root[data-theme="supakitsch"] .supakitsch-info { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 2px; }
+:root[data-theme="supakitsch"] .supakitsch-globe {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset -6px -4px 9px rgb(0 0 40 / .55), 0 0 8px #00e5ff;
+  background: radial-gradient(circle at 35% 30%, #fff 0 6%, transparent 7%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Crect width='72' height='36' fill='%230a6ad6'/%3E%3Cpath d='M6 8c6-4 12-2 14 2s-2 8-6 8-6 6-10 4-4-10 2-14zM30 22c4-2 8 0 9 4s-2 8-6 8-6-6-3-12zM44 6c6-4 14-2 18 2s0 8-6 8-8 4-12 0-4-6 0-10zM60 24c4-2 8 0 8 4s-4 6-8 4z' fill='%232fbf3a'/%3E%3C/svg%3E") 0 0 / 72px 36px repeat-x;
+  animation: supakitsch-spin 9s linear infinite;
+}
+@keyframes supakitsch-spin { to { background-position: 0 0, -72px 0; } }
+:root[data-theme="supakitsch"] .supakitsch-count { margin: 0; font-size: 11px; text-align: left; }
+:root[data-theme="supakitsch"] .supakitsch-digits { display: flex; gap: 2px; margin-top: 2px; padding: 3px; background: #000; border: 3px inset #888; }
+:root[data-theme="supakitsch"] .supakitsch-digits i { padding: 2px 4px; font: 700 15px/1 var(--font-mono); font-style: normal; color: #7dff3a; background: #0a2a0a; text-shadow: 0 0 6px #7dff3a; }
+:root[data-theme="supakitsch"] .supakitsch-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 4px 0 2px; }
+:root[data-theme="supakitsch"] .supakitsch-btns span {
+  display: block; box-sizing: border-box; width: 88px; height: 31px; padding: 1px 2px; border: 2px outset #cccccc; color: #ffffff; text-align: center;
+  font: 700 11px/1.15 Verdana, "DejaVu Sans", sans-serif; text-shadow: 1px 1px 0 #000; overflow: hidden; white-space: nowrap;
+}
+:root[data-theme="supakitsch"] .supakitsch-btns span:nth-child(1) { background: #0a3d91; }
+:root[data-theme="supakitsch"] .supakitsch-btns span:nth-child(2) { background: #b00020; }
+:root[data-theme="supakitsch"] .supakitsch-btns span:nth-child(3) { background: #00704a; }
+:root[data-theme="supakitsch"] .supakitsch-btns span:nth-child(4) { background: #6b2fa3; }
+:root[data-theme="supakitsch"] .supakitsch-at { margin: 2px 0 0; padding: 0; font-size: 11px; }
+:root[data-theme="supakitsch"] .supakitsch-at b { display: inline-block; font: 900 17px/1 var(--wordart-font); color: #c4004f; text-shadow: 2px 2px 0 #00e5ff; animation: supakitsch-rot 4s linear infinite; }
+@keyframes supakitsch-rot { to { transform: rotateY(360deg); } }
+:root[data-theme="supakitsch"] #supakitsch-dock .supakitsch-sign { display: block; width: 100%; margin: 6px 0 0; padding-inline: 24px; font-size: 12px; letter-spacing: 0; white-space: nowrap; background: var(--i-star) left 7px center / 13px 13px no-repeat, var(--i-star) right 7px center / 13px 13px no-repeat, var(--gloss-gold); color: var(--ink); border-color: #ffb300; text-shadow: none; box-shadow: 2px 2px 0 var(--violet); }
+/* le menu est plus court que le dock sur un écran bas : on retire d'abord les boutons 88×31, puis le globe et le compteur */
+@media (max-height: 860px) {
+  :root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) :is(.supakitsch-btns span:nth-child(n+3), #menu p.links::after) { display: none; }
+}
+@media (max-height: 740px) { :root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) :is(.supakitsch-btns, .supakitsch-at) { display: none; } }
+@media (max-height: 640px) { :root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) :is(.supakitsch-info, #menu::before, #menu h1::after) { display: none; } }
+
+/* ---------- Livre d'or : une fenêtre <dialog> kitsch (rien n'est envoyé ni enregistré) ---------- */
+:root[data-theme="supakitsch"] dialog.supakitsch-guest {
+  box-sizing: border-box; width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 14px 18px 16px;
+  border: 7px solid transparent; border-radius: 18px; color: var(--ink); font: 14px/1.4 var(--font);
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--gold-frame) border-box; box-shadow: 6px 6px 0 #ff2bb0, 12px 12px 0 #00e5ff;
+}
+:root[data-theme="supakitsch"] dialog.supakitsch-guest::backdrop { background: rgb(42 0 64 / .72); }
+:root[data-theme="supakitsch"] .supakitsch-gt { margin: 0 0 6px; padding: 0; text-align: center; font: 900 italic 30px/1.1 var(--wordart-font); text-transform: uppercase; letter-spacing: .02em;
+  background: var(--wordart); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #2a0060; filter: drop-shadow(2px 2px 0 #ff2bb0) drop-shadow(4px 4px 0 #00e5ff); }
+:root[data-theme="supakitsch"] .supakitsch-intro { margin: 0 0 8px; text-align: center; font-style: italic; color: var(--muted); }
+:root[data-theme="supakitsch"] .supakitsch-msgs { margin: 0; padding: 0; list-style: none; }
+:root[data-theme="supakitsch"] .supakitsch-msgs li { margin: 0 0 8px; padding: 6px 10px; border: 2px ridge #ffd400; border-radius: 12px; background: var(--row-odd); }
+:root[data-theme="supakitsch"] .supakitsch-msgs li:nth-child(even) { background: var(--zebra); }
+:root[data-theme="supakitsch"] .supakitsch-msgs q { display: block; font-weight: 700; quotes: "\0000AB\0000A0" "\0000A0\0000BB"; }
+:root[data-theme="supakitsch"] .supakitsch-msgs small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+:root[data-theme="supakitsch"] dialog.supakitsch-guest form { margin: 10px 0 0; text-align: center; }
+
+/* ---------- Accessibilité : liens dans le texte, petits textes ---------- */
+:root[data-theme="supakitsch"] :is(#content p:not(.links, #breadcrumb), .message, .error) a:is(:link, :visited):not(:is(code, pre, .jush, .sqlarea) *) { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-theme="supakitsch"] :is(#menu .version, .time) { font-size: 11px; }
+
+/* ---------- Page de connexion : la page d'accueil « Bienvenue !!! » ---------- */
+/* Repérée par le champ mot de passe. Carte à cadre doré sur le fond arc-en-ciel, ruban de chantier, titre en WordArt, flammes,
+   formulaire sur panneau plein, gros bouton ; le menu (langue, compteur, boutons 88×31) passe en étiquette sous la carte. */
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) body {
+  display: grid; grid-template-columns: min(560px, 100%); justify-content: center; align-content: start;
+  min-height: 100vh; box-sizing: border-box; margin: 0; padding: 74px 12px 24px;
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content {
+  grid-row: 1; position: relative; margin: 0 !important; padding: 16px 24px 20px; color: var(--ink);
+  border: 7px solid transparent; border-radius: 18px;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--gold-frame) border-box; box-shadow: 6px 6px 0 #ff2bb0, 12px 12px 0 #00e5ff;
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content::before {
+  content: "\2605 PAGE EN CONSTRUCTION \2605"; content: "\2605 PAGE EN CONSTRUCTION \2605" / ""; position: static; display: block; margin: 0 0 8px; padding: 3px 6px; text-align: center;
+  font: 900 12px/1.5 var(--font); letter-spacing: .12em; text-transform: none; color: var(--ink); background: #ffd400;
+  border: 5px solid transparent; border-image: var(--hazard) 5; -webkit-text-stroke: 0; filter: none; -webkit-text-fill-color: var(--ink);
+}
+/* titre : « Bienvenue !!! » en WordArt ; « Login » reste dans le DOM (lecteurs d'écran, sans CSS), hors de l'écran visuel */
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content > h2 { width: auto; margin: 0 auto; padding: 0; font-size: 0; text-align: center; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content > h2::before {
+  content: "Bienvenue !!!"; display: block; padding: 2px 6px 4px; font-size: 54px; line-height: 1.05; overflow-wrap: normal;
+}
+@media (max-width: 480px) { :root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content > h2::before { font-size: clamp(26px, 9.4vw, 38px); } }
+/* sous-titre arc-en-ciel dans une pastille blanche à filet doré (jamais posé sur le fond animé) */
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form::before {
+  content: "~*~ sur ma page perso (de base de donn\0000E9es) ~*~"; content: "~*~ sur ma page perso (de base de donn\0000E9es) ~*~" / ""; margin-top: 6px;
+}
+:root[data-theme="supakitsch"] #content > p.links::before {
+  content: "~*~ \2665 la base de donn\0000E9es la plus kawaii du web \2665 ~*~"; content: "~*~ \2665 la base de donn\0000E9es la plus kawaii du web \2665 ~*~" / "";
+  margin: 0 0 8px;
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form::before, :root[data-theme="supakitsch"] #content > p.links::before {
+  display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin-inline: auto; padding: 2px 16px;
+  border: 3px ridge #ffd400; border-radius: 30px; text-align: center; font: 900 15px/1.4 var(--font); color: transparent; -webkit-text-fill-color: transparent;
+  background-image: var(--rainbow-ink), linear-gradient(#ffffff, #ffffff); background-size: 200% 100%, auto; background-position: 0 0, 0 0; background-repeat: repeat-x, no-repeat;
+  -webkit-background-clip: text, border-box; background-clip: text, border-box; animation: supakitsch-slide 10s linear infinite;
+}
+:root[data-theme="supakitsch"] #content > p.links::before { margin: 0 0 8px; }
+@keyframes supakitsch-slide { to { background-position: 200% 0, 0 0; } }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form { margin-top: 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #ajaxstatus { position: static; float: none; width: auto; height: 34px; margin: 6px 0 0; background: var(--flames) center bottom / 48px 34px repeat-x; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) table.layout {
+  --table-r: 0px; --table-bw: 0px; width: 100%; margin-top: 8px; border: 0; background: none; box-shadow: none;
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 110px; color: var(--ink); font-weight: 800; background: none; border-bottom: 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) table.layout > tbody > tr > :is(th, td) { padding: 5px 6px; background: none; border-bottom: 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) table.layout :is(input, select) { width: 100%; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; margin: 12px 0 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form > p input[type=submit] {
+  padding-block: 8px; font-size: 1.3em; min-width: 220px;   /* Adminer retire la classe .default au focus d'un autre champ : le bouton garde son look */
+  padding-inline: 40px; background: var(--i-star) left 14px center / 18px 18px no-repeat, var(--i-star) right 14px center / 18px 18px no-repeat, var(--gloss-pink);
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form > p label { display: inline-flex; align-items: center; gap: 2px; }
+/* compteur de la page d'accueil : diodes vertes sur noir ; le numéro vient du script (--supakitsch-n), 000042 sans lui */
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content form::after {
+  content: "\2605  VISITEUR N\0000B0  " var(--supakitsch-n, "000042") "  \2605" / ""; display: block; margin: 14px auto 0; padding: 5px 10px; width: fit-content; max-width: 100%; box-sizing: border-box;
+  text-align: center; font: 700 14px/1.3 var(--font-mono); letter-spacing: .1em; color: #7dff3a; background: #000; border: 3px inset #888; text-shadow: 0 0 6px #7dff3a;
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content::after {   /* « NEW! » sur l'angle de la carte */
+  content: "NEW!"; content: "NEW!" / ""; position: absolute; z-index: 1; top: -30px; right: -26px; width: 66px; height: 66px; pointer-events: none;
+  background: #d6006b; color: #ffffff; font: 900 14px/66px var(--wordart-font); letter-spacing: .05em; text-align: center; text-shadow: 1px 1px 0 #000;
+  clip-path: polygon(50% 0, 61% 18%, 80% 8%, 80% 30%, 100% 36%, 86% 54%, 100% 70%, 78% 74%, 78% 96%, 58% 84%, 50% 100%, 40% 84%, 20% 96%, 20% 74%, 0 70%, 14% 54%, 0 36%, 20% 30%, 20% 8%, 39% 18%);
+  transform: rotate(12deg); animation: supakitsch-pulse 3.2s ease-in-out infinite;
+}
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #foot { grid-row: 2; position: static; display: block; margin: 28px 0 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #menu { position: static; width: auto; min-width: 0; height: auto; margin: 0; border-width: 5px; border-radius: 18px; overflow: visible; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #menu::before { display: none; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #menu h1::after { content: none; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #menu h1 { margin-top: 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #menuopen { display: none; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #breadcrumb { display: none; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #supakitsch-dock { border-top: 0; padding-top: 0; }
+:root[data-theme="supakitsch"]:has(input[name="auth[password]"]) :is(.supakitsch-deck, .supakitsch-info) { display: none; }
+
+/* ---------- Mobile : le volet sur fond opaque, compte en haut, le menu dessous ---------- */
+@media (max-width: 800px) {
+  :root[data-theme="supakitsch"] #breadcrumb { left: 48px; right: 6px; }
+  :root[data-theme="supakitsch"] #content::before { display: none; }
+  :root[data-theme="supakitsch"].js #foot:not(.foot) {
+    top: 70px; left: 0; z-index: 5; box-sizing: border-box; width: min(312px, calc(100% - 24px)); padding: 0;
+    background: var(--paper); border-radius: 0 0 18px 0; box-shadow: 0 8px 28px rgb(42 0 64 / .45);
+  }
+  :root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) #foot:not(.foot) { max-height: calc(100vh - 78px); max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain; }   /* le tiroir défile : le lecteur est dessous la liste */
+  :root[data-theme="supakitsch"] #menu { margin: 0; height: auto; display: block; overflow: visible; box-shadow: none; }
+  :root[data-theme="supakitsch"] #menu::before { margin-top: 0; }
+  :root[data-theme="supakitsch"] #tables { margin-bottom: 8px; max-height: min(44vh, 300px) !important; }
+  :root[data-theme="supakitsch"] .logout #donation { border-radius: 22px; min-inline-size: 36px; }
+  :root[data-theme="supakitsch"].js #foot .logout { padding: 6px 8px; background: var(--gloss-violet); }
+  :root[data-theme="supakitsch"] #content { margin-top: 74px; }
+  :root[data-theme="supakitsch"] h2, :root[data-theme="supakitsch"] h2 .supakitsch-v, :root[data-theme="supakitsch"] h2 .supakitsch-c { font-size: 28px; }
+  :root[data-theme="supakitsch"][data-supakitsch] #content h2:has(> .supakitsch-v) { font-size: 0; }
+  :root[data-theme="supakitsch"]:not(:has(input[name="auth[password]"])) #content::after { top: 74px; right: 6px; width: 48px; height: 48px; font-size: 11px; line-height: 48px; }
+  :root[data-theme="supakitsch"]:has(input[name="auth[password]"]) body { padding-top: 84px; }
+  :root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content { padding-inline: 16px; }
+  :root[data-theme="supakitsch"]:has(input[name="auth[password]"]) #content::after { right: -14px; }
+}
+@media (max-width: 480px) {
+  :root[data-theme="supakitsch"]:has(input[name="auth[password]"]) table.layout > tbody > tr > th { width: 84px; }
+}
+
+/* ---------- Mouvement réduit : le décor statique reste, rien ne bouge ---------- */
+/* base.css coupe déjà les animations ; ici, les états de repos des effets qui en dépendent */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="supakitsch"]::before { transform: none; }
+  :root[data-theme="supakitsch"]::after { opacity: .85; }
+  :root[data-theme="supakitsch"] body::after { text-indent: 0; }
+  :root[data-theme="supakitsch"] .supakitsch-eq i { transform: scaleY(.6); }
+  :root[data-theme="supakitsch"] .supakitsch-eq i:nth-child(odd) { transform: scaleY(.9); }
+  :root[data-theme="supakitsch"] .supakitsch-eq i:nth-child(3n) { transform: scaleY(.35); }
+}

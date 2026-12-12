@@ -142,6 +142,16 @@
         '<path d="M7 17h18M16 8v18M9.4 11.5q6.6 3 13.2 0M9.4 22.5q6.6-3 13.2 0" fill="none" stroke="#b58be8" stroke-width="1.1"/>' +
         '<path d="M16 1.5l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.4-2.2 3.2-.4z" fill="#fff4a8" stroke="#d99a00" stroke-width=".8"/>'
     },
+    supakitsch: {
+      label: '🌈 SupaKitsch',
+      group: 'Styles',
+      // WordArt doré sur arc-en-ciel saturé, étoile blanche
+      icon: '<defs><linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2bb0"/><stop offset=".25" stop-color="#ff7a00"/><stop offset=".5" stop-color="#ffd400"/><stop offset=".75" stop-color="#2fbf3a"/><stop offset="1" stop-color="#00a8ff"/></linearGradient>' +
+        '<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffb300"/><stop offset=".52" stop-color="#c76a00"/><stop offset="1" stop-color="#ffe36a"/></linearGradient></defs>' +
+        '<rect width="32" height="32" rx="7" fill="url(#q)"/>' +
+        '<path d="M16 3.5l3.4 7.6 8.2.8-6.2 5.5 1.8 8.1L16 21.2l-7.2 4.3 1.8-8.1-6.2-5.5 8.2-.8z" fill="#00e5ff" transform="translate(1.6 1.6)"/>' +
+        '<path d="M16 3.5l3.4 7.6 8.2.8-6.2 5.5 1.8 8.1L16 21.2l-7.2 4.3 1.8-8.1-6.2-5.5 8.2-.8z" fill="url(#w)" stroke="#5b00c9" stroke-width="1.4" stroke-linejoin="round"/>'
+    },
     dbhub: {
       label: '▶ DBHub',
       group: 'Sites et applis',

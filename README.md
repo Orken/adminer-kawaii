@@ -50,6 +50,7 @@ Des thèmes pour [Adminer](https://www.adminer.org/), avec un sélecteur pour en
 | 📒 Skeuomorphic | `skeuomorphic.css` | cuir, papier et boutons de verre |
 | 🌌 Verre | `verre.css` | verre dépoli façon visionOS : fenêtres translucides et floues aux arêtes lumineuses, sur une aurore boréale violet-turquoise qui ondule lentement ; 2 variantes (nuit, jour) ; connexion dans une fenêtre de verre |
 | 🦄 Kitsch | `kitsch.css` + `kitsch.js` | maximaliste et assumé, façon page perso des années 2000 : fond arc-en-ciel pastel qui dérive lentement, étoiles qui scintillent, cadres dorés, titres en dégradé arc-en-ciel dont les lettres ondulent, ruban « Under construction », message défilant, compteur de visites, cœurs en pixel art ; le script ajoute une traînée d'étoiles derrière le curseur, des confettis au clic, une pluie de cœurs, des mascottes, une boule à facettes, une légère inclinaison 3D des panneaux et un feu d'artifice au code Konami. Il s'arrête de lui-même hors du thème et si l'on réduit les animations ; rien ne clignote ; connexion en page d'accueil Geocities |
+| 🌈 SupaKitsch | `supakitsch.css` + `supakitsch.js` | le Kitsch en pire : arc-en-ciel saturé en bandes obliques qui dérivent et étoiles blanches, titres en WordArt doré à contour violet et double ombre rose et cyan, cadres dorés à double ombre, flammes en pixel art, ruban « Site en construction », pilules vernies 3D, marquee à diodes, compteur de visites, boutons 88×31 d'époque, pastille « NEW! » ; le script ajoute une baguette magique à traînée de paillettes, des confettis au clic, une pluie d'étoiles et de cœurs, des mascottes, une boule à facettes, un faux lecteur MIDI muet (précédent, pause, suivant, au clavier aussi), un livre d'or factice dans un `<dialog>` et un feu d'artifice au code Konami. Il s'arrête hors du thème et si l'on réduit les animations (le lecteur et le livre d'or restent utilisables), rien ne clignote ; connexion « Bienvenue !!! » façon page perso de 1999 |
 | ✍️ Manuscrit | `manuscrit.css` | cahier d'écolier à grands carreaux Seyès et marge rouge, encre bleu nuit, titres soulignés au feutre, en-têtes surlignés au fluo, boutons en post-it, cases cochées d'une croix ; connexion en feuille « Exercice n° 1 » |
 | 💥 Pop-art | `popart.css` | bande dessinée : papier de journal à trame de points Ben-Day, gros contours noirs et ombres dures, titres en cartouches jaunes, tableaux à en-tête noir, boutons en bulles, messages « POW! » et « BAM! » ; connexion en première case de BD avec bulle « Mot de passe ? » et bouton en explosion |
 | 🔺 Bauhaus | `bauhaus.css` | Bauhaus et De Stijl : aplats rouge, jaune et bleu cernés de gros traits noirs, aucun arrondi ni dégradé, titres en bandeaux noirs, tables précédées de carrés et de ronds colorés ; connexion en composition de Mondrian |
@@ -146,27 +147,30 @@ Les données d'une table avec chaque thème (cliquez sur une image pour l'agrand
 <td><b>🦄 Kitsch</b><br><a href="docs/screenshots/kitsch-select.webp"><img src="docs/screenshots/kitsch-select.webp" width="380" alt="Thème Kitsch : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🌈 SupaKitsch</b><br><a href="docs/screenshots/supakitsch-select.webp"><img src="docs/screenshots/supakitsch-select.webp" width="380" alt="Thème SupaKitsch : données d'une table"></a></td>
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-select.webp"><img src="docs/screenshots/manuscrit-select.webp" width="380" alt="Thème Manuscrit : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-select.webp"><img src="docs/screenshots/popart-select.webp" width="380" alt="Thème Pop-art : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-select.webp"><img src="docs/screenshots/bauhaus-select.webp" width="380" alt="Thème Bauhaus : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-select.webp"><img src="docs/screenshots/synthwave-select.webp" width="380" alt="Thème Synthwave : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Thème Halloween : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Thème Noël : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Thème Oktoberfest : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-select.webp"><img src="docs/screenshots/july4-select.webp" width="380" alt="Thème 4 juillet : données d'une table"></a></td>
-</tr>
-<tr>
 <td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-select.webp"><img src="docs/screenshots/bastille-select.webp" width="380" alt="Thème 14 juillet : données d'une table"></a></td>
-<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Thème Nouvel An : données d'une table"></a></td>
 </tr>
 <tr>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Thème Nouvel An : données d'une table"></a></td>
 <td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-select.webp"><img src="docs/screenshots/carnaval-select.webp" width="380" alt="Thème Carnaval : données d'une table"></a></td>
+</tr>
+<tr>
 <td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-select.webp"><img src="docs/screenshots/valentin-select.webp" width="380" alt="Thème Saint-Valentin : données d'une table"></a></td>
 </tr>
 </table>
@@ -226,20 +230,21 @@ Et les pages de connexion mises en scène :
 </tr>
 <tr>
 <td><b>🦄 Kitsch</b><br><a href="docs/screenshots/kitsch-login.webp"><img src="docs/screenshots/kitsch-login.webp" width="245" alt="Thème Kitsch : page de connexion"></a></td>
+<td><b>🌈 SupaKitsch</b><br><a href="docs/screenshots/supakitsch-login.webp"><img src="docs/screenshots/supakitsch-login.webp" width="245" alt="Thème SupaKitsch : page de connexion"></a></td>
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-login.webp"><img src="docs/screenshots/manuscrit-login.webp" width="245" alt="Thème Manuscrit : page de connexion"></a></td>
-<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-login.webp"><img src="docs/screenshots/popart-login.webp" width="245" alt="Thème Pop-art : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-login.webp"><img src="docs/screenshots/popart-login.webp" width="245" alt="Thème Pop-art : page de connexion"></a></td>
 <td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-login.webp"><img src="docs/screenshots/bauhaus-login.webp" width="245" alt="Thème Bauhaus : page de connexion"></a></td>
 <td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-login.webp"><img src="docs/screenshots/synthwave-login.webp" width="245" alt="Thème Synthwave : page de connexion"></a></td>
-<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Thème Noël : page de connexion"></a></td>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-login.webp"><img src="docs/screenshots/july4-login.webp" width="245" alt="Thème 4 juillet : page de connexion"></a></td>
 <td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-login.webp"><img src="docs/screenshots/bastille-login.webp" width="245" alt="Thème 14 juillet : page de connexion"></a></td>
-<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-login.webp"><img src="docs/screenshots/nouvelan-login.webp" width="245" alt="Thème Nouvel An : page de connexion"></a></td>
 </tr>
 <tr>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-login.webp"><img src="docs/screenshots/nouvelan-login.webp" width="245" alt="Thème Nouvel An : page de connexion"></a></td>
 <td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-login.webp"><img src="docs/screenshots/carnaval-login.webp" width="245" alt="Thème Carnaval : page de connexion"></a></td>
 <td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-login.webp"><img src="docs/screenshots/valentin-login.webp" width="245" alt="Thème Saint-Valentin : page de connexion"></a></td>
 </tr>
@@ -505,6 +510,7 @@ Themes for [Adminer](https://www.adminer.org/), with a switcher to change them o
 | 📒 Skeuomorphic | `skeuomorphic.css` | leather, paper and glass buttons |
 | 🌌 Verre | `verre.css` | French for “glass”: visionOS-style frosted glass, translucent blurred windows with glowing edges over a slowly drifting purple and teal aurora; 2 variants (night, day); login in a single glass window |
 | 🦄 Kitsch | `kitsch.css` + `kitsch.js` | all-out and proud of it, like a 2000s home page: slowly drifting pastel rainbow background, twinkling stars, golden frames, rainbow-gradient titles whose letters wave, an “Under construction” ribbon, a scrolling message, a visitor counter, pixel-art hearts; the script adds a star trail behind the cursor, confetti on click, falling hearts, mascots, a disco ball, a slight 3D tilt of the panels and fireworks on the Konami code. It stops by itself outside the theme and when animations are reduced; nothing flashes; login as a Geocities-style home page |
+| 🌈 SupaKitsch | `supakitsch.css` + `supakitsch.js` | Kitsch turned up: saturated rainbow in drifting diagonal bands with white stars, golden WordArt titles with a purple outline and a double pink and cyan shadow, golden frames with a double shadow, pixel-art flames, a “Site under construction” ribbon, glossy 3D pills, an LED marquee, a visitor counter, period 88×31 buttons, a “NEW!” burst; the script adds a magic wand with a glitter trail, confetti on click, falling stars and hearts, mascots, a disco ball, a silent fake MIDI player (previous, pause, next, keyboard included), a fake guestbook in a `<dialog>` and fireworks on the Konami code. It stops outside the theme and when animations are reduced (the player and the guestbook stay usable), nothing flashes; login as a 1999 home page “Bienvenue !!!” |
 | ✍️ Manuscrit | `manuscrit.css` | French school notebook: Seyès grid and red margin, midnight-blue ink, felt-tip underlined titles, highlighted table headers, sticky-note buttons, boxes ticked with a cross; login as an “Exercice n° 1” sheet |
 | 💥 Pop-art | `popart.css` | comic book: newsprint with Ben-Day dots, thick black outlines and hard shadows, titles in yellow caption boxes, tables with a black header, speech-bubble buttons, “POW!” and “BAM!” messages; login as a first comic panel with a “Mot de passe ?” bubble and an explosion button |
 | 🔺 Bauhaus | `bauhaus.css` | Bauhaus and De Stijl: red, yellow and blue flats ringed by thick black lines, no rounded corners or gradients, titles on black banners, tables prefixed with coloured squares and circles; login as a Mondrian composition |
@@ -602,27 +608,30 @@ A table's data with each theme (click an image to enlarge it):
 <td><b>🦄 Kitsch</b><br><a href="docs/screenshots/kitsch-select.webp"><img src="docs/screenshots/kitsch-select.webp" width="380" alt="Kitsch theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🌈 SupaKitsch</b><br><a href="docs/screenshots/supakitsch-select.webp"><img src="docs/screenshots/supakitsch-select.webp" width="380" alt="SupaKitsch theme: table data"></a></td>
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-select.webp"><img src="docs/screenshots/manuscrit-select.webp" width="380" alt="Manuscrit theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-select.webp"><img src="docs/screenshots/popart-select.webp" width="380" alt="Pop-art theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-select.webp"><img src="docs/screenshots/bauhaus-select.webp" width="380" alt="Bauhaus theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-select.webp"><img src="docs/screenshots/synthwave-select.webp" width="380" alt="Synthwave theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎃 Halloween</b><br><a href="docs/screenshots/halloween-select.webp"><img src="docs/screenshots/halloween-select.webp" width="380" alt="Halloween theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-select.webp"><img src="docs/screenshots/noel-select.webp" width="380" alt="Noël theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🍺 Oktoberfest</b><br><a href="docs/screenshots/oktoberfest-select.webp"><img src="docs/screenshots/oktoberfest-select.webp" width="380" alt="Oktoberfest theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-select.webp"><img src="docs/screenshots/july4-select.webp" width="380" alt="4 juillet theme: table data"></a></td>
-</tr>
-<tr>
 <td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-select.webp"><img src="docs/screenshots/bastille-select.webp" width="380" alt="14 juillet theme: table data"></a></td>
-<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Nouvel An theme: table data"></a></td>
 </tr>
 <tr>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-select.webp"><img src="docs/screenshots/nouvelan-select.webp" width="380" alt="Nouvel An theme: table data"></a></td>
 <td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-select.webp"><img src="docs/screenshots/carnaval-select.webp" width="380" alt="Carnaval theme: table data"></a></td>
+</tr>
+<tr>
 <td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-select.webp"><img src="docs/screenshots/valentin-select.webp" width="380" alt="Saint-Valentin theme: table data"></a></td>
 </tr>
 </table>
@@ -682,20 +691,21 @@ And the themes with a staged login page:
 </tr>
 <tr>
 <td><b>🦄 Kitsch</b><br><a href="docs/screenshots/kitsch-login.webp"><img src="docs/screenshots/kitsch-login.webp" width="245" alt="Kitsch theme: login page"></a></td>
+<td><b>🌈 SupaKitsch</b><br><a href="docs/screenshots/supakitsch-login.webp"><img src="docs/screenshots/supakitsch-login.webp" width="245" alt="SupaKitsch theme: login page"></a></td>
 <td><b>✍️ Manuscrit</b><br><a href="docs/screenshots/manuscrit-login.webp"><img src="docs/screenshots/manuscrit-login.webp" width="245" alt="Manuscrit theme: login page"></a></td>
-<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-login.webp"><img src="docs/screenshots/popart-login.webp" width="245" alt="Pop-art theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>💥 Pop-art</b><br><a href="docs/screenshots/popart-login.webp"><img src="docs/screenshots/popart-login.webp" width="245" alt="Pop-art theme: login page"></a></td>
 <td><b>🔺 Bauhaus</b><br><a href="docs/screenshots/bauhaus-login.webp"><img src="docs/screenshots/bauhaus-login.webp" width="245" alt="Bauhaus theme: login page"></a></td>
 <td><b>🌆 Synthwave</b><br><a href="docs/screenshots/synthwave-login.webp"><img src="docs/screenshots/synthwave-login.webp" width="245" alt="Synthwave theme: login page"></a></td>
-<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🎄 Noël</b><br><a href="docs/screenshots/noel-login.webp"><img src="docs/screenshots/noel-login.webp" width="245" alt="Noël theme: login page"></a></td>
 <td><b>🎆 4 juillet</b><br><a href="docs/screenshots/july4-login.webp"><img src="docs/screenshots/july4-login.webp" width="245" alt="4 juillet theme: login page"></a></td>
 <td><b>🎇 14 juillet</b><br><a href="docs/screenshots/bastille-login.webp"><img src="docs/screenshots/bastille-login.webp" width="245" alt="14 juillet theme: login page"></a></td>
-<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-login.webp"><img src="docs/screenshots/nouvelan-login.webp" width="245" alt="Nouvel An theme: login page"></a></td>
 </tr>
 <tr>
+<td><b>🥂 Nouvel An</b><br><a href="docs/screenshots/nouvelan-login.webp"><img src="docs/screenshots/nouvelan-login.webp" width="245" alt="Nouvel An theme: login page"></a></td>
 <td><b>🎭 Carnaval</b><br><a href="docs/screenshots/carnaval-login.webp"><img src="docs/screenshots/carnaval-login.webp" width="245" alt="Carnaval theme: login page"></a></td>
 <td><b>💘 Saint-Valentin</b><br><a href="docs/screenshots/valentin-login.webp"><img src="docs/screenshots/valentin-login.webp" width="245" alt="Saint-Valentin theme: login page"></a></td>
 </tr>
