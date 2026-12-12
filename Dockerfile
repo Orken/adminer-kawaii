@@ -10,6 +10,8 @@ ARG THEMES=""
 # Le plugin charge tous les ../theme/*.css (base.css d'abord) et ../theme/*.js (switcher.js en dernier), relatifs à plugins-enabled/
 COPY theme/ /var/www/html/theme/
 COPY plugins-enabled/ /var/www/html/plugins-enabled/
+# Routeur de php -S : cache agressif sur theme/* (le serveur intégré n'en envoie aucun)
+COPY static-cache.php /var/www/html/static-cache.php
 
 # Retire les thèmes non demandés (les fichiers copiés appartiennent à root)
 USER root
@@ -24,3 +26,6 @@ RUN v="$(grep -oE 'VERSION="[0-9.]+"' /var/www/html/adminer.php | head -1 | grep
  && echo "Adminer $v" \
  && [ "$(printf '%s\n%s\n' "$MIN_ADMINER" "$v" | sort -V | head -1)" = "$MIN_ADMINER" ] \
  || { echo "Adminer >= $MIN_ADMINER requis (trouvé: $v)"; exit 1; }
+
+# Même commande que l'image officielle, avec le routeur en plus
+CMD ["php", "-S", "[::]:8080", "-t", "/var/www/html", "static-cache.php"]
